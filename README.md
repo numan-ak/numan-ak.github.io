@@ -47,11 +47,22 @@ A single-page portfolio collecting my projects, experience and contact details. 
 | Proje | Ne yapar · What it does | |
 |---|---|---|
 | [Kalkan](https://github.com/numanak-b221210105/kalkan) | LLM ajanları için MCP güvenlik geçidi · MCP security gateway for LLM agents | [demo](https://numanak-b221210105.github.io/kalkan/) |
-| [Gözcü](https://github.com/numanak-b221210105/gozcu) | TR + EN prompt injection dedektörü, F1 %91,6 · TR + EN prompt injection detector, F1 91.6% | [demo](https://numanak-b221210105.github.io/gozcu/) |
+| [Gözcü](https://github.com/numanak-b221210105/gozcu) | TR + EN prompt injection dedektörü, F1 %91,6 · TR + EN prompt injection detector | [demo](https://numanak-b221210105.github.io/gozcu/) |
+| [Dayanak](https://github.com/numanak-b221210105/dayanak) | Her cümleyi kaynağıyla doğrulayan belge asistanı · Document Q&A that checks every sentence | [demo](https://numanak-b221210105.github.io/dayanak/) |
 | [Kâşif](https://github.com/numanak-b221210105/kasif) | Türkçe soruyu güvenli SQL'e çeviren analiz asistanı · Ask your database in Turkish | [demo](https://numanak-b221210105.github.io/kasif/) |
+| [Mizan](https://github.com/numanak-b221210105/mizan) | Hesabı kontrol eden fatura okuyucu · Invoice extraction that checks the math | [demo](https://numanak-b221210105.github.io/mizan/) |
+| [Kâtip](https://github.com/numanak-b221210105/katip) | Cihazda çalışan sesten yazıya not defteri · On-device speech-to-text | [demo](https://numanak-b221210105.github.io/katip/) |
 | [Tellal](https://github.com/numanak-b221210105/tellal) | Küçük işletmeler için Instagram asistanı · Instagram assistant for small businesses | [demo](https://numanak-b221210105.github.io/tellal/) |
+| [DM Satış Asistanı](https://github.com/numanak-b221210105/dm-satis-asistani) | Instagram DM satış asistanı · AI sales assistant for Instagram DMs |  |
 | [Meydan](https://github.com/numanak-b221210105/meydan) | 10 oyun, 10 yapay zekâ tekniği · 10 games, 10 AI techniques | [demo](https://numanak-b221210105.github.io/meydan/) |
+| [OpenGL Collision Sandbox](https://github.com/numanak-b221210105/opengl-collision-sandbox) | Gerçek zamanlı 3B çarpışma sahnesi · Real-time 3D collision scene |  |
 | [Vizyon Pelle](https://github.com/numanak-b221210105/vizyon-pelle) | Kürk ve deri atölyesinin e-ticaret sitesi · E-commerce for a fur & leather atelier | [site](https://vizyonpelle.com) |
+| [Türkiye Kartografik Harita](https://github.com/numanak-b221210105/qgis-turkiye-kartografik-harita) | Ölçeğe bağlı QGIS haritası · Scale-dependent QGIS map |  |
+| [SAÜ Kampüs Haritası](https://github.com/numanak-b221210105/sau-kampus-qgis-harita) | Kampüs haritası ve veri kontrolleri · Campus map with data checks |  |
+| [Sakarya Fitness](https://github.com/numanak-b221210105/SakaryaFitness) | Spor salonu yönetim sistemi · Gym management system |  |
+| [Tarsau Archiver](https://github.com/numanak-b221210105/tarsau-archiver) | POSIX arşivleme aracı · POSIX archiver in C |  |
+| Arkem Esters | Staj: özel WordPress teması · Internship: custom WordPress theme | [site](https://wwwprod.arkemesters.com) |
+| Antiko | Antika e-ticaret girişimim · My antiques e-commerce venture | [site](https://antikostore.com) |
 
 ## Yapı · Structure
 
@@ -59,6 +70,7 @@ A single-page portfolio collecting my projects, experience and contact details. 
 ├── index.html     site (HTML + CSS + JS, tek dosya · single file)
 ├── 404.html       özel 404 sayfası · custom 404 page
 ├── og-image.png   paylaşım görseli · social preview
+├── assets/        site kayıtları, haritalar · site captures, maps
 └── cv/            Numan_AK_CV_TR.pdf · Numan_AK_CV_EN.pdf
 ```
 

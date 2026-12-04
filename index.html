@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://numanak-b221210105.github.io/">
 <meta property="og:title" content="Numan AK · Bilgisayar Mühendisi / Computer Engineer">
-<meta property="og:description" content="Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. 6 proje, 5 canlı demo.">
+<meta property="og:description" content="Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. 17 proje, 8 canlı demo.">
 <meta property="og:image" content="https://numanak-b221210105.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -367,6 +367,17 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
   #takeover .msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font:600 clamp(16px,2.4vw,24px)/1.6 var(--mono);color:#d9ffe9;text-shadow:0 0 12px #3ee89a;background:rgba(0,0,0,.6);padding:18px 26px;border-radius:12px;white-space:pre-line}
 
   .shotwrap{position:relative}
+  .cvid{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#05090a}
+  .vid-badge{position:absolute;right:12px;top:12px;z-index:3;font:600 11px var(--mono);color:#fff;background:rgba(220,38,38,.85);padding:4px 9px;border-radius:999px;pointer-events:none}
+  .pfilter{display:flex;flex-wrap:wrap;gap:8px;margin:-18px 0 28px}
+  .pfilter button{font:600 13.5px var(--sans);padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--text);cursor:pointer;transition:.15s}
+  .pfilter button .cnt{font:500 11.5px var(--mono);color:var(--muted);margin-left:3px}
+  .pfilter button:hover{color:var(--ink);border-color:var(--accent-line)}
+  .pfilter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)} .pfilter button[aria-pressed="true"] .cnt{color:var(--accent-ink);opacity:.7}
+  .proj.hide{display:none!important}
+  .gallery button{position:relative} .gallery .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(0,0,0,.2)}
+  .m-hero video{display:block;width:100%;max-height:440px;object-fit:contain;background:#05090a}
+  @media (max-width:760px){.pfilter{flex-wrap:nowrap;overflow-x:auto;margin:-10px -28px 22px;padding:0 28px;scrollbar-width:none}.pfilter button{flex:none}}
   .proj.feature .shotwrap{min-height:100%;border-right:1px solid var(--line)} .proj.feature .shotwrap .shot{height:100%;border-right:0}
   @media (max-width:880px){.proj.feature .shotwrap{border-right:0}}
   .scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s;z-index:2;border-bottom:1px solid var(--line)}
@@ -453,8 +464,8 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
         </div>
         <p class="hint"><span lang="tr">ipucu: </span><span lang="en">tip: </span><kbd>`</kbd> <span lang="tr">ile</span><span lang="en">opens the</span> <button type="button" class="openTerm"><span lang="tr">terminali aç</span><span lang="en">terminal</span></button><span lang="tr">, gezinmenin hacker yolu.</span><span lang="en">, the hacker way to browse.</span></p>
         <div class="stats">
-          <div><b id="statRepos">6</b><span lang="tr">açık kaynak proje</span><span lang="en">open-source projects</span></div>
-          <div><b>5</b><span lang="tr">canlı demo</span><span lang="en">live demos</span></div>
+          <div><b id="statRepos">15</b><span lang="tr">açık kaynak proje</span><span lang="en">open-source projects</span></div>
+          <div><b>8</b><span lang="tr">canlı demo</span><span lang="en">live demos</span></div>
           <div><b><span lang="tr">%91,6</span><span lang="en">91.6%</span></b><span lang="tr">Gözcü F1 skoru</span><span lang="en">Gözcü F1 score</span></div>
         </div>
       </div>
@@ -486,6 +497,14 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
           <h2><span lang="tr">Projeler</span><span lang="en">Projects</span></h2>
         </div>
         <p><span lang="tr">Her proje testlerle, CI ile ve tarayıcıda denenebilen bir demoyla yayında. Ayrıntılar için bir karta tıkla.</span><span lang="en">Every project ships with tests, CI and a demo you can try in the browser. Click a card for the full story.</span></p>
+      </div>
+      <div class="pfilter reveal" role="group" aria-label="Filtre / Filter">
+        <button type="button" data-cat="all" aria-pressed="true"><span lang="tr">Tümü</span><span lang="en">All</span> <span class="cnt"></span></button>
+        <button type="button" data-cat="ai" aria-pressed="false"><span lang="tr">Yapay zekâ</span><span lang="en">AI</span> <span class="cnt"></span></button>
+        <button type="button" data-cat="web" aria-pressed="false"><span lang="tr">Web &amp; e-ticaret</span><span lang="en">Web &amp; commerce</span> <span class="cnt"></span></button>
+        <button type="button" data-cat="gfx" aria-pressed="false"><span lang="tr">Oyun &amp; grafik</span><span lang="en">Games &amp; graphics</span> <span class="cnt"></span></button>
+        <button type="button" data-cat="data" aria-pressed="false"><span lang="tr">Veri &amp; harita</span><span lang="en">Data &amp; maps</span> <span class="cnt"></span></button>
+        <button type="button" data-cat="sys" aria-pressed="false"><span lang="tr">Sistem</span><span lang="en">Systems</span> <span class="cnt"></span></button>
       </div>
       <div class="projects" id="projGrid"></div>
     </div>
@@ -541,7 +560,7 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
           <div class="when now"><span lang="tr">Devam ediyor</span><span lang="en">Ongoing</span></div>
           <div>
             <h3><span lang="tr">Kurucu · Antika e-ticareti</span><span lang="en">Founder · Antiques e-commerce</span></h3>
-            <div class="org"><a href="https://antikastore.com" target="_blank" rel="noopener">Antiko · antikastore.com ↗</a></div>
+            <div class="org"><a href="https://antikostore.com" target="_blank" rel="noopener">Antiko · antikostore.com ↗</a></div>
             <ul lang="tr">
               <li>Etsy mağaza yönetimi, ürün çekimi ve görsel düzenleme.</li>
               <li>Sosyal medya yönetimi ve Meta Business Suite ile dijital reklam.</li>
@@ -763,20 +782,77 @@ var P=[
   points:[['Telefonda kaydırmalı onay destesi, Instagram benzeri önizleme','Swipe deck on the phone with an Instagram-like preview'],['Erişim başına karşılaştırma, gün × saat ısı haritası, en iyi saatleri öğrenme','Per-reach comparisons, weekday × hour heatmap, learns your best hours'],['Yorumları niyete göre ayırır; şikâyetler asla şablonla yanıtlanmaz','Sorts comments by intent; complaints never get a template'],['Python uygulamasının tamamı Pyodide ile tarayıcıda çalışır','The whole Python app runs in the browser with Pyodide']],
   metrics:[['7',['günlük plan','day plan']],['0',['onaysız paylaşım','unapproved posts']],['5',['hashtag sınırı','hashtag limit']],['PWA',['kurulabilir','installable']]],
   gallery:['docs/today-dark.jpg','docs/today.jpg','docs/editor.jpg','docs/insights.jpg','docs/calendar.jpg','docs/review.jpg','docs/mobile.jpg']},
- {id:'vizyon-pelle',name:'Vizyon Pelle',repo:'vizyon-pelle',site:'https://vizyonpelle.com',
-  cover:IMG('vizyon-pelle','docs/media/kapak.jpg'),
-  badge:['E-TİCARET · YAYINDA','E-COMMERCE · LIVE'],
-  tag:['Kürk ve deri atölyesinin dijital butiği','Digital boutique for a fur & leather atelier'],
-  desc:['Beyazıt\'taki atölye için uçtan uca e-ticaret: 4 dil, 4 para birimi, sepet, ödeme ve telefondan yönetilen panel. Hiçbir harici paket kullanılmadı.',
-        'End-to-end e-commerce for an atelier in Beyazıt, Istanbul: 4 languages, 4 currencies, cart, checkout and a phone-friendly admin. Zero external packages.'],
-  tags:['Node.js','node:sqlite','Canvas 2D','Web Audio','JSON-LD'],
-  problem:['Lüks kürk dokunarak ve ışıkta görülerek alınır; küçük resimlerden oluşan bir ürün ızgarası bunların hiçbirini göstermez.',
-           'Luxury fur is bought on feel and light, and a grid of thumbnails shows neither.'],
-  solution:['Mağazayı loş bir salon gibi kurguladım: ziyaretçi 3D askıyı çevirir, avizenin ışığı parçayı takip eder ve Canvas ile simüle edilen kürke fareyle ya da parmakla dokunur. Arka planda sıfır bağımlılıklı bir Node.js sunucusu, yerleşik SQLite ve tam bir yönetim paneli var.',
-            'I staged the store as a dark salon: visitors spin a 3D rack, the chandelier light follows the piece, and they stroke Canvas-simulated fur with a mouse or finger. Behind it is a zero-dependency Node.js server, built-in SQLite and a full admin panel.'],
-  points:[['TR/EN/HR/RO dil, dil başına URL, hreflang ve site haritası','TR/EN/HR/RO languages, per-language URLs, hreflang and sitemap'],['TRY/EUR/USD/RON; kurlar merkez bankalarından 3 saatte bir, ani sıçramalara karşı korumalı','TRY/EUR/USD/RON; rates from central banks every 3 hours, guarded against sudden jumps'],['Yılbaşı, Sevgililer Günü, Anneler Günü ve Black Friday temaları kendiliğinden açılır','New Year, Valentine\'s, Mother\'s Day and Black Friday themes switch on by themselves'],['Otomatik arka plan kaldırma ve DeepL ile çeviri hattı','Automatic background removal and a DeepL translation pipeline'],['Masaüstünde profesyonel, telefonda iOS tarzı yönetim paneli','Admin panel: professional on desktop, iOS-style on phones']],
-  metrics:[['0',['npm paketi','npm packages']],['4',['dil','languages']],['4',['para birimi','currencies']],['60fps','Canvas']],
-  gallery:['docs/media/kapak.jpg','docs/media/salon.jpg','docs/media/urun.jpg','docs/media/admin.jpg','docs/media/admin-mobil.jpg','docs/media/mobil.jpg','docs/media/temalar.jpg']},
+ {id:'dayanak',name:'Dayanak',repo:'dayanak',demo:'https://'+USER+'.github.io/dayanak/',
+  cover:IMG('dayanak','docs/screenshot.jpg'),
+  badge:['YAPAY ZEKÂ · RAG','AI · RAG'],
+  tag:['Her cümlesini kaynağıyla doğrulayan belge asistanı','Document Q&A that cites and checks every sentence'],
+  desc:['Kendi PDF, Word ve notlarına soru sor: her cümle kaynağına bağlanır ve o kaynakla tek tek doğrulanır. Kaynakta olmayan sayılar ve desteksiz iddialar işaretlenir.',
+        'Ask your own PDFs, Word files and notes: every sentence links to its source and is checked against it. Numbers the source does not contain and unsupported claims get flagged.'],
+  hl:[['Halüsinasyon koruması: kaynakta olmayan sayı yakalanır','Hallucination guard: numbers missing from the source are caught']],
+  tags:['Python','FastAPI','RAG','BM25','SQLite','PWA'],
+  problem:['RAG, şirketlerin LLM\'leri iç belgelerine bağlamasının en yaygın yolu. Klasik hatası ise akıcı ve kaynaklı görünen ama kaynağın aslında söylemediği bir cevap.',
+           'RAG is the most common way companies put LLMs on top of internal documents. Its classic failure is a fluent, well-cited answer that the cited source does not actually say.'],
+  solution:['Türkçe için ayarlanmış arama (BM25, ön ek kökleme, isteğe bağlı vektör araması) ilgili pasajları bulur. Cevap cümle düzeyinde kaynaklarla yazılır, ardından her cümle alıntıladığı pasajla karşılaştırılır: terim örtüşmesi yetmezse ya da kaynakta olmayan bir sayı varsa cümle işaretlenir. Belgelerde cevap yoksa tahmin yürütmez, cevaplamayı reddeder.',
+            'Turkish-tuned retrieval (BM25, prefix stemming, optional vectors) finds the passages. The answer is written with sentence-level citations, then each sentence is checked against the passage it cites: too little term overlap or a number the source lacks gets it flagged. If the documents do not contain the answer, it abstains instead of guessing.'],
+  points:[['Kenar notu tarzı kaynaklar, cümle ile notun birlikte vurgulanması','Margin-note sources; sentence and note light up together'],['Belge okuyucu, anahtar bilgiler, Ctrl+K komut paleti, sesli soru ve yazdırılabilir not','Document reader, key facts, Ctrl+K palette, voice questions and printable memos'],['İçgörüler: belgelerin cevaplayamadığı sorular (bilgi boşlukları)','Insights: questions your documents could not answer (knowledge gaps)'],['27 çevrimdışı test; sahte LLM sayı uydurunca yakalandığı test ediliyor','27 offline tests; a fake LLM that invents numbers is asserted to be caught'],['Not: eşikler aynı 22 soruda ayarlandı, ayrı test seti sırada','Note: thresholds were tuned on the same 22 questions; a held-out set is next']],
+  metrics:[[['%100','100%'],'hit@1'],['4/4',['cevapsız soruyu reddetme','unanswerable declined']],[['%100','100%'],['doğrulanan cümle','sentences verified']],['27','test']],
+  gallery:['docs/screenshot.jpg','docs/hallucination.jpg','docs/insights.jpg','docs/reader.jpg','docs/palette.jpg','docs/search.jpg','docs/screenshot-dark.jpg','docs/memo.jpg']},
+ {id:'mizan',name:'Mizan',repo:'mizan',demo:'https://'+USER+'.github.io/mizan/',
+  cover:IMG('mizan','docs/screenshot.jpg'),
+  badge:['YAPAY ZEKÂ · BELGE','AI · DOCUMENTS'],
+  tag:['Hesabı kontrol eden fatura okuyucu','Invoice extraction that checks the math'],
+  desc:['Türkçe faturalardan (PDF ya da metin) doğrulanmış JSON çıkarır: önce kurallar, gerekirse LLM. Her toplam ve KDV tutarı güvenilmez, çapraz kontrol edilir.',
+        'Turns Turkish invoices (PDF or text) into validated JSON: rules first, an LLM when needed, and every total and VAT figure cross-checked instead of trusted.'],
+  tags:['Python','FastAPI','LLM','PDF','Docker','PWA'],
+  problem:['Şirketler fatura verisini hâlâ elle yeniden yazıyor ya da ağır OCR paketlerine para ödüyor. Çıkarılan sayılara da körü körüne güvenilemiyor.',
+           'Companies still re-type invoice data by hand or pay for heavyweight OCR suites, and extracted numbers cannot be trusted blindly.'],
+  solution:['Bilinen şablonlar kural tabanlı çıkarıcıyla anında ve ücretsiz okunur; bilinmeyen biçimler OpenAI uyumlu herhangi bir LLM\'e (yerel Ollama dahil) gider. Ardından 7 maddelik doğrulama çalışır: satır hesapları, ara toplam, oran başına KDV, ödenecek tutar, standart KDV oranları, VKN/TCKN kontrol hanesi ve tarafların farklı olması.',
+            'Known layouts are parsed instantly and for free by rules; unknown layouts go to any OpenAI-compatible LLM (including local Ollama). Then a 7-point check runs: line math, subtotal, per-rate VAT, payable total, standard VAT rates, VKN/TCKN check digits and distinct parties.'],
+  points:[['20 faturaya kadar toplu işleme, Excel dostu CSV ve JSON dışa aktarma','Batch up to 20 invoices; Excel-friendly CSV and JSON exports'],['Demoda faturalar cihazdan çıkmaz','In the demo, invoices never leave the device'],['OpenAPI dokümanlı REST API, Docker imajı, 3 işletim sisteminde CI','REST API with OpenAPI docs, Docker image, CI on three OSes'],['Sentetik değerlendirme: bilinen şablonlarda %100, serbest metinde kurallar yetmiyor, LLM devreye giriyor','Synthetic eval: 100% on known templates; free-form text is where the LLM has to step in']],
+  metrics:[['7',['doğrulama kontrolü','validation checks']],['20',['toplu fatura','invoices per batch']],[['%100','100%'],['bilinen şablon doğruluğu','known-template accuracy']],['3',['OS\'ta CI','OSes in CI']]],
+  gallery:['docs/screenshot.jpg','docs/validation.jpg','docs/batch.jpg','docs/screenshot-dark.jpg','docs/welcome.jpg']},
+ {id:'katip',name:'Kâtip',repo:'katip',demo:'https://'+USER+'.github.io/katip/',
+  cover:IMG('katip','docs/note.jpg'),
+  badge:['YAPAY ZEKÂ · SES','AI · SPEECH'],
+  tag:['Tamamen cihazda çalışan sesten yazıya not defteri','Speech-to-text notebook that runs on your device'],
+  desc:['Toplantı ya da dersi kaydet, Whisper modeli tarayıcının içinde yazıya döksün. Hiçbir şey yüklenmez: sunucu yok, hesap yok. İnternet olmadan da çalışır.',
+        'Record a meeting or a lecture and Whisper transcribes it inside the browser. Nothing is uploaded: no server, no account. It works offline too.'],
+  tags:['TypeScript','Whisper','ONNX','WebGPU','PWA'],
+  problem:['Konuşmayı yazıya döken araçların çoğu kaydı bir sunucuya gönderir. Toplantılar ve dersler için bu ciddi bir gizlilik sorunu.',
+           'Most transcription tools send your recording to a server, which is a real privacy problem for meetings and lectures.'],
+  solution:['Whisper, Transformers.js ile bir Web Worker\'da çalışır: varsa WebGPU, yoksa WebAssembly. Canlı modda taslak metin sürekli yeniden okunur ve uygun sessizlikte kesinleşir. Notlar ses kaydıyla birlikte IndexedDB\'de cihazda kalır.',
+            'Whisper runs in a Web Worker through Transformers.js: WebGPU when available, WebAssembly otherwise. In live mode the draft is re-read continuously and committed at a suitable pause. Notes stay on the device in IndexedDB with their audio.'],
+  points:[['Konuşurken canlı yazıya dökme; her ses ya da video dosyasını açma','Live transcription while you speak; opens any audio or video file'],['Cümleye tıklayınca o anı dinleme; anahtar kelime ve öne çıkanlar','Click a sentence to hear it; keywords and highlights'],['TXT, Markdown, SRT, VTT dışa aktarma','TXT, Markdown, SRT and VTT export'],['Kayıt sırasında ekran açık kalır; Android\'de sesli mesajlar doğrudan paylaşılabilir','Screen stays on while recording; Android voice notes can be shared straight in'],['20 birim testi','20 unit tests']],
+  metrics:[['0',['sunucuya giden bayt','bytes uploaded']],['~80 MB',['varsayılan model','default model']],['4',['dışa aktarma biçimi','export formats']],['TR/EN',['ses ve arayüz','speech & UI']]],
+  gallery:['docs/note.jpg','docs/record.jpg','docs/phone.jpg']},
+ {id:'dm-satis-asistani',name:'DM Satış Asistanı',repo:'dm-satis-asistani',
+  cover:IMG('dm-satis-asistani','docs/demo.svg'),pos:'center top',
+  badge:['YAPAY ZEKÂ · SATIŞ','AI · SALES'],
+  tag:['Instagram DM\'den satış yapan yapay zekâ asistanı','AI sales assistant for Instagram DMs'],
+  desc:['Müşteriye kendi dilinde, işletmenin kataloğuyla cevap verir; sipariş bilgilerini toplar ve hazır sipariş özetini WhatsApp\'tan işletme sahibine iletir.',
+        'Answers customers in their own language from the business catalog, collects order details and sends a ready order summary to the owner on WhatsApp.'],
+  tags:['Python','FastAPI','PostgreSQL','GPT-4o','Instagram API'],
+  problem:['Instagram\'dan satış yapan işletmelerin DM kutusu her gün aynı sorularla doluyor: fiyat, beden, kargo. Cevap geç kalınca müşteri başka hesaptan alıyor, işletme sahibi de gününü mesaj yazarak geçiriyor.',
+           'A business selling on Instagram gets the same questions every day: price, size, shipping. A late answer loses the sale, and the owner spends the day typing messages.'],
+  solution:['Asistan işletmenin hesabına bağlanıp bir satış danışmanı gibi çalışır: mesajı ya da ürün fotoğrafını anlar, katalogdaki en yakın ürünü bulur, gereken bilgileri doğal bir sohbetle toplar ve siparişi WhatsApp\'tan iletir. Özel ölçü, pazarlık ya da şikâyet gibi konularda sohbeti satıcıya bırakır.',
+            'It connects to the business account and works like a sales rep: understands the message or product photo, finds the closest catalog item, collects the details in natural conversation and forwards the order on WhatsApp. Custom sizes, haggling or complaints are handed to the seller.'],
+  points:[['Uydurmaz: yalnızca katalog ve işletmenin kurallarıyla cevap verir','Never invents: answers only from the catalog and the business rules'],['İşletme sahibi yazınca sohbetten çekilir; art arda mesajlara tek cevap verir','Steps back when the owner replies; answers bursts of messages once'],['16 dil; Sırpçada müşterinin alfabesini (Latin/Kiril) korur','16 languages; keeps the customer\'s Serbian alphabet (Latin/Cyrillic)'],['Tek kurulumla birden fazla işletme; şifreli token, webhook imza doğrulaması','Multi-tenant; encrypted tokens and webhook signature checks'],['Meta ve OpenAI taklit edilerek 24 uçtan uca test','24 end-to-end tests with mocked Meta and OpenAI']],
+  metrics:[['16',['dil','languages']],['24','test'],['5',['adımlı satış akışı','step sales flow']],['60',['günde bir token yenileme','day token refresh']]],
+  gallery:['docs/demo.svg','docs/banner.svg']},
+ {id:'opengl',name:'OpenGL Collision Sandbox',repo:'opengl-collision-sandbox',
+  video:'assets/opengl-demo.mp4',cover:'assets/opengl-demo.jpg',
+  badge:['GRAFİK · C++','GRAPHICS · C++'],
+  tag:['Gerçek zamanlı 3B çarpışma sahnesi','Real-time 3D collision scene'],
+  desc:['Döner kavşakta dönen araba yoldaki varile, kasaya ve yayaya çarpıyor; her çarpışma kullanılan algoritmanın adıyla ekranda anında görünüyor.',
+        'A car circling a roundabout hits a barrel, a crate and a pedestrian; every collision appears on screen instantly with the algorithm that detected it.'],
+  tags:['C++17','OpenGL','GLFW','GLM','GJK'],
+  problem:['Bilgisayar grafiği dersi: farklı geometrik primitifler arasındaki çarpışmaları gerçek zamanlı bir sahnede doğru ve hızlı tespit etmek, sonucu da görünür kılmak.',
+           'Computer graphics course: detect collisions between different primitives correctly and fast in a real-time scene, and make the results visible.'],
+  solution:['Küre, silindir ve kapsülün 6 kombinasyonu için analitik testler; eğik silindirler için GJK. Sınırlayıcı kürelerle geniş faz elemesi, ardından dar faz. Çarpışma tepkisi için hareketi geri alma, engel boyunca kayma ve ikili aramayla ayırma.',
+            'Analytic tests for all 6 sphere/cylinder/capsule pairs, GJK for tilted cylinders. Bounding spheres for the broad phase, then the narrow phase. Collision response by undoing the move, sliding along the obstacle and separating with binary search.'],
+  points:[['--selftest: 1,2 milyon rastgele çiftte analitik testler ile GJK %100 aynı sonuç','--selftest: analytic tests and GJK agree 100% on 1.2 million random pairs'],['Quaternion tabanlı arcball ve orbit kamera','Quaternion arcball and orbit camera'],['Gribb–Hartmann ile view frustum culling','View frustum culling with Gribb–Hartmann'],['Fareyle seçme (ışın + sphere tracing), sürükleme, çalışırken nesne ekleme','Mouse picking (ray + sphere tracing), dragging, adding objects at runtime'],['Kodla üretilen yol, sis, stencil gölgeler, Türkçe karakterli arayüz','Procedural road, fog, stencil shadows, a UI with Turkish characters']],
+  metrics:[[['1,2 M','1.2M'],['doğrulanmış çift','pairs verified']],['6',['primitif çifti','primitive pairs']],[['~%99','~99%'],['geniş fazda elenen','culled in broad phase']],['C++17','OpenGL 2.1']],
+  gallery:['assets/opengl-demo.mp4','docs/kapak.jpg','docs/carpisma.jpg','docs/gjk.jpg','docs/frustum.jpg','docs/golge.jpg','docs/primitif.jpg']},
  {id:'meydan',name:'Meydan',repo:'meydan',demo:'https://'+USER+'.github.io/meydan/',
   cover:IMG('meydan','docs/hub.jpg'),
   badge:['OYUN + YAPAY ZEKÂ','GAMES + AI'],
@@ -791,43 +867,144 @@ var P=[
   points:[['Satranç hamle üreticisi beş referans pozisyonda standart perft sayılarıyla eşleşiyor','Chess move generator matches standard perft counts on five reference positions'],['Tarayıcıda saniyede ~400–650 bin pozisyon','~400–650k positions per second in the browser'],['Motorlar saf TypeScript: aynı modül sayfada, Worker\'da ve testlerde çalışır','Engines are pure TypeScript: the same module runs in the page, the worker and tests'],['Tüm ses efektleri ve müzik Web Audio ile çalışma anında üretilir','All sound effects and music are synthesized at runtime with Web Audio'],['CI: Windows, macOS ve Linux\'ta Node 20 ve 22','CI on Windows, macOS and Linux with Node 20 and 22']],
   metrics:[['10',['oyun','games']],[['%87','87%'],['mayın tarlası kazanma','minesweeper win rate']],['396',['satır / 1000 parça','lines per 1000 pieces']],['0',['çalışma zamanı bağımlılığı','runtime deps']]],
   gallery:['docs/hub.jpg','docs/chess.jpg','docs/tavla.jpg','docs/connect4.jpg','docs/reversi.jpg','docs/tetris.jpg','docs/flappy.jpg','docs/bomber.jpg','docs/mines.jpg','docs/snake.jpg']},
- {id:'arkem',name:'Arkem Esters',site:'https://www.arkemesters.com',noimg:true,
+ {id:'vizyon-pelle',name:'Vizyon Pelle',repo:'vizyon-pelle',site:'https://vizyonpelle.com',
+  video:'assets/vizyonpelle-hero.mp4',cover:'assets/vizyonpelle-hero.jpg',pos:'62% top',
+  badge:['E-TİCARET · YAYINDA','E-COMMERCE · LIVE'],
+  tag:['Kürk ve deri atölyesinin dijital butiği','Digital boutique for a fur & leather atelier'],
+  desc:['Beyazıt\'taki atölye için uçtan uca e-ticaret: 4 dil, 4 para birimi, sepet, ödeme ve telefondan yönetilen panel. Hiçbir harici paket kullanılmadı.',
+        'End-to-end e-commerce for an atelier in Beyazıt, Istanbul: 4 languages, 4 currencies, cart, checkout and a phone-friendly admin. Zero external packages.'],
+  tags:['Node.js','node:sqlite','Canvas 2D','Web Audio','JSON-LD'],
+  problem:['Lüks kürk dokunarak ve ışıkta görülerek alınır; küçük resimlerden oluşan bir ürün ızgarası bunların hiçbirini göstermez.',
+           'Luxury fur is bought on feel and light, and a grid of thumbnails shows neither.'],
+  solution:['Mağazayı loş bir salon gibi kurguladım: ziyaretçi 3D askıyı çevirir, avizenin ışığı parçayı takip eder ve Canvas ile simüle edilen kürke fareyle ya da parmakla dokunur. Logo kürkle yazılır, site yılbaşı gibi özel günlerde kendiliğinden giyinir. Arka planda sıfır bağımlılıklı bir Node.js sunucusu, yerleşik SQLite ve tam bir yönetim paneli var.',
+            'I staged the store as a dark salon: visitors spin a 3D rack, the chandelier light follows the piece, and they stroke Canvas-simulated fur with a mouse or finger. The logo is written in fur and the site dresses itself for occasions like New Year. Behind it is a zero-dependency Node.js server, built-in SQLite and a full admin panel.'],
+  points:[['TR/EN/HR/RO dil, dil başına URL, hreflang ve site haritası','TR/EN/HR/RO languages, per-language URLs, hreflang and sitemap'],['TRY/EUR/USD/RON; kurlar merkez bankalarından 3 saatte bir, ani sıçramalara karşı korumalı','TRY/EUR/USD/RON; rates from central banks every 3 hours, guarded against sudden jumps'],['Yılbaşı, Sevgililer Günü, Anneler Günü ve Black Friday temaları kendiliğinden açılır','New Year, Valentine\'s, Mother\'s Day and Black Friday themes switch on by themselves'],['Otomatik arka plan kaldırma ve DeepL ile çeviri hattı','Automatic background removal and a DeepL translation pipeline'],['Masaüstünde profesyonel, telefonda iOS tarzı yönetim paneli','Admin panel: professional on desktop, iOS-style on phones']],
+  metrics:[['0',['npm paketi','npm packages']],['4',['dil','languages']],['4',['para birimi','currencies']],['60fps','Canvas']],
+  gallery:['assets/vizyonpelle-hero.mp4','assets/vizyonpelle-intro.mp4','assets/vizyonpelle-rack.mp4','assets/vizyonpelle-4.jpg','assets/vizyonpelle-1.jpg','assets/vizyonpelle-3.jpg','docs/media/salon.jpg','docs/media/admin.jpg','docs/media/admin-mobil.jpg','docs/media/temalar.jpg']},
+ {id:'arkem',name:'Arkem Esters',site:'https://wwwprod.arkemesters.com',
+  video:'assets/arkem-hero.mp4',cover:'assets/arkem-hero.jpg',pos:'left top',
   badge:['KURUMSAL WEB · STAJ','CORPORATE WEB · INTERNSHIP'],
   tag:['Sıfırdan özel WordPress teması','Custom WordPress theme from scratch'],
-  desc:['Arkem Kimya\'nın yeni üretim tesisi için sayfa oluşturucu kullanılmadan yazıldı: TR/EN 33 sayfa, 8 blog yazısı, SEO, güvenlik sertleştirmesi ve hosting yönetimi.',
-        'Built without a page builder for Arkem Kimya\'s new production plant: 33 pages in TR/EN, 8 blog posts, SEO, security hardening and hosting management.'],
+  desc:['Arkem Kimya\'nın yeni üretim tesisi için sayfa oluşturucu kullanılmadan yazıldı: videolu giriş, TR/EN 33 sayfa, 8 blog yazısı, SEO, güvenlik sertleştirmesi ve hosting yönetimi.',
+        'Built without a page builder for Arkem Kimya\'s new production plant: video hero, 33 pages in TR/EN, 8 blog posts, SEO, security hardening and hosting management.'],
   tags:['WordPress','PHP','schema.org','hreflang','cPanel / Plesk'],
   problem:['Arkem Kimya\'nın yeni üretim tesisi Arkem Esters için iki dilli, hızlı, arama motorlarında görünür ve güvenli bir kurumsal site gerekiyordu.',
            'Arkem Kimya\'s new production plant, Arkem Esters, needed a bilingual corporate site that is fast, visible in search and secure.'],
-  solution:['Stajım süresince sayfa oluşturucu kullanmadan özel bir WordPress teması yazdım ve sunucu tarafını da üstlendim.',
-            'During my internship I wrote a custom WordPress theme without a page builder and took over the server side as well.'],
+  solution:['Stajım süresince sayfa oluşturucu kullanmadan özel bir WordPress teması yazdım: molekül ve logo animasyonlu video giriş, kapasite sayaçları, ürün galerisi, tesis ve lojistik bölümleri, kaydırdıkça ilerleyen üretim hikâyesi. Sunucu tarafını da üstlendim.',
+            'During my internship I wrote a custom WordPress theme without a page builder: a video hero with molecule and logo animation, capacity counters, a product showcase, plant and logistics sections, and a scroll-driven production story. I took over the server side too.'],
   points:[['Videolu hero alanı, site içi arama, WPForms iletişim formu ve çerez onayı','Video hero, on-site search, WPForms contact form and cookie consent'],['schema.org ve hreflang ile SEO','SEO with schema.org and hreflang'],['REST API kısıtlamasıyla güvenlik sertleştirmesi, önbellekleme, mobil uyumluluk','Security hardening via REST API restrictions, caching, mobile responsiveness'],['cPanel ve Plesk üzerinden hosting, alan adı ve sunucu yönetimi','Hosting, domain and server management through cPanel and Plesk']],
-  metrics:[['33',['sayfa','pages']],['8',['blog yazısı','blog posts']],['2',['dil','languages']],['0',['sayfa oluşturucu','page builders']]]}
+  metrics:[['33',['sayfa','pages']],['8',['blog yazısı','blog posts']],['2',['dil','languages']],['0',['sayfa oluşturucu','page builders']]],
+  gallery:['assets/arkem-hero.mp4','assets/arkem-1.jpg','assets/arkem-2.jpg','assets/arkem-3.jpg','assets/arkem-4.jpg','assets/arkem-5.jpg']},
+ {id:'antiko',name:'Antiko',site:'https://antikostore.com',
+  cover:'assets/antiko-1.jpg',
+  badge:['E-TİCARET · GİRİŞİM','E-COMMERCE · VENTURE'],
+  tag:['Kurucusu olduğum antika e-ticaret mağazası','The antiques e-commerce store I founded'],
+  desc:['Antika saat, obje, mobilya ve koleksiyon ürünleri satan online mağaza. Ürün çekimi, katalog, Etsy, sosyal medya ve reklam yönetimi bende.',
+        'An online store for antique clocks, objects, furniture and collectibles. I handle product photography, the catalog, Etsy, social media and ads.'],
+  tags:['ikas','Etsy','Meta Business Suite',['Ürün fotoğrafçılığı','Product photography']],
+  problem:['Tek parça antikalar internette güven ve hikâye ister: alıcı parçayı göremiyor, dokunamıyor.',
+           'One-of-a-kind antiques need trust and a story online: buyers can\'t see or touch the piece.'],
+  solution:['Mağazayı ikas üzerinde kurdum; her parçayı kendim fotoğraflayıp kategorilere ayırdım. Etsy mağazası, Instagram ve Meta reklamlarıyla satış kanallarını büyütüyor, dönem tespiti ve fiyat analizi yapıyorum.',
+            'I built the store on ikas and photograph and categorize every piece myself. I grow the sales channels with an Etsy store, Instagram and Meta ads, and do period identification and pricing analysis.'],
+  points:[['Antika saatler, dekorasyon, makineler ve objeler olmak üzere 4 kategori','Four categories: clocks, decorative antiques, machines and objects'],['Kendi çektiğim ürün fotoğrafları ve set kampanyaları','My own product photography and set bundles'],['Etsy, Instagram ve Meta Business Suite ile reklam','Etsy, Instagram and ads via Meta Business Suite']],
+  metrics:[['112',['ürün','products']],['4',['kategori','categories']],['3',['satış kanalı','sales channels']],['TR','']],
+  gallery:['assets/antiko-1.jpg','assets/antiko-2.jpg','assets/antiko-3.jpg']},
+ {id:'qgis',name:'Türkiye Kartografik Harita',repo:'qgis-turkiye-kartografik-harita',
+  cover:'assets/qgis-1.jpg',
+  badge:['CBS · QGIS','GIS · QGIS'],
+  tag:['Ölçeğe bağlı, kural tabanlı Türkiye haritası','Scale-dependent, rule-based map of Türkiye'],
+  desc:['Dört ölçek düzeyinde görüntülenebilen, kartografik kurallara uygun 8 katmanlı QGIS haritası. Ülke genelinden sokak düzeyine kadar karmaşa olmadan iniyor.',
+        'An 8-layer QGIS map that follows cartographic rules across four scale levels, from the whole country down to street level without clutter.'],
+  tags:['QGIS','OpenStreetMap','GeoPackage','EPSG:32636'],
+  problem:['Coğrafi Bilgi Sistemleri dersi: tek bir haritada hem bütün ülkeyi hem bir sokağı, her ölçekte okunur şekilde göstermek.',
+           'GIS course: show a whole country and a single street in one map, readable at every scale.'],
+  solution:['Her katman ve alt sınıf yalnızca uygun yakınlaşma aralığında çiziliyor. Yollar, yerleşimler ve arazi kullanımı kural tabanlı sembolojiyle, etiketler ise önceliklendirme ve çakışma kontrolüyle yerleşiyor.',
+            'Every layer and sub-class draws only within its zoom range. Roads, settlements and land use use rule-based symbology, and labels are placed with priorities and collision control.'],
+  points:[['7 yol sınıfı, 5 yerleşim sınıfı, 5 arazi kullanımı sınıfı','7 road classes, 5 settlement classes, 5 land-use classes'],['Yol numarası levhaları, kavisli sokak ve nehir adları','Road shields and curved street and river names'],['OSM verisi süzülüp sadeleştirildi; A3 PDF çıktısı (lejant, ölçek, kuzey oku)','Filtered, simplified OSM data; A3 PDF output with legend, scale bar and north arrow']],
+  metrics:[['8',['katman','layers']],['4',['ölçek düzeyi','scale levels']],['1:5M → 1:10K',['ölçek aralığı','scale range']],['A3','PDF']],
+  gallery:['assets/qgis-1.jpg','assets/qgis-2.jpg','assets/qgis-3.jpg','assets/qgis-4.jpg']},
+ {id:'sau-kampus',name:'SAÜ Kampüs Haritası',repo:'sau-kampus-qgis-harita',
+  cover:'assets/sau-kampus.jpg',
+  badge:['CBS · QGIS','GIS · QGIS'],
+  tag:['Esentepe Kampüsü sayısal haritası ve veri kontrolleri','Digital campus map with data quality checks'],
+  desc:['Sakarya Üniversitesi Esentepe Kampüsü için 637 binalı sayısal harita; öznitelik formu kontrolleri, topoloji denetimi ve konumsal analizle.',
+        'A digital map of Sakarya University\'s Esentepe Campus with 637 buildings, attribute form controls, topology checks and spatial analysis.'],
+  tags:['QGIS','GeoPackage','TUREF / TM30','OpenStreetMap'],
+  problem:['Kampüs verisini yalnızca çizmek değil, hatasız ve tutarlı tutmak: yanlış girişleri engellemek ve geometri hatalarını bulmak.',
+           'Not just drawing campus data but keeping it correct and consistent: blocking bad input and finding geometry errors.'],
+  solution:['Değer haritaları, aralık ve ifade kısıtları, otomatik hesaplanan alanlar ve benzersizlik kuralıyla veri girişini denetledim. Topoloji denetimiyle hataları, konumsal analizle kampüs dışında kalan durakları buldum.',
+            'I controlled data entry with value maps, range and expression constraints, auto-calculated fields and a uniqueness rule. Topology checks found the errors, and spatial analysis found the stops outside the campus.'],
+  points:[['Topoloji denetimi: binalarda 3, ağaçlık alanlarda 2 hata bulundu','Topology check: 3 errors in buildings, 2 in woodland'],['Kampüs sınırı dışında kalan 7 otobüs durağı tespit edildi','7 bus stops found outside the campus boundary'],['Geri dönüşüm kutuları uydu görüntüsünden elle sayısallaştırıldı','Recycling bins digitized by hand from satellite imagery']],
+  metrics:[['637',['bina','buildings']],['7',['katman','layers']],['5',['topoloji hatası bulundu','topology errors found']],['1:5500','A3']],
+  gallery:['assets/sau-kampus.jpg']},
+ {id:'sakaryafitness',name:'Sakarya Fitness',repo:'SakaryaFitness',noimg:true,
+  code:['<span class="c">// Program.cs · ASP.NET Core MVC</span>','builder.Services.<span class="k">AddDbContext</span>&lt;AppDb&gt;(<span class="s">Npgsql</span>);','app.<span class="k">MapGet</span>(<span class="s">"/api/randevular"</span>, ...);','<span class="c">// roles: Admin · Üye</span>','<span class="k">if</span> (CakisiyorMu(randevu)) <span class="k">return</span> <span class="s">Conflict</span>();','<span class="c">// AI: egzersiz + diyet önerisi</span>'],
+  badge:['WEB · ASP.NET','WEB · ASP.NET'],
+  tag:['Spor salonu yönetim ve randevu sistemi','Gym management and booking system'],
+  desc:['Antrenör ve hizmet yönetimi, çakışma kontrollü randevu, rol bazlı yetkilendirme ve yapay zekâ destekli egzersiz ve diyet önerisi.',
+        'Trainer and service management, conflict-checked bookings, role-based auth and AI-assisted exercise and diet suggestions.'],
+  tags:['C#','ASP.NET Core MVC','EF Core','PostgreSQL','Bootstrap'],
+  problem:['Web Programlama dersi: bir spor salonunun hizmet, antrenör ve randevu süreçlerini uçtan uca yöneten bir uygulama.',
+           'Web Programming course: an app that runs a gym\'s services, trainers and bookings end to end.'],
+  solution:['ASP.NET Core MVC ve EF Core ile tüm varlıklar için CRUD, randevu çakışması kontrolü, LINQ sorgularıyla REST API ve Admin/Üye rolleri kurdum. Üye boy, kilo, yaş ve hedefini girince uygun egzersiz ve diyet önerisi alıyor.',
+            'With ASP.NET Core MVC and EF Core I built CRUD for every entity, booking conflict checks, a REST API with LINQ queries and Admin/Member roles. Members enter height, weight, age and goal to get exercise and diet suggestions.'],
+  points:[['Çakışma kontrollü randevu onayı','Conflict-checked booking approval'],['LINQ ile JSON dönen REST API','REST API returning JSON via LINQ'],['İstemci ve sunucu tarafında veri doğrulama','Client- and server-side validation']],
+  metrics:[['2',['rol','roles']],['REST','API'],['EF Core','ORM'],['PostgreSQL','DB']]},
+ {id:'tarsau',name:'Tarsau Archiver',repo:'tarsau-archiver',noimg:true,
+  code:['<span class="c">/* tarsau · BSM311 Sistem Programlama */</span>','$ ./tarsau <span class="k">-b</span> a.txt b.txt <span class="k">-o</span> <span class="s">arsiv.sau</span>','$ ./tarsau <span class="k">-a</span> <span class="s">arsiv.sau</span> cikti/','<span class="c">// header: ilk 10 bayt = organizasyon boyutu</span>','<span class="k">chmod</span>(yol, kayit.<span class="s">mode</span>); <span class="c">// izinler geri yüklenir</span>','<span class="c">// en fazla 32 dosya · 200 MB · yalnızca ASCII</span>'],
+  badge:['SİSTEM · C','SYSTEMS · C'],
+  tag:['POSIX sistem çağrılarıyla arşivleme aracı','An archiver built on POSIX system calls'],
+  desc:['Unix/Linux\'ta C ve POSIX sistem çağrılarıyla yazılmış, sıkıştırmasız .sau arşivleri oluşturan ve açan komut satırı aracı.',
+        'A command-line tool in C and POSIX system calls that creates and extracts uncompressed .sau archives on Unix/Linux.'],
+  tags:['C','POSIX','Linux','Makefile'],
+  problem:['Sistem Programlama dersi: standart kütüphane kolaylıklarına yaslanmadan, düşük seviyeli sistem çağrılarıyla güvenilir bir arşiv biçimi tasarlamak.',
+           'Systems Programming course: design a reliable archive format with low-level system calls instead of library conveniences.'],
+  solution:['Arşivin ilk 10 baytı organizasyon bölümünün boyutunu tutuyor, böylece dosya listesi tek okumada çözülüyor. Dosya izinleri arşivde saklanıp çıkarılırken aynen geri yükleniyor.',
+            'The first 10 bytes of the archive store the size of the organization section, so the file list is decoded in one read. File permissions are stored and restored exactly on extraction.'],
+  points:[['Yalnızca ASCII metin dosyalarını kabul eder, ikili dosyaları reddeder','Accepts only ASCII text files and rejects binaries'],['En fazla 32 dosya ve toplam 200 MB sınırı','Limits of 32 files and 200 MB in total'],['Makefile ile derleme','Built with a Makefile']],
+  metrics:[['32',['dosya sınırı','file limit']],['200 MB',['kapasite','capacity']],['10 B','header'],['mode_t',['izinler korunur','permissions kept']]]}
 ];
+var ORDER=['kalkan','gozcu','dayanak','kasif','mizan','katip','tellal','dm-satis-asistani','meydan','opengl','vizyon-pelle','arkem','antiko','qgis','sau-kampus','sakaryafitness','tarsau'];
+P.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
+var CATS={kalkan:['ai'],gozcu:['ai'],dayanak:['ai'],kasif:['ai','data'],mizan:['ai'],katip:['ai'],tellal:['ai','web'],'dm-satis-asistani':['ai'],meydan:['gfx','ai'],opengl:['gfx'],'vizyon-pelle':['web'],arkem:['web'],antiko:['web'],qgis:['data'],'sau-kampus':['data'],sakaryafitness:['web'],tarsau:['sys']};
+P.forEach(function(p){p.cats=CATS[p.id]||[];});
+var SCENE_IDS=['kalkan','gozcu','kasif','tellal','meydan'];
+function MEDIA(p,g){return /^(https?:|assets\/)/.test(g)?g:IMG(p.repo,g);}
 var LANGCOL={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',PHP:'#4F5D95',HTML:'#e34c26'};
 
 /* ---------------- render project cards ---------------- */
 function t2(a){return Array.isArray(a)?'<span lang="tr">'+a[0]+'</span><span lang="en">'+a[1]+'</span>':a;}
 var ARROW='<svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>';
 function card(p){
-  var shot = p.noimg
+  var shot = p.video
+    ? '<video class="cvid" muted loop playsinline preload="none" poster="'+p.cover+'" data-src="'+p.video+'" aria-label="'+esc(p.name)+'"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'></video>'
+    : p.noimg&&p.code ? '<div class="codebox" aria-hidden="true">'+p.code.map(function(l){return '<div>'+l+'</div>';}).join('')+'</div>'
+    : p.noimg
     ? '<div class="codebox" aria-hidden="true"><div><span class="c">&lt;?php // theme: arkem-esters</span></div><div><span class="k">add_action</span>(<span class="s">\'wp_head\'</span>, <span class="s">\'hreflang_tr_en\'</span>);</div><div><span class="k">add_filter</span>(<span class="s">\'rest_endpoints\'</span>, <span class="s">\'restrict_api\'</span>);</div><div><span class="c">// 33 pages · 8 posts · TR/EN</span></div><div><span class="k">schema_org</span>([<span class="s">\'Organization\'</span>, <span class="s">\'Product\'</span>]);</div><div><span class="c">// no page builder · cached · mobile-first</span></div></div>'
     : '<img loading="lazy" src="'+p.cover+'" alt="'+esc(p.name)+'"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'>';
   var hl=(p.hl||[]).map(function(h){return '<li>'+t2(h)+'</li>';}).join('');
   var live=p.demo?'<a class="live" href="'+p.demo+'" target="_blank" rel="noopener">'+t2(['Canlı demo','Live demo'])+' ↗</a>'
-         :'<a class="live" href="'+p.site+'" target="_blank" rel="noopener">'+p.site.replace(/^https:\/\/(www\.)?/,'')+' ↗</a>';
+         :p.site?'<a class="live" href="'+p.site+'" target="_blank" rel="noopener">'+p.site.replace(/^https:\/\/(www\.)?/,'')+' ↗</a>':'';
   var src=p.repo?'<a href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener">'+ARROW+t2(['Kaynak kod','Source'])+'</a>':'';
-  return '<article class="proj reveal'+(p.feature?' feature':'')+(p.noimg?' noimg':'')+'" data-id="'+p.id+'">'
-   +'<div class="shotwrap"'+(p.noimg?'':' data-scene="'+p.id+'"')+'><button class="shot" type="button" data-open="'+p.id+'" aria-label="'+esc(p.name)+'">'+shot
+  var sc=SCENE_IDS.indexOf(p.id)>-1;
+  return '<article class="proj reveal'+(p.feature?' feature':'')+(p.noimg?' noimg':'')+'" data-id="'+p.id+'" data-cats="'+p.cats.join(' ')+'">'
+   +'<div class="shotwrap"'+(sc?' data-scene="'+p.id+'"':'')+'><button class="shot" type="button" data-open="'+p.id+'" aria-label="'+esc(p.name)+'">'+shot
    +'<span class="badge">'+t2(p.badge)+'</span><span class="open">'+t2(['ayrıntılar →','details →'])+'</span></button>'
-   +(p.noimg?'':'<button class="scene-chip" type="button">▶ '+t2(['canlı sahne','live scene'])+'</button>')+'</div>'
+   +(sc?'<button class="scene-chip" type="button">▶ '+t2(['canlı sahne','live scene'])+'</button>':'')+(p.video?'<span class="vid-badge">● '+t2(['canlı site kaydı','live site capture'])+'</span>':'')+'</div>'
    +'<div class="body"><div class="titlerow"><h3>'+esc(p.name)+'</h3><span class="gh" data-repo="'+(p.repo||'')+'"></span></div>'
    +'<p class="tagline">'+t2(p.tag)+'</p><p class="desc">'+t2(p.desc)+'</p>'
    +(hl?'<ul class="highlights">'+hl+'</ul>':'')
-   +'<div class="tags">'+p.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>'
+   +'<div class="tags">'+p.tags.map(function(t){return '<span>'+(Array.isArray(t)?t2(t):esc(t))+'</span>';}).join('')+'</div>'
    +'<div class="links-row"><button type="button" data-open="'+p.id+'">'+t2(['Ayrıntılar','Details'])+'</button>'+live+src+'</div></div></article>';
 }
 $('#projGrid').innerHTML=P.map(card).join('');
+(function(){var vids=$$('.cvid');if(reduce||!('IntersectionObserver' in window))return;
+  var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else if(!v.paused)v.pause();});},{threshold:.35});
+  vids.forEach(function(v){vo.observe(v);});})();
+$$('.pfilter button').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.cat;
+  $$('.pfilter button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  $$('.proj').forEach(function(el){var on=c==='all'||(' '+el.dataset.cats+' ').indexOf(' '+c+' ')>-1;el.classList.toggle('hide',!on);if(on)el.classList.add('in');});});});
+$$('.pfilter button[data-cat]').forEach(function(b){var c=b.dataset.cat,n=c==='all'?P.length:P.filter(function(p){return p.cats.indexOf(c)>-1;}).length;var s=b.querySelector('.cnt');if(s)s.textContent=n;});
 $$('.shot img').forEach(function(img){img.addEventListener('error',function(){img.style.display='none';var d=document.createElement('div');d.className='fallback';d.textContent=img.alt;img.parentNode.appendChild(d);});});
 $$('.proj').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});});
 
@@ -835,8 +1012,10 @@ $$('.proj').forEach(function(el){el.addEventListener('pointermove',function(e){v
 var modal=$('#modal'), mContent=$('#mContent');
 function openProject(id,fromHash){
   var p=P.filter(function(x){return x.id===id;})[0]; if(!p) return false;
-  var gal=(p.gallery||[]).map(function(g,i){var u=IMG(p.repo,g);return '<button type="button" data-src="'+u+'"'+(i===0?' class="on"':'')+'><img loading="lazy" src="'+u+'" alt=""></button>';}).join('');
-  var heroImg=p.noimg?'<div style="position:relative;height:240px">'+card(p).match(/<div class="codebox"[\s\S]*?<\/div><\/div>/)[0]+'</div>':'<img id="mHeroImg" src="'+(p.gallery?IMG(p.repo,p.gallery[0]):p.cover)+'" alt="'+esc(p.name)+'">';
+  function th(u){return /\.mp4$/.test(u)?u.replace(/\.mp4$/,'.jpg'):u;}
+  function heroEl(u){return /\.mp4$/.test(u)?'<video id="mHeroImg" src="'+u+'" poster="'+th(u)+'" autoplay muted loop playsinline controls></video>':'<img id="mHeroImg" src="'+u+'" alt="'+esc(p.name)+'">';}
+  var gal=(p.gallery||[]).length>1?(p.gallery||[]).map(function(g,i){var u=MEDIA(p,g);return '<button type="button" data-src="'+u+'"'+(i===0?' class="on"':'')+'><img loading="lazy" src="'+th(u)+'" alt="">'+(/\.mp4$/.test(u)?'<span class="play">▶</span>':'')+'</button>';}).join(''):'';
+  var heroImg=p.noimg?'<div style="position:relative;height:240px">'+card(p).match(/<div class="codebox"[\s\S]*?<\/div><\/div>/)[0]+'</div>':heroEl(p.gallery?MEDIA(p,p.gallery[0]):p.cover);
   var links=(p.demo?'<a class="btn primary" href="'+p.demo+'" target="_blank" rel="noopener">'+t2(['Canlı demoyu aç','Open live demo'])+' ↗</a>':'')
     +(p.site?'<a class="btn primary" href="'+p.site+'" target="_blank" rel="noopener">'+p.site.replace(/^https:\/\/(www\.)?/,'')+' ↗</a>':'')
     +(p.repo?'<a class="btn" href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>'+t2(['Kaynak kod ve README','Source & README'])+'</a>':'');
@@ -850,12 +1029,12 @@ function openProject(id,fromHash){
     +'<h4>'+t2(['Öne çıkanlar','Highlights'])+'</h4><ul>'+p.points.map(function(x){return '<li>'+t2(x)+'</li>';}).join('')+'</ul>'
     +'</div><div>'
     +'<h4>'+t2(['Rakamlarla','By the numbers'])+'</h4><div class="metrics">'+p.metrics.map(function(m){return '<div class="metric"><b>'+t2(m[0])+'</b><span>'+t2(m[1])+'</span></div>';}).join('')+'</div>'
-    +'<h4>'+t2(['Teknolojiler','Stack'])+'</h4><div class="tags">'+p.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>'
+    +'<h4>'+t2(['Teknolojiler','Stack'])+'</h4><div class="tags">'+p.tags.map(function(t){return '<span>'+(Array.isArray(t)?t2(t):esc(t))+'</span>';}).join('')+'</div>'
     +(p.arch?'<h4>'+t2(['Mimari','Architecture'])+'</h4><a href="'+p.arch+'" target="_blank" rel="noopener"><img loading="lazy" src="'+p.arch+'" alt="architecture" style="border:1px solid var(--line);border-radius:10px;background:#fff"></a>':'')
     +'</div></div><div class="m-links">'+links+'</div></div>';
   $$('.gallery button',mContent).forEach(function(b){b.addEventListener('click',function(){
     $$('.gallery button',mContent).forEach(function(x){x.classList.remove('on');}); b.classList.add('on');
-    var h=$('#mHeroImg'); if(h){h.src=b.dataset.src;} $('.m-scroll').scrollTo({top:0,behavior:'smooth'});
+    var h=$('#mHeroImg'); if(h){h.outerHTML=heroEl(b.dataset.src);} $('.m-scroll').scrollTo({top:0,behavior:'smooth'});
   });});
   if(!modal.open){ if(modal.showModal) modal.showModal(); else modal.setAttribute('open',''); }
   $('.m-scroll').scrollTop=0;
@@ -944,7 +1123,7 @@ function loadGH(){
   if(cached&&Date.now()-cached.t<15*60e3){GH=cached;renderGH();return;}
   fetch('https://api.github.com/users/'+USER+'/repos?per_page=100&sort=pushed').then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(list){
     var repos={};list.forEach(function(r){repos[r.name]=r;});
-    GH={t:Date.now(),repos:repos,count:list.filter(function(r){return !r.fork;}).length};
+    GH={t:Date.now(),repos:repos,count:list.filter(function(r){return !r.fork&&r.name!==USER&&r.name!==USER+'.github.io';}).length};
     try{sessionStorage.setItem('gh',JSON.stringify(GH));}catch(e){} renderGH();
   }).catch(function(){});
 }
@@ -1055,7 +1234,7 @@ var CMDS={
    var logo=['   ███╗   ██╗ █████╗ ','   ████╗  ██║██╔══██╗','   ██╔██╗ ██║███████║','   ██║╚██╗██║██╔══██║','   ██║ ╚████║██║  ██║','   ╚═╝  ╚═══╝╚═╝  ╚═╝','',''];
    var info=['<span class="w">guest</span>@<span class="w">numan-ak</span>','-----------------',
      '<span class="g">OS</span>: NumanOS '+up+'.0 (Istanbul)','<span class="g">Host</span>: '+L('Sakarya Üniversitesi','Sakarya University'),
-     '<span class="g">Shell</span>: python · ts · node','<span class="g">Focus</span>: AI agent security','<span class="g">Projects</span>: '+P.filter(function(p){return p.repo;}).length+' ('+L('5 canlı demo','5 live demos')+')','<span class="g">Status</span>: '+L('staja açık','open to internship')];
+     '<span class="g">Shell</span>: python · ts · node','<span class="g">Focus</span>: AI agent security','<span class="g">Projects</span>: '+P.length+' ('+L('8 canlı demo','8 live demos')+')','<span class="g">Status</span>: '+L('staja açık','open to internship')];
    return logo.map(function(l,i){return '<span class="g">'+esc(l)+'</span>   '+(info[i]||'');}).join('\n');},
  lang:function(a){var l=(a[0]||'').toLowerCase();if(l!=='tr'&&l!=='en')return 'usage: lang tr|en';setLang(l,true);return l==='tr'?'dil: Türkçe ✓':'language: English ✓';},
  theme:function(a){var t=(a[0]||'').toLowerCase();if(t!=='dark'&&t!=='light')t=root.getAttribute('data-theme')==='dark'?'light':'dark';termClose();setTimeout(function(){window.__toggleTheme?window.__toggleTheme(t):setTheme(t);},250);return 'theme: '+t+' ✓';},
@@ -1517,11 +1696,11 @@ else{
     ['NUMAN-BIOS v2.0.26  (c) 2002–'+new Date().getFullYear(),'dim'],['bellek testi ......... 640K <span class="ok">TAMAM</span>',''],
     ['[ <span class="ok">OK</span> ] kahve.service başlatıldı',''],['[ <span class="ok">OK</span> ] python3, node, typescript yüklendi',''],
     ['[ <span class="ok">OK</span> ] kalkan: MCP güvenlik geçidi devrede',''],['[ <span class="ok">OK</span> ] gözcü: prompt injection dedektörü hazır (F1 %91,6)',''],
-    ['[ <span class="ok">OK</span> ] 6 proje bağlandı · 5 canlı demo',''],['portföy hazır.','ok']]
+    ['[ <span class="ok">OK</span> ] 17 proje bağlandı · 8 canlı demo',''],['portföy hazır.','ok']]
   :[['NUMAN-BIOS v2.0.26  (c) 2002–'+new Date().getFullYear(),'dim'],['memory test ......... 640K <span class="ok">OK</span>',''],
     ['[ <span class="ok">OK</span> ] started coffee.service',''],['[ <span class="ok">OK</span> ] loaded python3, node, typescript',''],
     ['[ <span class="ok">OK</span> ] kalkan: MCP security gateway online',''],['[ <span class="ok">OK</span> ] gözcü: prompt injection detector ready (F1 91.6%)',''],
-    ['[ <span class="ok">OK</span> ] 6 projects mounted · 5 live demos',''],['portfolio ready.','ok']];
+    ['[ <span class="ok">OK</span> ] 17 projects mounted · 8 live demos',''],['portfolio ready.','ok']];
   var box=$('.lines',boot),i=0;
   (function next(){if(boot.classList.contains('done'))return;if(i<lines.length){var d=document.createElement('div');d.className='ln '+lines[i][1];d.innerHTML=lines[i][0];box.appendChild(d);i++;setTimeout(next,i===1?260:150+Math.random()*140);}
     else{var q=document.createElement('div');q.innerHTML='<div class="q">'+L('Bir hap seç:','Choose a pill:')+' <span class="cursor"></span></div><div class="pills">'
