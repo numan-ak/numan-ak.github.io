@@ -867,7 +867,7 @@ var P=[
   points:[['Satranç hamle üreticisi beş referans pozisyonda standart perft sayılarıyla eşleşiyor','Chess move generator matches standard perft counts on five reference positions'],['Tarayıcıda saniyede ~400–650 bin pozisyon','~400–650k positions per second in the browser'],['Motorlar saf TypeScript: aynı modül sayfada, Worker\'da ve testlerde çalışır','Engines are pure TypeScript: the same module runs in the page, the worker and tests'],['Tüm ses efektleri ve müzik Web Audio ile çalışma anında üretilir','All sound effects and music are synthesized at runtime with Web Audio'],['CI: Windows, macOS ve Linux\'ta Node 20 ve 22','CI on Windows, macOS and Linux with Node 20 and 22']],
   metrics:[['10',['oyun','games']],[['%87','87%'],['mayın tarlası kazanma','minesweeper win rate']],['396',['satır / 1000 parça','lines per 1000 pieces']],['0',['çalışma zamanı bağımlılığı','runtime deps']]],
   gallery:['docs/hub.jpg','docs/chess.jpg','docs/tavla.jpg','docs/connect4.jpg','docs/reversi.jpg','docs/tetris.jpg','docs/flappy.jpg','docs/bomber.jpg','docs/mines.jpg','docs/snake.jpg']},
- {id:'vizyon-pelle',name:'Vizyon Pelle',repo:'vizyon-pelle',site:'https://vizyonpelle.com',
+ {id:'vizyon-pelle',name:'Vizyon Pelle',repo:'vizyon-pelle',site:'https://vizyonpelle.com',ig:'vizyonpellefur',
   video:'assets/vizyonpelle-hero.mp4',cover:'assets/vizyonpelle-hero.jpg',pos:'62% top',
   badge:['E-TİCARET · YAYINDA','E-COMMERCE · LIVE'],
   tag:['Kürk ve deri atölyesinin dijital butiği','Digital boutique for a fur & leather atelier'],
@@ -895,7 +895,7 @@ var P=[
   points:[['Videolu hero alanı, site içi arama, WPForms iletişim formu ve çerez onayı','Video hero, on-site search, WPForms contact form and cookie consent'],['schema.org ve hreflang ile SEO','SEO with schema.org and hreflang'],['REST API kısıtlamasıyla güvenlik sertleştirmesi, önbellekleme, mobil uyumluluk','Security hardening via REST API restrictions, caching, mobile responsiveness'],['cPanel ve Plesk üzerinden hosting, alan adı ve sunucu yönetimi','Hosting, domain and server management through cPanel and Plesk']],
   metrics:[['33',['sayfa','pages']],['8',['blog yazısı','blog posts']],['2',['dil','languages']],['0',['sayfa oluşturucu','page builders']]],
   gallery:['assets/arkem-hero.mp4','assets/arkem-1.jpg','assets/arkem-2.jpg','assets/arkem-3.jpg','assets/arkem-4.jpg','assets/arkem-5.jpg']},
- {id:'antiko',name:'Antiko',site:'https://antikostore.com',
+ {id:'antiko',name:'Antiko',site:'https://antikostore.com',ig:'antikotr',
   cover:'assets/antiko-1.jpg',
   badge:['E-TİCARET · GİRİŞİM','E-COMMERCE · VENTURE'],
   tag:['Kurucusu olduğum antika e-ticaret mağazası','The antiques e-commerce store I founded'],
@@ -985,7 +985,7 @@ function card(p){
   var hl=(p.hl||[]).map(function(h){return '<li>'+t2(h)+'</li>';}).join('');
   var live=p.demo?'<a class="live" href="'+p.demo+'" target="_blank" rel="noopener">'+t2(['Canlı demo','Live demo'])+' ↗</a>'
          :p.site?'<a class="live" href="'+p.site+'" target="_blank" rel="noopener">'+p.site.replace(/^https:\/\/(www\.)?/,'')+' ↗</a>':'';
-  var src=p.repo?'<a href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener">'+ARROW+t2(['Kaynak kod','Source'])+'</a>':'';
+  var src=(p.repo?'<a href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener">'+ARROW+t2(['Kaynak kod','Source'])+'</a>':'')+(p.ig?'<a href="https://www.instagram.com/'+p.ig+'/" target="_blank" rel="noopener" aria-label="Instagram @'+p.ig+'"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg>@'+p.ig+'</a>':'');
   var sc=SCENE_IDS.indexOf(p.id)>-1;
   return '<article class="proj reveal'+(p.feature?' feature':'')+(p.noimg?' noimg':'')+'" data-id="'+p.id+'" data-cats="'+p.cats.join(' ')+'">'
    +'<div class="shotwrap"'+(sc?' data-scene="'+p.id+'"':'')+'><button class="shot" type="button" data-open="'+p.id+'" aria-label="'+esc(p.name)+'">'+shot
@@ -1018,7 +1018,8 @@ function openProject(id,fromHash){
   var heroImg=p.noimg?'<div style="position:relative;height:240px">'+card(p).match(/<div class="codebox"[\s\S]*?<\/div><\/div>/)[0]+'</div>':heroEl(p.gallery?MEDIA(p,p.gallery[0]):p.cover);
   var links=(p.demo?'<a class="btn primary" href="'+p.demo+'" target="_blank" rel="noopener">'+t2(['Canlı demoyu aç','Open live demo'])+' ↗</a>':'')
     +(p.site?'<a class="btn primary" href="'+p.site+'" target="_blank" rel="noopener">'+p.site.replace(/^https:\/\/(www\.)?/,'')+' ↗</a>':'')
-    +(p.repo?'<a class="btn" href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>'+t2(['Kaynak kod ve README','Source & README'])+'</a>':'');
+    +(p.repo?'<a class="btn" href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>'+t2(['Kaynak kod ve README','Source & README'])+'</a>':'')
+    +(p.ig?'<a class="btn" href="https://www.instagram.com/'+p.ig+'/" target="_blank" rel="noopener"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg>Instagram @'+p.ig+'</a>':'');
   mContent.innerHTML='<div class="m-hero">'+heroImg+'</div><div class="m-body">'
     +'<span class="badge mono" style="font-size:11.5px;color:var(--accent)">'+t2(p.badge)+'</span>'
     +'<h3 id="mTitle">'+esc(p.name)+'</h3><p class="tagline">'+t2(p.tag)+'</p>'
