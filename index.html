@@ -264,7 +264,31 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
   .wlogo img{width:132px}
   html[data-theme="dark"] .wlogo img.lt,html[data-theme="light"] .wlogo img.dk{display:none}
   .wlogo.vpw span{display:inline-block;font:600 19px/1 "Cardo",Georgia,"Times New Roman",serif;letter-spacing:.13em;white-space:nowrap;padding:8px 0 4px}
-  @media (max-width:700px){.job .when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.job .when .sha{display:inline!important;margin:0!important}.wlogo{margin:6px 0 2px;flex-basis:100%;width:130px}.wlogo .ark{width:120px}.wlogo img{width:118px}.wlogo.vpw span{font-size:17px}}
+  @media (max-width:700px){.job .when{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;padding-bottom:10px;border-bottom:1px dashed var(--line)}.job .when .sha{display:inline!important;margin:0!important}.wlogo{margin:6px auto 0;height:52px;flex-basis:100%;width:130px}.wlogo .ark{width:120px}.wlogo img{width:118px}.wlogo.vpw span{font-size:17px}}
+  .job .when{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .wlogo{margin:18px auto 0;height:64px;width:150px;display:flex!important;align-items:center;justify-content:center}
+  .wlogo .ark{width:132px} .wlogo img{width:132px}
+  .plogo{display:inline-block;width:30px;height:30px;border-radius:8px;vertical-align:-5px;margin-right:10px;object-fit:contain;flex:none}
+  #mTitle .plogo{width:40px;height:40px;border-radius:10px;vertical-align:-7px;margin-right:12px}
+  .proj .titlerow h3{display:flex;align-items:center}
+  .shot.cap{display:grid;place-items:center;padding:18px 18px 16px;background:radial-gradient(ellipse at 50% 45%,var(--accent-dim),transparent 72%),var(--bg2)}
+  .bframe{display:block;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.35);background:#0b0f12;transition:transform .6s var(--ease)}
+  .proj:hover .bframe{transform:translateY(-3px) scale(1.015)}
+  .bbar{display:flex;align-items:center;gap:5px;height:22px;padding:0 10px;background:#161c20;border-bottom:1px solid rgba(255,255,255,.06)}
+  .bbar i{width:7px;height:7px;border-radius:50%;background:#ff5f57;flex:none} .bbar i+i{background:#febc2e} .bbar i+i+i{background:#28c840}
+  .bbar em{font:10.5px var(--mono);font-style:normal;color:#8a9a94;margin:0 auto;padding:2px 12px;border-radius:5px;background:rgba(255,255,255,.05);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%;transform:translateX(-14px)}
+  .bmedia{display:block;aspect-ratio:1536/695;overflow:hidden}
+  .shot.cap .bmedia img,.shot.cap .bmedia video{width:100%;height:100%;object-fit:cover;object-position:center top!important;transform:none!important}
+  @media (max-width:560px){.shot.cap{padding:12px 10px 10px}.bbar{height:18px}.bbar i{width:6px;height:6px}}
+  .gallery{display:flex!important;flex-wrap:wrap;justify-content:center}
+  .gallery button{flex:0 1 calc(20% - 8px);min-width:120px}
+  @media (max-width:760px){.gallery button{flex-basis:calc(33.33% - 7px);min-width:0}}
+  .shotwrap:has(.shot.cap) .vid-badge{display:none}
+  .shot.cap{padding-top:48px}
+  .bbar .rec{position:absolute;right:10px;font:600 9.5px var(--mono);color:#ff6b6b;letter-spacing:.3px;white-space:nowrap}
+  .bbar{position:relative}
+  @media (max-width:560px){.shot.cap{padding-top:46px}.bbar .rec{display:none}.bbar em{transform:none;max-width:80%}}
+  .shotwrap.playing .vid-badge{opacity:0;transition:opacity .3s}
   .clogo{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--bg2);border:1px solid var(--line2);overflow:hidden;transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}
   .clogo img{width:44px;height:44px;display:block}
   .clogo.vp{background:#fff;border-color:#d8d2c8} .clogo.vp svg{width:56px;height:56px;display:block}
@@ -538,6 +562,29 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
   .headcommit .refs b{color:var(--accent)} .headcommit .refs i{font-style:normal;color:#e0a43a}
   .headcommit .msg{color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:600;flex-basis:100%}
   .job .when .sha{display:block;font-size:12px;margin-bottom:2px}
+  /* ---------- mobile polish (round 7) ---------- */
+  @media (max-width:700px){
+    .job .when{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;gap:2px!important}
+    .job .when .sha{display:block!important}
+    .wlogo{flex-basis:auto!important;max-width:100%;margin:12px auto 2px!important;height:48px!important}
+    .wlogo .ark{width:120px} .wlogo img{width:120px}
+    .codecard pre{white-space:pre-wrap;word-break:break-word;overflow-x:hidden}
+    .fcta{padding:8px 0;min-height:44px}
+    .fcol a,.fcol button{display:inline-flex;align-items:center;min-height:40px}
+    .fmeta a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+    .totop{width:44px;height:44px}
+    header.top .logo{display:inline-block;padding:12px 0}
+    .scene-chip{min-height:40px}
+    .lab .ev span{padding:5px 9px}
+    #tout .banner{display:block;font-size:min(11px,2.3vw);line-height:1.3;white-space:pre;overflow:hidden}
+    #palList li[data-i]{min-height:46px}
+    .modal .m-links .btn,.m-links a{min-height:44px}
+  }
+  @media (max-width:380px){
+    .pipe .sc{font-size:17px}
+    .lab-chips button{font-size:12px;padding:7px 10px}
+    .headcommit{padding:12px 14px} .headcommit .msg{font-size:14px}
+  }
   /* ---------- print: the page becomes a clean CV ---------- */
   @media print{
     @page{margin:14mm}
@@ -769,7 +816,7 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
       </div>
       <div class="tl">
         <div class="job reveal">
-          <div class="when">08.2026 – 09.2026<a class="wlogo" href="https://wwwprod.arkemesters.com" target="_blank" rel="noopener" aria-label="Arkem Esters"><svg class="ark" aria-label="Arkem Esters" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 273.21 103.21"><g><path fill="#ec1c24" d="M74.24,55.05h16.03v3.13h-12.63v6h10.7v3.13h-10.7v6.4h12.63v3.13h-16.03v-21.8Z"/><path fill="#ec1c24" d="M106.47,70.61h3.37c.07,2.13,1.7,3.53,4.67,3.53s4.73-1.4,4.73-3.53c0-2.3-2.33-2.67-4.97-3.13-3.4-.6-7.3-1.27-7.3-6.17,0-3.97,3-6.7,7.57-6.7s7.47,2.6,7.6,6.5h-3.23c-.1-1.93-1.6-3.37-4.3-3.37s-4.37,1.47-4.37,3.47c0,2.3,2.37,2.67,5,3.13,3.43.6,7.33,1.27,7.33,6.17,0,4.17-3.2,6.77-8.07,6.77s-7.93-2.53-8.03-6.67Z"/><path fill="#ec1c24" d="M141.52,58.18h-6.9v-3.13h17.23v3.13h-6.93v18.66h-3.4v-18.66Z"/><path fill="#ec1c24" d="M165.67,55.05h16.03v3.13h-12.63v6h10.7v3.13h-10.7v6.4h12.63v3.13h-16.03v-21.8Z"/><path fill="#ec1c24" d="M196.15,55.05h9.37c5.37,0,7.7,2.97,7.7,7,0,3.27-1.53,5.83-4.97,6.7l5.77,8.1h-4.07l-5.2-7.8h-5.2v7.8h-3.4v-21.8ZM205.55,65.91c3.17,0,4.23-1.67,4.23-3.87s-1.1-3.87-4.23-3.87h-6v7.73h6Z"/><path fill="#ec1c24" d="M225.88,70.61h3.37c.07,2.13,1.7,3.53,4.67,3.53s4.73-1.4,4.73-3.53c0-2.3-2.33-2.67-4.97-3.13-3.4-.6-7.3-1.27-7.3-6.17,0-3.97,3-6.7,7.57-6.7s7.47,2.6,7.6,6.5h-3.23c-.1-1.93-1.6-3.37-4.3-3.37s-4.37,1.47-4.37,3.47c0,2.3,2.37,2.67,5,3.13,3.43.6,7.33,1.27,7.33,6.17,0,4.17-3.2,6.77-8.07,6.77s-7.93-2.53-8.03-6.67Z"/><path fill="#ec1c24" d="M0,91.96c7.49-8.15,22.57-10.47,33.18-11.57,32.71-2.58,65.33,4.04,96.94,11.8,36.74,9.11,76.45,10.19,112.25-3.34,10.94-4.23,21.64-9.49,30.84-16.87-8.7,8.08-19.22,14.03-30.06,18.78-33.02,14.29-70.54,15.21-105.46,8.14-11.37-2.43-23.18-5.46-34.57-7.76-24.53-5.04-83.24-15.59-103.12.82h0Z"/><g fill="currentColor" fill-rule="evenodd"><path d="M67.85,48.19v-1.05c1.5-.17,2.62-.74,3.36-1.71.76-.97,2.05-3.59,3.87-7.88l12.14-28.58h1.14l14.5,33.01c.97,2.2,1.73,3.56,2.3,4.09.59.51,1.56.86,2.93,1.05v1.05h-14.81v-1.05c1.71-.15,2.81-.33,3.3-.54.49-.23.74-.77.74-1.62,0-.28-.1-.79-.28-1.51-.19-.72-.45-1.48-.8-2.27l-2.42-5.6h-15.24c-1.52,3.81-2.43,6.14-2.73,6.99-.28.83-.43,1.5-.43,1.99,0,.99.4,1.67,1.19,2.05.49.23,1.42.4,2.79.51v1.05h-11.54ZM92.99,33.24l-6.74-16.04-6.65,16.04h13.39Z"/><path d="M106.14,47.14c2.24-.21,3.63-.64,4.18-1.31.55-.66.82-2.21.82-4.63V15.98c0-2.05-.31-3.38-.94-4.01-.61-.64-1.96-1.05-4.07-1.22v-1.08h16.12c3.36,0,6.15.43,8.39,1.28,4.25,1.61,6.37,4.58,6.37,8.9,0,2.9-.95,5.13-2.84,6.68-1.88,1.55-4.44,2.58-7.68,3.07l12,14.76c.74.91,1.48,1.57,2.22,1.99.74.42,1.69.68,2.84.8v1.05h-9.38l-13.88-17.91-3.24.14v11.46c0,2.16.32,3.54.97,4.12.66.57,2.09.95,4.29,1.14v1.05h-16.18v-1.05ZM126.04,26.95c3.09-1.27,4.63-3.66,4.63-7.17,0-3.37-1.38-5.68-4.15-6.91-1.48-.66-3.44-.99-5.89-1-1.65,0-2.66.12-3.04.37-.36.23-.54.78-.54,1.65v14.36c4.19-.15,7.18-.59,8.99-1.31Z"/><path d="M143.55,47.14c2.37-.19,3.84-.61,4.41-1.25.57-.66.85-2.23.85-4.69V15.98c0-2.1-.32-3.46-.97-4.07-.63-.63-2.06-1.01-4.29-1.17v-1.08h16.61v1.08c-2.27.11-3.74.49-4.41,1.14-.66.65-1,2.01-1,4.09v11.94c3.58-3.05,6.51-5.65,8.79-7.79,4.07-3.89,6.11-6.38,6.11-7.48,0-.78-.35-1.29-1.05-1.54-.68-.25-1.66-.37-2.93-.37v-1.08h15.24v.94c-1.86.19-3.33.56-4.41,1.11-1.06.55-2.54,1.75-4.44,3.61l-11.06,10.83,13.56,14.64c2.52,2.71,4.24,4.41,5.15,5.09.91.66,2.25,1.1,4.01,1.31v1h-17.8v-1.05c1.61-.06,2.7-.18,3.27-.37.57-.21.85-.61.85-1.19,0-.32-.19-.81-.57-1.48-.36-.66-.94-1.43-1.73-2.3l-11.03-12.11-1.96,1.68v10.52c0,2.16.32,3.54.97,4.12.66.57,2.09.95,4.29,1.14v1.05h-16.46v-1.05Z"/><path d="M183.96,47.14c2.14-.23,3.52-.61,4.15-1.14.64-.55.97-1.92.97-4.12V15.98c0-2.07-.31-3.41-.94-4.04-.63-.64-2.02-1.04-4.18-1.19v-1.08h30.94l.2,8.36h-1.48c-.49-2.58-1.23-4.25-2.22-5-.99-.76-3.18-1.14-6.6-1.14h-7.9c-.85,0-1.38.14-1.59.43-.19.27-.28.78-.28,1.54v12.99h8.96c2.48,0,4.07-.37,4.75-1.11.68-.74,1.23-2.24,1.65-4.49h1.36v13.48h-1.36c-.44-2.26-1-3.74-1.68-4.46-.68-.74-2.26-1.11-4.72-1.11h-8.96v14.42c0,1.16.36,1.84,1.08,2.05.74.21,2.93.31,6.57.31,3.94,0,6.85-.43,8.73-1.28,1.88-.87,3.56-2.97,5.06-6.28h1.62l-2.64,9.84h-31.48v-1.05Z"/><path d="M218.87,47.14c2.41-.25,3.95-.79,4.63-1.62.68-.85,1.02-2.81,1.02-5.89V15.98c0-2.1-.33-3.47-1-4.09-.66-.64-2.17-1.02-4.52-1.14v-1.08h11.52l13.48,29.37,12.88-29.37h11.6v1.08c-2.16.15-3.55.55-4.18,1.19-.63.63-.94,1.97-.94,4.04v25.9c0,2.12.31,3.49.94,4.09.63.59,2.02.98,4.18,1.17v1.05h-16.32v-1.05c2.35-.19,3.81-.61,4.38-1.25.59-.66.88-2.23.88-4.69V15.04l-14.9,33.15h-.8l-14.64-31.79v23.23c0,3.18.46,5.26,1.39,6.23.61.63,1.96,1.05,4.07,1.28v1.05h-13.68v-1.05Z"/></g><circle fill="#ec1c24" cx="36.58" cy="28.81" r="28.81" transform="translate(-4.03 51.58) rotate(-67.5)"/><polygon fill="#fff" fill-rule="evenodd" points="43.57 8.39 41.89 11.19 30.67 1.42 43.57 8.39"/><polygon fill="#fff" fill-rule="evenodd" points="44.79 16.55 42.92 19.59 24.21 4.12 44.79 16.55"/><polygon fill="#fff" fill-rule="evenodd" points="45.81 26.44 43.94 29.48 18.58 7.42 45.81 26.44"/></g></svg></a></div>
+          <div class="when">08.2026 – 09.2026<a class="wlogo" href="https://www.arkem.com.tr" target="_blank" rel="noopener" aria-label="Arkem Kimya"><svg class="ark" aria-label="Arkem Kimya" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1 273.21 60"><g><g fill="currentColor" fill-rule="evenodd"><path d="M67.85,48.19v-1.05c1.5-.17,2.62-.74,3.36-1.71.76-.97,2.05-3.59,3.87-7.88l12.14-28.58h1.14l14.5,33.01c.97,2.2,1.73,3.56,2.3,4.09.59.51,1.56.86,2.93,1.05v1.05h-14.81v-1.05c1.71-.15,2.81-.33,3.3-.54.49-.23.74-.77.74-1.62,0-.28-.1-.79-.28-1.51-.19-.72-.45-1.48-.8-2.27l-2.42-5.6h-15.24c-1.52,3.81-2.43,6.14-2.73,6.99-.28.83-.43,1.5-.43,1.99,0,.99.4,1.67,1.19,2.05.49.23,1.42.4,2.79.51v1.05h-11.54ZM92.99,33.24l-6.74-16.04-6.65,16.04h13.39Z"/><path d="M106.14,47.14c2.24-.21,3.63-.64,4.18-1.31.55-.66.82-2.21.82-4.63V15.98c0-2.05-.31-3.38-.94-4.01-.61-.64-1.96-1.05-4.07-1.22v-1.08h16.12c3.36,0,6.15.43,8.39,1.28,4.25,1.61,6.37,4.58,6.37,8.9,0,2.9-.95,5.13-2.84,6.68-1.88,1.55-4.44,2.58-7.68,3.07l12,14.76c.74.91,1.48,1.57,2.22,1.99.74.42,1.69.68,2.84.8v1.05h-9.38l-13.88-17.91-3.24.14v11.46c0,2.16.32,3.54.97,4.12.66.57,2.09.95,4.29,1.14v1.05h-16.18v-1.05ZM126.04,26.95c3.09-1.27,4.63-3.66,4.63-7.17,0-3.37-1.38-5.68-4.15-6.91-1.48-.66-3.44-.99-5.89-1-1.65,0-2.66.12-3.04.37-.36.23-.54.78-.54,1.65v14.36c4.19-.15,7.18-.59,8.99-1.31Z"/><path d="M143.55,47.14c2.37-.19,3.84-.61,4.41-1.25.57-.66.85-2.23.85-4.69V15.98c0-2.1-.32-3.46-.97-4.07-.63-.63-2.06-1.01-4.29-1.17v-1.08h16.61v1.08c-2.27.11-3.74.49-4.41,1.14-.66.65-1,2.01-1,4.09v11.94c3.58-3.05,6.51-5.65,8.79-7.79,4.07-3.89,6.11-6.38,6.11-7.48,0-.78-.35-1.29-1.05-1.54-.68-.25-1.66-.37-2.93-.37v-1.08h15.24v.94c-1.86.19-3.33.56-4.41,1.11-1.06.55-2.54,1.75-4.44,3.61l-11.06,10.83,13.56,14.64c2.52,2.71,4.24,4.41,5.15,5.09.91.66,2.25,1.1,4.01,1.31v1h-17.8v-1.05c1.61-.06,2.7-.18,3.27-.37.57-.21.85-.61.85-1.19,0-.32-.19-.81-.57-1.48-.36-.66-.94-1.43-1.73-2.3l-11.03-12.11-1.96,1.68v10.52c0,2.16.32,3.54.97,4.12.66.57,2.09.95,4.29,1.14v1.05h-16.46v-1.05Z"/><path d="M183.96,47.14c2.14-.23,3.52-.61,4.15-1.14.64-.55.97-1.92.97-4.12V15.98c0-2.07-.31-3.41-.94-4.04-.63-.64-2.02-1.04-4.18-1.19v-1.08h30.94l.2,8.36h-1.48c-.49-2.58-1.23-4.25-2.22-5-.99-.76-3.18-1.14-6.6-1.14h-7.9c-.85,0-1.38.14-1.59.43-.19.27-.28.78-.28,1.54v12.99h8.96c2.48,0,4.07-.37,4.75-1.11.68-.74,1.23-2.24,1.65-4.49h1.36v13.48h-1.36c-.44-2.26-1-3.74-1.68-4.46-.68-.74-2.26-1.11-4.72-1.11h-8.96v14.42c0,1.16.36,1.84,1.08,2.05.74.21,2.93.31,6.57.31,3.94,0,6.85-.43,8.73-1.28,1.88-.87,3.56-2.97,5.06-6.28h1.62l-2.64,9.84h-31.48v-1.05Z"/><path d="M218.87,47.14c2.41-.25,3.95-.79,4.63-1.62.68-.85,1.02-2.81,1.02-5.89V15.98c0-2.1-.33-3.47-1-4.09-.66-.64-2.17-1.02-4.52-1.14v-1.08h11.52l13.48,29.37,12.88-29.37h11.6v1.08c-2.16.15-3.55.55-4.18,1.19-.63.63-.94,1.97-.94,4.04v25.9c0,2.12.31,3.49.94,4.09.63.59,2.02.98,4.18,1.17v1.05h-16.32v-1.05c2.35-.19,3.81-.61,4.38-1.25.59-.66.88-2.23.88-4.69V15.04l-14.9,33.15h-.8l-14.64-31.79v23.23c0,3.18.46,5.26,1.39,6.23.61.63,1.96,1.05,4.07,1.28v1.05h-13.68v-1.05Z"/></g><circle fill="#d70f19" cx="36.58" cy="28.81" r="28.81" transform="translate(-4.03 51.58) rotate(-67.5)"/><polygon fill="#fff" fill-rule="evenodd" points="43.57 8.39 41.89 11.19 30.67 1.42 43.57 8.39"/><polygon fill="#fff" fill-rule="evenodd" points="44.79 16.55 42.92 19.59 24.21 4.12 44.79 16.55"/><polygon fill="#fff" fill-rule="evenodd" points="45.81 26.44 43.94 29.48 18.58 7.42 45.81 26.44"/></g></svg></a></div>
           <div>
             <div class="jobhead"><div>
             <h3><span lang="tr">Stajyer Bilgisayar Mühendisi</span><span lang="en">Computer Engineering Intern</span></h3>
@@ -1011,7 +1058,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 /* ---------------- project data ---------------- */
 var IMG=function(repo,path){return CDN+repo+'@main/'+path;};
 var P=[
- {id:'kalkan',name:'Kalkan',repo:'kalkan',feature:true,demo:'https://'+USER+'.github.io/kalkan/',
+ {id:'kalkan',logo:'assets/plogo/kalkan.svg',name:'Kalkan',repo:'kalkan',feature:true,demo:'https://'+USER+'.github.io/kalkan/',
   cover:IMG('kalkan','docs/media/dashboard.svg'),pos:'left top',
   badge:['YAPAY ZEKÂ GÜVENLİĞİ','AI SECURITY'],
   tag:['LLM ajanları için MCP güvenlik geçidi','MCP security gateway for LLM agents'],
@@ -1027,7 +1074,7 @@ var P=[
   metrics:[['128','test'],['18','STRIDE'],['6',['adımlı denetim hattı','step pipeline']],['5','OWASP LLM']],
   arch:IMG('kalkan','docs/diagrams/architecture.svg'),
   gallery:['docs/media/dashboard.svg','docs/media/demo.svg','docs/diagrams/sequence.png','docs/diagrams/wireframe_overview.png','docs/diagrams/wireframe_approvals.png','docs/diagrams/wireframe_audit.png']},
- {id:'gozcu',name:'Gözcü',repo:'gozcu',demo:'https://'+USER+'.github.io/gozcu/',
+ {id:'gozcu',logo:'assets/plogo/gozcu.svg',name:'Gözcü',repo:'gozcu',demo:'https://'+USER+'.github.io/gozcu/',
   cover:IMG('gozcu','docs/media/console.svg'),pos:'left top',
   badge:['YAPAY ZEKÂ GÜVENLİĞİ','AI SECURITY'],
   tag:['Türkçe + İngilizce prompt injection dedektörü','Turkish + English prompt injection detector'],
@@ -1043,7 +1090,7 @@ var P=[
   metrics:[[['%91,6','91.6%'],'F1'],[['%90,5','90.5%'],['Türkçe F1','Turkish F1']],[['%82,2','82.2%'],['dolaylı saldırı yakalama','indirect attack recall']],[['3.075','3,075'],['örnek','samples']]],
   arch:IMG('gozcu','docs/diagrams/architecture.svg'),
   gallery:['docs/media/console.svg','docs/media/results.svg','docs/media/hero.svg']},
- {id:'kasif',name:'Kâşif',repo:'kasif',demo:'https://'+USER+'.github.io/kasif/',
+ {id:'kasif',logo:'assets/plogo/kasif.svg',name:'Kâşif',repo:'kasif',demo:'https://'+USER+'.github.io/kasif/',
   cover:IMG('kasif','docs/dark.jpg'),
   badge:['VERİ ANALİZİ','DATA ANALYTICS'],
   tag:['Veritabanına Türkçe soru sor','Ask your database in Turkish'],
@@ -1057,7 +1104,7 @@ var P=[
   points:[['Türkçeye duyarlı ayrıştırıcı: göreli tarihler, sıralamalar, karşılaştırmalar, hariç tutmalar','Turkish-aware parser: relative dates, rankings, comparisons, exclusions'],['LLM hatalı sorguyu hata mesajıyla bir kez düzeltir; veri değiştirme girişimleri asla tekrar denenmez','The LLM fixes a failing query once with the exact error; attempts to modify data are never retried'],['Excel\'den gelen Türkçe CSV\'ler doğrudan çalışır (; ayırıcı, Windows-1254, 1.234,56)','Turkish CSVs from Excel just work (; separators, Windows-1254, 1.234,56)'],['Bağımlılıksız tek HTML arayüz, açık/koyu tema, mobil düzen','Single dependency-free HTML UI, light/dark themes, mobile layout']],
   metrics:[['0',['tahmin','guesses']],['RO',['salt okunur SQL','read-only SQL']],['5s',['sorgu zaman sınırı','query time limit']],['TR/EN',['arayüz','interface']]],
   gallery:['docs/screenshot.jpg','docs/atlas.jpg','docs/spotlight2.jpg','docs/schema.jpg','docs/boards.jpg','docs/llm.jpg','docs/csv.jpg','docs/history.jpg']},
- {id:'tellal',name:'Tellal',repo:'tellal',demo:'https://'+USER+'.github.io/tellal/',
+ {id:'tellal',logo:'assets/plogo/tellal.svg',name:'Tellal',repo:'tellal',demo:'https://'+USER+'.github.io/tellal/',
   cover:IMG('tellal','docs/today-dark.jpg'),
   badge:['İŞLETME ARACI','BUSINESS TOOL'],
   tag:['Küçük işletmeler için Instagram asistanı','Instagram assistant for small businesses'],
@@ -1071,7 +1118,7 @@ var P=[
   points:[['Telefonda kaydırmalı onay destesi, Instagram benzeri önizleme','Swipe deck on the phone with an Instagram-like preview'],['Erişim başına karşılaştırma, gün × saat ısı haritası, en iyi saatleri öğrenme','Per-reach comparisons, weekday × hour heatmap, learns your best hours'],['Yorumları niyete göre ayırır; şikâyetler asla şablonla yanıtlanmaz','Sorts comments by intent; complaints never get a template'],['Python uygulamasının tamamı Pyodide ile tarayıcıda çalışır','The whole Python app runs in the browser with Pyodide']],
   metrics:[['7',['günlük plan','day plan']],['0',['onaysız paylaşım','unapproved posts']],['5',['hashtag sınırı','hashtag limit']],['PWA',['kurulabilir','installable']]],
   gallery:['docs/today-dark.jpg','docs/today.jpg','docs/editor.jpg','docs/insights.jpg','docs/calendar.jpg','docs/review.jpg','docs/mobile.jpg']},
- {id:'dayanak',name:'Dayanak',repo:'dayanak',demo:'https://'+USER+'.github.io/dayanak/',
+ {id:'dayanak',logo:'assets/plogo/dayanak.svg',name:'Dayanak',repo:'dayanak',demo:'https://'+USER+'.github.io/dayanak/',
   cover:IMG('dayanak','docs/screenshot.jpg'),
   badge:['YAPAY ZEKÂ · RAG','AI · RAG'],
   tag:['Her cümlesini kaynağıyla doğrulayan belge asistanı','Document Q&A that cites and checks every sentence'],
@@ -1086,7 +1133,7 @@ var P=[
   points:[['Kenar notu tarzı kaynaklar, cümle ile notun birlikte vurgulanması','Margin-note sources; sentence and note light up together'],['Belge okuyucu, anahtar bilgiler, Ctrl+K komut paleti, sesli soru ve yazdırılabilir not','Document reader, key facts, Ctrl+K palette, voice questions and printable memos'],['İçgörüler: belgelerin cevaplayamadığı sorular (bilgi boşlukları)','Insights: questions your documents could not answer (knowledge gaps)'],['27 çevrimdışı test; sahte LLM sayı uydurunca yakalandığı test ediliyor','27 offline tests; a fake LLM that invents numbers is asserted to be caught'],['Not: eşikler aynı 22 soruda ayarlandı, ayrı test seti sırada','Note: thresholds were tuned on the same 22 questions; a held-out set is next']],
   metrics:[[['%100','100%'],'hit@1'],['4/4',['cevapsız soruyu reddetme','unanswerable declined']],[['%100','100%'],['doğrulanan cümle','sentences verified']],['27','test']],
   gallery:['docs/screenshot.jpg','docs/hallucination.jpg','docs/insights.jpg','docs/reader.jpg','docs/palette.jpg','docs/search.jpg','docs/screenshot-dark.jpg','docs/memo.jpg']},
- {id:'mizan',name:'Mizan',repo:'mizan',demo:'https://'+USER+'.github.io/mizan/',
+ {id:'mizan',logo:'assets/plogo/mizan.svg',name:'Mizan',repo:'mizan',demo:'https://'+USER+'.github.io/mizan/',
   cover:IMG('mizan','docs/screenshot.jpg'),
   badge:['YAPAY ZEKÂ · BELGE','AI · DOCUMENTS'],
   tag:['Hesabı kontrol eden fatura okuyucu','Invoice extraction that checks the math'],
@@ -1100,7 +1147,7 @@ var P=[
   points:[['20 faturaya kadar toplu işleme, Excel dostu CSV ve JSON dışa aktarma','Batch up to 20 invoices; Excel-friendly CSV and JSON exports'],['Demoda faturalar cihazdan çıkmaz','In the demo, invoices never leave the device'],['OpenAPI dokümanlı REST API, Docker imajı, 3 işletim sisteminde CI','REST API with OpenAPI docs, Docker image, CI on three OSes'],['Sentetik değerlendirme: bilinen şablonlarda %100, serbest metinde kurallar yetmiyor, LLM devreye giriyor','Synthetic eval: 100% on known templates; free-form text is where the LLM has to step in']],
   metrics:[['7',['doğrulama kontrolü','validation checks']],['20',['toplu fatura','invoices per batch']],[['%100','100%'],['bilinen şablon doğruluğu','known-template accuracy']],['3',['OS\'ta CI','OSes in CI']]],
   gallery:['docs/screenshot.jpg','docs/validation.jpg','docs/batch.jpg','docs/screenshot-dark.jpg','docs/welcome.jpg']},
- {id:'katip',name:'Kâtip',repo:'katip',demo:'https://'+USER+'.github.io/katip/',
+ {id:'katip',logo:'assets/plogo/katip.svg',name:'Kâtip',repo:'katip',demo:'https://'+USER+'.github.io/katip/',
   cover:IMG('katip','docs/note.jpg'),
   badge:['YAPAY ZEKÂ · SES','AI · SPEECH'],
   tag:['Tamamen cihazda çalışan sesten yazıya not defteri','Speech-to-text notebook that runs on your device'],
@@ -1142,7 +1189,7 @@ var P=[
   points:[['--selftest: 1,2 milyon rastgele çiftte analitik testler ile GJK %100 aynı sonuç','--selftest: analytic tests and GJK agree 100% on 1.2 million random pairs'],['Quaternion tabanlı arcball ve orbit kamera','Quaternion arcball and orbit camera'],['Gribb–Hartmann ile view frustum culling','View frustum culling with Gribb–Hartmann'],['Fareyle seçme (ışın + sphere tracing), sürükleme, çalışırken nesne ekleme','Mouse picking (ray + sphere tracing), dragging, adding objects at runtime'],['Kodla üretilen yol, sis, stencil gölgeler, Türkçe karakterli arayüz','Procedural road, fog, stencil shadows, a UI with Turkish characters']],
   metrics:[[['1,2 M','1.2M'],['doğrulanmış çift','pairs verified']],['6',['primitif çifti','primitive pairs']],[['~%99','~99%'],['geniş fazda elenen','culled in broad phase']],['C++17','OpenGL 2.1']],
   gallery:['assets/opengl-demo.mp4','docs/kapak.jpg','docs/carpisma.jpg','docs/gjk.jpg','docs/frustum.jpg','docs/golge.jpg','docs/primitif.jpg']},
- {id:'meydan',name:'Meydan',repo:'meydan',demo:'https://'+USER+'.github.io/meydan/',
+ {id:'meydan',logo:'assets/plogo/meydan.svg',name:'Meydan',repo:'meydan',demo:'https://'+USER+'.github.io/meydan/',
   cover:IMG('meydan','docs/hub.jpg'),
   badge:['OYUN + YAPAY ZEKÂ','GAMES + AI'],
   tag:['10 oyun, 10 farklı yapay zekâ tekniği','10 games, 10 different AI techniques'],
@@ -1156,7 +1203,7 @@ var P=[
   points:[['Satranç hamle üreticisi beş referans pozisyonda standart perft sayılarıyla eşleşiyor','Chess move generator matches standard perft counts on five reference positions'],['Tarayıcıda saniyede ~400–650 bin pozisyon','~400–650k positions per second in the browser'],['Motorlar saf TypeScript: aynı modül sayfada, Worker\'da ve testlerde çalışır','Engines are pure TypeScript: the same module runs in the page, the worker and tests'],['Tüm ses efektleri ve müzik Web Audio ile çalışma anında üretilir','All sound effects and music are synthesized at runtime with Web Audio'],['CI: Windows, macOS ve Linux\'ta Node 20 ve 22','CI on Windows, macOS and Linux with Node 20 and 22']],
   metrics:[['10',['oyun','games']],[['%87','87%'],['mayın tarlası kazanma','minesweeper win rate']],['396',['satır / 1000 parça','lines per 1000 pieces']],['0',['çalışma zamanı bağımlılığı','runtime deps']]],
   gallery:['docs/hub.jpg','docs/chess.jpg','docs/tavla.jpg','docs/connect4.jpg','docs/reversi.jpg','docs/tetris.jpg','docs/flappy.jpg','docs/bomber.jpg','docs/mines.jpg','docs/snake.jpg']},
- {id:'vizyon-pelle',name:'Vizyon Pelle',repo:'vizyon-pelle',site:'https://vizyonpelle.com',ig:'vizyonpellefur',
+ {id:'vizyon-pelle',logo:'assets/plogo/vizyon-pelle.svg',name:'Vizyon Pelle',repo:'vizyon-pelle',site:'https://vizyonpelle.com',ig:'vizyonpellefur',
   video:'assets/vizyonpelle-hero.mp4',cover:'assets/vizyonpelle-hero.jpg',pos:'62% top',
   badge:['E-TİCARET · YAYINDA','E-COMMERCE · LIVE'],
   tag:['Kürk ve deri atölyesinin dijital butiği','Digital boutique for a fur & leather atelier'],
@@ -1170,7 +1217,7 @@ var P=[
   points:[['TR/EN/HR/RO dil, dil başına URL, hreflang ve site haritası','TR/EN/HR/RO languages, per-language URLs, hreflang and sitemap'],['TRY/EUR/USD/RON; kurlar merkez bankalarından 3 saatte bir, ani sıçramalara karşı korumalı','TRY/EUR/USD/RON; rates from central banks every 3 hours, guarded against sudden jumps'],['Yılbaşı, Sevgililer Günü, Anneler Günü ve Black Friday temaları kendiliğinden açılır','New Year, Valentine\'s, Mother\'s Day and Black Friday themes switch on by themselves'],['Otomatik arka plan kaldırma ve DeepL ile çeviri hattı','Automatic background removal and a DeepL translation pipeline'],['Masaüstünde profesyonel, telefonda iOS tarzı yönetim paneli','Admin panel: professional on desktop, iOS-style on phones']],
   metrics:[['0',['npm paketi','npm packages']],['4',['dil','languages']],['4',['para birimi','currencies']],['60fps','Canvas']],
   gallery:['assets/vizyonpelle-hero.mp4','assets/vizyonpelle-intro.mp4','assets/vizyonpelle-rack.mp4','assets/vizyonpelle-4.jpg','assets/vizyonpelle-1.jpg','assets/vizyonpelle-3.jpg','docs/media/salon.jpg','docs/media/admin.jpg','docs/media/admin-mobil.jpg','docs/media/temalar.jpg']},
- {id:'arkem',name:'Arkem Esters',site:'https://wwwprod.arkemesters.com',
+ {id:'arkem',logo:'assets/plogo/arkem.svg',name:'Arkem Esters',site:'https://wwwprod.arkemesters.com',
   video:'assets/arkem-hero.mp4',cover:'assets/arkem-hero.jpg',pos:'left top',
   badge:['KURUMSAL WEB · STAJ','CORPORATE WEB · INTERNSHIP'],
   tag:['Sıfırdan özel WordPress teması','Custom WordPress theme from scratch'],
@@ -1184,7 +1231,7 @@ var P=[
   points:[['Videolu hero alanı, site içi arama, WPForms iletişim formu ve çerez onayı','Video hero, on-site search, WPForms contact form and cookie consent'],['schema.org ve hreflang ile SEO','SEO with schema.org and hreflang'],['REST API kısıtlamasıyla güvenlik sertleştirmesi, önbellekleme, mobil uyumluluk','Security hardening via REST API restrictions, caching, mobile responsiveness'],['cPanel ve Plesk üzerinden hosting, alan adı ve sunucu yönetimi','Hosting, domain and server management through cPanel and Plesk']],
   metrics:[['33',['sayfa','pages']],['8',['blog yazısı','blog posts']],['2',['dil','languages']],['0',['sayfa oluşturucu','page builders']]],
   gallery:['assets/arkem-hero.mp4','assets/arkem-1.jpg','assets/arkem-2.jpg','assets/arkem-3.jpg','assets/arkem-4.jpg','assets/arkem-5.jpg']},
- {id:'antiko',name:'Antiko',site:'https://antikostore.com',ig:'antikotr',
+ {id:'antiko',logo:'assets/plogo/antiko.webp',name:'Antiko',site:'https://antikostore.com',ig:'antikotr',
   cover:'assets/antiko-1.jpg',
   badge:['E-TİCARET · GİRİŞİM','E-COMMERCE · VENTURE'],
   tag:['Kurucusu olduğum antika e-ticaret mağazası','The antiques e-commerce store I founded'],
@@ -1257,7 +1304,7 @@ var ORDER=['kalkan','gozcu','dayanak','kasif','mizan','katip','tellal','dm-satis
 P.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
 var CATS={kalkan:['ai'],gozcu:['ai'],dayanak:['ai'],kasif:['ai','data'],mizan:['ai'],katip:['ai'],tellal:['ai','web'],'dm-satis-asistani':['ai'],meydan:['gfx','ai'],opengl:['gfx'],'vizyon-pelle':['web'],arkem:['web'],antiko:['web'],qgis:['data'],'sau-kampus':['data'],sakaryafitness:['web'],tarsau:['sys']};
 P.forEach(function(p){p.cats=CATS[p.id]||[];});
-var SCENE_IDS=['kalkan','gozcu','kasif','tellal','meydan','dayanak','mizan','katip','dm-satis-asistani','qgis','sau-kampus','sakaryafitness','tarsau','antiko'];
+var SCENE_IDS=['kalkan','gozcu','kasif','tellal','meydan','dayanak','mizan','katip','dm-satis-asistani','qgis','sau-kampus','sakaryafitness','tarsau','antiko','arkem','vizyon-pelle'];
 function MEDIA(p,g){return /^(https?:|assets\/)/.test(g)?g:IMG(p.repo,g);}
 var LANGCOL={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',PHP:'#4F5D95',HTML:'#e34c26'};
 
@@ -1266,22 +1313,29 @@ function t2(a){return Array.isArray(a)?'<span lang="tr">'+a[0]+'</span><span lan
 var ARROW='<svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>';
 function HACKBTN(c){return '<button type="button" class="'+(c||'')+' hackbtn" data-hack><span class="dot"></span>'+t2(['Savunmamı test et','Test my defenses'])+'</button>';}
 function card(p){
-  var shot = p.video
+  var shot=cardMedia(p);
+  if(p.site)shot='<span class="bframe"><span class="bbar"><i></i><i></i><i></i><em>'+p.site.replace(/^https:\/\/(www\.)?/,'')+'</em>'+(p.video?'<b class="rec">● '+t2(['canlı kayıt','live capture'])+'</b>':'')+'</span><span class="bmedia">'+shot+'</span></span>';
+  return cardHTML(p,shot);
+}
+function cardMedia(p){
+  return p.video
     ? '<video class="cvid" muted loop playsinline preload="none" poster="'+p.cover+'" data-src="'+p.video+'" aria-label="'+esc(p.name)+'"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'></video>'
     : p.noimg&&p.code ? '<div class="codebox" aria-hidden="true">'+p.code.map(function(l){return '<div>'+l+'</div>';}).join('')+'</div>'
     : p.noimg
     ? '<div class="codebox" aria-hidden="true"><div><span class="c">&lt;?php // theme: arkem-esters</span></div><div><span class="k">add_action</span>(<span class="s">\'wp_head\'</span>, <span class="s">\'hreflang_tr_en\'</span>);</div><div><span class="k">add_filter</span>(<span class="s">\'rest_endpoints\'</span>, <span class="s">\'restrict_api\'</span>);</div><div><span class="c">// 33 pages · 8 posts · TR/EN</span></div><div><span class="k">schema_org</span>([<span class="s">\'Organization\'</span>, <span class="s">\'Product\'</span>]);</div><div><span class="c">// no page builder · cached · mobile-first</span></div></div>'
     : '<img loading="lazy" src="'+p.cover+'" alt="'+esc(p.name)+'"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'>';
+}
+function cardHTML(p,shot){
   var hl=(p.hl||[]).map(function(h){return '<li>'+t2(h)+'</li>';}).join('');
   var live=p.demo?'<a class="live" href="'+p.demo+'" target="_blank" rel="noopener">'+t2(['Canlı demo','Live demo'])+' ↗</a>'
          :p.site?'<a class="live" href="'+p.site+'" target="_blank" rel="noopener">'+p.site.replace(/^https:\/\/(www\.)?/,'')+' ↗</a>':'';
   var src=(p.repo?'<a href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener">'+ARROW+t2(['Kaynak kod','Source'])+'</a>':'')+(p.ig?'<a href="https://www.instagram.com/'+p.ig+'/" target="_blank" rel="noopener" aria-label="Instagram @'+p.ig+'"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg>@'+p.ig+'</a>':'');
   var sc=SCENE_IDS.indexOf(p.id)>-1;
   return '<article class="proj reveal'+(p.feature?' feature':'')+(p.noimg?' noimg':'')+'" data-id="'+p.id+'" data-cats="'+p.cats.join(' ')+'">'
-   +'<div class="shotwrap"'+(sc?' data-scene="'+p.id+'"':'')+'><button class="shot" type="button" data-open="'+p.id+'" aria-label="'+esc(p.name)+'">'+shot
+   +'<div class="shotwrap"'+(sc?' data-scene="'+p.id+'"':'')+'><button class="shot'+(p.site?' cap':'')+'" type="button" data-open="'+p.id+'" aria-label="'+esc(p.name)+'">'+shot
    +'<span class="badge">'+t2(p.badge)+'</span><span class="open">'+t2(['ayrıntılar →','details →'])+'</span></button>'
    +(sc?'<button class="scene-chip" type="button">▶ '+t2(['canlı sahne','live scene'])+'</button>':'')+(p.video?'<span class="vid-badge">● '+t2(['canlı site kaydı','live site capture'])+'</span>':'')+'</div>'
-   +'<div class="body"><div class="titlerow"><h3>'+esc(p.name)+'</h3><span class="gh" data-repo="'+(p.repo||'')+'"></span></div>'
+   +'<div class="body"><div class="titlerow"><h3>'+(p.logo?'<img class="plogo" src="'+p.logo+'" alt="" width="30" height="30" loading="lazy">':'')+esc(p.name)+'</h3><span class="gh" data-repo="'+(p.repo||'')+'"></span></div>'
    +'<p class="tagline">'+t2(p.tag)+'</p><p class="desc">'+t2(p.desc)+'</p>'
    +(hl?'<ul class="highlights">'+hl+'</ul>':'')
    +'<div class="tags">'+p.tags.map(function(t){return '<span>'+(Array.isArray(t)?t2(t):esc(t))+'</span>';}).join('')+'</div>'
@@ -1313,7 +1367,7 @@ function openProject(id,fromHash){
     +(p.id==='kalkan'?HACKBTN('btn'):'');
   mContent.innerHTML='<div class="m-hero">'+heroImg+'</div><div class="m-body">'
     +'<span class="badge mono" style="font-size:11.5px;color:var(--accent)">'+t2(p.badge)+'</span>'
-    +'<h3 id="mTitle">'+esc(p.name)+'</h3><p class="tagline">'+t2(p.tag)+'</p>'
+    +'<h3 id="mTitle">'+(p.logo?'<img class="plogo" src="'+p.logo+'" alt="" width="40" height="40">':'')+esc(p.name)+'</h3><p class="tagline">'+t2(p.tag)+'</p>'
     +(gal?'<div class="gallery">'+gal+'</div>':'')
     +'<div class="m-grid"><div>'
     +'<h4>'+t2(['Problem','Problem'])+'</h4><p>'+t2(p.problem)+'</p>'
@@ -2062,6 +2116,111 @@ SCENES.antiko=function(x,W,H,t,S,dt,M){
   hand(hh/12*Math.PI*2,R*.5,4,'#2b1d0a');hand(mm/60*Math.PI*2,R*.72,2.6,'#2b1d0a');hand(ss/60*Math.PI*2,R*.82,1.2,'#9b2c1e');x.fillStyle='#2b1d0a';x.beginPath();x.arc(cx,cy,4,0,7);x.fill();
   for(i=0;i<14;i++){var px=(Math.sin(i*12.9+t*.3)*.5+.5)*W,py=((i*37.7+t*20)%H);x.fillStyle='rgba(255,220,140,'+(.15+.25*Math.sin(t*3+i)).toFixed(2)+')';x.fillRect(px,py,2,2);}
   x.textBaseline='alphabetic';x.font='600 '+(15*k+4).toFixed(1)+'px Georgia,serif';x.fillStyle='#f3d48a';x.fillText('ANTİKO',cx,H-30*k-6);mono(x,8.5*k+2);x.fillStyle='rgba(243,212,138,.7)';x.fillText(lang()==='tr'?'her parçada tarih, her üründe hikâye':'history in every piece, a story in every item',cx,H-12);
+};
+
+/* ---------- Arkem Esters: esterification line (mouse = reactor temperature) ---------- */
+SCENES.arkem=function(x,W,H,t,S,dt,M){
+  var k=Math.min(W/560,H/350),tr=lang()==='tr';
+  if(!S.init){S.init=1;S.mol=[];S.out=[];S.w=[];S.bub=[];S.ton=12480+Math.random()*40;S.temp=.5;S.lvl=.55;S.sp=0;}
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0e1219');g.addColorStop(1,'#171d27');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.035)';x.lineWidth=1;for(var i=0;i<W;i+=24){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}
+  var tgt=M.x>-500?Math.max(0,Math.min(1,M.x/W)):.5+Math.sin(t*.5)*.25;S.temp+=(tgt-S.temp)*Math.min(1,dt*3);var T=180+S.temp*60,rate=.35+S.temp*1.25;
+  var rx=W*.5,ry=H*.52,rw=Math.max(70,W*.2),rh=H*.5,top=ry-rh*.5,bot=ry+rh*.5,lx=W*.08,ox=W*.92,py1=ry-rh*.18,py2=ry+rh*.12,py3=ry+rh*.3;
+  /* pipes */
+  function pipe(x1,y1,x2,y2){x.strokeStyle='#2a3342';x.lineWidth=9*k+3;x.lineCap='round';x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=2;x.beginPath();x.moveTo(x1,y1-3*k);x.lineTo(x2,y2-3*k);x.stroke();}
+  pipe(lx,py1,rx-rw/2,py1);pipe(lx,py2,rx-rw/2,py2);pipe(rx+rw/2,py3,ox-W*.06,py3);pipe(rx,top,rx,top-H*.12);
+  /* storage tank */
+  var tx=ox-W*.06,tw=W*.1,th=rh*.62,tt=py3-th*.5;rr(x,tx,tt,tw,th,6);x.fillStyle='#1f2633';x.fill();x.strokeStyle='#3a4457';x.lineWidth=1.5;x.stroke();
+  var tl=.35+.25*Math.sin(t*.15)+.0;x.save();rr(x,tx+3,tt+3,tw-6,th-6,4);x.clip();var tg=x.createLinearGradient(0,tt,0,tt+th);tg.addColorStop(0,'#f6c453');tg.addColorStop(1,'#b8781c');x.fillStyle=tg;x.fillRect(tx,tt+th*(1-tl-.2),tw,th);x.restore();
+  /* reactor vessel + heating jacket */
+  x.save();x.shadowColor='rgba(236,28,36,'+(.15+S.temp*.55).toFixed(2)+')';x.shadowBlur=30*S.temp+6;rr(x,rx-rw/2,top,rw,rh,rw*.22);x.fillStyle='#232b38';x.fill();x.restore();
+  x.strokeStyle='rgba(236,28,36,'+(.35+S.temp*.5).toFixed(2)+')';x.lineWidth=2.5;rr(x,rx-rw/2-5,top+rh*.25,rw+10,rh*.7,rw*.2);x.stroke();
+  /* glass window: liquid, bubbles, stirrer */
+  var gx=rx-rw*.34,gy=top+rh*.14,gw=rw*.68,gh=rh*.74;x.save();rr(x,gx,gy,gw,gh,rw*.16);x.clip();x.fillStyle='#0b0f15';x.fillRect(gx,gy,gw,gh);
+  S.lvl+=(.62+Math.sin(t*.7)*.04-S.lvl)*dt;var ly=gy+gh*(1-S.lvl);
+  var lg=x.createLinearGradient(0,ly,0,gy+gh);lg.addColorStop(0,'rgba(246,196,83,.95)');lg.addColorStop(1,'rgba(201,120,24,.95)');x.fillStyle=lg;x.beginPath();x.moveTo(gx,ly);
+  for(var q=0;q<=20;q++){var xx=gx+gw*q/20;x.lineTo(xx,ly+Math.sin(q*.9+t*4*rate)*2.2*(.5+S.temp));}x.lineTo(gx+gw,gy+gh);x.lineTo(gx,gy+gh);x.fill();
+  if(Math.random()<dt*28*rate)S.bub.push({x:gx+Math.random()*gw,y:gy+gh,r:1+Math.random()*2.6,v:20+Math.random()*30});
+  S.bub=S.bub.filter(function(b){b.y-=b.v*dt*(.6+rate*.6);b.x+=Math.sin(b.y*.08)*.3;if(b.y<ly)return false;x.strokeStyle='rgba(255,245,215,.7)';x.lineWidth=1;x.beginPath();x.arc(b.x,b.y,b.r*k+.3,0,7);x.stroke();return true;});
+  S.sp+=dt*rate*5;x.strokeStyle='rgba(220,230,240,.55)';x.lineWidth=3;x.beginPath();x.moveTo(rx,gy);x.lineTo(rx,gy+gh*.82);x.stroke();
+  for(var b2=0;b2<2;b2++){var ww=Math.cos(S.sp+b2*Math.PI)*gw*.32;x.beginPath();x.moveTo(rx-ww,gy+gh*.82);x.lineTo(rx+ww,gy+gh*.82);x.stroke();}
+  x.restore();x.strokeStyle='#4a5568';x.lineWidth=1.5;rr(x,gx,gy,gw,gh,rw*.16);x.stroke();
+  /* molecules: acid (C=O, OH) and alcohol (OH) flow in, ester flows out, water vents up */
+  function atom(px,py,r,c){x.fillStyle=c;x.beginPath();x.arc(px,py,r,0,7);x.fill();}
+  function acid(px,py,s){x.strokeStyle='#9aa4b2';x.lineWidth=1.5;x.beginPath();x.moveTo(px-6*s,py);x.lineTo(px+6*s,py);x.moveTo(px,py);x.lineTo(px,py-7*s);x.stroke();atom(px-6*s,py,3.4*s,'#6b7280');atom(px,py,3.8*s,'#4b5563');atom(px,py-7*s,3.4*s,'#ec1c24');atom(px+6*s,py,3.4*s,'#ec1c24');atom(px+10*s,py+3*s,2.2*s,'#f1f5f9');}
+  function alco(px,py,s){x.strokeStyle='#9aa4b2';x.lineWidth=1.5;x.beginPath();x.moveTo(px-7*s,py);x.lineTo(px+4*s,py);x.stroke();atom(px-7*s,py,3.4*s,'#6b7280');atom(px-1*s,py,3.4*s,'#4b5563');atom(px+5*s,py,3.4*s,'#ec1c24');atom(px+9*s,py-3*s,2.2*s,'#f1f5f9');}
+  function ester(px,py,s){x.strokeStyle='#f6c453';x.lineWidth=1.5;x.beginPath();x.moveTo(px-9*s,py);x.lineTo(px+9*s,py);x.moveTo(px-3*s,py);x.lineTo(px-3*s,py-7*s);x.stroke();atom(px-9*s,py,3.2*s,'#6b7280');atom(px-3*s,py,3.6*s,'#4b5563');atom(px-3*s,py-7*s,3.2*s,'#ec1c24');atom(px+3*s,py,3.2*s,'#ec1c24');atom(px+9*s,py,3.2*s,'#6b7280');}
+  var s1=.8*k+.35;
+  if(Math.random()<dt*1.6*rate)S.mol.push({p:0,l:Math.random()<.5?0:1});
+  S.mol=S.mol.filter(function(m){m.p+=dt*.28*(.7+rate*.5);var px=lx+(rx-rw/2-lx)*m.p,py=m.l?py2:py1;if(m.p>=1){if(Math.random()<.5){S.out.push({p:0});S.w.push({p:0,x:rx+(Math.random()-.5)*8});S.ton+=.8+Math.random();}return false;}m.l?alco(px,py,s1):acid(px,py,s1);return true;});
+  S.out=S.out.filter(function(m){m.p+=dt*.32*(.7+rate*.4);if(m.p>=1)return false;ester(rx+rw/2+(tx-rx-rw/2)*m.p,py3,s1);return true;});
+  S.w=S.w.filter(function(m){m.p+=dt*.5;if(m.p>=1)return false;var py=top-H*.12*m.p-6,a=1-m.p;x.globalAlpha=a;atom(m.x,py,3*s1,'#5aa9e6');atom(m.x-4*s1,py+3*s1,2*s1,'#e2f1ff');atom(m.x+4*s1,py+3*s1,2*s1,'#e2f1ff');x.globalAlpha=1;return true;});
+  /* labels */
+  mono(x,8.5*k+2.5,600);x.textAlign='left';x.fillStyle='#9aa4b2';x.fillText(tr?'karboksilik asit':'carboxylic acid',lx,py1-12*k-4);x.fillText(tr?'alkol':'alcohol',lx,py2-12*k-4);
+  x.textAlign='center';x.fillStyle='#f6c453';x.fillText('ester',tx+tw/2,tt-8);x.fillStyle='#5aa9e6';x.fillText('H₂O ↑',rx+28*k,top-H*.1);
+  /* brand + equation + gauges */
+  var bx=14*k+8,by=18*k+10,br=9*k+4;atom(bx+br,by+br,br,'#ec1c24');x.strokeStyle='#fff';x.lineWidth=1.4;for(var j=0;j<3;j++){x.beginPath();x.moveTo(bx+br*.55+j*2.2,by+br*.35+j*1.8);x.lineTo(bx+br*1.45,by+br*.8+j*2.6);x.stroke();}
+  x.textAlign='left';x.font='700 '+(13*k+5).toFixed(1)+'px Georgia,serif';x.fillStyle='#f1f5f9';x.fillText('ARKEM',bx+br*2+8,by+br+2);x.font='700 '+(7*k+3).toFixed(1)+'px "JetBrains Mono",monospace';x.fillStyle='#ec1c24';x.fillText('E S T E R S',bx+br*2+9,by+br*2+4);
+  mono(x,9*k+2.5,600);x.textAlign='center';x.fillStyle='rgba(241,245,249,.8)';x.fillText('R–COOH + R′–OH  ⇌  R–COOR′ + H₂O',W/2,H-12*k-6);
+  x.textAlign='right';x.fillStyle='#f1f5f9';mono(x,11*k+3,700);x.fillText(Math.round(T)+' °C',W-14*k-6,by+br);
+  mono(x,8*k+2.5,500);x.fillStyle='#9aa4b2';x.fillText((tr?'üretim ':'output ')+Math.floor(S.ton).toLocaleString(tr?'tr-TR':'en-US')+' t',W-14*k-6,by+br*2+6);
+  var gw2=70*k+20,gx2=W-14*k-6-gw2,gy2=by+br*2+14;x.fillStyle='#2a3342';x.fillRect(gx2,gy2,gw2,4);var hg=x.createLinearGradient(gx2,0,gx2+gw2,0);hg.addColorStop(0,'#f6c453');hg.addColorStop(1,'#ec1c24');x.fillStyle=hg;x.fillRect(gx2,gy2,gw2*S.temp,4);
+  if(M.x<-500){x.textAlign='center';mono(x,8*k+2);x.fillStyle='rgba(154,164,178,.8)';x.fillText(tr?'← fareyle sıcaklığı ayarla →':'← move to set the temperature →',W/2,bot+16*k);}
+};
+
+/* ---------- Vizyon Pelle: the dark salon (rotating rack, chandelier light, strokable fur) ---------- */
+SCENES['vizyon-pelle']=function(x,W,H,t,S,dt,M){
+  var k=Math.min(W/560,H/350),tr=lang()==='tr';
+  if(!S.init){S.init=1;S.rot=0;S.v=.35;S.px=M.x;S.py=M.y;S.fx=0;S.fy=0;S.sp=[];for(var i=0;i<26;i++)S.sp.push({x:Math.random(),y:Math.random(),p:Math.random()*6});}
+  var bg=x.createRadialGradient(W*.5,H*.18,10,W*.5,H*.55,W*.75);bg.addColorStop(0,'#3a2a1c');bg.addColorStop(.55,'#160f0a');bg.addColorStop(1,'#0a0705');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  /* mouse velocity → spin + fur direction */
+  var mx=M.x,my=M.y,vx=0,vy=0;if(mx>-500&&S.px>-500){vx=(mx-S.px)/Math.max(dt,.016);vy=(my-S.py)/Math.max(dt,.016);}S.px=mx;S.py=my;
+  S.fx+=(Math.max(-1,Math.min(1,vx/600))-S.fx)*Math.min(1,dt*6);S.fy+=(Math.max(-1,Math.min(1,vy/600))-S.fy)*Math.min(1,dt*6);
+  S.v+=((mx>-500?(mx/W-.5)*1.2:.35)-S.v)*Math.min(1,dt*2);S.rot+=S.v*dt;
+  var cx=W*.5,cy=H*.56,rx=W*.3,ry=H*.07,ringY=H*.3;
+  /* chandelier + warm cone */
+  var cone=x.createRadialGradient(cx,H*.12,4,cx,H*.5,H*.6);cone.addColorStop(0,'rgba(255,214,140,.35)');cone.addColorStop(1,'rgba(255,214,140,0)');x.fillStyle=cone;x.beginPath();x.moveTo(cx-20,H*.1);x.lineTo(cx-W*.34,H);x.lineTo(cx+W*.34,H);x.lineTo(cx+20,H*.1);x.fill();
+  x.strokeStyle='#b8913f';x.lineWidth=1.5;x.beginPath();x.moveTo(cx,0);x.lineTo(cx,H*.07);x.stroke();x.beginPath();x.ellipse(cx,H*.1,W*.07,H*.022,0,0,7);x.stroke();
+  for(var c=0;c<5;c++){var a=c/5*Math.PI*2+t*.2,ex=cx+Math.cos(a)*W*.07,ey=H*.1+Math.sin(a)*H*.022,fl=.75+.25*Math.sin(t*9+c*3);
+    x.fillStyle='rgba(255,226,160,'+(.25*fl).toFixed(2)+')';x.beginPath();x.arc(ex,ey-7*k,9*k*fl+3,0,7);x.fill();x.fillStyle='#ffe9b0';x.beginPath();x.ellipse(ex,ey-6*k,1.8*k+.6,3.4*k*fl+.8,0,0,7);x.fill();}
+  /* ring rail */
+  x.strokeStyle='rgba(201,162,74,.75)';x.lineWidth=2;x.beginPath();x.ellipse(cx,ringY,rx,ry,0,Math.PI,0);x.stroke();
+  /* coats around the rack, painter's order */
+  var n=5,C=[];for(var i=0;i<n;i++){var th=S.rot+i/n*Math.PI*2;C.push({th:th,d:Math.sin(th),i:i});}C.sort(function(a,b){return a.d-b.d;});
+  var furs=[['#d9c3a3','#8f6f4c'],['#3b2c22','#120c08'],['#bfb7ad','#6e655c'],['#a8754a','#4f3018'],['#ece6dc','#a89b88']];
+  C.forEach(function(o){var px=cx+Math.cos(o.th)*rx,sc=.55+.45*(o.d+1)/2,py=ringY+Math.sin(o.th)*ry,front=o===C[C.length-1],f=furs[o.i];
+    x.strokeStyle='rgba(201,162,74,'+(.4+.6*sc).toFixed(2)+')';x.lineWidth=1.4;x.beginPath();x.moveTo(px,py);x.lineTo(px,py+8*sc*k);x.stroke();
+    var w=W*.15*sc,h=H*.42*sc,top=py+8*sc*k;x.save();x.globalAlpha=.3+.7*sc;
+    var cg=x.createLinearGradient(px-w*.7,0,px+w*.7,0);cg.addColorStop(0,f[1]);cg.addColorStop(.5,f[0]);cg.addColorStop(1,f[1]);
+    /* sleeves (behind the body), slightly darker */
+    [-1,1].forEach(function(sd){x.save();x.translate(px+sd*w*.42,top+h*.08);x.rotate(sd*.3);var sg=x.createLinearGradient(-w*.13,0,w*.13,0);sg.addColorStop(0,f[1]);sg.addColorStop(.5,f[0]);sg.addColorStop(1,f[1]);
+      x.fillStyle=sg;x.globalAlpha*=.92;rr(x,-w*.13,0,w*.26,h*.62,w*.12);x.fill();x.strokeStyle='rgba(0,0,0,.18)';for(var r=1;r<6;r++){x.beginPath();for(var q=0;q<=4;q++){var xx=-w*.13+w*.26*q/4;x.lineTo(xx,h*.56*r/6+Math.sin(q*1.6)*2*sc);}x.stroke();}x.restore();});
+    /* body: sloped shoulders, A-line flare */
+    x.beginPath();x.moveTo(px-w*.15,top);x.quadraticCurveTo(px-w*.34,top+h*.01,px-w*.42,top+h*.09);x.quadraticCurveTo(px-w*.34,top+h*.45,px-w*.56,top+h);
+    x.quadraticCurveTo(px,top+h*1.07,px+w*.56,top+h);x.quadraticCurveTo(px+w*.34,top+h*.45,px+w*.42,top+h*.09);x.quadraticCurveTo(px+w*.34,top+h*.01,px+w*.15,top);x.closePath();
+    x.fillStyle=cg;x.fill();x.save();x.clip();
+    /* fox-fur tiers: scalloped bands, soft shading under each */
+    for(var r=1;r<8;r++){var yy=top+h*r/8;var sh=x.createLinearGradient(0,yy-h*.05,0,yy+2);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.2)');x.fillStyle=sh;x.fillRect(px-w,yy-h*.05,w*2,h*.05+2);
+      x.strokeStyle='rgba(255,250,240,.22)';x.lineWidth=1;x.beginPath();for(var q=0;q<=10;q++){var xx=px-w*.7+w*1.4*q/10;x.arc(xx,yy,w*.07,Math.PI*.1,Math.PI*.9);}x.stroke();}
+    /* strands everywhere; on the front coat they follow the cursor */
+    var lean=front?S.fx*9*k:0,lift=front?S.fy*6*k:0,near=front&&mx>-500&&Math.abs(mx-px)<w&&my>top&&my<top+h,NS=front?220:60;
+    for(var s=0;s<NS;s++){var u=((s*73)%97)/97,v=((s*41)%89)/89,sx=px-w*.62+u*w*1.24,sy=top+v*h,dd=near?Math.max(0,1-Math.hypot(sx-mx,sy-my)/(50*k+10)):0,L=(4+((s*13)%7))*k*.8*sc;
+      x.strokeStyle=dd>0?'rgba(255,240,210,'+(.3+.5*dd).toFixed(2)+')':'rgba(255,244,225,'+(front?.2:.12)+')';x.lineWidth=1;x.beginPath();x.moveTo(sx,sy);x.quadraticCurveTo(sx+lean*(.2+dd)*.5,sy+L*.5,sx+lean*(.3+dd)+Math.sin(t*2+s)*.5,sy+L+lift*(.3+dd));x.stroke();}
+    if(front){var hl=x.createRadialGradient(px,top+h*.25,2,px,top+h*.3,w*1.1);hl.addColorStop(0,'rgba(255,230,180,.25)');hl.addColorStop(1,'rgba(255,230,180,0)');x.fillStyle=hl;x.fillRect(px-w,top,w*2,h);}
+    x.restore();
+    /* fluffy collar */
+    var col=x.createRadialGradient(px,top+h*.03,1,px,top+h*.05,w*.32);col.addColorStop(0,f[0]);col.addColorStop(1,f[1]);x.fillStyle=col;x.beginPath();x.ellipse(px,top+h*.045,w*.3,h*.055,0,0,7);x.fill();
+    x.strokeStyle='rgba(255,250,240,.25)';x.beginPath();for(var q=0;q<14;q++){var aa=q/14*Math.PI*2;x.moveTo(px+Math.cos(aa)*w*.26,top+h*.045+Math.sin(aa)*h*.045);x.lineTo(px+Math.cos(aa)*w*.33,top+h*.045+Math.sin(aa)*h*.06);}x.stroke();
+    x.restore();
+    x.strokeStyle='rgba(201,162,74,'+(.5+.5*sc).toFixed(2)+')';x.lineWidth=1.6;x.beginPath();x.moveTo(px-w*.3,top+h*.05);x.quadraticCurveTo(px,top-h*.05,px+w*.3,top+h*.05);x.stroke();x.beginPath();x.arc(px,top-h*.02,3*sc*k+1,Math.PI,0);x.stroke();});
+  x.strokeStyle='rgba(201,162,74,.9)';x.lineWidth=2;x.beginPath();x.ellipse(cx,ringY,rx,ry,0,0,Math.PI);x.stroke();
+  /* floating gold dust */
+  S.sp.forEach(function(p){p.y-=dt*.02;if(p.y<0)p.y=1;var a=.25+.25*Math.sin(t*2+p.p);x.fillStyle='rgba(240,205,130,'+a.toFixed(2)+')';x.fillRect(p.x*W,p.y*H,1.6,1.6);});
+  /* wordmark + hint */
+  x.textAlign='center';x.textBaseline='alphabetic';x.font='700 '+(15*k+6).toFixed(1)+'px Cardo,Georgia,serif';x.fillStyle='#f2e6cf';
+  var word='VİZYON PELLE',sp=3.2*k,ww=0;for(var q=0;q<word.length;q++)ww+=x.measureText(word[q]).width+sp;var lx=cx-ww/2;x.textAlign='left';
+  for(q=0;q<word.length;q++){x.fillText(word[q],lx,H-28*k-6);lx+=x.measureText(word[q]).width+sp;}
+  x.textAlign='center';mono(x,8*k+2.2);x.fillStyle='rgba(242,230,207,.6)';x.fillText(tr?'rafı fareyle çevir · öndeki kürkü okşa':'spin the rack with the mouse · stroke the front fur',cx,H-11);
 };
 
 (function(){
