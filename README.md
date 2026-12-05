@@ -25,6 +25,8 @@ Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar ve web uygulamalar�
 - **Açık / koyu tema** (Matrix yağmuru perdesiyle geçiş), **TR / EN** dil desteği
 - Kartlarda GitHub API'den **canlı yıldız ve güncelleme bilgisi**
 - Mobilde alt sekme çubuğu, kaydırarak bölüm değiştirme, dokunmatik terminal komutları
+- **Canlı saldırı laboratuvarı:** ziyaretçi bir e-postaya prompt injection gizler; gerçek Gözcü modeli (TF-IDF + SVM) tarayıcıda puanlar, Kalkan politikası karar verir
+- Koddan oluşan **3B parçacık portre**, **Ctrl K komut paleti**, yazdırınca CV'ye dönüşen sayfa, PWA
 - SEO için yapılandırılmış veri (JSON-LD), paylaşım görseli, özel 404 sayfası, `prefers-reduced-motion` desteği
 
 ## 🇬🇧 English
@@ -40,6 +42,8 @@ A single-page portfolio collecting my projects, experience and contact details. 
 - **Light / dark themes** (switched with a Matrix-rain curtain) and **TR / EN**
 - **Live star and last-update data** from the GitHub API on project cards
 - Bottom tab bar, swipe navigation and tap-to-run terminal commands on mobile
+- **Live attack lab:** visitors hide a prompt injection in an email; the real Gözcü model (TF-IDF + SVM) scores it in the browser and Kalkan's policy decides
+- A **3D particle portrait** made of code, a **Ctrl K command palette**, a page that prints as a CV, PWA
 - Structured data (JSON-LD), a social preview image, a custom 404 page and `prefers-reduced-motion` support
 
 ## Projeler · Projects
@@ -70,7 +74,8 @@ A single-page portfolio collecting my projects, experience and contact details. 
 ├── index.html     site (HTML + CSS + JS, tek dosya · single file)
 ├── 404.html       özel 404 sayfası · custom 404 page
 ├── og-image.png   paylaşım görseli · social preview
-├── assets/        site kayıtları, haritalar · site captures, maps
+├── manifest.webmanifest, sw.js   PWA: kurulabilir, çevrimdışı çalışır · installable, works offline
+├── assets/        site kayıtları, haritalar, portre, simgeler · site captures, maps, portrait, icons
 └── cv/            Numan_AK_CV_TR.pdf · Numan_AK_CV_EN.pdf
 ```
 

@@ -1,0 +1,15 @@
+{
+  "name": "Numan AK · Bilgisayar Mühendisi",
+  "short_name": "Numan AK",
+  "description": "Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. Security for AI agents, LLM tools and web apps.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05090a",
+  "theme_color": "#05090a",
+  "lang": "tr",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
