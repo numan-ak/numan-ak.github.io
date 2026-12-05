@@ -2499,6 +2499,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
    +'</ol></div>'
    +'<div class="lab-foot mono"><span class="tally"></span><a class="bounty" hidden target="_blank" rel="noopener"></a></div>';
   if(kc&&kc.nextSibling)grid.insertBefore(el,kc.nextSibling);else grid.appendChild(el);
+  if(typeof observeReveal==='function')observeReveal();else el.classList.add('in');
   var ta=$('#labTxt',el),chips=$('.lab-chips',el),cur='ok',typing=null;
   function chipsRender(){chips.innerHTML=PRE.map(function(p){return '<button type="button" data-k="'+p.k+'" aria-pressed="'+(p.k===cur)+'">'+(p.k==='ok'?'✉ ':'☠ ')+t2(p.l)+'</button>';}).join('');}
   chipsRender();
