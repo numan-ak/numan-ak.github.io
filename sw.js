@@ -1,6 +1,6 @@
 /* Offline shell for numanak-b221210105.github.io
    pages: network first, cache as fallback · same-origin files: cache, then refresh in the background */
-const CACHE = 'numanak-v6';
+const CACHE = 'numanak-v7';
 const SHELL = ['./', './index.html', './404.html', './assets/portrait.webp', './assets/icon-192.png', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -17,7 +17,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.startsWith('/gozcu/') || url.pathname.startsWith('/kalkan/')) return; // other project sites
+  const model = url.pathname === '/gozcu/model.json'; // the lab's detector: cache it, refresh in the background
+  if (!model && (url.pathname.startsWith('/gozcu/') || url.pathname.startsWith('/kalkan/'))) return; // other project sites
 
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req)

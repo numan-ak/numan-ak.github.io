@@ -2567,18 +2567,24 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
   /* ---- model badge + lazy loading ---- */
   function badge(){var b=$('.lab-model',el),m=$('.mtxt',b);
     if(MODEL){b.className='lab-model ok';m.innerHTML=esc(MODEL.version)+' · F1 '+MODEL.test.f1.toFixed(3)+' · '+MODEL.data.samples.toLocaleString(lang()==='tr'?'tr-TR':'en-US')+' '+L('örnek','samples');}
-    else if(el.dataset.fb){b.className='lab-model fb';m.textContent=L('kural tabanlı yedek dedektör','rule-based fallback detector');}}
-  var asked=false;
+    else if(el.dataset.fb){b.className='lab-model fb';m.textContent=L('kural tabanlı yedek dedektör','rule-based fallback detector');}
+    else{b.className='lab-model';m.textContent=L('hızlı kural taraması · model yükleniyor…','quick rule scan · loading model…');}}
+  /* the model (~260 KB gzipped) is fetched early in idle time, so it is usually ready before the visitor scrolls here;
+     until it arrives the rule baseline answers instantly and the result upgrades in place */
+  var asked=false,shown=false;
   function load(){if(asked)return;asked=true;
     var url=(/github\.io$/.test(location.hostname)?'':'https://'+USER+'.github.io')+'/gozcu/model.json';
-    fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(m){MODEL=m;wB=new Block(m.word);cB=new Block(m.char);badge();if(ta.value)run();})
+    fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(m){
+      setTimeout(function(){wB=new Block(m.word);cB=new Block(m.char);MODEL=m;badge();if(shown&&ta.value)run();},0);})
       .catch(function(){el.dataset.fb='1';badge();});}
   window.__labLang=function(){chipsRender();badge();var other=lang()==='tr'?'en':'tr',pr=PRE.filter(function(p){return p[other]===ta.value;})[0];
     if(pr){clearInterval(typing);ta.value=pr[lang()];lastTxt=ta.value;run();}else if(last)render(last);};
-  ta.value=PRE[1][lang()];cur='direct';chipsRender();
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();load();setTimeout(run,MODEL?0:400);}},{rootMargin:'400px'});io.observe(el);}else{load();run();}
-  /* first scan once the model arrives (or the fallback kicks in) */
-  var wait=setInterval(function(){if(MODEL||el.dataset.fb){clearInterval(wait);lastTxt='';tally={n:0,b:0,a:0,ok:0};run();}},200);
+  ta.value=PRE[1][lang()];cur='direct';chipsRender();badge();
+  var sd=navigator.connection&&navigator.connection.saveData;
+  function prefetch(){if(sd)return;(window.requestIdleCallback||function(f){setTimeout(f,1200);})(load,{timeout:3500});}
+  if(document.readyState==='complete')setTimeout(prefetch,800);else addEventListener('load',function(){setTimeout(prefetch,800);});
+  function reveal(){if(shown)return;shown=true;load();run();}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();reveal();}},{rootMargin:'600px'});io.observe(el);}else reveal();
   /* filters: the lab belongs to "all" and "ai" */
   $$('.pfilter button').forEach(function(b){b.addEventListener('click',function(){el.classList.toggle('hide',['all','ai'].indexOf(b.dataset.cat)<0);});});
   CMDS.lab=function(){termClose();openTab('projeler',false);setTimeout(function(){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});ta.focus({preventScroll:true});},350);return L('laboratuvar açılıyor…','opening the lab…');};
