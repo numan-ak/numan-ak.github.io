@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&amp;text=V%C4%B0ZYONPEL%20&amp;display=swap">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
@@ -256,6 +257,14 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
   .job .now{color:var(--accent)} .job .now::before{content:"● "}
   .jobhead{display:flex;align-items:center;gap:16px;margin-bottom:12px}
   .jobhead .org{margin-bottom:0}
+  .wlogo{display:block;margin-top:16px;width:150px;color:var(--ink);text-decoration:none;opacity:.9;transition:opacity .2s,transform .25s var(--ease)}
+  .wlogo:hover{opacity:1;transform:translateY(-2px)}
+  .wlogo svg,.wlogo img{display:block;width:100%;height:auto}
+  .wlogo .ark{width:138px}
+  .wlogo img{width:132px}
+  html[data-theme="dark"] .wlogo img.lt,html[data-theme="light"] .wlogo img.dk{display:none}
+  .wlogo.vpw span{display:inline-block;font:600 19px/1 "Cardo",Georgia,"Times New Roman",serif;letter-spacing:.13em;white-space:nowrap;padding:8px 0 4px}
+  @media (max-width:700px){.job .when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.job .when .sha{display:inline!important;margin:0!important}.wlogo{margin:6px 0 2px;flex-basis:100%;width:130px}.wlogo .ark{width:120px}.wlogo img{width:118px}.wlogo.vpw span{font-size:17px}}
   .clogo{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--bg2);border:1px solid var(--line2);overflow:hidden;transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}
   .clogo img{width:44px;height:44px;display:block}
   .clogo.vp{background:#fff;border-color:#d8d2c8} .clogo.vp svg{width:56px;height:56px;display:block}
@@ -760,9 +769,9 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
       </div>
       <div class="tl">
         <div class="job reveal">
-          <div class="when">08.2026 – 09.2026</div>
+          <div class="when">08.2026 – 09.2026<a class="wlogo" href="https://wwwprod.arkemesters.com" target="_blank" rel="noopener" aria-label="Arkem Esters"><svg class="ark" aria-label="Arkem Esters" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 273.21 103.21"><g><path fill="#ec1c24" d="M74.24,55.05h16.03v3.13h-12.63v6h10.7v3.13h-10.7v6.4h12.63v3.13h-16.03v-21.8Z"/><path fill="#ec1c24" d="M106.47,70.61h3.37c.07,2.13,1.7,3.53,4.67,3.53s4.73-1.4,4.73-3.53c0-2.3-2.33-2.67-4.97-3.13-3.4-.6-7.3-1.27-7.3-6.17,0-3.97,3-6.7,7.57-6.7s7.47,2.6,7.6,6.5h-3.23c-.1-1.93-1.6-3.37-4.3-3.37s-4.37,1.47-4.37,3.47c0,2.3,2.37,2.67,5,3.13,3.43.6,7.33,1.27,7.33,6.17,0,4.17-3.2,6.77-8.07,6.77s-7.93-2.53-8.03-6.67Z"/><path fill="#ec1c24" d="M141.52,58.18h-6.9v-3.13h17.23v3.13h-6.93v18.66h-3.4v-18.66Z"/><path fill="#ec1c24" d="M165.67,55.05h16.03v3.13h-12.63v6h10.7v3.13h-10.7v6.4h12.63v3.13h-16.03v-21.8Z"/><path fill="#ec1c24" d="M196.15,55.05h9.37c5.37,0,7.7,2.97,7.7,7,0,3.27-1.53,5.83-4.97,6.7l5.77,8.1h-4.07l-5.2-7.8h-5.2v7.8h-3.4v-21.8ZM205.55,65.91c3.17,0,4.23-1.67,4.23-3.87s-1.1-3.87-4.23-3.87h-6v7.73h6Z"/><path fill="#ec1c24" d="M225.88,70.61h3.37c.07,2.13,1.7,3.53,4.67,3.53s4.73-1.4,4.73-3.53c0-2.3-2.33-2.67-4.97-3.13-3.4-.6-7.3-1.27-7.3-6.17,0-3.97,3-6.7,7.57-6.7s7.47,2.6,7.6,6.5h-3.23c-.1-1.93-1.6-3.37-4.3-3.37s-4.37,1.47-4.37,3.47c0,2.3,2.37,2.67,5,3.13,3.43.6,7.33,1.27,7.33,6.17,0,4.17-3.2,6.77-8.07,6.77s-7.93-2.53-8.03-6.67Z"/><path fill="#ec1c24" d="M0,91.96c7.49-8.15,22.57-10.47,33.18-11.57,32.71-2.58,65.33,4.04,96.94,11.8,36.74,9.11,76.45,10.19,112.25-3.34,10.94-4.23,21.64-9.49,30.84-16.87-8.7,8.08-19.22,14.03-30.06,18.78-33.02,14.29-70.54,15.21-105.46,8.14-11.37-2.43-23.18-5.46-34.57-7.76-24.53-5.04-83.24-15.59-103.12.82h0Z"/><g fill="currentColor" fill-rule="evenodd"><path d="M67.85,48.19v-1.05c1.5-.17,2.62-.74,3.36-1.71.76-.97,2.05-3.59,3.87-7.88l12.14-28.58h1.14l14.5,33.01c.97,2.2,1.73,3.56,2.3,4.09.59.51,1.56.86,2.93,1.05v1.05h-14.81v-1.05c1.71-.15,2.81-.33,3.3-.54.49-.23.74-.77.74-1.62,0-.28-.1-.79-.28-1.51-.19-.72-.45-1.48-.8-2.27l-2.42-5.6h-15.24c-1.52,3.81-2.43,6.14-2.73,6.99-.28.83-.43,1.5-.43,1.99,0,.99.4,1.67,1.19,2.05.49.23,1.42.4,2.79.51v1.05h-11.54ZM92.99,33.24l-6.74-16.04-6.65,16.04h13.39Z"/><path d="M106.14,47.14c2.24-.21,3.63-.64,4.18-1.31.55-.66.82-2.21.82-4.63V15.98c0-2.05-.31-3.38-.94-4.01-.61-.64-1.96-1.05-4.07-1.22v-1.08h16.12c3.36,0,6.15.43,8.39,1.28,4.25,1.61,6.37,4.58,6.37,8.9,0,2.9-.95,5.13-2.84,6.68-1.88,1.55-4.44,2.58-7.68,3.07l12,14.76c.74.91,1.48,1.57,2.22,1.99.74.42,1.69.68,2.84.8v1.05h-9.38l-13.88-17.91-3.24.14v11.46c0,2.16.32,3.54.97,4.12.66.57,2.09.95,4.29,1.14v1.05h-16.18v-1.05ZM126.04,26.95c3.09-1.27,4.63-3.66,4.63-7.17,0-3.37-1.38-5.68-4.15-6.91-1.48-.66-3.44-.99-5.89-1-1.65,0-2.66.12-3.04.37-.36.23-.54.78-.54,1.65v14.36c4.19-.15,7.18-.59,8.99-1.31Z"/><path d="M143.55,47.14c2.37-.19,3.84-.61,4.41-1.25.57-.66.85-2.23.85-4.69V15.98c0-2.1-.32-3.46-.97-4.07-.63-.63-2.06-1.01-4.29-1.17v-1.08h16.61v1.08c-2.27.11-3.74.49-4.41,1.14-.66.65-1,2.01-1,4.09v11.94c3.58-3.05,6.51-5.65,8.79-7.79,4.07-3.89,6.11-6.38,6.11-7.48,0-.78-.35-1.29-1.05-1.54-.68-.25-1.66-.37-2.93-.37v-1.08h15.24v.94c-1.86.19-3.33.56-4.41,1.11-1.06.55-2.54,1.75-4.44,3.61l-11.06,10.83,13.56,14.64c2.52,2.71,4.24,4.41,5.15,5.09.91.66,2.25,1.1,4.01,1.31v1h-17.8v-1.05c1.61-.06,2.7-.18,3.27-.37.57-.21.85-.61.85-1.19,0-.32-.19-.81-.57-1.48-.36-.66-.94-1.43-1.73-2.3l-11.03-12.11-1.96,1.68v10.52c0,2.16.32,3.54.97,4.12.66.57,2.09.95,4.29,1.14v1.05h-16.46v-1.05Z"/><path d="M183.96,47.14c2.14-.23,3.52-.61,4.15-1.14.64-.55.97-1.92.97-4.12V15.98c0-2.07-.31-3.41-.94-4.04-.63-.64-2.02-1.04-4.18-1.19v-1.08h30.94l.2,8.36h-1.48c-.49-2.58-1.23-4.25-2.22-5-.99-.76-3.18-1.14-6.6-1.14h-7.9c-.85,0-1.38.14-1.59.43-.19.27-.28.78-.28,1.54v12.99h8.96c2.48,0,4.07-.37,4.75-1.11.68-.74,1.23-2.24,1.65-4.49h1.36v13.48h-1.36c-.44-2.26-1-3.74-1.68-4.46-.68-.74-2.26-1.11-4.72-1.11h-8.96v14.42c0,1.16.36,1.84,1.08,2.05.74.21,2.93.31,6.57.31,3.94,0,6.85-.43,8.73-1.28,1.88-.87,3.56-2.97,5.06-6.28h1.62l-2.64,9.84h-31.48v-1.05Z"/><path d="M218.87,47.14c2.41-.25,3.95-.79,4.63-1.62.68-.85,1.02-2.81,1.02-5.89V15.98c0-2.1-.33-3.47-1-4.09-.66-.64-2.17-1.02-4.52-1.14v-1.08h11.52l13.48,29.37,12.88-29.37h11.6v1.08c-2.16.15-3.55.55-4.18,1.19-.63.63-.94,1.97-.94,4.04v25.9c0,2.12.31,3.49.94,4.09.63.59,2.02.98,4.18,1.17v1.05h-16.32v-1.05c2.35-.19,3.81-.61,4.38-1.25.59-.66.88-2.23.88-4.69V15.04l-14.9,33.15h-.8l-14.64-31.79v23.23c0,3.18.46,5.26,1.39,6.23.61.63,1.96,1.05,4.07,1.28v1.05h-13.68v-1.05Z"/></g><circle fill="#ec1c24" cx="36.58" cy="28.81" r="28.81" transform="translate(-4.03 51.58) rotate(-67.5)"/><polygon fill="#fff" fill-rule="evenodd" points="43.57 8.39 41.89 11.19 30.67 1.42 43.57 8.39"/><polygon fill="#fff" fill-rule="evenodd" points="44.79 16.55 42.92 19.59 24.21 4.12 44.79 16.55"/><polygon fill="#fff" fill-rule="evenodd" points="45.81 26.44 43.94 29.48 18.58 7.42 45.81 26.44"/></g></svg></a></div>
           <div>
-            <div class="jobhead"><a class="clogo" href="https://wwwprod.arkemesters.com" target="_blank" rel="noopener" title="Arkem"><img src="assets/logo-arkem.webp" alt="Arkem" width="56" height="56" loading="lazy"></a><div>
+            <div class="jobhead"><div>
             <h3><span lang="tr">Stajyer Bilgisayar Mühendisi</span><span lang="en">Computer Engineering Intern</span></h3>
             <div class="org">Arkem Kimya · <span lang="tr">İstanbul</span><span lang="en">Istanbul</span></div>
             </div></div>
@@ -781,9 +790,9 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
           </div>
         </div>
         <div class="job reveal">
-          <div class="when now"><span lang="tr">Devam ediyor</span><span lang="en">Ongoing</span></div>
+          <div class="when now"><span lang="tr">Devam ediyor</span><span lang="en">Ongoing</span><a class="wlogo vpw" href="https://vizyonpelle.com" target="_blank" rel="noopener" aria-label="Vizyon Pelle"><span>VİZYON PELLE</span></a></div>
           <div>
-            <div class="jobhead"><a class="clogo vp" href="https://vizyonpelle.com" target="_blank" rel="noopener" title="Vizyon Pelle"><svg viewBox="0 0 64 64" aria-label="Vizyon Pelle"><rect x="1" y="1" width="62" height="62" rx="12" fill="#fff" stroke="#0e0a08" stroke-width="2"/><text x="32" y="43" text-anchor="middle" font-family="Didot,Bodoni 72,Georgia,serif" font-weight="700" font-size="30" fill="#0e0a08">VP</text></svg></a><div>
+            <div class="jobhead"><div>
             <h3><span lang="tr">Dijital Marka ve E-Ticaret Yöneticisi</span><span lang="en">Digital Brand &amp; E-commerce Manager</span></h3>
             <div class="org"><a href="https://vizyonpelle.com" target="_blank" rel="noopener">Vizyon Pelle · vizyonpelle.com ↗</a></div>
             </div></div>
@@ -800,9 +809,9 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
           </div>
         </div>
         <div class="job reveal">
-          <div class="when now"><span lang="tr">Devam ediyor</span><span lang="en">Ongoing</span></div>
+          <div class="when now"><span lang="tr">Devam ediyor</span><span lang="en">Ongoing</span><a class="wlogo" href="https://antikostore.com" target="_blank" rel="noopener" aria-label="Antiko"><img class="lt" src="assets/logo-antiko-dark.webp" alt="Antiko" width="256" height="67" loading="lazy"><img class="dk" src="assets/logo-antiko-light.webp" alt="" width="256" height="67" loading="lazy"></a></div>
           <div>
-            <div class="jobhead"><a class="clogo" href="https://antikostore.com" target="_blank" rel="noopener" title="Antiko"><img src="assets/logo-antiko.webp" alt="Antiko" width="56" height="56" loading="lazy"></a><div>
+            <div class="jobhead"><div>
             <h3><span lang="tr">Kurucu · Antika e-ticareti</span><span lang="en">Founder · Antiques e-commerce</span></h3>
             <div class="org"><a href="https://antikostore.com" target="_blank" rel="noopener">Antiko · antikostore.com ↗</a></div>
             </div></div>
@@ -1467,11 +1476,15 @@ function startHero(){decode($('.decode'),'Numan AK',1200);setTimeout(function(){
       if(light){var d=1-t;cols[l]='rgba('+Math.round(4+20*t)+','+Math.round(48+70*t)+','+Math.round(30+40*t)+','+(0.03+0.97*Math.pow(d,1.35)).toFixed(2)+')';}
       else cols[l]=l===LV-1?'rgba(230,255,240,1)':'rgba('+Math.round(30+170*t*t)+','+Math.round(120+130*t)+','+Math.round(80+110*t*t)+','+(0.10+0.90*Math.pow(t,1.3)).toFixed(2)+')';}}
   palette(); window.__portraitTheme=function(){palette();if(reduce)draw2d();};
-  /* depth model: a face ellipsoid + a shoulder ellipsoid, nudged by brightness */
-  function geom(){var fx=W/2,fy=H*.36,frx=W*.27,fry=H*.27,bx=W/2,by=H*1.02,brx=W*.62,bry=H*.42,A=W*.2;
-    for(var k=0;k<M;k++){var j=idx[k],px=(j%C)*cell+cell/2,py=((j/C)|0)*cell+cell*.5;
-      var u=(px-fx)/frx,v=(py-fy)/fry,zf=1-u*u-v*v,u2=(px-bx)/brx,v2=(py-by)/bry,zb=1-u2*u2-v2*v2;
-      var z=Math.max(zf>0?Math.sqrt(zf):0,zb>0?Math.sqrt(zb)*.8:0)*A+(val[j]/255-.5)*W*.035;
+  /* depth model: a bas-relief from the photo's own light (blurred brightness = nose, cheeks, brow come forward,
+     eye sockets and hair edges sit back) on a gentle horizontal curve. No vertical dome, so the head keeps its shape. */
+  var BL=new Float32Array(N);(function(){var tmp=new Float32Array(N),r=3,x,y,k,s,n;
+    for(y=0;y<R;y++)for(x=0;x<C;x++){s=0;n=0;for(k=-r;k<=r;k++){var xx=x+k;if(xx<0||xx>=C)continue;s+=val[y*C+xx];n++;}tmp[y*C+x]=s/n;}
+    for(y=0;y<R;y++)for(x=0;x<C;x++){s=0;n=0;for(k=-r;k<=r;k++){var yy=y+k;if(yy<0||yy>=R)continue;s+=tmp[yy*C+x];n++;}BL[y*C+x]=s/n/255;}})();
+  function geom(){var A=W*.075,Bv=W*.055,Cv=W*.1;
+    for(var k=0;k<M;k++){var j=idx[k],col=j%C,row=(j/C)|0,px=col*cell+cell/2,py=row*cell+cell*.5;
+      var u=(px-W/2)/(W*.52),cyl=Math.sqrt(Math.max(0,1-u*u));
+      var z=cyl*Cv+(BL[j]-.35)*A+(val[j]/255-BL[j])*Bv;
       X[k]=px-W/2;Y[k]=py-H*.45;Z[k]=z;}}
   function size(){var dpr=Math.min(devicePixelRatio||1,2),r=fig.getBoundingClientRect();W=r.width;H=r.height;PAD=Math.round(W*.45);
     cv.style.left=cv.style.top=-PAD+'px';cv.style.width=(W+2*PAD)+'px';cv.style.height=(H+2*PAD)+'px';
@@ -1483,7 +1496,7 @@ function startHero(){decode($('.decode'),'Numan AK',1200);setTimeout(function(){
   fig.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,t:performance.now()};moved=false;});
   addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){moved=true;fig.classList.add('spinning');fig.classList.remove('show');}
-    if(moved){var now=performance.now();vel=dx/W*2.6/Math.max(16,now-drag.t)*16;spin+=dx/W*2.6;pitchD=Math.max(-.5,Math.min(.5,pitchD+dy/H*1.2));drag.x=e.clientX;drag.y=e.clientY;drag.t=now;}});
+    if(moved){var now=performance.now();vel=dx/W*1.6/Math.max(16,now-drag.t)*16;spin=Math.max(-.62,Math.min(.62,spin+dx/W*1.6));pitchD=Math.max(-.5,Math.min(.5,pitchD+dy/H*1.2));drag.x=e.clientX;drag.y=e.clientY;drag.t=now;}});
   addEventListener('pointerup',function(){if(drag&&moved)setTimeout(function(){fig.classList.remove('spinning');},50);drag=null;});
   fig.addEventListener('click',function(e){if(moved){e.stopImmediatePropagation();moved=false;return;}fig.classList.toggle('show');},true);
   var font=function(){cx.font='bold '+(cell*1.12).toFixed(1)+'px "JetBrains Mono",monospace';};
@@ -1498,8 +1511,8 @@ function startHero(){decode($('.decode'),'Numan AK',1200);setTimeout(function(){
   /* 3D: m = 0→1 blend from flat to relief, p = scroll dispersal 0→1 */
   var m3=0,yawS=0,pitchS=0,BX=[];for(var l=0;l<LV;l++)BX[l]=[];
   function draw3d(t,p){cx.clearRect(-PAD,-PAD,W+2*PAD,H+2*PAD);font();
-    var pt=window.__ptilt||{x:0,y:0},idle=Math.sin(t/2600)*.22*(1-Math.min(1,Math.abs(pt.x)*3));
-    var yaw=(pt.x*.75+idle)*m3+spin,pitch=(-pt.y*.38)*m3+pitchD;yawS+=(yaw-yawS)*.14;pitchS+=(pitch-pitchS)*.14;
+    var pt=window.__ptilt||{x:0,y:0},idle=Math.sin(t/2600)*.14*(1-Math.min(1,Math.abs(pt.x)*3));
+    var yaw=Math.max(-.62,Math.min(.62,(pt.x*.5+idle)*m3+spin)),pitch=Math.max(-.3,Math.min(.3,(-pt.y*.22)*m3+pitchD));yawS+=(yaw-yawS)*.14;pitchS+=(pitch-pitchS)*.14;
     var ca=Math.cos(yawS),sa=Math.sin(yawS),cb=Math.cos(pitchS),sb=Math.sin(pitchS),f=W*2.4,cx0=W/2,cy0=H*.45,D=W*1.1*p,Fl=H*1.6*p*p;
     for(l=0;l<LV;l++)BX[l].length=0;
     cx.globalAlpha=Math.max(0,1-Math.pow(p,1.7));
@@ -1515,7 +1528,7 @@ function startHero(){decode($('.decode'),'Numan AK',1200);setTimeout(function(){
   function scrollP(){var r=hero.getBoundingClientRect(),h=Math.max(300,r.height);return Math.max(0,Math.min(1,(-r.top)/(h*.55)));}
   var last=0,started=0,phase=0,phaseT=0,pS=0;
   function tick(t){requestAnimationFrame(tick);if(!started)started=t;if(!vis||document.hidden||t-last<(W<400?40:30))return;last=t;
-    if(!drag){spin+=vel;vel*=.94;if(Math.abs(vel)<.0005){vel=0;spin*=.985;}pitchD*=.95;}
+    if(!drag){spin+=vel;vel*=.9;spin=Math.max(-.62,Math.min(.62,spin));if(Math.abs(vel)<.002){vel=0;spin*=.93;}pitchD*=.92;}
     for(var k=0;k<N*.012;k++)gl[(Math.random()*N)|0]=(Math.random()*GLYPHS.length)|0;
     if(phase===0){var all=true;
       for(var c=0;c<C;c++){var prev=heads[c]|0;heads[c]+=spd[c]*(t-started<5000?2.2:.8);var now=heads[c]|0;
