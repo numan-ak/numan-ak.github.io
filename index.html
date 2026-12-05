@@ -248,6 +248,13 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
   @media (max-width:700px){.job{grid-template-columns:1fr;gap:8px;padding:22px}}
   .job .when{font:13px var(--mono);color:var(--muted);padding-top:3px}
   .job .now{color:var(--accent)} .job .now::before{content:"● "}
+  .jobhead{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+  .jobhead .org{margin-bottom:0}
+  .clogo{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--bg2);border:1px solid var(--line2);overflow:hidden;transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}
+  .clogo img{width:44px;height:44px;display:block}
+  .clogo.vp{background:#fff;border-color:#d8d2c8} .clogo.vp svg{width:56px;height:56px;display:block}
+  .clogo:hover{transform:translateY(-2px) rotate(-4deg);border-color:var(--accent-line);box-shadow:0 10px 26px var(--glow)}
+  @media (max-width:700px){.clogo{width:48px;height:48px;border-radius:12px}.clogo img{width:38px;height:38px}.clogo.vp svg{width:48px;height:48px}.jobhead{gap:12px}}
   .job h3{margin:0 0 2px;font-size:20px;letter-spacing:-.015em}
   .job .org{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:12px}
   .job .org a{text-decoration:none} .job .org a:hover{text-decoration:underline}
@@ -576,8 +583,10 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
         <div class="job reveal">
           <div class="when">08.2026 – 09.2026</div>
           <div>
+            <div class="jobhead"><a class="clogo" href="https://wwwprod.arkemesters.com" target="_blank" rel="noopener" title="Arkem"><img src="assets/logo-arkem.webp" alt="Arkem" width="56" height="56" loading="lazy"></a><div>
             <h3><span lang="tr">Stajyer Bilgisayar Mühendisi</span><span lang="en">Computer Engineering Intern</span></h3>
             <div class="org">Arkem Kimya · <span lang="tr">İstanbul</span><span lang="en">Istanbul</span></div>
+            </div></div>
             <ul lang="tr">
               <li>Yeni üretim tesisi Arkem Esters için sayfa oluşturucu kullanmadan özel WordPress teması geliştirdim (TR/EN 33 sayfa, 8 blog yazısı).</li>
               <li>Videolu hero alanı, site içi arama, WPForms iletişim formu ve çerez onayı kurdum.</li>
@@ -595,8 +604,10 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
         <div class="job reveal">
           <div class="when now"><span lang="tr">Devam ediyor</span><span lang="en">Ongoing</span></div>
           <div>
+            <div class="jobhead"><a class="clogo vp" href="https://vizyonpelle.com" target="_blank" rel="noopener" title="Vizyon Pelle"><svg viewBox="0 0 64 64" aria-label="Vizyon Pelle"><rect x="1" y="1" width="62" height="62" rx="12" fill="#fff" stroke="#0e0a08" stroke-width="2"/><text x="32" y="43" text-anchor="middle" font-family="Didot,Bodoni 72,Georgia,serif" font-weight="700" font-size="30" fill="#0e0a08">VP</text></svg></a><div>
             <h3><span lang="tr">Dijital Marka ve E-Ticaret Yöneticisi</span><span lang="en">Digital Brand &amp; E-commerce Manager</span></h3>
             <div class="org"><a href="https://vizyonpelle.com" target="_blank" rel="noopener">Vizyon Pelle · vizyonpelle.com ↗</a></div>
+            </div></div>
             <ul lang="tr">
               <li>E-ticaret sitesini uçtan uca geliştirdim ve yönetiyorum.</li>
               <li>Ürün çekimi ve görsel düzenleme; Instagram ve Facebook hesap yönetimi.</li>
@@ -612,8 +623,10 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
         <div class="job reveal">
           <div class="when now"><span lang="tr">Devam ediyor</span><span lang="en">Ongoing</span></div>
           <div>
+            <div class="jobhead"><a class="clogo" href="https://antikostore.com" target="_blank" rel="noopener" title="Antiko"><img src="assets/logo-antiko.webp" alt="Antiko" width="56" height="56" loading="lazy"></a><div>
             <h3><span lang="tr">Kurucu · Antika e-ticareti</span><span lang="en">Founder · Antiques e-commerce</span></h3>
             <div class="org"><a href="https://antikostore.com" target="_blank" rel="noopener">Antiko · antikostore.com ↗</a></div>
+            </div></div>
             <ul lang="tr">
               <li>Etsy mağaza yönetimi, ürün çekimi ve görsel düzenleme.</li>
               <li>Sosyal medya yönetimi ve Meta Business Suite ile dijital reklam.</li>
