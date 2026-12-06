@@ -288,6 +288,10 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
   .bbar .rec{position:absolute;right:10px;font:600 9.5px var(--mono);color:#ff6b6b;letter-spacing:.3px;white-space:nowrap}
   .bbar{position:relative}
   @media (max-width:560px){.shot.cap{padding-top:46px}.bbar .rec{display:none}.bbar em{transform:none;max-width:80%}}
+  .lnote{display:inline-block;margin-left:7px;font:600 10.5px var(--mono);letter-spacing:.02em;padding:1px 7px;border-radius:999px;border:1px solid rgba(224,164,58,.5);color:#e0a43a;vertical-align:1px;text-transform:none}
+  .btn.primary .lnote{border-color:currentColor;color:inherit;opacity:.85}
+  .lnote{white-space:nowrap}
+  @media (max-width:560px){.btn .lnote{display:block;width:max-content;margin:5px 0 0}.btn:has(.lnote){flex-direction:column;align-items:flex-start}}
   .shotwrap.playing .vid-badge{opacity:0;transition:opacity .3s}
   .clogo{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--bg2);border:1px solid var(--line2);overflow:hidden;transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}
   .clogo img{width:44px;height:44px;display:block}
@@ -823,13 +827,13 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
             <div class="org">Arkem Kimya · <span lang="tr">İstanbul</span><span lang="en">Istanbul</span></div>
             </div></div>
             <ul lang="tr">
-              <li>Yeni üretim tesisi Arkem Esters için sayfa oluşturucu kullanmadan özel WordPress teması geliştirdim (TR/EN 33 sayfa, 8 blog yazısı).</li>
+              <li>Yeni üretim tesisi Arkem Esters için sayfa oluşturucu kullanmadan özel WordPress teması geliştirdim (TR/EN 33 sayfa, 8 blog yazısı). <a href="https://www.arkemesters.com" target="_blank" rel="noopener">arkemesters.com ↗</a><small class="lnote">bakım aşamasında</small> · <a href="https://wwwprod.arkemesters.com" target="_blank" rel="noopener">test sürümü ↗</a></li>
               <li>Videolu hero alanı, site içi arama, WPForms iletişim formu ve çerez onayı kurdum.</li>
               <li>schema.org ve hreflang ile SEO, REST API kısıtlamasıyla güvenlik sertleştirmesi, önbellekleme ve mobil uyumluluk uyguladım.</li>
               <li>cPanel ve Plesk üzerinden hosting, alan adı ve sunucu yönetimini üstlendim.</li>
             </ul>
             <ul lang="en">
-              <li>Built a custom WordPress theme without a page builder for the new Arkem Esters plant (33 pages in TR/EN, 8 blog posts).</li>
+              <li>Built a custom WordPress theme without a page builder for the new Arkem Esters plant (33 pages in TR/EN, 8 blog posts). <a href="https://www.arkemesters.com" target="_blank" rel="noopener">arkemesters.com ↗</a><small class="lnote">under maintenance</small> · <a href="https://wwwprod.arkemesters.com" target="_blank" rel="noopener">test version ↗</a></li>
               <li>Set up a video hero, on-site search, WPForms contact form and cookie consent.</li>
               <li>Implemented SEO with schema.org and hreflang, security hardening via REST API restrictions, caching and mobile responsiveness.</li>
               <li>Handled hosting, domain and server management through cPanel and Plesk.</li>
@@ -1217,7 +1221,7 @@ var P=[
   points:[['TR/EN/HR/RO dil, dil başına URL, hreflang ve site haritası','TR/EN/HR/RO languages, per-language URLs, hreflang and sitemap'],['TRY/EUR/USD/RON; kurlar merkez bankalarından 3 saatte bir, ani sıçramalara karşı korumalı','TRY/EUR/USD/RON; rates from central banks every 3 hours, guarded against sudden jumps'],['Yılbaşı, Sevgililer Günü, Anneler Günü ve Black Friday temaları kendiliğinden açılır','New Year, Valentine\'s, Mother\'s Day and Black Friday themes switch on by themselves'],['Otomatik arka plan kaldırma ve DeepL ile çeviri hattı','Automatic background removal and a DeepL translation pipeline'],['Masaüstünde profesyonel, telefonda iOS tarzı yönetim paneli','Admin panel: professional on desktop, iOS-style on phones']],
   metrics:[['0',['npm paketi','npm packages']],['4',['dil','languages']],['4',['para birimi','currencies']],['60fps','Canvas']],
   gallery:['assets/vizyonpelle-hero.mp4','assets/vizyonpelle-intro.mp4','assets/vizyonpelle-rack.mp4','assets/vizyonpelle-4.jpg','assets/vizyonpelle-1.jpg','assets/vizyonpelle-3.jpg','docs/media/salon.jpg','docs/media/admin.jpg','docs/media/admin-mobil.jpg','docs/media/temalar.jpg']},
- {id:'arkem',logo:'assets/plogo/arkem.svg',name:'Arkem Esters',site:'https://wwwprod.arkemesters.com',
+ {id:'arkem',logo:'assets/plogo/arkem.svg',name:'Arkem Esters',site:'https://wwwprod.arkemesters.com',main:'https://www.arkemesters.com',mainNote:['bakım aşamasında','under maintenance'],siteNote:['test sürümü','test version'],
   video:'assets/arkem-hero.mp4',cover:'assets/arkem-hero.jpg',pos:'left top',
   badge:['KURUMSAL WEB · STAJ','CORPORATE WEB · INTERNSHIP'],
   tag:['Sıfırdan özel WordPress teması','Custom WordPress theme from scratch'],
@@ -1328,7 +1332,7 @@ function cardMedia(p){
 function cardHTML(p,shot){
   var hl=(p.hl||[]).map(function(h){return '<li>'+t2(h)+'</li>';}).join('');
   var live=p.demo?'<a class="live" href="'+p.demo+'" target="_blank" rel="noopener">'+t2(['Canlı demo','Live demo'])+' ↗</a>'
-         :p.site?'<a class="live" href="'+p.site+'" target="_blank" rel="noopener">'+p.site.replace(/^https:\/\/(www\.)?/,'')+' ↗</a>':'';
+         :p.site?(p.main?'<a class="live" href="'+p.main+'" target="_blank" rel="noopener">'+p.main.replace(/^https:\/\/(www\.)?/,'')+' ↗<small class="lnote">'+t2(p.mainNote)+'</small></a>':'')+'<a class="live" href="'+p.site+'" target="_blank" rel="noopener">'+(p.main?t2(p.siteNote):p.site.replace(/^https:\/\/(www\.)?/,''))+' ↗</a>':'';
   var src=(p.repo?'<a href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener">'+ARROW+t2(['Kaynak kod','Source'])+'</a>':'')+(p.ig?'<a href="https://www.instagram.com/'+p.ig+'/" target="_blank" rel="noopener" aria-label="Instagram @'+p.ig+'"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg>@'+p.ig+'</a>':'');
   var sc=SCENE_IDS.indexOf(p.id)>-1;
   return '<article class="proj reveal'+(p.feature?' feature':'')+(p.noimg?' noimg':'')+'" data-id="'+p.id+'" data-cats="'+p.cats.join(' ')+'">'
@@ -1361,7 +1365,8 @@ function openProject(id,fromHash){
   var gal=(p.gallery||[]).length>1?(p.gallery||[]).map(function(g,i){var u=MEDIA(p,g);return '<button type="button" data-src="'+u+'"'+(i===0?' class="on"':'')+'><img loading="lazy" src="'+th(u)+'" alt="">'+(/\.mp4$/.test(u)?'<span class="play">▶</span>':'')+'</button>';}).join(''):'';
   var heroImg=p.noimg?'<div style="position:relative;height:240px">'+card(p).match(/<div class="codebox"[\s\S]*?<\/div><\/div>/)[0]+'</div>':heroEl(p.gallery?MEDIA(p,p.gallery[0]):p.cover);
   var links=(p.demo?'<a class="btn primary" href="'+p.demo+'" target="_blank" rel="noopener">'+t2(['Canlı demoyu aç','Open live demo'])+' ↗</a>':'')
-    +(p.site?'<a class="btn primary" href="'+p.site+'" target="_blank" rel="noopener">'+p.site.replace(/^https:\/\/(www\.)?/,'')+' ↗</a>':'')
+    +(p.main?'<a class="btn" href="'+p.main+'" target="_blank" rel="noopener">'+p.main.replace(/^https:\/\/(www\.)?/,'')+' ↗<small class="lnote">'+t2(p.mainNote)+'</small></a>':'')
+    +(p.site?'<a class="btn primary" href="'+p.site+'" target="_blank" rel="noopener">'+p.site.replace(/^https:\/\/(www\.)?/,'')+' ↗'+(p.siteNote?'<small class="lnote">'+t2(p.siteNote)+'</small>':'')+'</a>':'')
     +(p.repo?'<a class="btn" href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>'+t2(['Kaynak kod ve README','Source & README'])+'</a>':'')
     +(p.ig?'<a class="btn" href="https://www.instagram.com/'+p.ig+'/" target="_blank" rel="noopener"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg>Instagram @'+p.ig+'</a>':'')
     +(p.id==='kalkan'?HACKBTN('btn'):'');
