@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://numan-ak.github.io/">
 <meta property="og:title" content="Numan AK · Bilgisayar Mühendisi / Computer Engineer">
-<meta property="og:description" content="Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. 17 proje, 8 canlı demo.">
+<meta property="og:description" content="Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. 18 proje, 9 canlı demo.">
 <meta property="og:image" content="https://numan-ak.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -51,7 +51,7 @@
   "image":"https://numan-ak.github.io/og-image.png",
   "address":{"@type":"PostalAddress","addressLocality":"Istanbul","addressCountry":"TR"},
   "alumniOf":{"@type":"CollegeOrUniversity","name":"Sakarya Üniversitesi"},
-  "knowsAbout":["AI security","Model Context Protocol","Prompt injection detection","LLM agents","FastAPI","TypeScript","Node.js","E-commerce"],
+  "knowsAbout":["AI security","Model Context Protocol","Prompt injection detection","LLM agents","GIS","PostGIS","FastAPI","TypeScript","Node.js","E-commerce"],
   "knowsLanguage":["tr","en"],
   "givenName":"Numan",
   "familyName":"AK",
@@ -1215,7 +1215,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
 <noscript><div style="max-width:760px;margin:120px auto 40px;padding:0 24px;font:16px/1.6 system-ui,sans-serif;color:#cfe">
 <h2>Numan AK — Bilgisayar Mühendisi / Computer Engineer</h2>
 <p>Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. Mezun, tam zamanlı işe açık. · Security for AI agents, LLM tools and web apps. Graduate, open to full-time roles.</p>
-<p>Projeler / Projects: <a href="https://numan-ak.github.io/kalkan/">Kalkan</a> · <a href="https://numan-ak.github.io/gozcu/">Gözcü</a> · <a href="https://numan-ak.github.io/dayanak/">Dayanak</a> · <a href="https://numan-ak.github.io/kasif/">Kâşif</a> · <a href="https://numan-ak.github.io/mizan/">Mizan</a> · <a href="https://numan-ak.github.io/katip/">Kâtip</a> · <a href="https://numan-ak.github.io/tellal/">Tellal</a> · <a href="https://numan-ak.github.io/meydan/">Meydan</a> · <a href="https://vizyonpelle.com">Vizyon Pelle</a></p>
+<p>Projeler / Projects: <a href="https://numan-ak.github.io/kalkan/">Kalkan</a> · <a href="https://numan-ak.github.io/gozcu/">Gözcü</a> · <a href="https://numan-ak.github.io/dayanak/">Dayanak</a> · <a href="https://numan-ak.github.io/kasif/">Kâşif</a> · <a href="https://numan-ak.github.io/izsurer/">İzsürer</a> · <a href="https://numan-ak.github.io/mizan/">Mizan</a> · <a href="https://numan-ak.github.io/katip/">Kâtip</a> · <a href="https://numan-ak.github.io/tellal/">Tellal</a> · <a href="https://numan-ak.github.io/meydan/">Meydan</a> · <a href="https://vizyonpelle.com">Vizyon Pelle</a></p>
 <p><a href="mailto:numanak42@gmail.com">numanak42@gmail.com</a> · <a href="https://www.linkedin.com/in/numan-ak-b93555210">LinkedIn</a> · <a href="https://github.com/numan-ak">GitHub</a> · <a href="https://www.instagram.com/numanak._/">Instagram</a> · <a href="cv/Numan_AK_CV_TR.pdf">CV (TR)</a> · <a href="cv/Numan_AK_CV_EN.pdf">CV (EN)</a></p>
 </div></noscript>
 <main id="top">
@@ -1244,7 +1244,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
         <p class="hint"><span lang="tr">ipucu: </span><span lang="en">tip: </span><kbd>`</kbd> <span lang="tr">ile</span><span lang="en">opens the</span> <button type="button" class="openTerm"><span lang="tr">terminali aç</span><span lang="en">terminal</span></button><span lang="tr">, gezinmenin hacker yolu. </span><span lang="en">, the hacker way to browse. </span><kbd>Ctrl</kbd><kbd>K</kbd> <span lang="tr">ile her şeye ışınlan.</span><span lang="en">jumps anywhere.</span></p>
         <div class="stats">
           <div><b id="statRepos">15</b><span lang="tr">açık kaynak proje</span><span lang="en">open-source projects</span></div>
-          <div><b>8</b><span lang="tr">canlı demo</span><span lang="en">live demos</span></div>
+          <div><b>9</b><span lang="tr">canlı demo</span><span lang="en">live demos</span></div>
           <div><b><span lang="tr">%91,6</span><span lang="en">91.6%</span></b><span lang="tr">Gözcü F1 skoru</span><span lang="en">Gözcü F1 score</span></div>
         </div>
       </div>
@@ -1612,6 +1612,21 @@ var P=[
   points:[['Kenar notu tarzı kaynaklar, cümle ile notun birlikte vurgulanması','Margin-note sources; sentence and note light up together'],['Belge okuyucu, anahtar bilgiler, Ctrl+K komut paleti, sesli soru ve yazdırılabilir not','Document reader, key facts, Ctrl+K palette, voice questions and printable memos'],['İçgörüler: belgelerin cevaplayamadığı sorular (bilgi boşlukları)','Insights: questions your documents could not answer (knowledge gaps)'],['27 çevrimdışı test; sahte LLM sayı uydurunca yakalandığı test ediliyor','27 offline tests; a fake LLM that invents numbers is asserted to be caught'],['Not: eşikler aynı 22 soruda ayarlandı, ayrı test seti sırada','Note: thresholds were tuned on the same 22 questions; a held-out set is next']],
   metrics:[[['%100','100%'],'hit@1'],['4/4',['cevapsız soruyu reddetme','unanswerable declined']],[['%100','100%'],['doğrulanan cümle','sentences verified']],['27','test']],
   gallery:['docs/screenshot.jpg','docs/hallucination.jpg','docs/insights.jpg','docs/reader.jpg','docs/palette.jpg','docs/search.jpg','docs/screenshot-dark.jpg','docs/memo.jpg']},
+ {id:'izsurer',logo:'assets/plogo/izsurer.svg',name:'İzsürer',repo:'izsurer',demo:'https://'+USER+'.github.io/izsurer/',
+  cover:'assets/izsurer-1.jpg',pos:'70% top',
+  badge:['CBS · ARAMA KURTARMA','GIS · SEARCH AND RESCUE'],
+  tag:['Ormanda kaybolan kişiler için arama planlama sistemi','Search planning for people lost in forests'],
+  desc:['Son görülme noktası ve kişinin profilinden, kişinin en olası nerede olduğunu hesaplar. Alanı sahada izlenebilen yol ve derelerle sektörlere böler; ekipler taradıkça önceliği Bayes kuralıyla günceller.',
+        'From the last known position and the lost person\'s profile it works out where they most likely are, splits the area into sectors along roads and streams that teams can follow, and re-ranks them with Bayes\' rule as teams search.'],
+  hl:[['Gerçek Sakarya vakaları: DEM, uydu arazi örtüsü, OSM','Real Sakarya cases: DEM, satellite land cover, OSM'],['Dron rotası, görev kartı ve canlı QGIS bağlantısı','Drone routes, task cards and a live QGIS link']],
+  tags:['Python','NumPy / SciPy','PostGIS','FastAPI','React','MapLibre GL','QGIS'],
+  problem:['Sakarya ormanlarında her yıl kestane ve mantar toplayıcılar, yaşlılar ve yürüyüşçüler kayboluyor. Mart 2026\'da Geyve Dereköy\'de kaybolan 75 yaşındaki bir vatandaş için 130 kişilik ekip kuruldu. Bu aramalarda en kritik karar ekiplerin önce nereye gideceği; bu karar çoğu zaman sezgiyle veriliyor ve geçen her saat kişiyi canlı bulma ihtimalini düşürüyor.',
+           'Every year chestnut and mushroom pickers, elderly people and hikers get lost in the forests of Sakarya. In March 2026 a team of 130 was put together for a 75 year old man missing near Geyve Dereköy. The most critical call in these searches is where teams should go first; it is usually made on instinct, and every hour lowers the chance of finding the person alive.'],
+  solution:['Copernicus DEM ve ESA WorldCover\'dan yönlü bir yürüme süresi yüzeyi kurulur (Tobler fonksiyonu, 8 komşulu Dijkstra). ISRID kayıp kişi istatistikleri yol, patika ve dere çekimiyle birleşip bir olasılık yüzeyine dönüşür ve haritaya eş olasılık eğrileri olarak çizilir. Alan sahada izlenebilen sınırlarla sektörlere bölünür; her tarama PostGIS içindeki bir PL/pgSQL fonksiyonuyla Bayes güncellemesine girer.',
+            'A directional walking time surface is built from Copernicus DEM and ESA WorldCover (Tobler\'s function, 8 neighbour Dijkstra). ISRID lost person statistics are combined with the pull of roads, trails and streams into a probability surface, drawn on the map as equal probability contours. The area is split into sectors with boundaries a field team can follow, and every search goes through a Bayes update in a PL/pgSQL function inside PostGIS.'],
+  points:[['Olasılık yoğunluğuna göre öncelik sırası; tarama işlenince olasılığın sektörden alan dışına akışı canlı görünür','Priority ladder by probability density; when a search is logged you watch probability flow out of the sector'],['Dron tarama planı: uçuş yüksekliğine göre şerit aralığı, çim biçme rotası, batarya sayısı, KML ve GPX çıktısı','Drone search plan: track spacing from altitude, lawnmower route, battery count, KML and GPX export'],['GPS izinden Koopman formülüyle otomatik tespit olasılığı; telefondan saha ekranı','Automatic probability of detection from GPS tracks with Koopman\'s formula; a phone view for field teams'],['A4 görev kartı, aramanın geri oynatılması, gece görünümü','A4 task cards, search replay and a night mode'],['QGIS ile canlı PostGIS bağlantısı ve GeoTIFF olasılık çıktısı','Live PostGIS link to QGIS and GeoTIFF probability export'],['17 test, GitHub Actions ve gerçek veriyle sunucusuz demo','17 tests, GitHub Actions and a serverless demo on real data']],
+  metrics:[['4',['kayıp kişi profili','lost person profiles']],['228',['sektör, Sapanca vakası','sectors, Sapanca case']],['30 m',['DEM çözünürlüğü','DEM resolution']],['17','test']],
+  gallery:['assets/izsurer-1.jpg','assets/izsurer-2.jpg','assets/izsurer-3.jpg','assets/izsurer-4.jpg','assets/izsurer-5.jpg']},
  {id:'mizan',logo:'assets/plogo/mizan.svg',name:'Mizan',repo:'mizan',demo:'https://'+USER+'.github.io/mizan/',
   cover:IMG('mizan','docs/screenshot.jpg'),
   badge:['YAPAY ZEKÂ · BELGE','AI · DOCUMENTS'],
@@ -1779,11 +1794,11 @@ var P=[
   points:[['Yalnızca ASCII metin dosyalarını kabul eder, ikili dosyaları reddeder','Accepts only ASCII text files and rejects binaries'],['En fazla 32 dosya ve toplam 200 MB sınırı','Limits of 32 files and 200 MB in total'],['Makefile ile derleme','Built with a Makefile']],
   metrics:[['32',['dosya sınırı','file limit']],['200 MB',['kapasite','capacity']],['10 B','header'],['mode_t',['izinler korunur','permissions kept']]]}
 ];
-var ORDER=['kalkan','gozcu','dayanak','kasif','mizan','katip','tellal','dm-satis-asistani','meydan','opengl','vizyon-pelle','arkem','antiko','qgis','sau-kampus','sakaryafitness','tarsau'];
+var ORDER=['kalkan','gozcu','dayanak','kasif','izsurer','mizan','katip','tellal','dm-satis-asistani','meydan','opengl','vizyon-pelle','arkem','antiko','qgis','sau-kampus','sakaryafitness','tarsau'];
 P.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
-var CATS={kalkan:['ai'],gozcu:['ai'],dayanak:['ai'],kasif:['ai','data'],mizan:['ai'],katip:['ai'],tellal:['ai','web'],'dm-satis-asistani':['ai'],meydan:['gfx','ai'],opengl:['gfx'],'vizyon-pelle':['web'],arkem:['web'],antiko:['web'],qgis:['data'],'sau-kampus':['data'],sakaryafitness:['web'],tarsau:['sys']};
+var CATS={kalkan:['ai'],gozcu:['ai'],dayanak:['ai'],kasif:['ai','data'],izsurer:['data','web'],mizan:['ai'],katip:['ai'],tellal:['ai','web'],'dm-satis-asistani':['ai'],meydan:['gfx','ai'],opengl:['gfx'],'vizyon-pelle':['web'],arkem:['web'],antiko:['web'],qgis:['data'],'sau-kampus':['data'],sakaryafitness:['web'],tarsau:['sys']};
 P.forEach(function(p){p.cats=CATS[p.id]||[];});
-var SCENE_IDS=['kalkan','gozcu','kasif','tellal','meydan','dayanak','mizan','katip','dm-satis-asistani','qgis','sau-kampus','sakaryafitness','tarsau','antiko','arkem','vizyon-pelle'];
+var SCENE_IDS=['kalkan','gozcu','kasif','izsurer','tellal','meydan','dayanak','mizan','katip','dm-satis-asistani','qgis','sau-kampus','sakaryafitness','tarsau','antiko','arkem','vizyon-pelle'];
 function MEDIA(p,g){return /^(https?:|assets\/)/.test(g)?g:IMG(p.repo,g);}
 var LANGCOL={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',PHP:'#4F5D95',HTML:'#e34c26'};
 
@@ -2114,7 +2129,7 @@ var CMDS={
    var logo=['   ███╗   ██╗ █████╗ ','   ████╗  ██║██╔══██╗','   ██╔██╗ ██║███████║','   ██║╚██╗██║██╔══██║','   ██║ ╚████║██║  ██║','   ╚═╝  ╚═══╝╚═╝  ╚═╝','',''];
    var info=['<span class="w">guest</span>@<span class="w">numan-ak</span>','-----------------',
      '<span class="g">OS</span>: NumanOS '+up+'.0 (Istanbul)','<span class="g">Host</span>: '+L('Sakarya Üniversitesi','Sakarya University'),
-     '<span class="g">Shell</span>: python · ts · node','<span class="g">Focus</span>: AI agent security','<span class="g">Projects</span>: '+P.length+' ('+L('8 canlı demo','8 live demos')+')','<span class="g">Status</span>: '+L('mezun · işe açık','graduate · open to work')];
+     '<span class="g">Shell</span>: python · ts · node','<span class="g">Focus</span>: AI agent security','<span class="g">Projects</span>: '+P.length+' ('+L('9 canlı demo','9 live demos')+')','<span class="g">Status</span>: '+L('mezun · işe açık','graduate · open to work')];
    return logo.map(function(l,i){return '<span class="g">'+esc(l)+'</span>   '+(info[i]||'');}).join('\n');},
  lang:function(a){var l=(a[0]||'').toLowerCase();if(l!=='tr'&&l!=='en')return 'usage: lang tr|en';setLang(l,true);return l==='tr'?'dil: Türkçe ✓':'language: English ✓';},
  theme:function(a){var t=(a[0]||'').toLowerCase();if(t!=='dark'&&t!=='light')t=root.getAttribute('data-theme')==='dark'?'light':'dark';termClose();setTimeout(function(){window.__toggleTheme?window.__toggleTheme(t):setTheme(t);},250);return 'theme: '+t+' ✓';},
@@ -2516,6 +2531,74 @@ SCENES.katip=function(x,W,H,t,S,dt){
     var X=lx+x.measureText(line).width;x.fillStyle=used<firm?SC.ink:'rgba(214,239,228,.45)';var kw=/(sürüm|cuma|rapor|release|Friday|report)/i.test(wd);if(kw&&used<firm){x.fillStyle=SC.a;}x.fillText(wd,X,y);line+=wd;used+=wd.length;}
   mono(x,8.5*k+2,600);x.fillStyle=SC.g;x.fillText(tr?'sunucuya giden: 0 bayt':'sent to a server: 0 bytes',lx,H-14);
   if(T>9)S.t=0,S.w=[];
+};
+SCENES.izsurer=function(x,W,H,t,S,dt){
+  var tr=lang()==='tr',port=W/H<1.15,MW=port?W:W*.72,MH=port?H*.64:H,k=port?Math.min(W/420,H/520):Math.min(W/560,H/350);
+  var C={pa:'#E6EBE3',co:'#F1F3EE',ink:'#1B2730',tp:'#E5336D',pr:'#8E1F3F',tm:'#2F6FB0',wt:'#A9C6DC'};
+  var cx=MW*.5,cy=MH*.54,U=Math.min(MW/8.6,MH/5.4),ph=-.45,cs=Math.cos(ph),sn=Math.sin(ph);
+  function wob(a){return 1+.16*Math.sin(2*a+.7)+.09*Math.sin(3*a+2.1)+.04*Math.sin(5*a+.3);}
+  function rho(px,py){var dx=(px-cx)/U,dy=(py-cy)/U,u=(dx*cs+dy*sn)/1.5,v=(-dx*sn+dy*cs)/.85;return Math.sqrt(u*u+v*v)/wob(Math.atan2(v,u));}
+  function iso(r){x.beginPath();for(var i=0;i<=96;i++){var a=i/96*6.2832,w=r*wob(a),u=Math.cos(a)*w*1.5,v=Math.sin(a)*w*.85,X=cx+(u*cs-v*sn)*U,Y=cy+(u*sn+v*cs)*U;i?x.lineTo(X,Y):x.moveTo(X,Y);}x.closePath();}
+  function poly(q){x.beginPath();q.forEach(function(p,i){i?x.lineTo(p[0]*MW,p[1]*MH):x.moveTo(p[0]*MW,p[1]*MH);});x.closePath();}
+  function bbox(q){var m=[1,0,1,0];q.forEach(function(p){m[0]=Math.min(m[0],p[0]);m[1]=Math.max(m[1],p[0]);m[2]=Math.min(m[2],p[1]);m[3]=Math.max(m[3],p[1]);});return m;}
+  function pct(v){var s=(v*100).toFixed(1);return tr?'%'+s.replace('.',','):s+'%';}
+  if(!S.init){S.init=1;S.t=0;var sd=11;function R(){sd=(sd*16807)%2147483647;return (sd-1)/2147483646;}
+    S.h=[[.22,.62,.34],[.82,.86,.3],[.9,.2,.26],[.1,.12,.16]].map(function(h){return {x:h[0],y:h[1],r:h[2],a:R()*6,b:R()*6};});
+    var nx=7,ny=5,g=[];for(var j=0;j<=ny;j++){g[j]=[];for(var i=0;i<=nx;i++){var ex=i>0&&i<nx,ey=j>0&&j<ny;g[j][i]=[i/nx+(ex?(R()-.5)*.07:0),.04+.92*(j/ny)+(ey?(R()-.5)*.08:0)];}}
+    S.q=[];for(j=0;j<ny;j++)for(i=0;i<nx;i++){var q=[g[j][i],g[j][i+1],g[j+1][i+1],g[j+1][i]],mx=0,my=0,ar=0;
+      q.forEach(function(p,n){var o=q[(n+1)%4];ar+=p[0]*MW*o[1]*MH-o[0]*MW*p[1]*MH;mx+=p[0];my+=p[1];});
+      var c=[mx/4,my/4],r0=rho(c[0]*MW,c[1]*MH);if(r0<2.5)S.q.push({p:q,c:c,a:Math.abs(ar)/2,d:Math.exp(-r0*r0/2)});}
+    var tot=0;S.q.forEach(function(s){s.w=s.d*s.a;tot+=s.w;});S.q.forEach(function(s){s.p0=s.w/tot*.9;s.v=s.p0;s.ly=-1;});
+    S.q.sort(function(a,b){return b.d-a.d;});S.q.forEach(function(s,n){s.id='S'+('00'+(n+1)).slice(-3);});
+    var m=bbox(S.q[0].p);S.trk=[];for(i=0;i<=40;i++){var f=i/40;S.trk.push([m[0]+(m[1]-m[0])*(.1+.8*f),m[2]+(m[3]-m[2])*(.5+.3*Math.sin(f*Math.PI*6))]);}
+    m=bbox(S.q[1].p);S.dr=[];for(i=0;i<7;i++){var yy=m[2]+(m[3]-m[2])*(i+.5)/7;S.dr.push(i%2?[m[1],yy]:[m[0],yy]);S.dr.push(i%2?[m[0],yy]:[m[1],yy]);}}
+  S.t+=dt;var T=S.t%13;
+  /* map ground: paper, lake, terrain contours, stream, road, track */
+  x.fillStyle=C.pa;x.fillRect(0,0,W,H);
+  x.fillStyle=C.wt;x.beginPath();x.ellipse(MW*.2,-MH*.04,MW*.3,MH*.15,.08,0,7);x.fill();
+  S.h.forEach(function(h){for(var l=1;l<7;l++){var r=h.r*Math.min(MW,MH)*(1-l/7.2);x.beginPath();for(var i=0;i<=60;i++){var a=i/60*6.2832,w=r*(1+.13*Math.sin(3*a+h.a+l*.4)+.07*Math.sin(5*a+h.b));var X=h.x*MW+Math.cos(a)*w*1.3,Y=h.y*MH+Math.sin(a)*w;i?x.lineTo(X,Y):x.moveTo(X,Y);}
+    x.strokeStyle='rgba(164,122,78,'+(l%3?.38:.6)+')';x.lineWidth=(l%3?.7:1.2)*k;x.stroke();}});
+  x.lineCap='round';x.strokeStyle='#5d8fbf';x.lineWidth=1.6*k;x.beginPath();x.moveTo(MW*.36,MH*.1);x.bezierCurveTo(MW*.48,MH*.35,MW*.3,MH*.6,MW*.46,MH);x.stroke();
+  x.strokeStyle='#fff';x.lineWidth=4.2*k;x.beginPath();x.moveTo(0,MH*.86);x.bezierCurveTo(MW*.3,MH*.7,MW*.5,MH*.48,MW,MH*.3);x.stroke();
+  x.strokeStyle=C.ink;x.lineWidth=2.4*k;x.stroke();
+  x.setLineDash([5*k,4*k]);x.strokeStyle='#7d6146';x.lineWidth=1.3*k;x.beginPath();x.moveTo(MW*.58,MH*.4);x.quadraticCurveTo(MW*.66,MH*.62,MW*.84,MH*.7);x.stroke();x.setLineDash([]);
+  /* computing: ripples from the last known point */
+  if(T<2.4){for(var r=0;r<3;r++){var f=((T*.9+r/3)%1);x.strokeStyle='rgba(229,51,109,'+(.6*(1-f)).toFixed(2)+')';x.lineWidth=2*k;x.beginPath();x.arc(cx,cy,f*U*3.4,0,7);x.stroke();}}
+  /* iso probability regions grow from the inside out */
+  var L=[[.76,'25'],[1.18,'50'],[1.67,'75'],[2.15,'90']],gp=Math.max(0,Math.min(1,(T-1.2)/2.2));
+  if(gp>0){L.forEach(function(l,i){var e=Math.max(0,Math.min(1,gp*4-i*.8));if(!e)return;iso(l[0]*(.6+.4*e));x.fillStyle='rgba(142,31,63,'+(.07*e).toFixed(3)+')';x.fill();x.strokeStyle='rgba(142,31,63,'+(.85*e).toFixed(2)+')';x.lineWidth=(i===1?1.8:1.2)*k;x.stroke();
+    var a=-1.3+i*.22,w=l[0]*wob(a)*(.6+.4*e),u=Math.cos(a)*w*1.5,v=Math.sin(a)*w*.85;x.font='italic 600 '+(10*k+2).toFixed(1)+'px Cardo,Georgia,serif';x.fillStyle=C.pr;x.globalAlpha=e;x.textAlign='center';x.fillText(tr?'%'+l[1]:l[1]+'%',cx+(u*cs-v*sn)*U+8*k,cy+(u*sn+v*cs)*U-3*k);x.globalAlpha=1;});}
+  /* sectors, clipped to the 90% search area */
+  var sp=Math.max(0,Math.min(1,(T-3.4)/1.2)),bay=Math.max(0,Math.min(1,(T-7.3)/.8));
+  if(sp>0){x.save();iso(2.15);x.clip();x.globalAlpha=sp;x.strokeStyle='rgba(27,39,48,.55)';x.lineWidth=.9*k;S.q.forEach(function(s){poly(s.p);x.stroke();});
+    var a0=S.q[0];if(T>5.2){var hp=Math.min(1,(T-5.2)/1.9),m=bbox(a0.p);x.save();poly(a0.p);x.clip();x.beginPath();x.rect(m[0]*MW-1,0,(m[1]-m[0])*MW*hp+2,H);x.clip();
+      x.fillStyle='rgba(27,39,48,.06)';x.fillRect(0,0,W,H);x.strokeStyle='rgba(27,39,48,.42)';x.lineWidth=1*k;x.beginPath();for(var hx=-H;hx<W;hx+=6*k){x.moveTo(hx,H);x.lineTo(hx+H,0);}x.stroke();x.restore();
+      x.strokeStyle='rgba(47,111,176,.85)';x.lineWidth=1.4*k;x.beginPath();var nn=Math.floor(hp*S.trk.length);S.trk.slice(0,nn).forEach(function(p,i){i?x.lineTo(p[0]*MW,p[1]*MH):x.moveTo(p[0]*MW,p[1]*MH);});x.stroke();}
+    if(T>7.9){var dp=Math.min(1,(T-7.9)/3.6),seg=S.dr.length-1,pos=dp*seg,ii=Math.floor(pos),fr=pos-ii;x.setLineDash([4*k,3*k]);x.strokeStyle=C.tm;x.lineWidth=1.4*k;x.beginPath();
+      for(var di=0;di<=Math.min(ii,seg);di++){var P=S.dr[di];di?x.lineTo(P[0]*MW,P[1]*MH):x.moveTo(P[0]*MW,P[1]*MH);}var nx2=S.dr[Math.min(ii+1,seg)],pv=S.dr[Math.min(ii,seg)],qx=(pv[0]+(nx2[0]-pv[0])*fr)*MW,qy=(pv[1]+(nx2[1]-pv[1])*fr)*MH;x.lineTo(qx,qy);x.stroke();x.setLineDash([]);
+      x.fillStyle=C.tm;x.beginPath();x.arc(qx,qy,3.2*k,0,7);x.fill();x.strokeStyle='rgba(47,111,176,.35)';x.beginPath();x.arc(qx,qy,7*k+2*Math.sin(t*9),0,7);x.stroke();}
+    x.restore();
+    /* Bayes: the searched sector loses probability, every other sector gains */
+    var s0=S.q[0].p0,den=1-s0*.5;S.q.forEach(function(s,i){var nv=i===0?s.p0*.5/den:s.p0/den;s.v=s.p0+(nv-s.p0)*bay;});
+    x.textAlign='center';S.q.slice(0,9).forEach(function(s,i){var X=s.c[0]*MW,Y=s.c[1]*MH;x.globalAlpha=sp;mono(x,7.5*k+2,700);x.fillStyle=i===0&&T>5.2?C.tp:C.ink;x.fillText(s.id,X,Y);mono(x,7*k+2,500);x.fillStyle='rgba(27,39,48,.7)';x.fillText(pct(s.v),X,Y+10*k+3);x.globalAlpha=1;});}
+  /* last known point */
+  var pu=1+.25*Math.sin(t*4);x.strokeStyle=C.tp;x.lineWidth=2.4*k;x.beginPath();x.arc(cx,cy,5.5*k*pu,0,7);x.stroke();x.fillStyle=C.tp;x.beginPath();x.arc(cx,cy,2*k,0,7);x.fill();
+  var la=1-Math.max(0,Math.min(1,(T-3.2)/.6));if(la>0){x.globalAlpha=la;x.font='600 '+(8*k+2.5).toFixed(1)+'px "Space Grotesk",sans-serif';x.textAlign='left';x.fillStyle=C.tp;x.fillText(tr?'son görülme':'last seen',cx+9*k,cy+14*k);x.globalAlpha=1;}
+  /* status pill */
+  var st=T<1.4?['yürüme süresi hesaplanıyor','computing walking time']:T<3.4?['olasılık yüzeyi kuruluyor','building the probability map']:T<5.2?['sektörler çiziliyor','drawing sectors']:T<7.3?['Ekip 1 · S001 taranıyor','Team 1 · searching S001']:T<7.9?['Bayes güncellemesi','Bayes update']:['Dron 1 · S002 çim biçme rotası','Drone 1 · lawnmower over S002'];
+  mono(x,8*k+2,600);var sw=x.measureText(st[tr?0:1]).width+22;rr(x,10,MH-30*k-6,sw,20*k+4,10*k+2);x.fillStyle='rgba(27,39,48,.9)';x.fill();x.fillStyle=C.co;x.textAlign='left';x.fillText(st[tr?0:1],21,MH-16*k-1);
+  /* collar with the priority ladder: right side, or below the map on tall previews */
+  var px=port?0:MW,py=port?MH:0,pw=port?W:W-MW,phh=port?H-MH:H;x.fillStyle=C.co;x.fillRect(px,py,pw,phh);x.strokeStyle='rgba(27,39,48,.25)';x.lineWidth=1;x.beginPath();
+  if(port){x.moveTo(0,py+.5);x.lineTo(W,py+.5);for(var tk=8;tk<W;tk+=14){x.moveTo(tk,py);x.lineTo(tk,py+(tk%70<14?7:4));}}else{x.moveTo(px+.5,0);x.lineTo(px+.5,H);for(tk=8;tk<H;tk+=14){x.moveTo(px,tk);x.lineTo(px+(tk%70<14?7:4),tk);}}x.stroke();
+  var lx=px+12*k+4,rx=px+pw-10*k-4,hy=py+22*k+8;x.textAlign='left';x.font='700 '+(10*k+3).toFixed(1)+'px "Space Grotesk",sans-serif';x.fillStyle=C.ink;x.fillText(tr?'Öncelik sırası':'Priority',lx,hy);
+  if(pw>150){mono(x,6.5*k+2);x.fillStyle='#6b7a72';x.fillText(tr?'olasılık yoğunluğuna göre':'by probability density',lx,hy+12*k+2);}
+  if(sp>0){var nr=port?4:6,top=S.q.slice(0,7).sort(function(a,b){return b.v/b.a-a.v/a.a;}).slice(0,nr),mx=S.q[0].p0/S.q[0].a,y0=py+(port?44:50)*k+16,rh=port?(phh-(44*k+16)-8)/nr:(H-60*k-70)/6.4,bwf=rx-lx;
+    top.forEach(function(s,i){var ty=y0+i*rh;if(s.ly<0)s.ly=ty;s.ly+=(ty-s.ly)*Math.min(1,dt*7);var Y=s.ly;x.globalAlpha=sp;
+      mono(x,7.5*k+2,700);x.textAlign='left';x.fillStyle=i===0?C.tp:C.ink;x.fillText((i+1)+'  '+s.id,lx,Y+8*k);
+      x.fillStyle='rgba(27,39,48,.12)';x.fillRect(lx,Y+12*k+2,bwf,4*k+1);x.fillStyle=s===S.q[0]&&T>5.2?C.tm:C.pr;x.fillRect(lx,Y+12*k+2,Math.max(2,bwf*(s.v/s.a)/mx),4*k+1);
+      mono(x,7*k+2,500);x.fillStyle='#4a5a55';x.textAlign='right';x.fillText(pct(s.v),rx,Y+8*k);x.globalAlpha=1;});
+    var fs=(pw<130?'POS ':tr?'bulma olasılığı ':'found so far ')+pct(S.q[0].p0*.5*bay);mono(x,7*k+2,600);x.fillStyle=C.ink;
+    if(port){x.textAlign='right';x.fillText(fs,rx,hy);}else{x.textAlign='left';x.fillText(fs,lx,y0+6*rh+2*k);}x.textAlign='left';}
 };
 SCENES['dm-satis-asistani']=function(x,W,H,t,S,dt){
   if(!S.init){S.init=1;S.t=0;}S.t+=dt;var T=S.t,k=Math.min(W/560,H/350),tr=lang()==='tr';
@@ -3463,6 +3546,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
   var GROUPS=[
     ['ai-guvenlik','ai-security',['kalkan','lab','gozcu']],
     ['llm-araclari','llm-tools',['dayanak','kasif','mizan','katip','tellal','dm-satis-asistani']],
+    ['cbs-harita','gis-maps',['izsurer']],
     ['web-eticaret','web-commerce',['vizyon-pelle','arkem','antiko']],
     ['oyun-grafik','games-graphics',['meydan','opengl']],
     ['okul-projeleri','school-projects',['qgis','sau-kampus','sakaryafitness','tarsau'],'closed']];
@@ -3710,11 +3794,11 @@ else{
     ['NUMAN-BIOS v2.0.26  (c) 2002–'+new Date().getFullYear(),'dim'],['bellek testi ......... 640K <span class="ok">TAMAM</span>',''],
     ['[ <span class="ok">OK</span> ] kahve.service başlatıldı',''],['[ <span class="ok">OK</span> ] python3, node, typescript yüklendi',''],
     ['[ <span class="ok">OK</span> ] kalkan: MCP güvenlik geçidi devrede',''],['[ <span class="ok">OK</span> ] gözcü: prompt injection dedektörü hazır (F1 %91,6)',''],
-    ['[ <span class="ok">OK</span> ] 17 proje bağlandı · 8 canlı demo',''],['portföy hazır.','ok']]
+    ['[ <span class="ok">OK</span> ] 18 proje bağlandı · 9 canlı demo',''],['portföy hazır.','ok']]
   :[['NUMAN-BIOS v2.0.26  (c) 2002–'+new Date().getFullYear(),'dim'],['memory test ......... 640K <span class="ok">OK</span>',''],
     ['[ <span class="ok">OK</span> ] started coffee.service',''],['[ <span class="ok">OK</span> ] loaded python3, node, typescript',''],
     ['[ <span class="ok">OK</span> ] kalkan: MCP security gateway online',''],['[ <span class="ok">OK</span> ] gözcü: prompt injection detector ready (F1 91.6%)',''],
-    ['[ <span class="ok">OK</span> ] 17 projects mounted · 8 live demos',''],['portfolio ready.','ok']];
+    ['[ <span class="ok">OK</span> ] 18 projects mounted · 9 live demos',''],['portfolio ready.','ok']];
   var box=$('.lines',boot),i=0;
   (function next(){if(boot.classList.contains('done'))return;if(i<lines.length){var d=document.createElement('div');d.className='ln '+lines[i][1];d.innerHTML=lines[i][0];box.appendChild(d);i++;setTimeout(next,i===1?260:150+Math.random()*140);}
     else{var q=document.createElement('div');q.innerHTML='<div class="q">'+L('Bir hap seç:','Choose a pill:')+' <span class="cursor"></span></div><div class="pills">'

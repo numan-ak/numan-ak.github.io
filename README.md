@@ -54,6 +54,7 @@ A single-page portfolio collecting my projects, experience and contact details. 
 | [Gözcü](https://github.com/numan-ak/gozcu) | TR + EN prompt injection dedektörü, F1 %91,6 · TR + EN prompt injection detector | [demo](https://numan-ak.github.io/gozcu/) |
 | [Dayanak](https://github.com/numan-ak/dayanak) | Her cümleyi kaynağıyla doğrulayan belge asistanı · Document Q&A that checks every sentence | [demo](https://numan-ak.github.io/dayanak/) |
 | [Kâşif](https://github.com/numan-ak/kasif) | Türkçe soruyu güvenli SQL'e çeviren analiz asistanı · Ask your database in Turkish | [demo](https://numan-ak.github.io/kasif/) |
+| [İzsürer](https://github.com/numan-ak/izsurer) | Ormanda kaybolan kişiler için CBS tabanlı arama planlama · GIS search planning for people lost in forests | [demo](https://numan-ak.github.io/izsurer/) |
 | [Mizan](https://github.com/numan-ak/mizan) | Hesabı kontrol eden fatura okuyucu · Invoice extraction that checks the math | [demo](https://numan-ak.github.io/mizan/) |
 | [Kâtip](https://github.com/numan-ak/katip) | Cihazda çalışan sesten yazıya not defteri · On-device speech-to-text | [demo](https://numan-ak.github.io/katip/) |
 | [Tellal](https://github.com/numan-ak/tellal) | Küçük işletmeler için Instagram asistanı · Instagram assistant for small businesses | [demo](https://numan-ak.github.io/tellal/) |
