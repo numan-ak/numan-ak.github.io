@@ -1575,8 +1575,8 @@ var P=[
   desc:['Döner kavşakta dönen araba yoldaki varile, kasaya ve yayaya çarpıyor; her çarpışma kullanılan algoritmanın adıyla ekranda anında görünüyor.',
         'A car circling a roundabout hits a barrel, a crate and a pedestrian; every collision appears on screen instantly with the algorithm that detected it.'],
   tags:['C++17','OpenGL','GLFW','GLM','GJK'],
-  problem:['Bilgisayar grafiği dersi: farklı geometrik primitifler arasındaki çarpışmaları gerçek zamanlı bir sahnede doğru ve hızlı tespit etmek, sonucu da görünür kılmak.',
-           'Computer graphics course: detect collisions between different primitives correctly and fast in a real-time scene, and make the results visible.'],
+  problem:['Farklı geometrik primitifler arasındaki çarpışmaları gerçek zamanlı bir sahnede doğru ve hızlı tespit etmek, sonucu da görünür kılmak.',
+           'Detect collisions between different geometric primitives correctly and fast in a real-time scene, and make the results visible.'],
   solution:['Küre, silindir ve kapsülün 6 kombinasyonu için analitik testler; eğik silindirler için GJK. Sınırlayıcı kürelerle geniş faz elemesi, ardından dar faz. Çarpışma tepkisi için hareketi geri alma, engel boyunca kayma ve ikili aramayla ayırma.',
             'Analytic tests for all 6 sphere/cylinder/capsule pairs, GJK for tilted cylinders. Bounding spheres for the broad phase, then the narrow phase. Collision response by undoing the move, sliding along the obstacle and separating with binary search.'],
   points:[['--selftest: 1,2 milyon rastgele çiftte analitik testler ile GJK %100 aynı sonuç','--selftest: analytic tests and GJK agree 100% on 1.2 million random pairs'],['Quaternion tabanlı arcball ve orbit kamera','Quaternion arcball and orbit camera'],['Gribb–Hartmann ile view frustum culling','View frustum culling with Gribb–Hartmann'],['Fareyle seçme (ışın + sphere tracing), sürükleme, çalışırken nesne ekleme','Mouse picking (ray + sphere tracing), dragging, adding objects at runtime'],['Kodla üretilen yol, sis, stencil gölgeler, Türkçe karakterli arayüz','Procedural road, fog, stencil shadows, a UI with Turkish characters']],
@@ -3376,10 +3376,9 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
   var GROUPS=[
     ['ai-guvenlik','ai-security',['kalkan','lab','gozcu']],
     ['llm-araclari','llm-tools',['dayanak','kasif','mizan','katip','tellal','dm-satis-asistani']],
-    ['web-eticaret','web-commerce',['vizyon-pelle','arkem','antiko','sakaryafitness']],
+    ['web-eticaret','web-commerce',['vizyon-pelle','arkem','antiko']],
     ['oyun-grafik','games-graphics',['meydan','opengl']],
-    ['veri-harita','data-maps',['qgis','sau-kampus']],
-    ['sistem','systems',['tarsau']]];
+    ['okul-projeleri','school-projects',['qgis','sau-kampus','sakaryafitness','tarsau'],'closed']];
   var byId={};P.forEach(function(p){byId[p.id]=p;});
   var FLAT=[];GROUPS.forEach(function(g){g[2].forEach(function(id){if(id==='lab'||byId[id])FLAT.push(id);});});
   P.forEach(function(p){if(FLAT.indexOf(p.id)<0){FLAT.push(p.id);GROUPS[GROUPS.length-1][2].push(p.id);}});
@@ -3405,7 +3404,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
   var files=$('.ide-files',ide),strip=$('.ide-strip',ide),tabsEl=$('.ide-tabs',ide),crumb=$('.ide-crumb .cr',ide),views=$('.ide-crumb .views',ide),body=$('.ide-body',ide),stGh=$('.ide-status .gh',ide);
 
   files.innerHTML=GROUPS.map(function(g,gi){var items=g[2].filter(function(id){return id==='lab'||byId[id];});if(!items.length)return '';
-    return '<div class="fold open" role="treeitem" aria-expanded="true"><button type="button" class="fh"><span class="car">▾</span>'+T(g[0],g[1])+'<span class="fc">'+items.length+'</span></button><div class="fl" role="group">'
+    var cl=g[3]==='closed';return '<div class="fold'+(cl?'':' open')+'" role="treeitem" aria-expanded="'+(!cl)+'"><button type="button" class="fh"><span class="car">▾</span>'+T(g[0],g[1])+'<span class="fc">'+items.length+'</span></button><div class="fl" role="group">'
       +items.map(function(id){return '<button type="button" class="fitem'+(id==='lab'?' is-lab':'')+'" data-f="'+id+'" role="treeitem">'+icon(id)+'<span class="fn">'+esc(label(id))+'</span>'+(hasLive(id)?'<i class="live" title="live"></i>':'')+'</button>';}).join('')+'</div></div>';}).join('');
   strip.innerHTML=FLAT.map(function(id){return '<button type="button" class="sitem" data-f="'+id+'" role="tab">'+icon(id)+'<span>'+esc(label(id))+'</span></button>';}).join('');
   files.addEventListener('click',function(e){var h=e.target.closest('.fh');if(h){var f=h.parentNode;f.classList.toggle('open');f.setAttribute('aria-expanded',f.classList.contains('open'));return;}
@@ -3464,7 +3463,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
     crumb.innerHTML=T('projeler','projects')+' <i>›</i> '+T(g[0],g[1])+' <i>›</i> <b>'+esc(id==='lab'?'kalkan':id)+'</b>';
     views.innerHTML=vs.map(function(v){return '<button type="button" role="tab" data-v="'+v[0]+'" aria-selected="'+(v[0]===view)+'">'+v[1]+'</button>';}).join('');
     tabsEl.innerHTML=open_.map(function(t){return '<button type="button" role="tab" class="tb" data-f="'+t+'" aria-selected="'+(t===id)+'">'+icon(t)+'<span>'+esc(label(t))+'</span><i class="x" data-x="'+t+'" aria-label="close">×</i></button>';}).join('');
-    $$('.fitem,.sitem',ide).forEach(function(b){var on=b.dataset.f===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+    $$('.fitem,.sitem',ide).forEach(function(b){var on=b.dataset.f===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);if(on&&b.classList.contains('fitem')){var f=b.closest('.fold');if(f&&!f.classList.contains('open')){f.classList.add('open');f.setAttribute('aria-expanded','true');}}});
     var si=$('.sitem.on',strip);if(si)strip.scrollTo({left:si.offsetLeft-strip.clientWidth/2+si.offsetWidth/2,behavior:o.user&&!reduce?'smooth':'auto'});
     render();
     var p=byId[id];stGh.dataset.repo=p&&p.repo||'';stGh.innerHTML='';if(typeof renderGH==='function')try{renderGH();}catch(e){}
