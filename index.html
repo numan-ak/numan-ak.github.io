@@ -371,7 +371,27 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
     .pslide>.lab #labTxt{height:56px}.pslide>.lab .glab{display:none}.pslide>.lab .pipe{gap:5px}.pslide>.lab .pipe .st{padding:6px 10px}.pslide>.lab .lab-grid{gap:8px}}
   @media (max-width:880px){#projeler .head p{display:none}}
   @media print{#projGrid.projects{display:grid!important;overflow:visible!important}.pslide{display:contents!important}.pctl,.pstash{display:none!important}}
-  /* ---------- tabs ---------- */
+  /* ---------- terminal easter eggs (round 10) ---------- */
+.fbw{position:fixed;z-index:95;width:210px;background:#030806;border:1px solid rgba(62,232,154,.45);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.55);font:11px/1.4 var(--mono);color:#3ee89a;animation:fbin .18s ease-out;overflow:hidden;pointer-events:none}
+.fbw b{display:flex;gap:5px;align-items:center;padding:5px 8px;background:rgba(62,232,154,.08);font-weight:600;color:#bfeedd}
+.fbw b i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.fbw b i:nth-child(2){background:#febc2e}.fbw b i:nth-child(3){background:#28c840}
+.fbw pre{margin:0;padding:6px 8px;white-space:pre-wrap;word-break:break-all;max-height:58px;overflow:hidden;font:inherit}
+.fbw.out{transition:transform .3s,opacity .3s;transform:scale(.5);opacity:0}
+html.fbpanic .fbw{animation:fbshake .1s steps(2) infinite;border-color:#ff5f57;color:#ff8a80}
+@keyframes fbin{from{transform:scale(.4);opacity:0}}
+@keyframes fbshake{50%{transform:translate(3px,-2px)}}
+html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
+@keyframes glt{0%{transform:translate(0);filter:none}25%{transform:translate(-6px,2px) skewX(-4deg);filter:hue-rotate(90deg) saturate(3)}50%{transform:translate(5px,-3px);filter:invert(1) hue-rotate(180deg)}75%{transform:translate(-2px,4px) skewX(3deg);filter:contrast(2)}100%{transform:translate(0);filter:none}}
+.sdov{position:fixed;inset:0;z-index:130;background:#000;color:#cfd8d3;font:13px/1.6 var(--mono);padding:clamp(16px,4vw,40px);overflow:hidden;cursor:pointer;transition:opacity .5s}
+.sdov pre{margin:0;white-space:pre-wrap;font:inherit;transform-origin:50% 50%}
+.sdov .ok{color:#3ee89a}.sdov .fl{color:#ff5f57}.sdov .w{color:#fff;font-weight:700}.sdov .d{color:#6f817a}
+.sdov pre.off{animation:crtoff .5s forwards}
+.sdov .skip{position:absolute;right:18px;bottom:14px;color:#6f817a;font-size:11px}
+@keyframes crtoff{60%{transform:scaleY(.004);filter:brightness(4)}100%{transform:scale(0,.004);opacity:0}}
+.sltrack{overflow:hidden;white-space:pre;line-height:1.15;color:#3ee89a}
+.sltrack pre{margin:0;font:inherit;display:inline-block;will-change:transform}
+
+/* ---------- tabs ---------- */
   .tabs{position:sticky;top:66px;z-index:20;background:var(--header);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .tabs .wrap{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
   .tabs .wrap::-webkit-scrollbar{display:none}
@@ -1808,7 +1828,7 @@ var CMDS={
   ['experience',L('deneyim','experience')],['skills',L('beceriler','skills')],['contact',L('iletişim bilgileri','contact details')],['cv',L('CV indir','download CV')],
   ['lab',L('canlı saldırı laboratuvarı','live attack lab')],['palette',L('komut paleti (Ctrl K)','command palette (Ctrl K)')],['github / linkedin',L('profilleri aç','open profiles')],['neofetch',L('sistem bilgisi','system info')],['lang tr|en',L('dil değiştir','switch language')],['theme dark|light',L('tema değiştir','switch theme')],
   ['clear / exit',L('temizle / kapat','clear / close')]].map(function(r){return '  <span class="w">'+esc(r[0]).padEnd(20,' ')+'</span><span class="d">'+r[1]+'</span>';}).join('\n')
-  +'\n\n<span class="d">'+L('ipucu: Tab ile tamamla, ↑/↓ ile geçmiş. Bazı komutlar gizli…','tip: Tab completes, ↑/↓ for history. Some commands are hidden…')+'</span>';},
+  +'\n\n<span class="d">'+L('ipucu: Tab ile tamamla, ↑/↓ ile geçmiş. Bazı komutlar gizli… (cat .secrets)','tip: Tab completes, ↑/↓ for history. Some commands are hidden… (cat .secrets)')+'</span>';},
  whoami:function(){return L('<span class="w">Numan AK</span> — Bilgisayar Mühendisi, İstanbul.\nYapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları.\n<span class="g">Mezun · tam zamanlı işe açık.</span>','<span class="w">Numan AK</span> — Computer Engineer, Istanbul.\nSecurity for AI agents, LLM tools and web apps.\n<span class="g">Graduate · open to full-time roles.</span>');},
  about:function(){openTab('hakkimda',true);return L('Sakarya Üniversitesi, Bilgisayar Mühendisliği. Kod + ticaret.\n<span class="d">→ Hakkımda sekmesi açıldı.</span>','Sakarya University, Computer Engineering. Code + commerce.\n<span class="d">→ opened the About tab.</span>');},
  projects:function(){return P.map(function(p){return '  <span class="g">'+p.id.padEnd(14,' ')+'</span>'+esc(p.tag[lang()==='tr'?0:1]);}).join('\n')+'\n\n<span class="d">'+L('ayrıntılar için: ','details: ')+'</span><span class="w">open kalkan</span>';},
@@ -1844,10 +1864,12 @@ var CMDS={
  clear:function(){tout.innerHTML='';return null;}, exit:function(){termClose();return null;}
 };
 CMDS.ll=CMDS.ls; CMDS.yardim=CMDS.help; CMDS.yardım=CMDS.help; CMDS['?']=CMDS.help;
-function run(line){var raw=line.trim();tprint('<span class="ps">guest@numan-ak:~$</span> '+esc(raw));if(!raw)return;hist.push(raw);hi=hist.length;
-  var parts=raw.split(/\s+/),cmd=parts.shift().toLowerCase(),f=CMDS[cmd];
+function texec(raw){var parts=raw.split(/\s+/),cmd=parts.shift().toLowerCase(),f=CMDS[cmd];
   if(!f){tprint('<span class="r">'+esc(cmd)+': command not found</span>  <span class="d">'+L('help yazmayı dene','try help')+'</span>');return;}
+  if(typeof gcEvent==='function')gcEvent('terminal/'+cmd,'terminal: '+cmd);
   var out=f(parts);if(out!=null)tprint(out);}
+function run(line){var raw=line.trim();tprint('<span class="ps">guest@numan-ak:~$</span> '+esc(raw));if(!raw)return;hist.push(raw);hi=hist.length;
+  if(window.__rawCmd&&window.__rawCmd(raw))return;texec(raw);}
 tin.addEventListener('keydown',function(e){
   if(window.__snakeKey&&window.__snakeKey(e))return;
   if(e.key==='Enter'){run(tin.value);tin.value='';}
@@ -2637,6 +2659,194 @@ function fakeHack(){
   $('.hskip',ov).addEventListener('click',block);
 }
 CMDS.hack=function(){setTimeout(fakeHack,300);return '<span class="r">'+L('bağlanılıyor…','connecting…')+'</span>';};
+/* ---------- more terminal easter eggs (round 10) ---------- */
+(function(){
+var red=function(t){return '<span class="r">'+t+'</span>';},dim=function(t){return '<span class="d">'+t+'</span>';},grn=function(t){return '<span class="g">'+t+'</span>';};
+function later(lines,gap,done){var i=0;(function next(){if(i>=lines.length){if(done)done();return;}tprint(lines[i++]);setTimeout(next,gap);})();}
+
+/* fork bomb: :(){ :|:& };: */
+function fork(){
+  if(reduce){toast(L('kernel: fork bomb etkisiz hâle getirildi 🧯','kernel: fork bomb defused 🧯'));return;}
+  var n=0,wins=[],max=innerWidth<700?14:30;
+  var iv=setInterval(function(){
+    var w=document.createElement('div');w.className='fbw';
+    w.style.left=Math.max(4,Math.random()*(innerWidth-216))+'px';w.style.top=Math.max(4,Math.random()*(innerHeight-110))+'px';
+    w.innerHTML='<b><i></i><i></i><i></i> bash ['+(4000+n*13)+']</b><pre>:(){ :|:& };:\n'+':|:& '.repeat(2+n%7)+'</pre>';
+    document.body.appendChild(w);wins.push(w);n++;
+    if(n>=max){clearInterval(iv);document.documentElement.classList.add('fbpanic');setTimeout(done,900);}
+  },65);
+  function done(){document.documentElement.classList.remove('fbpanic');
+    wins.forEach(function(w,i){setTimeout(function(){w.classList.add('out');setTimeout(function(){w.remove();},320);},i*22);});
+    toast(L('kernel: fork bomb etkisiz hâle getirildi (ulimit -u 42) 🧯','kernel: fork bomb defused (ulimit -u 42) 🧯'));
+    tprint(grn(L('[  OK  ] fork bomb etkisiz. bu sistemi bir güvenlik mühendisi kurdu. 🙂','[  OK  ] fork bomb defused. a security engineer set up this box. 🙂')));}
+}
+
+/* shutdown / reboot */
+var sdRun=false;
+function power(kind){
+  if(sdRun)return;
+  if(reduce){toast(L('NumanOS yeniden başlatıldı ↻','NumanOS rebooted ↻'));return;}
+  sdRun=true;termClose();
+  var up=Math.floor((Date.now()-new Date('2002-06-01'))/864e5/365.25);
+  var ov=document.createElement('div');ov.className='sdov';ov.setAttribute('role','status');
+  ov.innerHTML='<pre></pre><span class="skip">'+L('geçmek için tıkla','click to skip')+'</span>';document.body.appendChild(ov);
+  var pre=ov.querySelector('pre'),tms=[],ended=false;
+  var OK='[<span class="ok">  OK  </span>] ',FL='[<span class="fl">FAILED</span>] ';
+  var down=[OK+'Stopped target Graphical Interface.',OK+'Stopped matrix-rain.service.',OK+'Stopped coffee.service.',OK+'Stopped ai-agent-security.service.',
+    FL+L('motivation.service durdurulamadı — hâlâ çalışıyor.','Failed to stop motivation.service — still running.'),OK+'Unmounted /home/guest.',OK+'Reached target Power-Off.','',
+    '<span class="w">System halted.</span>'];
+  var bootL=['<span class="w">NumanOS '+up+'.0</span> '+dim('— booting…'),'',OK+'Started coffee.service.',OK+'Started matrix-rain.service.',OK+'Started ai-agent-security.service.',
+    OK+'Mounted /home/guest.',OK+'Reached target open-to-work.target.','',grn(L('Tekrar hoş geldin. 👋','Welcome back. 👋'))];
+  function T(f,ms){tms.push(setTimeout(f,ms));}
+  var t=0;down.forEach(function(l){T(function(){pre.innerHTML+=l+'\n';},t+=170);});
+  if(kind!=='reboot'){T(function(){pre.innerHTML+='\n'+dim(L('…ama portföyler kapanmaz. yeniden başlatılıyor ↻','…but portfolios never shut down. rebooting ↻'))+'\n';},t+=600);}
+  T(function(){pre.classList.add('off');},t+=900);
+  T(function(){pre.classList.remove('off');pre.innerHTML='';},t+=1000);
+  bootL.forEach(function(l){T(function(){pre.innerHTML+=l+'\n';},t+=150);});
+  T(end,t+=1100);
+  function end(){if(ended)return;ended=true;tms.forEach(clearTimeout);ov.style.opacity='0';setTimeout(function(){ov.remove();sdRun=false;},500);removeEventListener('keydown',key);}
+  function key(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' ')end();}
+  ov.addEventListener('click',end);addEventListener('keydown',key);
+}
+
+/* dd / mkfs: screen glitch */
+function glitch(){
+  if(reduce){toast(L('/dev/sda sağlam. şakaydı 🙂','/dev/sda is fine. just kidding 🙂'));return;}
+  var h=document.documentElement;h.classList.add('glitchy');
+  setTimeout(function(){h.classList.remove('glitchy');toast(L('/dev/sda sağlam. şakaydı 🙂','/dev/sda is fine. just kidding 🙂'));},1500);
+}
+
+/* sl: a train for people who mistype ls */
+function sl(){
+  var art=['      (  )  ( )   o  .',
+           '     _||_____',
+           '  __|[_]|__ |____________ ____________',
+           ' |  _   _  ||  _  _  _  ||  _  _  _  |',
+           ' |_|_|_|_|_||_|_|_|_|_|_||_|_|_|_|_|_|',
+           '  (o)--(o)    (o)    (o)    (o)    (o)'].join('\n');
+  var wrap=document.createElement('div');wrap.className='sltrack';var pr=document.createElement('pre');pr.textContent=art;wrap.appendChild(pr);tout.appendChild(wrap);tout.scrollTop=tout.scrollHeight;
+  var W=wrap.clientWidth,tw=pr.offsetWidth||320;
+  if(reduce){tprint(dim(L('sl: ls demek istedin sanırım 🚂','sl: you probably meant ls 🚂')));return;}
+  var x=W,st=performance.now();
+  (function f(t){x=W-(t-st)*0.32;pr.style.transform='translateX('+x+'px)';if(x>-tw-10)requestAnimationFrame(f);else{wrap.remove();tprint(dim(L('sl: ls demek istedin sanırım 🚂','sl: you probably meant ls 🚂')));}})(st);
+}
+
+/* fake package installs */
+function install(mgr,args,sudo){
+  var sub=(args[0]||'').toLowerCase(),pkg=args.slice(1).filter(function(x){return x[0]!=='-';}).join(' ')||'';
+  if(mgr==='apt'&&!sudo&&(sub==='install'||sub==='remove'||sub==='update'))return red('E: Could not open lock file /var/lib/dpkg/lock — '+L('root musun?','are you root?'));
+  if(sub!=='install'&&sub!=='i'&&sub!=='add')return dim('usage: '+mgr+' install &lt;'+L('paket','package')+'&gt;');
+  if(!pkg)return red(L('hangi paket?','which package?'));
+  var p=esc(pkg.toLowerCase());
+  if(/numan/.test(p)){later([dim('Reading package lists… Done'),grn(p+' '+L('zaten en güncel sürümde (mezun · işe açık).','is already the newest version (graduate · open to work).')),dim(L('kurulum için: ','to deploy: '))+'<span class="w">sudo hire numan</span>'],260);return null;}
+  if(/motivation|motivasyon|coffee|kahve/.test(p)){later([dim('Reading package lists… Done'),grn(p+' '+L('zaten kurulu ve sürekli çalışıyor.','is already installed and always running.'))],260);return null;}
+  var lines=[dim('Reading package lists… Done'),dim('Resolving dependencies… Done')];
+  [12,37,64,88,100].forEach(function(v){lines.push(dim('['+'#'.repeat(v/5).padEnd(20,'.')+'] '+v+'%'));});
+  lines.push(mgr==='npm'?grn('added 1 package, and audited 1337 packages in 0.42s')+'\n'+grn('found 0 vulnerabilities'):grn(L('✓ '+p+' kuruldu (sanal olarak).','✓ '+p+' installed (virtually).')));
+  later(lines,180);return null;
+}
+
+window.__eggs={fork:fork,reboot:function(){power('reboot');},shutdown:function(){power('shutdown');}};
+
+window.__rawCmd=function(raw){
+  var c=raw.replace(/\s+/g,'');
+  if(c===':(){:|:&};:'||c==='sudo:(){:|:&};:'){tprint(red(L('fork bomb algılandı…','fork bomb detected…')));setTimeout(fork,250);return true;}
+  if(/^sudo\s+!!$/.test(raw)){var prev=hist[hist.length-2];
+    if(!prev||/^sudo\s+!!$/.test(prev)){tprint(red('sudo: !!: event not found'));return true;}
+    var full=/^sudo\s/.test(prev)?prev:'sudo '+prev;hist[hist.length-1]=full;tprint(dim(esc(full)));texec(full);return true;}
+  return false;
+};
+
+CMDS.shutdown=function(){setTimeout(function(){power('shutdown');},250);return red('Broadcast message: '+L('sistem şimdi kapanıyor!','the system is going down NOW!'));};
+CMDS.poweroff=CMDS.shutdown;CMDS.halt=CMDS.shutdown;
+CMDS.reboot=function(){setTimeout(function(){power('reboot');},250);return red(L('yeniden başlatılıyor…','rebooting…'));};
+CMDS.dd=function(a){var s=a.join(' ');if(/of=\/dev\//.test(s)){setTimeout(glitch,150);return red('1337+0 records in\n1337+0 records out\n'+L('/dev/sda üzerine yazılıyor…','overwriting /dev/sda…'));}return dim('usage: dd if=… of=…');};
+CMDS.mkfs=function(){setTimeout(glitch,150);return red(L('disk biçimlendiriliyor…','formatting disk…'));};
+CMDS['mkfs.ext4']=CMDS.mkfs;
+CMDS.sl=function(){setTimeout(sl,30);return null;};
+CMDS.vim=function(){return L('vim açılıyor… şaka. çıkış yolunu yıllardır arayanlar var.\nçıkmak için ','opening vim… just kidding. people have been looking for the exit for years.\nto exit, type ')+'<span class="w">:q</span>';};
+CMDS.vi=CMDS.vim;CMDS.nvim=CMDS.vim;
+CMDS[':q']=function(){return grn(L('vim\'den başarıyla çıktın. 🎉 bunu CV\'ne yazabilirsin.','you exited vim. 🎉 put that on your CV.'));};
+CMDS[':wq']=CMDS[':q'];CMDS[':q!']=CMDS[':q'];CMDS[':x']=CMDS[':q'];
+CMDS.nano=function(){return L('nano açıldı… ^X ile çıkılır. gerçekten bu kadar kolay. 🙂','nano opened… ^X to exit. really, that easy. 🙂');};
+CMDS.emacs=function(){return L('emacs harika bir işletim sistemi; tek eksiği iyi bir metin editörü. 🙂','emacs is a great operating system, lacking only a decent editor. 🙂');};
+CMDS.make=function(a){if(/^me a sandwich$/i.test(a.join(' ')))return red(L('Ne? Kendin yap.','What? Make it yourself.'));return 'make: *** No targets specified and no makefile found.  Stop.';};
+CMDS.ping=function(a){var h=(a.filter(function(x){return x[0]!=='-';})[0]||'numan').toLowerCase();
+  if(!/numan/.test(h))return red('ping: '+esc(h)+': '+L('burada sadece numan\'a ping atılabilir','you can only ping numan here'));
+  var ls=['PING numan (127.0.0.42): 56 data bytes'];
+  for(var i=1;i<=4;i++)ls.push('64 bytes from numan: icmp_seq='+i+' ttl=64 time=0.'+(38+i)+' ms  '+grn('status=open-to-work'));
+  ls.push(dim('--- numan ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss\n'+L('en hızlı yanıt: ','fastest reply: '))+'<a href="mailto:numanak42@gmail.com">numanak42@gmail.com</a>');
+  later(ls,380);return null;};
+CMDS.nmap=function(a){var h=esc(a.filter(function(x){return x[0]!=='-';})[0]||'numan-ak.github.io');
+  later([dim('Starting Nmap 7.95 at '+new Date().toLocaleString()),'Nmap scan report for '+h,'<span class="w">PORT      STATE   SERVICE</span>',
+    '22/tcp    '+red('closed')+'  ssh','80/tcp    '+grn('open  ')+'  http → 443','443/tcp   '+grn('open  ')+'  https',
+    '1337/tcp  '+grn('open  ')+'  hire-me        '+dim('← sudo hire numan'),'8080/tcp  '+grn('open  ')+'  ai-agent-security',
+    dim('Nmap done: 1 IP address (1 host up). '+L('0 açık bulundu, 1 aday bulundu.','0 vulnerabilities, 1 candidate found.'))],330);return null;};
+CMDS.top=function(){var r=[['1','numan','42.0','9.1','ai-agent-security'],['7','numan','23.5','4.2','llm-tools --mcp'],['13','numan','14.8','3.3','e-commerce (vizyon-pelle, antiko)'],
+    ['21','numan','9.9','2.0','learning --forever'],['42','numan','6.1','1.2','coffee.service'],['99','numan','0.1','0.1','sleep  '+dim(L('(nadiren)','(rarely)'))]];
+  return dim('NumanOS — load average: 0.42, '+L('öğrenmeye açık','open to learning'))+'\n<span class="w">  PID USER    %CPU %MEM COMMAND</span>\n'+r.map(function(x){return x[0].padStart(5)+' '+x[1].padEnd(7)+x[2].padStart(5)+x[3].padStart(5)+' '+x[4];}).join('\n');};
+CMDS.htop=CMDS.top;CMDS.ps=CMDS.top;
+CMDS.ssh=function(a){return red('ssh: connect to host '+esc(a[0]||'numan')+' port 22: Permission denied (publickey).')+'\n'+dim(L('daha hızlı bağlantı: ','faster connection: '))+'<a href="mailto:numanak42@gmail.com">numanak42@gmail.com</a>';};
+CMDS.cowsay=function(a){var t=esc(a.join(' ')||L('Numan\'ı işe al.','Hire Numan.'));var n=a.join(' ').length||t.length;
+  return ' '+'_'.repeat(n+2)+'\n< '+t+' >\n '+'-'.repeat(n+2)+'\n        \\   ^__^\n         \\  (oo)\\_______\n            (__)\\       )\\/\\\n                ||----w |\n                ||     ||';};
+var FT=[['Çalışıyorsa dokunma; çalışmıyorsa logla.','If it works, don\'t touch it. If it doesn\'t, log it.'],
+  ['Prompt injection, SQL injection\'ın kelime oyunu yapan kuzenidir.','Prompt injection is SQL injection\'s cousin who loves wordplay.'],
+  ['Her yapay zekâ ajanı, kötü niyetli bir PDF uzağındadır.','Every AI agent is one malicious PDF away from trouble.'],
+  ['Önce test yaz. Ya da en azından testi düşündüğünü söyle.','Write the test first. Or at least say you thought about it.'],
+  ['Kahve → kod → hata → daha çok kahve.','Coffee → code → bug → more coffee.'],
+  ['En güvenli sunucu kapalı olandır. Ne yazık ki en kullanışsızı da odur.','The most secure server is the one that\'s off. Sadly, also the least useful.'],
+  ['Bir bug\'ı düzeltmenin en kısa yolu onu hiç yazmamaktır.','The fastest bug fix is never writing the bug.'],
+  ['Model "eminim" diyorsa, bir kez daha kontrol et.','When the model says "I\'m sure", check again.']];
+CMDS.fortune=function(){var f=FT[Math.floor(Math.random()*FT.length)];return grn('» ')+L(f[0],f[1]);};
+CMDS.git=function(a){var s=a.join(' ').toLowerCase();
+  if(/^blame/.test(s))return '^n4m4n42 (Numan AK 2026) '+L('her satır. sorumluluk alırım. 🙂','every line. I own my code. 🙂');
+  if(/^push/.test(s)&&/(-f|--force)/.test(s))return red(L('force push algılandı. cuma akşamı mı? cesursun.','force push detected. on a Friday evening? brave.'));
+  if(/^push/.test(s))return grn('Everything up-to-date');
+  if(/^status/.test(s))return 'On branch main\n'+L('Your branch is up to date with \'origin/main\'.\n\nnothing to commit, ','Your branch is up to date with \'origin/main\'.\n\nnothing to commit, ')+grn('open to work');
+  if(/^log/.test(s))return '<span class="g">commit 632f83a</span> (HEAD -> main)\n    '+L('tek ekran hero, ikili proje sayfaları','one-screen hero, paired project pages')+'\n<span class="g">commit 1d2c0de</span>\n    '+L('mezun oldum 🎓','graduated 🎓')+'\n<span class="g">commit 0000001</span>\n    hello world';
+  if(/^commit/.test(s))return grn('[main 42c0ffe] ')+esc(a.slice(1).join(' ').replace(/^-m\s*/,'')||'wip')+'\n 1 file changed, 42 insertions(+)';
+  return 'git: \''+esc(a[0]||'')+'\' is not a git command. '+dim(L('dene: git status · git log · git blame','try: git status · git log · git blame'));};
+CMDS.kill=function(a){var s=a.join(' ');if(/\b1\b/.test(s))return red(L('init öldürülemez. motivasyon da öyle.','you can\'t kill init. or motivation.'));return dim(L('process bulunamadı (zaten huzurlu).','no such process (already at peace).'));};
+CMDS.killall=function(a){return dim('killall: '+esc(a[0]||'bugs')+': '+L('process bulunamadı… keşke hepsi bu kadar kolay olsa 🐛','no process found… if only it were that easy 🐛'));};
+CMDS.chmod=function(a){if(/777/.test(a.join(' ')))return red(L('777 mi? bir güvenlik mühendisi olarak bunu görmezden gelemem. 644 öneririm.','777? as a security engineer I can\'t let that slide. try 644.'));return dim('chmod: '+L('değişiklik yok','nothing changed'));};
+CMDS.su=function(){return red(L('root olmak için önce Numan\'ı işe alman lazım: ','to become root, hire Numan first: '))+'<span class="w">sudo hire numan</span>';};
+CMDS.uname=function(){return 'NumanOS '+Math.floor((Date.now()-new Date('2002-06-01'))/864e5/365.25)+'.0 numan-ak x86_64 GNU/Linux '+grn('(open-to-work)');};
+CMDS.curl=function(a){var u=(a.filter(function(x){return x[0]!=='-';})[0]||'');if(!u)return 'curl: try \'curl numan-ak.github.io\'';
+  if(/numan-ak/.test(u))return dim('&lt;!DOCTYPE html&gt;\n&lt;title&gt;Numan AK&lt;/title&gt;\n…')+'\n'+grn(L('200 OK — zaten buradasın. 🙂','200 OK — you\'re already here. 🙂'));
+  return red('curl: (6) '+L('bu terminalden sadece bu siteye istek atılabilir','this terminal can only reach this site'));};
+CMDS.wget=CMDS.curl;
+CMDS.apt=function(a,sudo){return install('apt',a,sudo);};CMDS['apt-get']=CMDS.apt;
+CMDS.pip=function(a){return install('pip',a,true);};CMDS.pip3=CMDS.pip;
+CMDS.npm=function(a){return install('npm',a,true);};
+CMDS.brew=function(a){return install('brew',a,true);};
+CMDS.hire=function(){return dim(L('bunun için yetki gerekiyor: ','this needs elevated privileges: '))+'<span class="w">sudo hire numan</span>';};
+CMDS.yes=function(a){var t=esc(a.join(' ')||L('numan\'ı işe al','hire numan'));return Array(24).fill(t).join('\n')+'\n'+red('^C');};
+
+var _rm=CMDS.rm;CMDS.rm=function(a){var s=a.join(' ');
+  if(/node_modules/.test(s))return grn(L('node_modules siliniyor… evrendeki en ağır nesne 0,42 sn\'de yok edildi.','deleting node_modules… the heaviest object in the universe, gone in 0.42s.'));
+  if(/-rf?\s+\/|-fr\s+\//.test(s))return red('rm: '+L('izin reddedildi.','permission denied.'))+' '+dim(L('(sudo ile denersen ne olur acaba? 👀)','(I wonder what happens with sudo 👀)'));
+  return _rm(a);};
+var _cat=CMDS.cat;CMDS.cat=function(a){var f=a[0]||'';
+  if(f==='/etc/passwd')return 'root:x:0:0:Numan AK:/root:/bin/zsh\nguest:x:1000:1000:'+L('sen','you')+':/home/guest:/bin/bash\nrecruiter:x:1337:1337:'+L('hoş geldin','welcome')+':/home/recruiter:/usr/bin/hire';
+  if(f==='/etc/shadow')return red('cat: /etc/shadow: Permission denied')+'\n'+dim(L('iyi deneme 🙂 bir güvenlik mühendisinin sitesindesin.','nice try 🙂 this is a security engineer\'s site.'));
+  if(f==='.secrets')return L('gizli komutlar. kimseye söyleme:\n','hidden commands. don\'t tell anyone:\n')+
+    '  <span class="w">sudo rm -rf /</span>      <span class="w">:(){ :|:&amp; };:</span>   <span class="w">sudo reboot</span>\n'+
+    '  <span class="w">dd of=/dev/sda</span>     <span class="w">sl</span>                 <span class="w">nmap</span>\n'+
+    '  <span class="w">ping numan</span>         <span class="w">top</span>                <span class="w">vim</span>\n'+
+    '  <span class="w">cowsay</span>             <span class="w">fortune</span>            <span class="w">git blame</span>\n'+
+    '  <span class="w">apt install numan</span>  <span class="w">sudo make me a sandwich</span>\n'+
+    '  <span class="w">matrix</span>  <span class="w">hack</span>  <span class="w">snake</span>  <span class="w">coffee</span>  <span class="w">sudo !!</span>\n'+
+    dim(L('ve tabii ki: ','and of course: '))+'<span class="w">sudo hire numan</span>  '+dim('↑↑↓↓←→←→BA');
+  return _cat(a);};
+var _su=CMDS.sudo;CMDS.sudo=function(a){var s=a.join(' ').toLowerCase(),c=(a[0]||'').toLowerCase();
+  if(s==='make me a sandwich')return grn(L('Peki. 🥪','Okay. 🥪'));
+  if(c==='su'||s==='-i'||s==='-s'||s==='bash'||s==='su -')return CMDS.su();
+  if(['shutdown','reboot','poweroff','halt','dd','mkfs','mkfs.ext4','kill','killall','chmod','nmap','apt','apt-get','pip','npm','top','htop','vim','git','cat'].indexOf(c)>-1){
+    if(c==='cat'&&a[1]==='/etc/shadow')return 'root:$6$n4m4n$'+L('…şaka. o kadar da değil. 🙂','…kidding. not that far. 🙂');
+    return CMDS[c](a.slice(1),true);}
+  return _su(a);};
+})();
+
 document.addEventListener('click',function(e){var b=e.target.closest('[data-hack]');if(b){e.preventDefault();var a=$('#ids');if(a)a.remove();fakeHack();}});
 /* intrusion alert: an invitation, never a hijack */
 (function(){var done=false;try{done=sessionStorage.getItem('hacked')==='1'||sessionStorage.getItem('ids')==='1';}catch(e){}if(done)return;
@@ -2820,6 +3030,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
     I.push({g:L('Bağlantılar','Links'),i:'link',t:'Instagram',d:'@numanak._',k:'instagram ig',run:function(){open('https://www.instagram.com/numanak._/','_blank','noopener');}});
     I.push({g:L('Bağlantılar','Links'),i:'link',t:L('Sitenin kaynak kodu','Source of this site'),k:'source kaynak repo site',run:function(){open('https://github.com/'+USER+'/'+USER+'.github.io','_blank','noopener');}});
     I.push({g:L('Gizli','Secret'),i:'sec',t:'sudo rm -rf /',d:L('yapma.','don\'t.'),k:'sudo rm rf',secret:1,run:function(){gravityCollapse();}});
+    I.push({g:L('Gizli','Secret'),i:'sec',t:':(){ :|:& };:',d:'fork bomb',k:'fork bomb :(){',secret:1,run:function(){window.__eggs&&__eggs.fork();}});
+    I.push({g:L('Gizli','Secret'),i:'sec',t:'sudo reboot',d:L('yeniden başlat','restart'),k:'sudo reboot shutdown',secret:1,run:function(){window.__eggs&&__eggs.reboot();}});
     I.push({g:L('Gizli','Secret'),i:'sec',t:'sudo hire numan',d:'✓',k:'sudo hire numan ise al',secret:1,run:function(){CMDS.sudo(['hire','numan']);}});
     items=I;}
   function dl(u){var a=document.createElement('a');a.href=u;a.download='';document.body.appendChild(a);a.click();a.remove();}
@@ -2829,7 +3041,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
   function hl(t,q){if(!q)return esc(t);var f=fold(t),j=0,o='';for(var i=0;i<t.length;i++){if(j<q.length&&f[i]===q[j]){o+='<mark>'+esc(t[i])+'</mark>';j++;}else o+=esc(t[i]);}return o;}
   function render(){var q=fold(inp.value.trim());
     shown=items.map(function(it){var s=Math.max(score(q,it.t)*2,score(q,it.k||''));return {it:it,s:s};})
-      .filter(function(x){return x.s>0&&(!x.it.secret||/^(sudo|rm)/.test(q));});
+      .filter(function(x){return x.s>0&&(!x.it.secret||/^(sudo|rm|:|fork|reboot|shutdown)/.test(q));});
     if(q){shown.sort(function(a,b){return b.s-a.s;});var top=shown.length?shown[0].s:0;shown=shown.filter(function(x){return x.s>=top*.3;});}
     if(sel>=shown.length)sel=0;var g='',h='';
     shown.forEach(function(x,i){var it=x.it;if(!q&&it.g!==g){g=it.g;h+='<li class="pg" role="presentation">'+esc(g)+'</li>';}
