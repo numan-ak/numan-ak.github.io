@@ -2,11 +2,11 @@
 
 <img src="og-image.png" alt="Numan AK — portfolio" width="100%">
 
-# numanak-b221210105.github.io
+# numan-ak.github.io
 
 **Kişisel portföy sitem · My personal portfolio**
 
-[**▶ Siteyi aç / Open the site**](https://numanak-b221210105.github.io)
+[**▶ Siteyi aç / Open the site**](https://numan-ak.github.io)
 
 </div>
 
@@ -50,21 +50,21 @@ A single-page portfolio collecting my projects, experience and contact details. 
 
 | Proje | Ne yapar · What it does | |
 |---|---|---|
-| [Kalkan](https://github.com/numanak-b221210105/kalkan) | LLM ajanları için MCP güvenlik geçidi · MCP security gateway for LLM agents | [demo](https://numanak-b221210105.github.io/kalkan/) |
-| [Gözcü](https://github.com/numanak-b221210105/gozcu) | TR + EN prompt injection dedektörü, F1 %91,6 · TR + EN prompt injection detector | [demo](https://numanak-b221210105.github.io/gozcu/) |
-| [Dayanak](https://github.com/numanak-b221210105/dayanak) | Her cümleyi kaynağıyla doğrulayan belge asistanı · Document Q&A that checks every sentence | [demo](https://numanak-b221210105.github.io/dayanak/) |
-| [Kâşif](https://github.com/numanak-b221210105/kasif) | Türkçe soruyu güvenli SQL'e çeviren analiz asistanı · Ask your database in Turkish | [demo](https://numanak-b221210105.github.io/kasif/) |
-| [Mizan](https://github.com/numanak-b221210105/mizan) | Hesabı kontrol eden fatura okuyucu · Invoice extraction that checks the math | [demo](https://numanak-b221210105.github.io/mizan/) |
-| [Kâtip](https://github.com/numanak-b221210105/katip) | Cihazda çalışan sesten yazıya not defteri · On-device speech-to-text | [demo](https://numanak-b221210105.github.io/katip/) |
-| [Tellal](https://github.com/numanak-b221210105/tellal) | Küçük işletmeler için Instagram asistanı · Instagram assistant for small businesses | [demo](https://numanak-b221210105.github.io/tellal/) |
-| [DM Satış Asistanı](https://github.com/numanak-b221210105/dm-satis-asistani) | Instagram DM satış asistanı · AI sales assistant for Instagram DMs |  |
-| [Meydan](https://github.com/numanak-b221210105/meydan) | 10 oyun, 10 yapay zekâ tekniği · 10 games, 10 AI techniques | [demo](https://numanak-b221210105.github.io/meydan/) |
-| [OpenGL Collision Sandbox](https://github.com/numanak-b221210105/opengl-collision-sandbox) | Gerçek zamanlı 3B çarpışma sahnesi · Real-time 3D collision scene |  |
-| [Vizyon Pelle](https://github.com/numanak-b221210105/vizyon-pelle) | Kürk ve deri atölyesinin e-ticaret sitesi · E-commerce for a fur & leather atelier | [site](https://vizyonpelle.com) |
-| [Türkiye Kartografik Harita](https://github.com/numanak-b221210105/qgis-turkiye-kartografik-harita) | Ölçeğe bağlı QGIS haritası · Scale-dependent QGIS map |  |
-| [SAÜ Kampüs Haritası](https://github.com/numanak-b221210105/sau-kampus-qgis-harita) | Kampüs haritası ve veri kontrolleri · Campus map with data checks |  |
-| [Sakarya Fitness](https://github.com/numanak-b221210105/SakaryaFitness) | Spor salonu yönetim sistemi · Gym management system |  |
-| [Tarsau Archiver](https://github.com/numanak-b221210105/tarsau-archiver) | POSIX arşivleme aracı · POSIX archiver in C |  |
+| [Kalkan](https://github.com/numan-ak/kalkan) | LLM ajanları için MCP güvenlik geçidi · MCP security gateway for LLM agents | [demo](https://numan-ak.github.io/kalkan/) |
+| [Gözcü](https://github.com/numan-ak/gozcu) | TR + EN prompt injection dedektörü, F1 %91,6 · TR + EN prompt injection detector | [demo](https://numan-ak.github.io/gozcu/) |
+| [Dayanak](https://github.com/numan-ak/dayanak) | Her cümleyi kaynağıyla doğrulayan belge asistanı · Document Q&A that checks every sentence | [demo](https://numan-ak.github.io/dayanak/) |
+| [Kâşif](https://github.com/numan-ak/kasif) | Türkçe soruyu güvenli SQL'e çeviren analiz asistanı · Ask your database in Turkish | [demo](https://numan-ak.github.io/kasif/) |
+| [Mizan](https://github.com/numan-ak/mizan) | Hesabı kontrol eden fatura okuyucu · Invoice extraction that checks the math | [demo](https://numan-ak.github.io/mizan/) |
+| [Kâtip](https://github.com/numan-ak/katip) | Cihazda çalışan sesten yazıya not defteri · On-device speech-to-text | [demo](https://numan-ak.github.io/katip/) |
+| [Tellal](https://github.com/numan-ak/tellal) | Küçük işletmeler için Instagram asistanı · Instagram assistant for small businesses | [demo](https://numan-ak.github.io/tellal/) |
+| [DM Satış Asistanı](https://github.com/numan-ak/dm-satis-asistani) | Instagram DM satış asistanı · AI sales assistant for Instagram DMs |  |
+| [Meydan](https://github.com/numan-ak/meydan) | 10 oyun, 10 yapay zekâ tekniği · 10 games, 10 AI techniques | [demo](https://numan-ak.github.io/meydan/) |
+| [OpenGL Collision Sandbox](https://github.com/numan-ak/opengl-collision-sandbox) | Gerçek zamanlı 3B çarpışma sahnesi · Real-time 3D collision scene |  |
+| [Vizyon Pelle](https://github.com/numan-ak/vizyon-pelle) | Kürk ve deri atölyesinin e-ticaret sitesi · E-commerce for a fur & leather atelier | [site](https://vizyonpelle.com) |
+| [Türkiye Kartografik Harita](https://github.com/numan-ak/qgis-turkiye-kartografik-harita) | Ölçeğe bağlı QGIS haritası · Scale-dependent QGIS map |  |
+| [SAÜ Kampüs Haritası](https://github.com/numan-ak/sau-kampus-qgis-harita) | Kampüs haritası ve veri kontrolleri · Campus map with data checks |  |
+| [Sakarya Fitness](https://github.com/numan-ak/SakaryaFitness) | Spor salonu yönetim sistemi · Gym management system |  |
+| [Tarsau Archiver](https://github.com/numan-ak/tarsau-archiver) | POSIX arşivleme aracı · POSIX archiver in C |  |
 | Arkem Esters | Staj: özel WordPress teması · Internship: custom WordPress theme | [site](https://wwwprod.arkemesters.com) |
 | Antiko | Antika e-ticaret girişimim · My antiques e-commerce venture | [site](https://antikostore.com) |
 
@@ -83,6 +83,6 @@ Yerelde çalıştırmak için `index.html`'i tarayıcıda açman yeterli. To run
 
 ## İletişim · Contact
 
-**Numan AK** · numanak42@gmail.com · [LinkedIn](https://www.linkedin.com/in/numan-ak-b93555210) · [GitHub](https://github.com/numanak-b221210105)
+**Numan AK** · numanak42@gmail.com · [LinkedIn](https://www.linkedin.com/in/numan-ak-b93555210) · [GitHub](https://github.com/numan-ak)
 
 © 2026 Numan AK. Tüm hakları saklıdır · All rights reserved.

@@ -1,4 +1,4 @@
-/* Offline shell for numanak-b221210105.github.io
+/* Offline shell for numan-ak.github.io
    pages: network first, cache as fallback · same-origin files: cache, then refresh in the background */
 const CACHE = 'numanak-v7';
 const SHELL = ['./', './index.html', './404.html', './assets/portrait.webp', './assets/icon-192.png', './manifest.webmanifest'];
