@@ -6,11 +6,17 @@
 <title>Numan AK · Bilgisayar Mühendisi</title>
 <meta name="description" content="Numan AK — Bilgisayar mühendisi. Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar ve web uygulamaları geliştiriyor. Computer engineer building security for AI agents, LLM tools and web apps.">
 <meta name="author" content="Numan AK">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.jsdelivr.net https://numan-ak.goatcounter.com; media-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://numan-ak.github.io https://api.github.com https://numan-ak.goatcounter.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="CsT9nG21GX4Qtdebsk5aH-la8-0oahaWSkgI9YOpRv4">
 <script>window.goatcounter={no_onload:!/github\.io$/.test(location.hostname)};</script>
-<script data-goatcounter="https://numan-ak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://numan-ak.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="canonical" href="https://numan-ak.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://numan-ak.github.io/">
@@ -26,12 +32,14 @@
 <meta name="twitter:description" content="Security for AI agents, LLM tools and web apps.">
 <meta name="twitter:image" content="https://numan-ak.github.io/og-image.png">
 <meta name="theme-color" content="#05090a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305090a'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' fill='%233ee89a' text-anchor='middle'%3ENA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&amp;text=V%C4%B0ZYONPEL%20&amp;display=swap">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&amp;text=V%C4%B0ZYONPEL%20&amp;display=swap" media="print" data-async>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" data-async>
+<script>document.querySelectorAll('link[data-async]').forEach(function(l){if(l.sheet)l.media='all';else l.addEventListener('load',function(){l.media='all';});});</script>
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -562,6 +570,10 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .nb-tip{margin-left:auto;font-size:11px;color:var(--muted)}
   @media (max-width:640px){.nb-list{grid-template-columns:minmax(0,1fr)}.nb-spine{width:14px}.nb-page{padding:16px 14px 12px 22px}.nb-page::before{left:12px}.nb-head h3{font-size:20px}.nb-tip{display:none}.nb-book{max-height:90svh}}
 
+  /* ---------- audit polish (round 12) ---------- */
+  @media (max-width:560px){#iletisim .cta>.btn.primary,#iletisim .cta>.btn.ph{grid-column:1/-1;justify-content:center}}
+  @media (max-width:760px){.ide-crumb .views button{min-height:36px}.ide-status{height:38px}.ide-status button{width:38px;height:30px}header.top .logo{padding:10px 0}.job a{display:inline-block;padding:4px 0}}
+  .job li a{white-space:nowrap}
   /* ---------- tabs ---------- */
   .tabs{position:sticky;top:66px;z-index:20;background:var(--header);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .tabs .wrap{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
@@ -1114,6 +1126,12 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   </div>
 </header>
 
+<noscript><div style="max-width:760px;margin:120px auto 40px;padding:0 24px;font:16px/1.6 system-ui,sans-serif;color:#cfe">
+<h2>Numan AK — Bilgisayar Mühendisi / Computer Engineer</h2>
+<p>Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. Mezun, tam zamanlı işe açık. · Security for AI agents, LLM tools and web apps. Graduate, open to full-time roles.</p>
+<p>Projeler / Projects: <a href="https://numan-ak.github.io/kalkan/">Kalkan</a> · <a href="https://numan-ak.github.io/gozcu/">Gözcü</a> · <a href="https://numan-ak.github.io/dayanak/">Dayanak</a> · <a href="https://numan-ak.github.io/kasif/">Kâşif</a> · <a href="https://numan-ak.github.io/mizan/">Mizan</a> · <a href="https://numan-ak.github.io/katip/">Kâtip</a> · <a href="https://numan-ak.github.io/tellal/">Tellal</a> · <a href="https://numan-ak.github.io/meydan/">Meydan</a> · <a href="https://vizyonpelle.com">Vizyon Pelle</a></p>
+<p><a href="mailto:numanak42@gmail.com">numanak42@gmail.com</a> · <a href="https://www.linkedin.com/in/numan-ak-b93555210">LinkedIn</a> · <a href="https://github.com/numan-ak">GitHub</a> · <a href="https://www.instagram.com/numanak._/">Instagram</a> · <a href="cv/Numan_AK_CV_TR.pdf">CV (TR)</a> · <a href="cv/Numan_AK_CV_EN.pdf">CV (EN)</a></p>
+</div></noscript>
 <main id="top">
   <div class="hero">
     <canvas id="rain" aria-hidden="true"></canvas>
@@ -1196,7 +1214,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
             <div class="org">Arkem Kimya · <span lang="tr">İstanbul</span><span lang="en">Istanbul</span></div>
             </div></div>
             <ul lang="tr">
-              <li>Yeni üretim tesisi Arkem Esters için sayfa oluşturucu kullanmadan özel WordPress teması geliştirdim (TR/EN 33 sayfa, 8 blog yazısı). <a href="https://www.arkemesters.com" target="_blank" rel="noopener">arkemesters.com ↗</a><small class="lnote">bakım aşamasında</small> · <a href="https://wwwprod.arkemesters.com" target="_blank" rel="noopener">test sürümü ↗</a></li>
+              <li>Yeni üretim tesisi Arkem Esters için sayfa oluşturucu kullanmadan özel WordPress teması geliştirdim (TR/EN 33 sayfa, 8 blog yazısı). <a href="https://www.arkemesters.com" target="_blank" rel="noopener">arkemesters.com ↗</a><small class="lnote">bakım aşamasında</small> · <a href="https://wwwprod.arkemesters.com" target="_blank" rel="noopener" style="white-space:nowrap">test sürümü ↗</a></li>
               <li>Videolu hero alanı, site içi arama, WPForms iletişim formu ve çerez onayı kurdum.</li>
               <li>schema.org ve hreflang ile SEO, REST API kısıtlamasıyla güvenlik sertleştirmesi, önbellekleme ve mobil uyumluluk uyguladım.</li>
               <li>cPanel ve Plesk üzerinden hosting, alan adı ve sunucu yönetimini üstlendim.</li>
@@ -1716,7 +1734,8 @@ function cardHTML(p,shot){
    +'<div class="tags">'+p.tags.map(function(t){return '<span>'+(Array.isArray(t)?t2(t):esc(t))+'</span>';}).join('')+'</div>'
    +'<div class="links-row"><button type="button" data-open="'+p.id+'">'+t2(['Ayrıntılar','Details'])+'</button>'+live+src+(p.id==='kalkan'?HACKBTN():'')+'</div></div></article>';
 }
-$('#projGrid').innerHTML=P.map(card).join('');
+function printGrid(){var g=$('#projGrid');if(!g||g.dataset.built)return;g.dataset.built='1';g.insertAdjacentHTML('afterbegin',P.map(card).join(''));}
+addEventListener('beforeprint',printGrid);
 (function(){var vids=$$('.cvid');var sd=navigator.connection&&navigator.connection.saveData;if(reduce||sd||!('IntersectionObserver' in window))return;
   var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else if(!v.paused)v.pause();});},{threshold:.35});
   vids.forEach(function(v){vo.observe(v);});})();
