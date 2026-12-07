@@ -1028,7 +1028,52 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
     .m-dock{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
     .m-dock.show{opacity:1;transform:none;pointer-events:auto}
   }
+  /* ---------- round 20 eggs ---------- */
+  .eggov.anyhint{inset:auto 0 calc(84px + env(safe-area-inset-bottom)) 0;z-index:140;text-align:center;font-size:12.5px;color:#cfd8d3;opacity:0;transition:opacity .4s;animation:anyb 1.6s ease-in-out infinite}
+  .eggov.anyhint.on{opacity:1}
+  @keyframes anyb{50%{opacity:.45}}
+  .eggov.dw{z-index:131;opacity:0;transition:opacity .3s,background .2s}
+  .eggov.dw.on{opacity:1}
+  .eggov.dw.black{background:#000}
+  .dw-log{position:absolute;left:16px;bottom:calc(90px + env(safe-area-inset-bottom));margin:0;padding:10px 14px;max-width:min(560px,calc(100vw - 32px));white-space:pre-wrap;font-size:12.5px;line-height:1.55;color:#ff8a80;background:rgba(0,0,0,.82);border:1px solid rgba(255,95,87,.45);border-radius:10px}
+  .eggov.dw.black .dw-log{inset:0;max-width:none;bottom:auto;border:0;background:none;color:#c8c8c8;font-size:15px;padding:28px}
+  .dw-log .w{color:#fff}
+  .dw-log .cur{display:inline-block;width:.6em;height:1em;background:#c8c8c8;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  html.glitchy2 main,html.glitchy2 header.top,html.glitchy2 .tabs{animation:glt2 .12s steps(2) infinite}
+  @keyframes glt2{0%{transform:translate(0);filter:none;clip-path:inset(0)}20%{transform:translate(-14px,3px) skewX(-8deg);filter:hue-rotate(120deg) saturate(4) contrast(2);clip-path:inset(12% 0 40% 0)}
+    40%{transform:translate(10px,-6px);filter:invert(1) hue-rotate(200deg);clip-path:inset(50% 0 8% 0)}60%{transform:translate(-4px,8px) skewX(6deg);filter:contrast(3) brightness(1.4);clip-path:inset(0 0 70% 0)}
+    80%{transform:translate(6px,-2px);filter:grayscale(1) contrast(4);clip-path:inset(30% 0 30% 0)}100%{transform:translate(0);filter:none;clip-path:inset(0)}}
+  .eggov.st-cv{width:100vw;height:100vh;z-index:126}
+  .eggov.st-hud{inset:12px 12px auto auto;z-index:132;opacity:0;transition:opacity .3s}
+  .eggov.st-hud.on{opacity:1}
+  .eggov.st-hud b{display:block;font-size:12px;font-weight:600;color:#cfd8d3;background:rgba(0,0,0,.78);border:1px solid rgba(62,232,154,.4);border-radius:10px;padding:8px 12px;max-width:calc(100vw - 24px)}
+  .eggov.st-hud b span{color:#3ee89a}
+  .eggov.st-hud.hot b{border-color:#ff5f57;animation:sdpulse .6s infinite}
+  .eggov.st-hud.hot b span{color:#ff8a80}
+  .eggov.st-nr{z-index:134;display:grid;place-items:center;background:rgba(255,255,255,0);transition:background .4s}
+  .eggov.st-nr.on{background:rgba(255,255,255,.55)}
+  .nr-box{width:min(420px,calc(100vw - 32px));background:#f3f3f3;color:#1d1d1f;border-radius:12px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35);font:14px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif}
+  .nr-box b{font-size:16px}.nr-box p{margin:6px 0 16px}
+  .nr-box div{display:flex;justify-content:flex-end;gap:8px}
+  .nr-box button{font:600 13.5px -apple-system,"Segoe UI",system-ui,sans-serif;padding:8px 16px;border-radius:8px;border:1px solid #c9c9c9;background:#fff;color:#1d1d1f;cursor:pointer}
+  .nr-box .nr-k{background:#d93025;border-color:#d93025;color:#fff}
+  .eggov.st-oom{z-index:135;display:flex;align-items:flex-end;padding:0 16px calc(90px + env(safe-area-inset-bottom));opacity:0;transition:opacity .3s}
+  .eggov.st-oom.on{opacity:1}
+  .eggov.st-oom pre{margin:0;padding:12px 14px;white-space:pre-wrap;font-size:12.5px;line-height:1.6;color:#e8e8e8;background:rgba(0,0,0,.9);border-left:3px solid #ff5f57;border-radius:6px;max-width:760px}
+  .eggov.fbfreeze{z-index:96;display:grid;place-items:center;background:rgba(0,0,0,0);transition:background .5s}
+  .eggov.fbfreeze.on{background:rgba(0,0,0,.45)}
+  .eggov.fbfreeze b{font-size:15px;color:#ff8a80;background:rgba(0,0,0,.85);border:1px solid rgba(255,95,87,.5);padding:12px 18px;border-radius:10px}
+  .eggov.sd.ruin{background:rgba(10,0,0,.7);animation:none}
+  .eggov.sd.ruin .sd-t{color:#ff8a80;font-size:clamp(16px,2.4vw,22px)}
+  /* ---------- round 20: six featured, demo strip wraps on the web ---------- */
+  @media (min-width:1180px){.pfeat{grid-template-columns:repeat(3,minmax(0,1fr))}.fp-h h3{font-size:19px}.fp-body{padding:14px 16px 16px}}
+  @media (min-width:761px){
+    .pdemos{align-items:flex-start}
+    .pd-l{padding-top:8px}
+    .pd-s{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  }
   /* ---------- tabs ---------- */
+
   .tabs{position:sticky;top:66px;z-index:20;background:var(--header);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .tabs .wrap{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
   .tabs .wrap::-webkit-scrollbar{display:none}
@@ -3276,6 +3321,11 @@ CMDS.yilan=CMDS.snake;
   });
 })();
 
+/* ---------- haptics + screen shake for the big eggs (round 21) ---------- */
+window.fxBuzz=function(p){if(!navigator.vibrate)return;try{navigator.vibrate(p);}catch(e){}};
+window.fxShake=function(px,ms,rot){if(reduce||!px)return;ms=ms||300;var els=['header.top','.tabs','main','footer','#termFab','.eggov','.fbw','.sdov','.gbar'].reduce(function(a,q){return a.concat($$(q));},[]).filter(function(e){return e.getClientRects().length;});
+  var n=Math.max(3,Math.round(ms/45)),fr=[];for(var i=0;i<=n;i++){var k=i===n?0:px*(1-i/n*.7),r=rot?(Math.random()-.5)*rot*(1-i/n):0;fr.push({transform:'translate('+((Math.random()-.5)*2*k).toFixed(1)+'px,'+((Math.random()-.5)*2*k).toFixed(1)+'px) rotate('+r.toFixed(2)+'deg)'});}
+  els.forEach(function(e){try{e.animate(fr,{duration:ms,composite:'add'});}catch(_){}});};
 /* ---------- gravity collapse: sudo rm -rf / ---------- */
 var gravityOn=false;
 function gravityCollapse(){
@@ -3289,7 +3339,7 @@ function gravityCollapse(){
   document.documentElement.style.overflow='hidden';
   B.forEach(function(b){b.e.style.transition='none';b.e.style.willChange='transform';b.e.style.position=b.e.style.position||'';b.e.style.zIndex='60';});
   var bar=document.createElement('div');bar.className='gbar';bar.innerHTML='<span class="mono">$ sudo rm -rf /</span> <span>'+L('siliniyor… şaka, sadece yerçekimi 🙂 Parçaları fırlatabilirsin.','deleting… kidding, it\'s just gravity 🙂 You can throw the pieces.')+'</span><button type="button">'+L('↺ geri yükle','↺ restore')+'</button>';
-  document.body.appendChild(bar);
+  document.body.appendChild(bar);fxBuzz([40,30,90]);fxShake(10,450,1.2);var lastHit=0;
   var grab=null,gx=0,gy=0,lx=0,ly=0,lt=0,run=true,t0=performance.now();
   function down(e){var t=e.target.closest&&e.target.closest('*');var b=B.find(function(b){return b.e===t||b.e.contains(t);});if(!b)return;e.preventDefault();grab=b;gx=e.clientX-b.x;gy=e.clientY-b.y;lx=e.clientX;ly=e.clientY;lt=performance.now();}
   function move(e){if(!grab)return;var now=performance.now(),dt=Math.max(1,now-lt);grab.vx=(e.clientX-lx)/dt*16;grab.vy=(e.clientY-ly)/dt*16;grab.x=e.clientX-gx;grab.y=e.clientY-gy;lx=e.clientX;ly=e.clientY;lt=now;}
@@ -3298,7 +3348,7 @@ function gravityCollapse(){
   addEventListener('pointerdown',down,true);addEventListener('pointermove',move,true);addEventListener('pointerup',up,true);addEventListener('click',block,true);
   (function step(){if(!run)return;requestAnimationFrame(step);
     B.forEach(function(b){if(b===grab)return;b.vy+=.55;b.vx*=.995;b.x+=b.vx;b.y+=b.vy;b.a+=b.va;b.va*=.985;
-      if(b.y+b.h>H){b.y=H-b.h;b.vy*=-.32;b.vx*=.82;b.va+=b.vx*.0015;if(Math.abs(b.vy)<.6)b.vy=0;}
+      if(b.y+b.h>H){if(b.vy>7&&performance.now()-lastHit>90){lastHit=performance.now();fxBuzz(Math.min(45,Math.round(b.vy*3)));}b.y=H-b.h;b.vy*=-.32;b.vx*=.82;b.va+=b.vx*.0015;if(Math.abs(b.vy)<.6)b.vy=0;}
       if(b.x<0){b.x=0;b.vx*=-.5;}if(b.x+b.w>W){b.x=W-b.w;b.vx*=-.5;}if(b.y<-H)b.y=-H;});
     for(var i=0;i<B.length;i++)for(var j=i+1;j<B.length;j++){var p=B[i],q=B[j],ox=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x),oy=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);
       if(ox>0&&oy>0){if(oy<ox){var top=p.y<q.y?p:q,bot=top===p?q:p;if(top!==grab)top.y-=oy*(bot===grab?1:.8);if(bot!==grab&&top===grab)bot.y+=oy;var v=(top.vy-bot.vy)*.3;top.vy=Math.min(top.vy,0)*.3;bot.vy+=v;top.va+=(top.x+top.w/2-(bot.x+bot.w/2))*.00004;}
@@ -3367,14 +3417,16 @@ function later(lines,gap,done){var i=0;(function next(){if(i>=lines.length){if(d
 /* fork bomb: :(){ :|:& };: */
 function fork(){
   if(reduce){toast(L('kernel: fork bomb etkisiz hâle getirildi 🧯','kernel: fork bomb defused 🧯'));return;}
-  var n=0,wins=[],max=innerWidth<700?14:30;
-  var iv=setInterval(function(){
-    var w=document.createElement('div');w.className='fbw';
+  var n=0,wins=[],max=innerWidth<700?48:140,tick=0;
+  function spawn(){var w=document.createElement('div');w.className='fbw';
     w.style.left=Math.max(4,Math.random()*(innerWidth-216))+'px';w.style.top=Math.max(4,Math.random()*(innerHeight-110))+'px';
     w.innerHTML='<b><i></i><i></i><i></i> bash ['+(4000+n*13)+']</b><pre>:(){ :|:& };:\n'+':|:& '.repeat(2+n%7)+'</pre>';
-    document.body.appendChild(w);wins.push(w);n++;
-    if(n>=max){clearInterval(iv);document.documentElement.classList.add('fbpanic');setTimeout(done,900);}
-  },65);
+    document.body.appendChild(w);wins.push(w);n++;}
+  /* 1, 2, 4, 8… processes per step: it doubles until the box gives up */
+  var iv=setInterval(function(){var k=Math.min(Math.pow(2,Math.floor(tick/2)),max-n);for(var i=0;i<k;i++)spawn();tick++;if(k>0){fxBuzz(Math.min(70,8+tick*4));if(tick>4)fxShake(Math.min(9,tick*.7),200);}
+    if(n>=max){clearInterval(iv);document.documentElement.classList.add('fbpanic');var fr=eggOverlay('fbfreeze','<b class="mono">'+L('sistem yanıt vermiyor… süreç: ','system unresponsive… procs: ')+'<span>'+n+'</span></b>');requestAnimationFrame(function(){fr.classList.add('on');});
+      fxBuzz([250,60,250,60,500]);fxShake(12,700,1);var c=n,ci=setInterval(function(){c=c*2;$('span',fr).textContent=c.toLocaleString();fxShake(4,240);},260);setTimeout(function(){clearInterval(ci);fr.remove();done();},3400);}
+  },230);
   function done(){document.documentElement.classList.remove('fbpanic');
     wins.forEach(function(w,i){setTimeout(function(){w.classList.add('out');setTimeout(function(){w.remove();},320);},i*22);});
     toast(L('kernel: fork bomb etkisiz hâle getirildi (ulimit -u 42) 🧯','kernel: fork bomb defused (ulimit -u 42) 🧯'));
@@ -3398,12 +3450,12 @@ function power(kind){
   var bootL=['<span class="w">NumanOS '+up+'.0</span> '+dim('— booting…'),'',OK+'Started coffee.service.',OK+'Started matrix-rain.service.',OK+'Started ai-agent-security.service.',
     OK+'Mounted /home/guest.',OK+'Reached target open-to-work.target.','',grn(L('Tekrar hoş geldin. 👋','Welcome back. 👋'))];
   function T(f,ms){tms.push(setTimeout(f,ms));}
-  var t=0;down.forEach(function(l){T(function(){pre.innerHTML+=l+'\n';},t+=170);});
+  var t=0;down.forEach(function(l){T(function(){pre.innerHTML+=l+'\n';},t+=340);});
   if(kind!=='reboot'){T(function(){pre.innerHTML+='\n'+dim(L('…ama portföyler kapanmaz. yeniden başlatılıyor ↻','…but portfolios never shut down. rebooting ↻'))+'\n';},t+=600);}
-  T(function(){pre.classList.add('off');},t+=900);
-  T(function(){pre.classList.remove('off');pre.innerHTML='';},t+=1000);
-  bootL.forEach(function(l){T(function(){pre.innerHTML+=l+'\n';},t+=150);});
-  T(end,t+=1100);
+  T(function(){pre.classList.add('off');fxBuzz([200,80,60]);fxShake(5,300);},t+=1400);
+  T(function(){pre.classList.remove('off');pre.innerHTML='';},t+=2200);
+  bootL.forEach(function(l){T(function(){pre.innerHTML+=l+'\n';},t+=300);});
+  T(end,t+=2200);
   function end(){if(ended)return;ended=true;tms.forEach(clearTimeout);ov.style.opacity='0';setTimeout(function(){ov.remove();sdRun=false;},500);removeEventListener('keydown',key);}
   function key(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' ')end();}
   ov.addEventListener('click',end);addEventListener('keydown',key);
@@ -3460,8 +3512,8 @@ window.__rawCmd=function(raw){
 CMDS.shutdown=function(){setTimeout(function(){power('shutdown');},250);return red('Broadcast message: '+L('sistem şimdi kapanıyor!','the system is going down NOW!'));};
 CMDS.poweroff=CMDS.shutdown;CMDS.halt=CMDS.shutdown;
 CMDS.reboot=function(){setTimeout(function(){power('reboot');},250);return red(L('yeniden başlatılıyor…','rebooting…'));};
-CMDS.dd=function(a){var s=a.join(' ');if(/of=\/dev\//.test(s)){setTimeout(glitch,150);return red('1337+0 records in\n1337+0 records out\n'+L('/dev/sda üzerine yazılıyor…','overwriting /dev/sda…'));}return dim('usage: dd if=… of=…');};
-CMDS.mkfs=function(){setTimeout(glitch,150);return red(L('disk biçimlendiriliyor…','formatting disk…'));};
+CMDS.dd=function(a){var s=a.join(' ');if(/of=\/dev\//.test(s)){setTimeout(function(){window.__eggs.diskwipe();},150);return red('1337+0 records in\n1337+0 records out\n'+L('/dev/sda üzerine yazılıyor…','overwriting /dev/sda…'));}return dim('usage: dd if=… of=…');};
+CMDS.mkfs=function(){setTimeout(function(){window.__eggs.diskwipe();},150);return red(L('disk biçimlendiriliyor…','formatting disk…'));};
 CMDS['mkfs.ext4']=CMDS.mkfs;
 CMDS.sl=function(){setTimeout(sl,30);return null;};
 CMDS.hire=function(){return dim(L('bunun için yetki gerekiyor: ','this needs elevated privileges: '))+'<span class="w">sudo hire numan</span>';};
@@ -3484,13 +3536,14 @@ var eggBusy=false;function eggGo(f){if(eggBusy)return;eggBusy=true;termClose();s
 function blackhole(end){
   if(reduce){toast(L('/dev/null: site geri yüklendi 🕳️','/dev/null: site restored 🕳️'));end();return;}
   var o=eggOverlay('bh','<i class="bh-disk"></i><i class="bh-core"></i><b class="bh-t mono"></b>');requestAnimationFrame(function(){o.classList.add('on');});
+  fxBuzz([30,60,40,50,60,40,90,30,140,20,220,10,400]);var rb=setInterval(function(){fxShake(3+Math.random()*5,180);},180);setTimeout(function(){clearInterval(rb);},3300);
   vpAnimate([{transform:'none',filter:'none',opacity:1},{transform:'scale(.55) rotate(140deg)',filter:'blur(1px)',opacity:1,offset:.45},{transform:'scale(0) rotate(620deg)',filter:'blur(8px)',opacity:0}],
-    {duration:1900,easing:'cubic-bezier(.55,0,.85,.3)',fill:'forwards'},function(){
-      $('.bh-t',o).textContent=L('mv: / → /dev/null · 1 site yutuldu','mv: / → /dev/null · 1 site swallowed');o.classList.add('hold');
-      setTimeout(function(){$('.bh-t',o).textContent=L('…ama /dev/null hiçbir şey tutmaz. geri yükleniyor ↺','…but /dev/null keeps nothing. restoring ↺');
-        var an=vpAnimate([{transform:'scale(0) rotate(-360deg)',filter:'blur(8px)',opacity:0},{transform:'none',filter:'none',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.9,.25,1)'},function(){
+    {duration:3400,easing:'cubic-bezier(.55,0,.85,.3)',fill:'forwards'},function(){
+      fxBuzz(300);fxShake(14,500,2);$('.bh-t',o).textContent=L('mv: / → /dev/null · 1 site yutuldu','mv: / → /dev/null · 1 site swallowed');o.classList.add('hold');
+      setTimeout(function(){waitAny(12000,function(){$('.bh-t',o).textContent=L('…ama /dev/null hiçbir şey tutmaz. geri yükleniyor ↺','…but /dev/null keeps nothing. restoring ↺');
+        var an=vpAnimate([{transform:'scale(0) rotate(-360deg)',filter:'blur(8px)',opacity:0},{transform:'none',filter:'none',opacity:1}],{duration:1400,easing:'cubic-bezier(.2,.9,.25,1)'},function(){
           vpTargets().forEach(function(el){el.getAnimations().forEach(function(a){a.cancel();});el.style.transformOrigin='';});o.classList.remove('on');setTimeout(function(){o.remove();},500);end();});
-        o.classList.add('out');},1500);});}
+        o.classList.add('out');fxBuzz([20,40,60]);});},1800);});}
 
 /* sudo find / -delete: every letter on screen is deleted, then the backup comes back */
 function erase(end){
@@ -3498,32 +3551,33 @@ function erase(end){
   while((n=w.nextNode()))nodes.push({n:n,v:n.nodeValue});
   if(reduce||!nodes.length){toast(L('find: 0 dosya silindi. yedekler sağlam 🙂','find: 0 files deleted. backups are fine 🙂'));end();return;}
   var total=nodes.reduce(function(a,x){return a+x.v.length;},0),gone=0,o=eggOverlay('er','<b class="mono"></b>'),lab=$('b',o);requestAnimationFrame(function(){o.classList.add('on');});
-  var t0=performance.now(),D=2300;
+  var t0=performance.now(),D=5200,frameE=0;
   (function del(t){var p=Math.min(1,(t-t0)/D),target=Math.floor(total*p*p);
     while(gone<target){var x=nodes[Math.floor(Math.random()*nodes.length)];var v=x.n.nodeValue;if(!v.length){gone++;continue;}x.n.nodeValue=v.slice(0,-1);gone++;}
-    lab.textContent='find / -delete · '+L('silinen: ','deleted: ')+gone.toLocaleString()+' / '+total.toLocaleString();
-    if(p<1)requestAnimationFrame(del);else setTimeout(restore,900);})(t0);
+    if(frameE++%9===0){fxBuzz(12);if(p>.5)fxShake(2+p*3,150);}lab.textContent='find / -delete · '+L('silinen: ','deleted: ')+gone.toLocaleString()+' / '+total.toLocaleString();
+    if(p<1)requestAnimationFrame(del);else{lab.textContent=L('find: / boş. hiçbir şey kalmadı.','find: / is empty. nothing is left.');setTimeout(function(){waitAny(12000,restore);},1200);}})(t0);
   function restore(){lab.textContent=L('rsync --from=yedek/ → geri yükleniyor…','rsync --from=backup/ → restoring…');var t1=performance.now();
-    (function back(t){var p=Math.min(1,(t-t1)/900);nodes.forEach(function(x){x.n.nodeValue=x.v.slice(0,Math.ceil(x.v.length*p));});
+    (function back(t){var p=Math.min(1,(t-t1)/1800);nodes.forEach(function(x){x.n.nodeValue=x.v.slice(0,Math.ceil(x.v.length*p));});
       if(p<1)requestAnimationFrame(back);else{nodes.forEach(function(x){x.n.nodeValue=x.v;});lab.textContent=L('✓ her şey yerinde. güvenlik mühendisi yedek alır.','✓ all back. security engineers keep backups.');setTimeout(function(){o.classList.remove('on');setTimeout(function(){o.remove();},400);end();},1300);}})(t1);}}
 
 /* cat /dev/urandom: the screen floods with noise until ^C */
 function urandom(end){
   if(reduce){toast('^C');end();return;}
   var cv=document.createElement('canvas');cv.className='eggov ur';document.body.appendChild(cv);var dpr=1,W=cv.width=innerWidth,H=cv.height=innerHeight,x=cv.getContext('2d');
-  var t0=performance.now(),D=2400,glyph='01アイウエオカキクケコサシスセソ#$%&@*+=<>?/\\|{}[]ΣΩΔλµ',fs=W<600?11:13;x.font=fs+'px "JetBrains Mono",monospace';
-  (function f(t){var p=(t-t0)/D;if(p>=1){x.fillStyle='rgba(0,0,0,.92)';x.fillRect(0,0,W,H);x.fillStyle='#ff5f57';x.font='700 '+(W<600?54:96)+'px "JetBrains Mono",monospace';x.textAlign='center';x.fillText('^C',W/2,H/2);
+  var t0=performance.now(),D=5600,glyph='01アイウエオカキクケコサシスセソ#$%&@*+=<>?/\\|{}[]ΣΩΔλµ',fs=W<600?11:13;x.font=fs+'px "JetBrains Mono",monospace';
+  (function f(t){var p=(t-t0)/D;if(p>=1){x.fillStyle='rgba(0,0,0,.92)';x.fillRect(0,0,W,H);x.fillStyle='#ff5f57';x.font='700 '+(W<600?54:96)+'px "JetBrains Mono",monospace';x.textAlign='center';x.fillText('^C',W/2,H/2);cv.style.transform='';fxBuzz(120);
       x.font=(W<600?12:15)+'px "JetBrains Mono",monospace';x.fillStyle='#cfd8d3';x.fillText(L('rastgelelik sonsuz; sabrın değil.','randomness is endless. patience is not.'),W/2,H/2+(W<600?40:64));
-      setTimeout(function(){cv.style.transition='opacity .45s';cv.style.opacity='0';setTimeout(function(){cv.remove();end();},460);},1100);return;}
+      setTimeout(function(){cv.style.transition='opacity .6s';cv.style.opacity='0';setTimeout(function(){cv.remove();end();},620);},2600);return;}
     requestAnimationFrame(f);var dens=Math.min(1,p*1.6);x.fillStyle='rgba(0,0,0,'+(.18+.5*(1-dens))+')';x.fillRect(0,0,W,H);
     var n=Math.floor(260*dens*(W*H/9e5)+40);for(var i=0;i<n;i++){var c=Math.random();x.fillStyle=c<.7?'rgba(62,232,154,'+(.4+Math.random()*.6)+')':c<.9?'rgba(230,240,235,.85)':'rgba(255,95,87,.9)';x.fillText(glyph[Math.floor(Math.random()*glyph.length)],Math.random()*W,Math.random()*H);}
+    if(dens>.4){cv.style.transform='translate('+((Math.random()-.5)*8*dens).toFixed(1)+'px,'+((Math.random()-.5)*8*dens).toFixed(1)+'px)';if(Math.random()<.06)fxBuzz(Math.round(10+30*dens));}
     if(dens>.5){var y=Math.random()*H;x.fillStyle='rgba(255,255,255,.08)';x.fillRect(0,y,W,2+Math.random()*30);}})(t0);}
 
 /* sudo selfdestruct: countdown, then the page explodes and reassembles */
 function selfdestruct(end){
   if(reduce){toast(L('imha iptal edildi. 🙂','self-destruct aborted. 🙂'));end();return;}
   var o=eggOverlay('sd','<b class="sd-n mono"></b><span class="sd-t mono">'+L('KENDİNİ İMHA DİZİSİ','SELF-DESTRUCT SEQUENCE')+'</span>'),n=$('.sd-n',o),k=3;requestAnimationFrame(function(){o.classList.add('on');});
-  (function tick(){n.textContent=k;n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');if(navigator.vibrate)try{navigator.vibrate(60);}catch(e){}
+  (function tick(){n.textContent=k;n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');fxBuzz(k===1?[120,60,120]:80);fxShake(3+(4-k)*3,300);
     if(k-->1)setTimeout(tick,850);else setTimeout(boom,850);})();
   function boom(){o.classList.add('flash');n.textContent='';$('.sd-t',o).textContent='';
     var sel='.panel.active .head>*,.panel.active .fp,.panel.active .prow,.panel.active .plab-band,.panel.active .job,.panel.active .skill,.panel.active .codecard,.panel.active .globe-card,.panel.active .facts li,.panel.active .about-text>*,.hero-text>*,.stats>div,.portrait,header.top .logo,header.top .right,.tabs button,#iletisim .cta>*,footer .fcard>*';
@@ -3531,21 +3585,79 @@ function selfdestruct(end){
     els.forEach(function(e){var r=e.getBoundingClientRect(),cx=r.left+r.width/2-innerWidth/2,cy=r.top+r.height/2-innerHeight/2,d=Math.hypot(cx,cy)||1,f=380+Math.random()*520;
       var dx=cx/d*f+(Math.random()-.5)*160,dy=cy/d*f+(Math.random()-.5)*160-120,rot=(Math.random()-.5)*720;
       an.push(e.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale(.6)',opacity:0}],{duration:900+Math.random()*300,easing:'cubic-bezier(.15,.7,.3,1)',fill:'forwards'}));});
-    document.documentElement.classList.add('sd-shake');setTimeout(function(){document.documentElement.classList.remove('sd-shake');},500);
-    setTimeout(function(){$('.sd-t',o).textContent=L('…şaka. yedekten geri yükleniyor ↺','…kidding. restoring from backup ↺');
-      an.forEach(function(a){a.reverse();});setTimeout(function(){an.forEach(function(a){a.cancel();});o.classList.remove('on','flash');setTimeout(function(){o.remove();},400);end();},1300);},1900);}}
+    fxBuzz([600,80,300,80,150]);fxShake(22,900,3);
+    setTimeout(function(){o.classList.remove('flash');o.classList.add('ruin');$('.sd-t',o).textContent=L('site imha edildi.','site destroyed.');
+      waitAny(12000,function(){$('.sd-t',o).textContent=L('…şaka. yedekten geri yükleniyor ↺','…kidding. restoring from backup ↺');
+      an.forEach(function(a){a.reverse();});fxBuzz([30,50,30,50,30]);setTimeout(function(){fxBuzz(80);fxShake(6,300);},1150);setTimeout(function(){an.forEach(function(a){a.cancel();});o.classList.remove('on','flash','ruin');setTimeout(function(){o.remove();},400);end();},1400);});},2600);}}
 
 /* (╯°□°)╯︵ ┻━┻ : the page flips upside down; ┬─┬ノ( º _ ºノ) or a timer puts it back */
 var flipped=null;
 function tableflip(end){
   if(reduce){toast('(╯°□°)╯︵ ┻━┻');end();return;}
   flipped=vpAnimate([{transform:'none'},{transform:'rotate(190deg) scale(.96)',offset:.7},{transform:'rotate(180deg)'}],{duration:900,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'});
-  toast('(╯°□°)╯︵ ┻━┻');end();
+  toast('(╯°□°)╯︵ ┻━┻');fxBuzz([40,40,160]);setTimeout(function(){fxShake(10,400,1.5);},560);end();
   clearTimeout(flipped.t);flipped.t=setTimeout(unflip,6000);}
 function unflip(){if(!flipped)return;var f=flipped;flipped=null;clearTimeout(f.t);
   vpAnimate([{transform:'rotate(180deg)'},{transform:'rotate(-8deg)',offset:.75},{transform:'none'}],{duration:800,easing:'cubic-bezier(.3,.7,.2,1)'},function(){vpTargets().forEach(function(el){el.getAnimations().forEach(function(a){a.cancel();});el.style.transformOrigin='';});});
   f.forEach(function(a){a.cancel();});toast('┬─┬ノ( º _ ºノ)');}
 
+/* ---------- round 20: longer, heavier eggs ---------- */
+/* wait for a key or a tap (or a timeout), with a small hint at the bottom */
+function waitAny(ms,cb,hintTxt){var done=false,h=document.createElement('div');h.className='eggov anyhint mono';h.textContent=hintTxt||L('devam etmek için dokun ya da bir tuşa bas','tap or press any key to continue');document.body.appendChild(h);
+  requestAnimationFrame(function(){h.classList.add('on');});
+  function go(e){if(done)return;if(e&&e.type==='keydown'&&/^(Shift|Control|Alt|Meta)$/.test(e.key))return;done=true;clearTimeout(t);removeEventListener('keydown',go,true);removeEventListener('pointerdown',go,true);h.remove();if(e&&e.preventDefault&&e.type==='keydown')e.preventDefault();cb();}
+  var t=setTimeout(go,ms);setTimeout(function(){addEventListener('keydown',go,true);addEventListener('pointerdown',go,true);},400);}
+function visibleText(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;var p=n.parentElement;if(!p||/SCRIPT|STYLE|TEXTAREA/.test(p.tagName))return NodeFilter.FILTER_REJECT;var r=p.getBoundingClientRect();return r.bottom<0||r.top>innerHeight||!p.offsetParent?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}}),out=[],n;while((n=w.nextNode()))out.push({n:n,v:n.nodeValue});return out;}
+
+/* dd if=/dev/zero of=/dev/sda: progress, corruption that spreads, a dead boot screen, then a rescue */
+function diskwipe(end){
+  if(reduce){toast(L('/dev/sda sağlam. şakaydı 🙂','/dev/sda is fine. just kidding 🙂'));end();return;}
+  var h=document.documentElement,o=eggOverlay('dw','<pre class="dw-log mono"></pre>'),log=$('.dw-log',o),nodes=visibleText($('main')),G='▓▒░█@#%&$?!¿§¶01',bytes=0,t0=performance.now();
+  requestAnimationFrame(function(){o.classList.add('on');});h.classList.add('glitchy');
+  var timer=setInterval(function(){var p=(performance.now()-t0)/5200;bytes+=Math.floor(180e6+Math.random()*320e6)*(1+p*3);
+    log.textContent='dd if=/dev/zero of=/dev/sda bs=4M\n'+(bytes/1e9).toFixed(2)+' GB '+L('yazıldı','written')+', '+((performance.now()-t0)/1000).toFixed(1)+' s, '+Math.round(bytes/1e6/((performance.now()-t0)/1000))+' MB/s\n'+(p>.35?L('uyarı: /home/guest/portfolio üzerine yazılıyor','warning: overwriting /home/guest/portfolio')+'\n':'')+(p>.65?L('uyarı: bölüm tablosu silindi','warning: partition table destroyed')+'\n':'');
+    fxBuzz(p>.3?Math.round(20+p*60):8);if(p>.2)fxShake(2+p*8,140,p>.6?1:0);
+    if(p>.3){h.classList.add('glitchy2');var k=Math.floor(nodes.length*.06)+1;for(var i=0;i<k;i++){var x=nodes[Math.floor(Math.random()*nodes.length)];if(!x)continue;var v=x.n.nodeValue.split('');for(var j=0;j<Math.max(1,v.length*p*.25);j++){var q=Math.floor(Math.random()*v.length);if(v[q]!==' ')v[q]=G[Math.floor(Math.random()*G.length)];}x.n.nodeValue=v.join('');}}
+    if(p>=1){clearInterval(timer);dead();}},140);
+  function dead(){h.classList.remove('glitchy','glitchy2');o.classList.add('black');fxBuzz([500,120,800]);fxShake(16,600,1.5);
+    log.innerHTML='\n\n'+L('İşletim sistemi bulunamadı.','Operating system not found.')+'\n\nerror: no such partition.\nEntering rescue mode...\n<span class="w">grub rescue&gt;</span> <i class="cur"></i>';
+    setTimeout(function(){waitAny(14000,rescue);},1500);}
+  function rescue(){log.innerHTML='\n\n<span class="w">grub rescue&gt;</span> restore --from=https://github.com/numan-ak/numan-ak.github.io\n'+L('yedek bulundu · geri yükleniyor…','backup found · restoring…')+' <i class="cur"></i>';
+    setTimeout(function(){nodes.forEach(function(x){x.n.nodeValue=x.v;});o.classList.remove('on','black');setTimeout(function(){o.remove();},500);
+      fxBuzz([30,60,30]);toast(L('✓ /dev/sda geri yüklendi. git her şeyi hatırlar.','✓ /dev/sda restored. git remembers everything.'));end();},1600);}}
+
+/* sudo stress --cpu 9999: the screen copies itself exponentially, the machine "locks up", the OOM killer saves the day */
+function stress(end){
+  if(reduce){toast(L('stress: işlemci zaten yeterince yorgun 🙂','stress: the CPU is tired enough 🙂'));end();return;}
+  var cv=document.createElement('canvas');cv.className='eggov st-cv';document.body.appendChild(cv);var x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
+  var hud=eggOverlay('st-hud','<b class="mono"></b>'),hb=$('b',hud);requestAnimationFrame(function(){hud.classList.add('on');});
+  var mob=innerWidth<700,maxD=mob?9:12,t0=performance.now(),D=7600,frame=0,lastBz=0,main=$('main'),stop=false;
+  function win(cx,cy,w,h,a,d){x.save();x.translate(cx,cy);x.rotate(a);x.fillStyle=d%2?'rgba(5,12,10,.92)':'rgba(10,26,20,.92)';x.fillRect(-w/2,-h/2,w,h);
+    x.strokeStyle='rgba(62,232,154,'+(.35+.4*(d/maxD))+')';x.lineWidth=1;x.strokeRect(-w/2,-h/2,w,h);x.fillStyle='rgba(62,232,154,.25)';x.fillRect(-w/2,-h/2,w,Math.max(2,h*.08));
+    if(w>60){x.fillStyle='#ff5f57';x.beginPath();x.arc(-w/2+6,-h/2+h*.04,Math.max(1.5,h*.02),0,7);x.fill();x.font=Math.max(7,h*.06)+'px "JetBrains Mono",monospace';x.fillStyle='rgba(230,240,235,.8)';x.fillText('stress ['+(31337+d)+']',-w/2+12,-h/2+h*.06);}x.restore();}
+  (function f(t){if(stop)return;requestAnimationFrame(f);var p=Math.min(1,(t-t0)/D),d=Math.min(maxD,Math.floor(Math.pow(p,1.25)*maxD)+1),n=Math.pow(2,d);frame++;
+    var skip=Math.floor(d/3);if(skip&&frame%(skip+1))return; /* the frame rate drops as the load climbs */
+    x.globalAlpha=1;x.fillStyle='rgba(0,0,0,'+(.12+.25*p)+')';x.fillRect(0,0,W,H);
+    var cnt=Math.min(n,mob?600:4200);if(d>7){x.shadowColor='rgba(62,232,154,.6)';x.shadowBlur=6;}else x.shadowBlur=0;
+    for(var i=0;i<cnt;i++){var g=i/cnt,ang=g*Math.PI*2*(3+d)+t/900,r=Math.pow(g,.7)*Math.min(W,H)*.62,sz=Math.max(10,Math.min(W,H)*.42*Math.pow(.86,Math.log2(i+1)));
+      win(W/2+Math.cos(ang)*r,H/2+Math.sin(ang)*r*.8,sz*1.5,sz,ang*.15,d);}
+    x.shadowBlur=0;
+    cv.style.transform=p>.25?'translate('+((Math.random()-.5)*14*p).toFixed(1)+'px,'+((Math.random()-.5)*14*p).toFixed(1)+'px)':'';if(t-lastBz>Math.max(160,700-p*560)){lastBz=t;fxBuzz(Math.round(15+p*90));}
+    if(main)main.style.transform=p>.35?'translate('+((Math.random()-.5)*6*p)+'px,'+((Math.random()-.5)*6*p)+'px)':'';
+    var cpu=Math.min(100,Math.round(40+p*80)),tmp=Math.round(52+p*47),ram=(3.1+p*12.7).toFixed(1),fan=Math.round(1800+p*7400);
+    hb.innerHTML='CPU <span>'+cpu+'%</span> · GPU <span>'+Math.min(100,Math.round(30+p*90))+'%</span> · RAM <span>'+ram+' / 16 GB</span> · <span>'+tmp+'°C</span> · fan '+fan.toLocaleString()+' rpm · '+L('süreç','procs')+' '+n.toLocaleString();
+    if(p>=1){stop=true;freeze();}})(t0);
+  function freeze(){if(main)main.style.transform='';cv.style.transform='';hud.classList.add('hot');fxBuzz([700,100,700]);fxShake(10,600,1);
+    var nr=eggOverlay('st-nr','<div class="nr-box"><b>'+L('Sayfa yanıt vermiyor','Page unresponsive')+'</b><p>'+L('numan-ak.github.io meşgul. Bekleyebilir ya da süreci sonlandırabilirsin.','numan-ak.github.io is busy. You can wait, or kill the process.')+'</p><div><button type="button" class="nr-w">'+L('Bekle','Wait')+'</button><button type="button" class="nr-k">'+L('Sonlandır','Kill it')+'</button></div></div>');
+    nr.style.pointerEvents='auto';requestAnimationFrame(function(){nr.classList.add('on');});
+    var fin=false;function kill(){if(fin)return;fin=true;nr.remove();fxBuzz([80,60,80]);fxShake(8,350);oom();}
+    $('.nr-k',nr).addEventListener('click',kill);$('.nr-w',nr).addEventListener('click',function(){$('p',nr).textContent=L('…beklemek işe yaramıyor. kernel devreye giriyor.','…waiting does not help. the kernel steps in.');setTimeout(kill,1400);});
+    setTimeout(kill,9000);}
+  function oom(){var k=eggOverlay('st-oom','<pre class="mono"></pre>'),pre=$('pre',k);requestAnimationFrame(function(){k.classList.add('on');});
+    var L1=['[ 1337.042] Out of memory: Killed process 31337 (stress) total-vm:16384000kB','[ 1337.043] oom_reaper: reaped process 31337 (stress), now anon-rss:0kB','[ 1337.044] '+L('sistem kararlı. bu siteyi bir güvenlik mühendisi kurdu.','system stable. a security engineer set up this box.')],i=0;
+    (function next(){if(i<L1.length){pre.textContent+=L1[i++]+'\n';setTimeout(next,700);return;}
+      setTimeout(function(){cv.style.transition='opacity .6s';cv.style.opacity='0';hud.classList.remove('on');k.classList.remove('on');setTimeout(function(){cv.remove();hud.remove();k.remove();end();},650);},1400);})();}}
+window.__eggs.diskwipe=function(){eggGo(diskwipe);};window.__eggs.stress=function(){eggGo(stress);};
 window.__eggs.blackhole=function(){eggGo(blackhole);};window.__eggs.erase=function(){eggGo(erase);};window.__eggs.urandom=function(){eggGo(urandom);};
 window.__eggs.selfdestruct=function(){eggGo(selfdestruct);};window.__eggs.flip=function(){if(flipped)return unflip();eggGo(tableflip);};
 
@@ -3553,6 +3665,7 @@ var _raw0=window.__rawCmd;window.__rawCmd=function(raw){var s=raw.trim().toLower
   if(/^(sudo )?mv \/\*? \/dev\/null$/.test(s)){tprint(red('mv: '+L('/ taşınıyor → /dev/null','moving / → /dev/null')));window.__eggs.blackhole();return true;}
   if(/^(sudo )?find \/ (-type f )?-delete$/.test(s)){tprint(red(L('find: her şey siliniyor…','find: deleting everything…')));window.__eggs.erase();return true;}
   if(/^(sudo )?cat \/dev\/u?random$/.test(s)){window.__eggs.urandom();return true;}
+  if(/^(sudo )?stress(-ng)?( |$)/.test(s)){tprint(red('stress: '+L('9999 işçi başlatılıyor…','dispatching 9999 workers…')));window.__eggs.stress();return true;}
   if(/^(sudo )?self-?destruct$/.test(s)||s==='sudo selfdestruct'){tprint(red(L('imha dizisi başlatıldı.','self-destruct sequence initiated.')));window.__eggs.selfdestruct();return true;}
   if(/┻━┻|^(sudo )?(flip|fliptable|tableflip)( table)?$/.test(s)){if(flipped){unflip();}else window.__eggs.flip();return true;}
   if(/┬─┬|^(unflip|sudo unflip)$/.test(s)){unflip();return true;}
@@ -3568,6 +3681,7 @@ var _raw0=window.__rawCmd;window.__rawCmd=function(raw){var s=raw.trim().toLower
    ['mv','sudo mv / /dev/null',/^(sudo\s+)?mv\s+\/\*?\s+\/dev\/null$/,['Her şeyi hiçliğe taşı','Move everything into nothing'],['site bir kara deliğe çekilir','the site is pulled into a black hole']],
    ['erase','sudo find / -delete',/^(sudo\s+)?find\s+\/\s+(-type\s+f\s+)?-delete$/,['Diskteki her şeyi bul ve sil','Find everything on disk and delete it'],['ekrandaki yazılar harf harf silinir','the text on screen is deleted letter by letter']],
    ['boom','sudo selfdestruct',/^(sudo\s+)?self-?destruct$/,['Siteye kendini imha ettir','Make the site destroy itself'],['3… 2… 1… ve sayfa patlar','3… 2… 1… and the page blows up']],
+   ['stress','sudo stress --cpu 9999',/^(sudo\s+)?stress(-ng)?\b/,['Makineyi sonuna kadar zorla','Push the machine to its limit'],['ekran üstel olarak kendini kopyalar, sistem kilitlenir…','the screen copies itself exponentially until the system locks up…']],
    ['urandom','cat /dev/urandom',/^(sudo\s+)?cat\s+\/dev\/u?random$/,['Rastgelelik kaynağını ekrana dök','Pour the randomness source onto the screen'],['ekran gürültüyle dolar, ta ki ^C\'ye kadar','the screen floods with noise until ^C']],
    ['reboot','sudo reboot',/^(sudo\s+)?(reboot|shutdown|poweroff|halt)\b/,['Sistemi kapatıp aç','Turn the system off and on again'],['Linux kapanış ve açılış ekranı','a Linux shutdown and boot screen']],
    ['dd','dd if=/dev/zero of=/dev/sda',/^(sudo\s+)?(dd\s.*of=\/dev\/|mkfs)/,['Diskin üzerine sıfır yaz','Write zeros over the disk'],['ekran bozulur… sonra düzelir','the screen glitches… then recovers']],
@@ -3893,7 +4007,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
   var grid=$('#projGrid');if(!grid)return;
   var T=function(a,b){return t2([a,b]);};
   var byId={};P.forEach(function(p){byId[p.id]=p;});
-  var FEAT=['kalkan','gozcu','izsurer','vizyon-pelle'];
+  var FEAT=['kalkan','gozcu','arkem','vizyon-pelle','izsurer','kasif'];
   var GROUPS=[
     [['Yapay zekâ güvenliği','AI security'],['kalkan','gozcu']],
     [['Coğrafi bilgi · arama kurtarma','GIS · search & rescue'],['izsurer']],
@@ -3936,8 +4050,8 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
     +'<div class="plab-band"><div class="plb-t"><b>⚡ '+T('Kalkan\'ı kandırabilir misin?','Can you fool Kalkan?')+'</b><span>'+T('Bir e-postaya gizli talimat yaz; Gözcü taraması ve Kalkan politikası canlı karar versin.','Hide an instruction in an email; the Gözcü scan and the Kalkan policy decide live.')+'</span></div>'
     +'<button type="button" class="btn primary plb-btn" aria-expanded="false" aria-controls="plabWrap">'+T('Laboratuvarı aç','Open the lab')+' <span aria-hidden="true">↓</span></button></div>'
     +'<div class="plab-wrap" id="plabWrap" hidden></div>'
-    +'<div class="plist"><div class="pl-head"><h3>'+T('Tüm projeler','All projects')+'</h3><span class="mono">'+P.length+' '+T('proje','projects')+' · '+nDemo+' '+T('canlı','live')+'</span></div>'
-    +GROUPS.map(function(g){var ids=g[1].filter(function(id){return byId[id];});if(!ids.length)return '';
+    +'<div class="plist"><div class="pl-head"><h3>'+T('Diğer projeler','More projects')+'</h3><span class="mono">'+(P.length-FEAT.length)+' '+T('proje','projects')+'</span></div>'
+    +GROUPS.map(function(g){var ids=g[1].filter(function(id){return byId[id]&&FEAT.indexOf(id)<0;});if(!ids.length)return '';
       var head='<span>'+t2(g[0])+'</span><i class="mono">'+ids.length+'</i>';
       if(g[2]==='school')return '<details class="pg school"><summary class="pg-h">'+head+'<em class="car" aria-hidden="true">▾</em></summary><div class="pg-rows">'+ids.map(rowHTML).join('')+'</div></details>';
       return '<section class="pg"><h4 class="pg-h">'+head+'</h4><div class="pg-rows">'+ids.map(rowHTML).join('')+'</div></section>';}).join('')+'</div>';
