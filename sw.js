@@ -1,6 +1,6 @@
 /* Offline shell for numan-ak.github.io
    pages: network first, cache as fallback · same-origin files: cache, then refresh in the background */
-const CACHE = 'numanak-v13';
+const CACHE = 'numanak-v14';
 const SHELL = ['./', './index.html', './404.html', './assets/portrait.webp', './assets/icon-192.png', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
