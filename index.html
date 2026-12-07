@@ -701,7 +701,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
     .codecard pre{white-space:pre!important;word-break:normal!important;overflow-x:auto!important;font-size:11.5px;line-height:1.65}
     .ph,.hcontact,.facts a[href^="tel"]{white-space:nowrap}
   }
-  @media (max-width:560px){#hello,canvas#hello{display:none!important}.contact-art,.hello-wrap{min-height:0!important}}
+
   @media (pointer:coarse){#labTxt{font-size:16px!important}}
   /* ---------- phone header (round 15) ---------- */
   #moreBtn{display:none}
@@ -742,6 +742,62 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
     header.top .right{gap:6px}
     header.top .icon-btn{min-width:40px;width:40px;height:40px;padding:0;justify-content:center}
     .langsw button{height:40px}
+  }
+  /* ---------- round 16: footer, glass header capsule, liquid-glass tab indicator ---------- */
+  /* footer: one compact card, links in three short rows (same on web and phone) */
+  footer{padding:56px 0 0}
+  .fcard{display:grid;gap:26px;padding-bottom:22px}
+  .ftop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .ftop .fbrand p{margin:10px 0 12px;max-width:420px}
+  .ftop .fcta{margin:0}
+  .flinks{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .frow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+  .frow h5{margin:0;min-width:120px;font:600 11.5px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:1.2px}
+  .frow a,.frow .flink{color:var(--text);font:500 14px var(--sans);background:none;border:0;padding:2px 0;cursor:pointer}
+  .frow .flink{font-family:var(--mono);font-size:13px}
+  .frow a:hover,.frow .flink:hover{color:var(--accent)}
+  .fcard .fbottom{position:static;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:12px var(--mono);color:var(--muted);pointer-events:auto}
+  footer .fband{height:64px;border-top:0}
+  @media (max-width:760px){
+    footer{padding:36px 0 0}
+    .fcard{gap:18px}
+    .ftop{flex-direction:column;align-items:flex-start;gap:14px}
+    .ftop .fcta{font-size:22px}
+    .frow{gap:4px 14px}
+    .frow h5{min-width:0;width:100%;margin-bottom:2px}
+    .frow a,.frow .flink{font-size:14.5px;padding:5px 0}
+    .fcard .fbottom{flex-direction:row;font-size:11.5px}
+    .fcard .fbottom .fmeta{order:3;width:100%;gap:4px 12px}
+    footer .fband{height:52px;min-height:0;padding:0}
+  }
+
+  /* phone header: the buttons sit in one frosted-glass capsule */
+  @media (max-width:760px){
+    header.top .right{gap:0!important;padding:3px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),color-mix(in srgb,var(--card) 55%,transparent);
+      -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid rgba(255,255,255,.14);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18),0 6px 22px rgba(0,0,0,.28)}
+    html[data-theme="light"] header.top .right{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45));border-color:rgba(0,0,0,.08);box-shadow:inset 0 1px 0 #fff,0 6px 20px rgba(20,40,30,.12)}
+    header.top .right>*{position:relative}
+    header.top .right>*+*:not([hidden])::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:1px;background:var(--line2);opacity:.7}
+    header.top .right .icon-btn,header.top .right .qbtn,header.top .right .langsw,header.top .right .langsw button{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:999px}
+    header.top .right .icon-btn,header.top .right .qbtn,header.top .right .qbtn[class]{width:40px!important;min-width:40px!important;height:36px!important}
+    header.top .right .langsw button{height:36px!important;padding:0 10px!important}
+    header.top .right .qbtn{color:var(--accent)}
+    header.top .right .icon-btn:active,header.top .right .qbtn:active,header.top .right .langsw button:active{background:var(--accent-dim)!important}
+  }
+  @media (max-width:380px){header.top .right .icon-btn,header.top .right .qbtn,header.top .right .qbtn[class]{width:36px!important;min-width:36px!important}header.top .right .langsw button{padding:0 7px!important}}
+
+  /* liquid-glass tab indicator (web tab bar and phone bottom bar) */
+  .tabs .ind{transition:none!important;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 55%,rgba(255,255,255,.06)),var(--accent-dim);
+    border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px) saturate(190%);backdrop-filter:blur(8px) saturate(190%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(0,0,0,.18),inset 0 0 0 1px var(--accent-line),0 8px 22px rgba(0,0,0,.25);will-change:left,width,transform;transform-origin:50% 50%;z-index:0}
+  .tabs .ind::after{content:"";position:absolute;left:16%;right:16%;top:1px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0));pointer-events:none}
+  html[data-theme="light"] .tabs .ind{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.55)),var(--accent-dim);border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px var(--accent-line),0 6px 18px rgba(20,60,40,.14)}
+  .tabs button{position:relative;z-index:1}
+  @media (max-width:760px){
+    .tabs .ind{display:block!important;top:6px}
+    .tabs button[aria-selected="true"]{background:transparent!important}
+    .tabs button.scrub{background:transparent!important;transform:none!important}
   }
   /* ---------- tabs ---------- */
   .tabs{position:sticky;top:66px;z-index:20;background:var(--header);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -1298,7 +1354,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
 <noscript><div style="max-width:760px;margin:120px auto 40px;padding:0 24px;font:16px/1.6 system-ui,sans-serif;color:#cfe">
 <h2>Numan AK — Bilgisayar Mühendisi / Computer Engineer</h2>
 <p>Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. Mezun, tam zamanlı işe açık. · Security for AI agents, LLM tools and web apps. Graduate, open to full-time roles.</p>
-<p>Projeler / Projects: <a href="https://numan-ak.github.io/kalkan/">Kalkan</a> · <a href="https://numan-ak.github.io/gozcu/">Gözcü</a> · <a href="https://numan-ak.github.io/dayanak/">Dayanak</a> · <a href="https://numan-ak.github.io/kasif/">Kâşif</a> · <a href="https://numan-ak.github.io/mizan/">Mizan</a> · <a href="https://numan-ak.github.io/katip/">Kâtip</a> · <a href="https://numan-ak.github.io/tellal/">Tellal</a> · <a href="https://numan-ak.github.io/meydan/">Meydan</a> · <a href="https://vizyonpelle.com">Vizyon Pelle</a></p>
+<p>Projeler / Projects: <a href="https://numan-ak.github.io/kalkan/">Kalkan</a> · <a href="https://numan-ak.github.io/gozcu/">Gözcü</a> · <a href="https://numan-ak.github.io/izsurer/">İzsürer</a> · <a href="https://numan-ak.github.io/dayanak/">Dayanak</a> · <a href="https://numan-ak.github.io/kasif/">Kâşif</a> · <a href="https://numan-ak.github.io/mizan/">Mizan</a> · <a href="https://numan-ak.github.io/katip/">Kâtip</a> · <a href="https://numan-ak.github.io/tellal/">Tellal</a> · <a href="https://numan-ak.github.io/meydan/">Meydan</a> · <a href="https://vizyonpelle.com">Vizyon Pelle</a></p>
 <p><a href="mailto:numanak42@gmail.com">numanak42@gmail.com</a> · <a href="https://www.linkedin.com/in/numan-ak-b93555210">LinkedIn</a> · <a href="https://github.com/numan-ak">GitHub</a> · <a href="https://www.instagram.com/numanak._/">Instagram</a> · <a href="cv/Numan_AK_CV_TR.pdf">CV (TR)</a> · <a href="cv/Numan_AK_CV_EN.pdf">CV (EN)</a></p>
 </div></noscript>
 <main id="top">
@@ -1534,47 +1590,43 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
 </main>
 
 <footer>
-  <div class="wrap fgrid">
-    <div class="fbrand">
-      <a class="logo" href="#top">numan<span>_</span>ak<i class="cur"></i></a>
-      <p><span lang="tr">Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları geliştiren bilgisayar mühendisi.</span><span lang="en">Computer engineer building security for AI agents, LLM tools and web apps.</span></p>
-      <span class="status"><i></i><span lang="tr">Mezun · tam zamanlı işe açığım</span><span lang="en">Graduate · open to full-time roles</span></span>
+  <div class="wrap fcard">
+    <div class="ftop">
+      <div class="fbrand">
+        <a class="logo" href="#top">numan<span>_</span>ak<i class="cur"></i></a>
+        <p><span lang="tr">Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları geliştiren bilgisayar mühendisi.</span><span lang="en">Computer engineer building security for AI agents, LLM tools and web apps.</span></p>
+        <span class="status"><i></i><span lang="tr">Mezun · tam zamanlı işe açığım</span><span lang="en">Graduate · open to full-time roles</span></span>
+      </div>
       <a class="fcta" href="mailto:numanak42@gmail.com"><span lang="tr">Birlikte çalışalım</span><span lang="en">Let's work together</span> <b>→</b></a>
     </div>
-    <nav class="fcol" aria-label="Site">
-      <h5><span lang="tr">Gezinme</span><span lang="en">Navigate</span></h5>
-      <a href="#projeler"><span lang="tr">Projeler</span><span lang="en">Projects</span></a>
-      <a href="#deneyim"><span lang="tr">Deneyim</span><span lang="en">Experience</span></a>
-      <a href="#beceriler"><span lang="tr">Beceriler</span><span lang="en">Skills</span></a>
-      <a href="#hakkimda"><span lang="tr">Hakkımda</span><span lang="en">About</span></a>
-      <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+    <nav class="flinks" aria-label="Footer">
+      <div class="frow"><h5><span lang="tr">Gezinti</span><span lang="en">Navigate</span></h5>
+        <a href="#projeler"><span lang="tr">Projeler</span><span lang="en">Projects</span></a>
+        <a href="#deneyim"><span lang="tr">Deneyim</span><span lang="en">Experience</span></a>
+        <a href="#beceriler"><span lang="tr">Beceriler</span><span lang="en">Skills</span></a>
+        <a href="#hakkimda"><span lang="tr">Hakkımda</span><span lang="en">About</span></a>
+        <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></div>
+      <div class="frow"><h5><span lang="tr">Öne çıkanlar</span><span lang="en">Highlights</span></h5>
+        <a href="#" data-open="kalkan">Kalkan</a>
+        <a href="#" data-open="gozcu">Gözcü</a>
+        <a href="#" data-open="izsurer">İzsürer</a>
+        <a href="#" data-open="vizyon-pelle">Vizyon Pelle</a>
+        <a href="#" data-open="arkem">Arkem Esters</a>
+        <a href="#" data-open="meydan">Meydan</a></div>
+      <div class="frow"><h5><span lang="tr">Bağlantılar</span><span lang="en">Links</span></h5>
+        <a href="https://github.com/numan-ak" target="_blank" rel="noopener me">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/numan-ak-b93555210" target="_blank" rel="noopener me">LinkedIn ↗</a>
+        <a href="https://www.instagram.com/numanak._/" target="_blank" rel="noopener me">Instagram ↗</a>
+        <a class="cv-link" href="cv/Numan_AK_CV_TR.pdf" download><span lang="tr">CV indir</span><span lang="en">Download CV</span></a>
+        <button type="button" class="openTerm flink">&gt;_ terminal</button></div>
     </nav>
-    <div class="fcol">
-      <h5><span lang="tr">Öne çıkanlar</span><span lang="en">Highlights</span></h5>
-      <a href="#" data-open="kalkan">Kalkan</a>
-      <a href="#" data-open="gozcu">Gözcü</a>
-      <a href="#" data-open="dayanak">Dayanak</a>
-      <a href="#" data-open="meydan">Meydan</a>
-      <a href="#" data-open="vizyon-pelle">Vizyon Pelle</a>
-      <a href="#" data-open="arkem">Arkem Esters</a>
-    </div>
-    <div class="fcol">
-      <h5><span lang="tr">Bağlantılar</span><span lang="en">Links</span></h5>
-      <a href="https://github.com/numan-ak" target="_blank" rel="noopener me">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/numan-ak-b93555210" target="_blank" rel="noopener me">LinkedIn ↗</a>
-      <a href="https://www.instagram.com/numanak._/" target="_blank" rel="noopener me">Instagram ↗</a>
-      <a href="mailto:numanak42@gmail.com"><span lang="tr">E-posta</span><span lang="en">Email</span></a>
-      <a class="cv-link" href="cv/Numan_AK_CV_TR.pdf" download><span lang="tr">CV indir</span><span lang="en">Download CV</span></a>
-      <button type="button" class="openTerm flink">&gt;_ terminal</button>
-    </div>
-  </div>
-  <div class="fband">
-    <div class="wrap fbottom">
+    <div class="fbottom">
       <span>© <span id="yr">2026</span> Numan AK</span>
       <span class="fmeta"><span id="fclock"></span><span id="fupd"></span><a href="https://github.com/numan-ak/numan-ak.github.io" target="_blank" rel="noopener"><span lang="tr">framework yok · kaynak kod</span><span lang="en">no framework · source</span> ↗</a></span>
       <a href="#top" class="totop" aria-label="Başa dön / Back to top">↑</a>
     </div>
   </div>
+  <div class="fband" aria-hidden="true"></div>
 </footer>
 
 <button class="term-fab" type="button" id="termFab" aria-label="Terminal">&gt;_ <span>terminal</span></button>
@@ -1752,6 +1804,28 @@ var P=[
   points:[['--selftest: 1,2 milyon rastgele çiftte analitik testler ile GJK %100 aynı sonuç','--selftest: analytic tests and GJK agree 100% on 1.2 million random pairs'],['Quaternion tabanlı arcball ve orbit kamera','Quaternion arcball and orbit camera'],['Gribb–Hartmann ile view frustum culling','View frustum culling with Gribb–Hartmann'],['Fareyle seçme (ışın + sphere tracing), sürükleme, çalışırken nesne ekleme','Mouse picking (ray + sphere tracing), dragging, adding objects at runtime'],['Kodla üretilen yol, sis, stencil gölgeler, Türkçe karakterli arayüz','Procedural road, fog, stencil shadows, a UI with Turkish characters']],
   metrics:[[['1,2 M','1.2M'],['doğrulanmış çift','pairs verified']],['6',['primitif çifti','primitive pairs']],[['~%99','~99%'],['geniş fazda elenen','culled in broad phase']],['C++17','OpenGL 2.1']],
   gallery:['assets/opengl-demo.mp4','docs/kapak.jpg','docs/carpisma.jpg','docs/gjk.jpg','docs/frustum.jpg','docs/golge.jpg','docs/primitif.jpg']},
+ {id:'izsurer',logo:'assets/plogo/izsurer.svg',name:'İzsürer',repo:'izsurer',demo:'https://'+USER+'.github.io/izsurer/',
+  cover:'assets/izsurer-koordinator.webp',
+  badge:['CBS + ARAMA KURTARMA','GIS + SEARCH & RESCUE'],
+  tag:['Ormanda kaybolanlar için arama planlama','Search planning for people lost in forests'],
+  desc:['Son görülme noktası ve kişinin profiliyle kişinin en olası nerede olduğunu hesaplar, alanı arama sektörlerine böler ve ekipler taradıkça önceliği Bayes kuralıyla günceller.',
+        'From the last known point and the person\'s profile it works out where they most likely are, splits the area into search sectors and re-ranks them with Bayes\' rule as teams report back.'],
+  hl:[['Bayes güncellemesi PostGIS içinde, işlem güvenli bir PL/pgSQL fonksiyonuyla','Bayes update inside PostGIS, in a transaction-safe PL/pgSQL function'],
+      ['Tobler yürüme süresi + ISRID halka modeli + yol, patika ve dere çekimi','Tobler walking time + ISRID ring model + pull of roads, trails and streams'],
+      ['Dron tarama planı: KML/GPX rota, süre, batarya ve tahmini POD','Drone sweep plan: KML/GPX route, time, batteries and estimated POD']],
+  tags:['Python','PostGIS','FastAPI','React','MapLibre GL','QGIS','Docker'],
+  problem:['Sakarya ormanlarında her yıl toplayıcılar, yaşlılar ve yürüyüşçüler kayboluyor. Ekiplerin "önce nereye gidelim" kararı çoğu zaman sezgiyle veriliyor; arama uzadıkça kişiyi canlı bulma ihtimali düşüyor.',
+           'Every year foragers, elderly people and hikers get lost in Sakarya\'s forests. Where teams search first is often decided by gut feeling, and the longer a search runs, the lower the chance of finding the person alive.'],
+  solution:['Copernicus DEM ve ESA WorldCover\'dan yönlü bir yürüme süresi yüzeyi, ISRID kayıp kişi istatistiklerinden bir halka modeli ve yol, patika, dere çekimiyle bir olasılık yüzeyi kurdum. Alan doğal sınırlarla sektörlere bölünüyor; ekip taramaları Bayes kuralıyla işleniyor, koordinatör ve saha ekranları anlık senkronize oluyor.',
+            'I built a probability surface from a directional walking-time surface (Copernicus DEM, ESA WorldCover), an ISRID ring model of lost person behaviour and the pull of roads, trails and streams. The area is split into sectors along natural boundaries; team searches are applied with Bayes\' rule and the coordinator and field screens stay in sync live.'],
+  points:[['Eş olasılık eğrileri: "kişi %50 ihtimalle bu çizginin içinde" haritadan doğrudan okunur','Iso-probability contours: "50% chance the person is inside this line" reads straight off the map'],
+          ['GPX ya da telefondan GPS izinden Koopman formülüyle otomatik POD','Automatic POD from a GPX or phone GPS track with Koopman\'s formula'],
+          ['Saha ekranı telefonda; koordinatörle Server-Sent Events üzerinden anlık senkron','Field screen on the phone, synced live with the coordinator over Server-Sent Events'],
+          ['A4 görev kartı, geri oynatma, gece görünümü, GeoTIFF çıktısı','A4 task card, replay, night view, GeoTIFF export'],
+          ['QGIS canlı bağlantı; QGIS\'in bölgesel istatistikleri POA ile en fazla 0,1 puan farklı','Live QGIS link; QGIS zonal statistics match the POA within 0.1 points'],
+          ['Sunucusuz GitHub Pages demosu: gerçek Sakarya verisiyle iki vaka tarayıcıda çalışır','Serverless GitHub Pages demo: two cases on real Sakarya data run in the browser']],
+  metrics:[['4',['kayıp kişi profili','lost person profiles']],['2',['gerçek Sakarya vakası','real Sakarya cases']],[['0,1','0.1'],['puan QGIS farkı','pt gap vs QGIS']],['15',['test','tests']]],
+  gallery:['assets/izsurer-koordinator.webp','assets/izsurer-dron.webp','assets/izsurer-gece-ve-geri-oynatma.webp','assets/izsurer-gorev-karti.webp','assets/izsurer-saha.webp','assets/izsurer-qgis_03_olasilik_sapanca.webp','assets/izsurer-qgis_04_olasilik_geyve.webp']},
  {id:'meydan',logo:'assets/plogo/meydan.svg',name:'Meydan',repo:'meydan',demo:'https://'+USER+'.github.io/meydan/',
   cover:IMG('meydan','docs/hub.jpg'),
   badge:['OYUN + YAPAY ZEKÂ','GAMES + AI'],
@@ -1863,11 +1937,11 @@ var P=[
   points:[['Yalnızca ASCII metin dosyalarını kabul eder, ikili dosyaları reddeder','Accepts only ASCII text files and rejects binaries'],['En fazla 32 dosya ve toplam 200 MB sınırı','Limits of 32 files and 200 MB in total'],['Makefile ile derleme','Built with a Makefile']],
   metrics:[['32',['dosya sınırı','file limit']],['200 MB',['kapasite','capacity']],['10 B','header'],['mode_t',['izinler korunur','permissions kept']]]}
 ];
-var ORDER=['kalkan','gozcu','dayanak','kasif','mizan','katip','tellal','dm-satis-asistani','meydan','opengl','vizyon-pelle','arkem','antiko','qgis','sau-kampus','sakaryafitness','tarsau'];
+var ORDER=['kalkan','gozcu','izsurer','dayanak','kasif','mizan','katip','tellal','dm-satis-asistani','meydan','opengl','vizyon-pelle','arkem','antiko','qgis','sau-kampus','sakaryafitness','tarsau'];
 P.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
-var CATS={kalkan:['ai'],gozcu:['ai'],dayanak:['ai'],kasif:['ai','data'],mizan:['ai'],katip:['ai'],tellal:['ai','web'],'dm-satis-asistani':['ai'],meydan:['gfx','ai'],opengl:['gfx'],'vizyon-pelle':['web'],arkem:['web'],antiko:['web'],qgis:['data'],'sau-kampus':['data'],sakaryafitness:['web'],tarsau:['sys']};
+var CATS={izsurer:['data'],kalkan:['ai'],gozcu:['ai'],dayanak:['ai'],kasif:['ai','data'],mizan:['ai'],katip:['ai'],tellal:['ai','web'],'dm-satis-asistani':['ai'],meydan:['gfx','ai'],opengl:['gfx'],'vizyon-pelle':['web'],arkem:['web'],antiko:['web'],qgis:['data'],'sau-kampus':['data'],sakaryafitness:['web'],tarsau:['sys']};
 P.forEach(function(p){p.cats=CATS[p.id]||[];});
-var SCENE_IDS=['kalkan','gozcu','kasif','tellal','meydan','dayanak','mizan','katip','dm-satis-asistani','qgis','sau-kampus','sakaryafitness','tarsau','antiko','arkem','vizyon-pelle'];
+var SCENE_IDS=['kalkan','gozcu','izsurer','kasif','tellal','meydan','dayanak','mizan','katip','dm-satis-asistani','qgis','sau-kampus','sakaryafitness','tarsau','antiko','arkem','vizyon-pelle'];
 function MEDIA(p,g){return /^(https?:|assets\/)/.test(g)?g:IMG(p.repo,g);}
 var LANGCOL={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',PHP:'#4F5D95',HTML:'#e34c26'};
 
@@ -2632,6 +2706,45 @@ SCENES.qgis=function(x,W,H,t,S,dt){
   var sc=['1:5.000.000','1:1.000.000','1:250.000','1:10.000'][lvl];rr(x,12,H-36,150*k+30,26,6);x.fillStyle='rgba(255,255,255,.9)';x.fill();x.strokeStyle='#999';x.stroke();
   mono(x,9.5*k+2,700);x.textAlign='left';x.fillStyle='#222';x.fillText(sc,22,H-18);
   mono(x,8.5*k+2,600);x.textAlign='right';x.fillStyle='#555';x.fillText((tr?'görünen katman: ':'visible layers: ')+[3,5,7,8][lvl]+' / 8',W-14,H-18);
+};
+SCENES.izsurer=function(x,W,H,t,S,dt){
+  if(!S.init){S.init=1;S.t=0;S.c=[];for(var i=0;i<8;i++){var pts=[];for(var a=0;a<=48;a++){var ang=a/48*6.283;pts.push([ang,1+.16*Math.sin(ang*3+i)+.09*Math.cos(ang*5-i*1.3)]);}S.c.push({r:.06+i*.065,p:pts,ox:.06-i*.012,oy:-.04+i*.008});}
+    S.sec=[['S-03',31],['S-07',22],['S-02',17],['S-11',12],['S-05',9]];}
+  S.t+=dt;var T=S.t%10,k=Math.min(W/560,H/350),tr=lang()==='tr';
+  var paper='#E6EBE3',ink='#1B2730',brown='#A47A4E',pink='#E5336D',wine='#8E1F3F',blue='#2F6FB0';
+  x.textAlign='left';x.fillStyle=paper;x.fillRect(0,0,W,H);
+  var mw=W*.66,cx=mw*.5,cy=H*.54,R=Math.min(mw*.95,H*1.05);
+  /* topographic contours */
+  x.strokeStyle=brown;x.lineWidth=1;S.c.forEach(function(c,i){x.globalAlpha=i%4===3?.6:.32;x.beginPath();c.p.forEach(function(q,j){var r=c.r*R*q[1],X=cx+c.ox*mw+Math.cos(q[0])*r*1.3,Y=cy+c.oy*H+Math.sin(q[0])*r*.78;j?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();});x.globalAlpha=1;
+  /* road, trail, stream */
+  x.strokeStyle='#fff';x.lineWidth=4*k+1;x.beginPath();x.moveTo(0,H*.24);x.bezierCurveTo(mw*.3,H*.36,mw*.62,H*.12,mw,H*.3);x.stroke();
+  x.strokeStyle='#c9a77e';x.lineWidth=1.2;x.beginPath();x.moveTo(0,H*.24);x.bezierCurveTo(mw*.3,H*.36,mw*.62,H*.12,mw,H*.3);x.stroke();
+  x.strokeStyle='#6FA8E0';x.lineWidth=1.8;x.beginPath();x.moveTo(mw*.08,H);x.bezierCurveTo(mw*.22,H*.72,mw*.18,H*.5,mw*.36,H*.06);x.stroke();
+  x.strokeStyle=ink;x.globalAlpha=.55;x.setLineDash([2,4]);x.lineWidth=1.3;x.beginPath();x.moveTo(cx,cy);x.bezierCurveTo(cx+mw*.08,cy+H*.08,cx+mw*.2,cy+H*.2,mw*.97,H*.95);x.stroke();x.setLineDash([]);x.globalAlpha=1;
+  /* iso-probability contours grow out of the last known point */
+  var g=Math.min(1,T/2.4);[[25,.11],[50,.19],[75,.28],[90,.37]].forEach(function(q,i){var r=q[1]*R*(.2+.8*g);x.strokeStyle=wine;x.lineWidth=i===0?2.4:1.5;x.globalAlpha=(.95-i*.17)*Math.min(1,g*1.4);x.beginPath();
+    for(var a=0;a<=64;a++){var ang=a/64*6.283,w=1+.13*Math.sin(ang*2+.6)+.07*Math.cos(ang*3+i);var X=cx+mw*.04+Math.cos(ang)*r*1.25*w,Y=cy+H*.03+Math.sin(ang)*r*.8*w;a?x.lineTo(X,Y):x.moveTo(X,Y);}x.closePath();x.stroke();
+    if(g>.9){mono(x,7*k+2,700);x.fillStyle=wine;x.fillText('%'+q[0],cx+mw*.04+r*1.25*.74,cy+H*.03-r*.8*.7);}});x.globalAlpha=1;
+  /* top sector and a team sweeping it */
+  var sw=mw*.2,sh=H*.2,sx=cx-sw*.25,sy=cy-sh*.62;
+  if(T>2.2){x.strokeStyle=pink;x.lineWidth=2;x.strokeRect(sx,sy,sw,sh);mono(x,7.5*k+2,700);x.fillStyle=pink;x.fillText('S-03',sx+3,sy-5);}
+  if(T>3.4){var p=Math.min(1,(T-3.4)/2.4),lanes=5,tot=p*lanes;x.strokeStyle=blue;x.lineWidth=1.8;x.beginPath();
+    for(var i=0;i<lanes&&i<tot;i++){var y=sy+sh*(i+.5)/lanes,f=Math.min(1,tot-i),x0=i%2?sx+sw-4:sx+4,x1=i%2?x0-(sw-8)*f:x0+(sw-8)*f;if(i===0)x.moveTo(x0,y);else x.lineTo(x0,y);x.lineTo(x1,y);}x.stroke();
+    if(p>=1){x.save();x.beginPath();x.rect(sx,sy,sw,sh);x.clip();x.strokeStyle='rgba(47,111,176,.32)';x.lineWidth=1;for(var d=-sh;d<sw;d+=6){x.beginPath();x.moveTo(sx+d,sy+sh);x.lineTo(sx+d+sh,sy);x.stroke();}x.restore();}}
+  /* last known point */
+  var pul=(T*1.1)%1;x.strokeStyle=pink;x.globalAlpha=1-pul;x.lineWidth=2;x.beginPath();x.arc(cx,cy,6+pul*24*k,0,7);x.stroke();x.globalAlpha=1;
+  x.fillStyle=pink;x.beginPath();x.arc(cx,cy,5,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
+  /* priority list, re-ranked with Bayes after the sweep */
+  var px=mw+10,pw=W-px-10,py=H*.07,ph=H*.86;rr(x,px,py,pw,ph,8);x.fillStyle='#F1F3EE';x.fill();x.strokeStyle='rgba(27,39,48,.18)';x.lineWidth=1;x.stroke();
+  mono(x,8*k+2,700);x.fillStyle=ink;x.fillText(tr?'ÖNCELİK SIRASI':'PRIORITY',px+10,py+16*k+6);
+  var upd=Math.max(0,Math.min(1,(T-6)/1.2)),pod=.7,base=S.sec.map(function(s){return s[1];}),p3=base[0]*(1-pod*upd),gain=base[0]-p3,rest=100-base[0];
+  var vals=base.map(function(v,i){return i===0?p3:v+gain*v/rest;}),order=vals.map(function(v,i){return i;}).sort(function(a,b){return vals[b]-vals[a];});
+  var rowH=(ph-40*k-30)/5;
+  order.forEach(function(idx,rank){var y=py+34*k+16+rank*rowH,v=vals[idx];mono(x,7.5*k+2,600);x.textAlign='left';x.fillStyle=idx===0?pink:ink;x.fillText(S.sec[idx][0],px+10,y);
+    x.textAlign='right';x.fillText('%'+v.toFixed(1),px+pw-10,y);x.textAlign='left';x.fillStyle='rgba(142,31,63,.16)';x.fillRect(px+10,y+5,pw-20,4);x.fillStyle=wine;x.fillRect(px+10,y+5,(pw-20)*Math.min(1,v/34),4);});
+  if(upd>0){mono(x,6.8*k+2,600);x.fillStyle=blue;x.globalAlpha=upd;x.fillText(tr?'Bayes: S-03 tarandı · POD %70':'Bayes: S-03 searched · POD 70%',px+10,py+ph-10);x.globalAlpha=1;}
+  mono(x,7*k+2,700);x.fillStyle=ink;x.globalAlpha=.75;x.fillText(tr?'son görülme':'last seen',cx+9,cy+16);x.globalAlpha=1;
+  mono(x,7*k+2,600);x.fillStyle='rgba(27,39,48,.6)';x.fillText('Sapanca · ISRID · Tobler',10,H-10);
 };
 SCENES['sau-kampus']=function(x,W,H,t,S,dt){
   if(!S.init){S.init=1;S.t=0;S.b=[];for(var i=0;i<70;i++)S.b.push({x:.12+Math.random()*.62,y:.12+Math.random()*.7,w:.02+Math.random()*.05,h:.02+Math.random()*.05,e:i<5});S.st=[];for(i=0;i<14;i++)S.st.push({x:.05+Math.random()*.9,y:.08+Math.random()*.84});}
@@ -3546,6 +3659,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
   var T=function(a,b){return t2([a,b]);};
   var GROUPS=[
     ['ai-guvenlik','ai-security',['kalkan','lab','gozcu']],
+    ['cbs-arama-kurtarma','gis-search-rescue',['izsurer']],
     ['llm-araclari','llm-tools',['dayanak','kasif','mizan','katip','tellal','dm-satis-asistani']],
     ['web-eticaret','web-commerce',['vizyon-pelle','arkem','antiko']],
     ['oyun-grafik','games-graphics',['meydan','opengl']],
@@ -3811,11 +3925,31 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
   function at(x){for(var i=0;i<btns.length;i++){var r=btns[i].getBoundingClientRect();if(x>=r.left&&x<=r.right)return btns[i];}return null;}
   bar.addEventListener('touchstart',function(e){if(!mob())return;on=true;moved=false;sx=e.touches[0].clientX;cur=at(sx);},{passive:true});
   bar.addEventListener('touchmove',function(e){if(!on)return;var x=e.touches[0].clientX;if(!moved&&Math.abs(x-sx)<10)return;moved=true;e.preventDefault();
-    var b=at(Math.max(1,Math.min(innerWidth-1,x)));if(b&&b!==cur){cur=b;if(navigator.vibrate)try{navigator.vibrate(5);}catch(_){}}
+    var b=at(Math.max(1,Math.min(innerWidth-1,x)));if(b&&b!==cur){cur=b;if(window.__liquidTo)__liquidTo(b);if(navigator.vibrate)try{navigator.vibrate(5);}catch(_){}}
     btns.forEach(function(t){t.classList.toggle('scrub',t===cur);});bar.classList.add('scrubbing');},{passive:false});
   function end(e){if(!on)return;on=false;bar.classList.remove('scrubbing');btns.forEach(function(t){t.classList.remove('scrub');});
-    if(moved&&cur){if(e&&e.cancelable)e.preventDefault();openTab(cur.dataset.tab,true);}}
+    if(moved&&cur){if(e&&e.cancelable)e.preventDefault();openTab(cur.dataset.tab,true);}else if(moved)moveInd();}
   bar.addEventListener('touchend',end,{passive:false});bar.addEventListener('touchcancel',function(){on=false;bar.classList.remove('scrubbing');btns.forEach(function(t){t.classList.remove('scrub');});});
+})();
+/* ---------- liquid-glass tab indicator: stretches toward the new tab, then settles with a little wobble ---------- */
+(function(){if(!ind)return;var last=null,anim=null;
+  function box(b){return {l:b.offsetLeft,w:b.offsetWidth,t:b.offsetTop,h:b.offsetHeight};}
+  function place(r){ind.style.left=r.l+'px';ind.style.width=r.w+'px';if(matchMedia('(max-width: 760px)').matches){ind.style.top=r.t+'px';ind.style.height=r.h+'px';}else{ind.style.top='';ind.style.height='';}}
+  window.__liquidTo=function(b,instant){if(!b)return;var r=box(b);
+    if(anim){try{anim.cancel();}catch(e){}anim=null;}
+    if(!last||instant||reduce||!ind.animate||(last.l===r.l&&last.w===r.w)){place(r);last=r;return;}
+    var a=last,minL=Math.min(a.l,r.l),maxR=Math.max(a.l+a.w,r.l+r.w),dir=r.l>a.l?1:-1;
+    place(r);
+    anim=ind.animate([
+      {left:a.l+'px',width:a.w+'px',transform:'scale(1,1)'},
+      {left:minL+'px',width:(maxR-minL)+'px',transform:'scale(1,.78)',offset:.42},
+      {left:r.l-dir*4+'px',width:r.w+8+'px',transform:'scale(1.04,.94)',offset:.72},
+      {left:r.l+'px',width:r.w+'px',transform:'scale(.98,1.03)',offset:.88},
+      {left:r.l+'px',width:r.w+'px',transform:'scale(1,1)'}],{duration:560,easing:'cubic-bezier(.22,.9,.24,1)'});
+    anim.onfinish=function(){anim=null;};last=r;};
+  moveInd=function(){var a=$('.tabs button[aria-selected="true"]');if(a)__liquidTo(a);};
+  addEventListener('resize',function(){var a=$('.tabs button[aria-selected="true"]');if(a)__liquidTo(a,true);});
+  var a0=$('.tabs button[aria-selected="true"]');if(a0)__liquidTo(a0,true);
 })();
 /* analytics events (GoatCounter, cookieless) */
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
