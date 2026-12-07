@@ -14,7 +14,7 @@
 
 ## 🇹🇷 Türkçe
 
-Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar ve web uygulamaları geliştiren bir bilgisayar mühendisi olarak projelerimi, deneyimimi ve iletişim bilgilerimi tek sayfada topladığım site. Framework ve build adımı olmadan, elle yazıldı.
+Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar ve web uygulamaları geliştiren bir bilgisayar mühendisi olarak projelerimi, deneyimimi ve iletişim bilgilerimi tek sayfada topladığım site. Framework ve build adımı kullanılmadan yazıldı.
 
 **Öne çıkanlar**
 
@@ -31,7 +31,7 @@ Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar ve web uygulamalar�
 
 ## 🇬🇧 English
 
-A single-page portfolio collecting my projects, experience and contact details. I'm a computer engineer building security for AI agents, LLM-powered tools and web apps. Hand-written: no framework, no build step.
+A single-page portfolio collecting my projects, experience and contact details. I'm a computer engineer building security for AI agents, LLM-powered tools and web apps. No framework, no build step.
 
 **Highlights**
 
