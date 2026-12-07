@@ -10,7 +10,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="CsT9nG21GX4Qtdebsk5aH-la8-0oahaWSkgI9YOpRv4">
-<script>window.goatcounter={no_onload:!/github\.io$/.test(location.hostname)};if(/[?&](hizli|quick)\b/.test(location.search))try{sessionStorage.setItem('booted','1')}catch(e){}</script>
+<script>window.goatcounter={no_onload:!/github\.io$/.test(location.hostname)};if(/[?&](hizli|quick)\b/.test(location.search))try{sessionStorage.setItem('booted','1')}catch(e){}if(/^#(toggle-goatcounter|sayma)$/.test(location.hash))try{var _s=localStorage.getItem('skipgc')==='t';if(_s)localStorage.removeItem('skipgc');else localStorage.setItem('skipgc','t');window.__gcToggled=_s?'off':'on';history.replaceState(null,'',location.pathname+location.search);}catch(e){}try{if(localStorage.getItem('skipgc')==='t')window.goatcounter.no_onload=true;}catch(e){}</script>
 <script data-goatcounter="https://numan-ak.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -680,6 +680,35 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .ide-status .sb-l{flex:1;min-width:0;overflow:hidden}
   .ide-status .sb-r{flex:none}
   @media (max-width:760px){.ide-status .gh>span:nth-child(2){display:none}.labhost{overflow:auto;-webkit-overflow-scrolling:touch}.labhost>.lab{height:auto;min-height:100%}}
+  /* ---------- mobile revision (round 14) ---------- */
+  @media (max-width:760px){
+    /* hero: a real photo avatar instead of a tiny ASCII bust; content-sized, nothing cut */
+    .hero{min-height:0!important;height:auto!important;padding-bottom:28px!important}
+    .portrait{order:-1;width:96px!important;height:96px!important;aspect-ratio:1/1!important;max-width:none;justify-self:start!important;align-self:flex-start!important;margin:0 0 16px!important;border-radius:50%;overflow:hidden;border:2px solid var(--accent-line);box-shadow:0 0 0 5px var(--accent-dim),0 10px 30px rgba(0,0,0,.35);background:var(--card);cursor:default}
+    .portrait canvas,.portrait figcaption{display:none!important}
+    .portrait img{opacity:1!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important;object-position:center 18%}
+    /* projects: natural height on phones, no inner scrolling, the whole README is readable */
+    .ide{height:auto!important}
+    .ide-main,.ide-ed,.ide-body{display:block;min-height:0}
+    .ide-body{flex:none}
+    .ide-split{display:flex;flex-direction:column;height:auto}
+    .ide-split>.ide-prev{order:-1}
+    .ide-prev .shotwrap{flex:none;aspect-ratio:16/10;height:auto}
+    .ide-prev .shot{height:100%}
+    .ide-doc{overflow:visible}
+    .ide-doc>.md{height:auto;overflow:visible;padding:16px}
+    .md p.desc.clamp{display:block;-webkit-line-clamp:unset}
+    .ide-media{display:flex;flex-direction:column;height:auto}
+    .ide-media .ide-prev .shotwrap{aspect-ratio:4/3}
+    .ide-thumbs{overflow:visible}
+    .labhost{height:auto;overflow:visible}
+    .labhost>.lab{height:auto}
+    /* skills code card: keep code lines intact, scroll sideways if needed */
+    .codecard pre{white-space:pre!important;word-break:normal!important;overflow-x:auto!important;font-size:11.5px;line-height:1.65}
+    .ph,.hcontact,.facts a[href^="tel"]{white-space:nowrap}
+  }
+  @media (max-width:560px){#hello,canvas#hello{display:none!important}.contact-art,.hello-wrap{min-height:0!important}}
+  @media (pointer:coarse){#labTxt{font-size:16px!important}}
   /* ---------- tabs ---------- */
   .tabs{position:sticky;top:66px;z-index:20;background:var(--header);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .tabs .wrap{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
@@ -2086,7 +2115,7 @@ function startHero(){decode($('.decode'),'Numan AK',1200);setTimeout(function(){
   var hero=$('.hero');
   function scrollP(){var r=hero.getBoundingClientRect(),h=Math.max(300,r.height);return Math.max(0,Math.min(1,(-r.top)/(h*.55)));}
   var last=0,started=0,phase=0,phaseT=0,pS=0;
-  function tick(t){requestAnimationFrame(tick);if(!started)started=t;if(!vis||document.hidden||t-last<(W<400?40:30))return;last=t;
+  function tick(t){requestAnimationFrame(tick);if(!started)started=t;if(!vis||document.hidden||cv.offsetParent===null||getComputedStyle(cv).display==='none'||t-last<(W<400?40:30))return;last=t;
     if(!drag){spin+=vel;vel*=.9;spin=Math.max(-.62,Math.min(.62,spin));if(Math.abs(vel)<.002){vel=0;spin*=.93;}pitchD*=.92;}
     for(var k=0;k<N*.012;k++)gl[(Math.random()*N)|0]=(Math.random()*GLYPHS.length)|0;
     if(phase===0){var all=true;
@@ -3574,6 +3603,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
     $$('.fitem,.sitem',ide).forEach(function(b){var on=b.dataset.f===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);if(on&&b.classList.contains('fitem')){var f=b.closest('.fold');if(f&&!f.classList.contains('open')){f.classList.add('open');f.setAttribute('aria-expanded','true');}}});
     var si=$('.sitem.on',strip);if(si)strip.scrollTo({left:si.offsetLeft-strip.clientWidth/2+si.offsetWidth/2,behavior:o.user&&!reduce?'smooth':'auto'});
     render();
+    if(o.user&&!o.scroll&&matchMedia('(max-width: 760px)').matches){requestAnimationFrame(function(){var ir=ide.getBoundingClientRect();if(ir.top<0||ir.top>innerHeight*.6)scrollTo({top:Math.max(0,scrollY+ir.top-64),behavior:'auto'});});}
     var p=byId[id];stGh.dataset.repo=p&&p.repo||'';stGh.innerHTML='';if(typeof renderGH==='function')try{renderGH();}catch(e){}
     var k=FLAT.indexOf(id);$('.sb-n',ide).textContent=String(k+1).padStart(2,'0')+' / '+String(FLAT.length).padStart(2,'0');
     $('.sb-prev',ide).disabled=k<=0;$('.sb-next',ide).disabled=k>=FLAT.length-1;
@@ -3589,7 +3619,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
     var v=$('.cvid',body);if(v&&!reduce&&!(navigator.connection&&navigator.connection.saveData)){v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
   }
   /* pull the README in until it fits: highlights, then description lines, then tags */
-  function fit(){var md=$('.ide-doc .md',body),doc=md;if(!md)return;
+  function fit(){var md=$('.ide-doc .md',body),doc=md;if(!md||matchMedia('(max-width: 760px)').matches)return;
     var d=$('p.desc',md),hl=$('ul.chk',md),hh=hl&&hl.previousElementSibling,tg=$('.tags',md),js=$('.ide-json',md),guard=10,n=4;
     if(view!=='readme')return;
     while(doc.scrollHeight>doc.clientHeight+1&&guard--){
@@ -3687,6 +3717,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
     try{if(/[?&](hizli|quick)\b/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
     if(go&&window.__ideShow){setTimeout(function(){__ideShow(go);},220);}else if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true});}catch(e){}}
   window.__quick=open;
+  if(window.__gcToggled)setTimeout(function(){toast(window.__gcToggled==='on'?L('📊 Bu cihazdaki ziyaretlerin artık istatistiklere sayılmıyor.','📊 Your visits on this device are no longer counted.'):L('📊 Bu cihazdaki ziyaretlerin yeniden sayılıyor.','📊 Your visits on this device are counted again.'));},900);
   q.addEventListener('click',function(e){var b;
     if(e.target.closest('.q-close'))return close();
     if((b=e.target.closest('[data-qopen]')))return close(b.dataset.qopen);
