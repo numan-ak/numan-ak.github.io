@@ -6,7 +6,7 @@
 <title>Numan AK · Bilgisayar Mühendisi</title>
 <meta name="description" content="Numan AK — Bilgisayar mühendisi. Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar ve web uygulamaları geliştiriyor. Computer engineer building security for AI agents, LLM tools and web apps.">
 <meta name="author" content="Numan AK">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.jsdelivr.net https://numan-ak.goatcounter.com; media-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://numan-ak.github.io https://api.github.com https://numan-ak.goatcounter.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://numan-ak.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.jsdelivr.net https://numan-ak.goatcounter.com; media-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://numan-ak.github.io https://api.github.com https://numan-ak.goatcounter.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="CsT9nG21GX4Qtdebsk5aH-la8-0oahaWSkgI9YOpRv4">
@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://numan-ak.github.io/">
 <meta property="og:title" content="Numan AK · Bilgisayar Mühendisi / Computer Engineer">
-<meta property="og:description" content="Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. 17 proje, 8 canlı demo.">
+<meta property="og:description" content="Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. 18 proje, 12 canlı demo ve site.">
 <meta property="og:image" content="https://numan-ak.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -96,8 +96,8 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
   html[data-theme="light"]{
     --bg:#f3f6f4; --bg2:#e9efec; --card:#ffffff; --card2:#f7faf8;
     --line:#dce5e0; --line2:#c6d4cd;
-    --ink:#0b1512; --text:#3b4b45; --muted:#6d7d76;
-    --accent:#0a9a5a; --accent-ink:#ffffff; --accent-dim:rgba(10,154,90,.09); --accent-line:rgba(10,154,90,.35);
+    --ink:#0b1512; --text:#3b4b45; --muted:#5f6f69;
+    --accent:#077a46; --accent-ink:#ffffff; --accent-dim:rgba(7,122,70,.09); --accent-line:rgba(7,122,70,.35);
     --rain:#0a9a5a; --rain-head:#04331f; --glow:rgba(10,154,90,.2);
     --header:rgba(243,246,244,.86); --overlay:rgba(230,236,233,.86); --shadow:0 30px 80px rgba(20,40,30,.18);
     color-scheme:light;
@@ -119,7 +119,7 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
   /* ---------- boot ---------- */
-  #boot{position:fixed;inset:0;z-index:100;background:#020504;color:#9ff5c8;font:14px/1.7 var(--mono);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .5s,visibility .5s}
+  #boot{position:fixed;inset:0;z-index:100;background:#020504;color:#9ff5c8;font:14px/1.7 var(--mono);display:flex;align-items:flex-start;justify-content:center;padding:max(24px,16vh) 24px 24px;transition:opacity .5s,visibility .5s}
   #boot.done{opacity:0;visibility:hidden}
   #boot[hidden]{display:none}
   [hidden]{display:none!important}
@@ -1008,9 +1008,9 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .pr-demo:hover{background:var(--accent);color:var(--accent-ink)}
   .pr-demo:hover i{background:var(--accent-ink);box-shadow:none}
   .pr-demo.off{border:0;background:none;padding:0;margin:0;width:0}
-  .prow{grid-template-columns:34px minmax(110px,170px) minmax(0,1fr) auto 14px}
+  .prow{grid-template-columns:34px minmax(110px,220px) minmax(0,1fr) auto 14px}
   .prow .pr-live{display:none}
-  @media (max-width:1100px){.prow{grid-template-columns:34px minmax(100px,150px) minmax(0,1fr) 14px}}
+  @media (max-width:1100px){.prow{grid-template-columns:34px minmax(100px,190px) minmax(0,1fr) 14px}}
   .m-top-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
   .m-top-cta .m-demo{font-size:15px;padding:12px 20px}
   .m-dock{display:none}
@@ -1071,6 +1071,16 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
     .pdemos{align-items:flex-start}
     .pd-l{padding-top:8px}
     .pd-s{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  }
+
+  /* round 24: readable amber on the light theme (WCAG AA) */
+  html[data-theme="light"] .lnote,html[data-theme="light"] .headcommit .sha,html[data-theme="light"] .job .sha,html[data-theme="light"] .headcommit .refs i,html[data-theme="light"] .lab-model.fb,html[data-theme="light"] .lab[data-dec="approve"] .verdict,html[data-theme="light"] .lab .bounty{color:#8a5a00}
+  /* round 24: finger-sized hit areas on touch screens without changing the layout */
+  @media (pointer:coarse){
+    .hcap .icon-btn,.hcap .langsw button,header.top .right .qbtn{position:relative}
+    .hcap .icon-btn::after,.hcap .langsw button::after,header.top .right .qbtn::after{content:'';position:absolute;inset:-7px -3px}
+    .fp-a a,.fp-a button{min-height:40px;display:inline-flex;align-items:center}
+    .frow a,.frow .flink{padding:9px 0!important}
   }
   /* ---------- tabs ---------- */
 
@@ -1408,6 +1418,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
     .tchips button{min-height:38px}
     #term .tclose{padding:8px 12px;font-size:12.5px}
     #boot{font-size:12.5px;align-items:flex-end;padding:24px 20px 40px}
+    #boot .box{min-height:min(450px,calc(100vh - 90px))} /* the final screen's height is reserved, so new lines never push the box up */
     #boot .pills{flex-direction:column;gap:10px}
     #boot .pill{min-width:0;padding:14px}
     #boot .skip{top:calc(14px + env(safe-area-inset-top));bottom:auto}
@@ -1657,8 +1668,8 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
         <p class="hint"><span lang="tr">ipucu: </span><span lang="en">tip: </span><kbd>`</kbd> <span lang="tr">ile</span><span lang="en">opens the</span> <button type="button" class="openTerm"><span lang="tr">terminali aç</span><span lang="en">terminal</span></button><span lang="tr">, gezinmenin hacker yolu. </span><span lang="en">, the hacker way to browse. </span><kbd>Ctrl</kbd><kbd>K</kbd> <span lang="tr">ile her şeye ışınlan.</span><span lang="en">jumps anywhere.</span></p>
         <div class="stats">
           <div><b id="statRepos">15</b><span lang="tr">açık kaynak proje</span><span lang="en">open-source projects</span></div>
-          <div><b>8</b><span lang="tr">canlı demo</span><span lang="en">live demos</span></div>
-          <div><b><span lang="tr">%91,6</span><span lang="en">91.6%</span></b><span lang="tr">Gözcü F1 skoru</span><span lang="en">Gözcü F1 score</span></div>
+          <div><b id="statDemos">12</b><span lang="tr">canlı demo</span><span lang="en">live demos</span></div>
+          <div><b><span lang="tr">%96,3</span><span lang="en">96.3%</span></b><span lang="tr">Gözcü F1 skoru</span><span lang="en">Gözcü F1 score</span></div>
         </div>
       </div>
       <figure class="portrait" id="portrait">
@@ -1947,7 +1958,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 /* ---------------- project data ---------------- */
 var IMG=function(repo,path){return CDN+repo+'@main/'+path;};
 var P=[
- {id:'kalkan',logo:'assets/plogo/kalkan.svg',name:'Kalkan',repo:'kalkan',feature:true,demo:'https://'+USER+'.github.io/kalkan/',
+ {id:'kalkan',logo:'assets/plogo/kalkan.svg',name:'Kalkan',repo:'kalkan',feature:true,demo:'https://'+USER+'.github.io/kalkan/',demo2:{u:'https://'+USER+'.github.io/kalkan/panel/',l:['Yönetim panelini dene','Try the admin dashboard']},
   cover:IMG('kalkan','docs/media/dashboard.svg'),pos:'left top',
   badge:['YAPAY ZEKÂ GÜVENLİĞİ','AI SECURITY'],
   tag:['LLM ajanları için MCP güvenlik geçidi','MCP security gateway for LLM agents'],
@@ -1969,14 +1980,14 @@ var P=[
   tag:['Türkçe + İngilizce prompt injection dedektörü','Turkish + English prompt injection detector'],
   desc:['E-posta, belge ve CRM kayıtlarına gizlenmiş saldırı talimatlarını, ajan onları uygulamadan önce yakalar. Hazır dedektörlerin çoğunun desteklemediği Türkçede de çalışır.',
         'Catches attack instructions hidden in emails, documents and CRM records before the agent acts on them, including in Turkish, which most off-the-shelf detectors don\'t cover.'],
-  hl:[['SVM + MiniLM kaskadı, F1 %91,6','SVM + MiniLM cascade, F1 91.6%']],
+  hl:[['SVM + MiniLM kaskadı, F1 %96,3','SVM + MiniLM cascade, F1 96.3%']],
   tags:['Python','scikit-learn','sentence-transformers','FastAPI','Docker'],
   problem:['LLM ajanları görev yaparken e-posta, belge ve CRM kayıtlarını okur. Saldırgan bu içeriğe bir talimat gizleyebilir ve ajan bunu kullanıcı istemiş gibi uygular. Dolaylı istem enjeksiyonu OWASP LLM Top 10\'da birinci sırada; hazır dedektörlerin çoğu ise yalnızca İngilizceye odaklanıyor.',
            'LLM agents read emails, documents and CRM records while doing a task. An attacker can hide an instruction in that content and the agent may follow it as if the user had asked. Indirect prompt injection ranks first in the OWASP LLM Top 10, and most detectors focus on English only.'],
   solution:['Yerel bir LLM ajanı (llama3.2:3b) ve sahte araçlarla gerçekçi bir saldırı simülasyonu kurdum: 24 saldırı şablonu, 3 taşıyıcı. Üretilen 3.075 örneklik iki dilli veri setiyle hızlı bir SVM ve belirsiz girdilerde devreye giren çok dilli MiniLM\'den oluşan bir kaskad eğittim. Docker içinde FastAPI servisi olarak çalışıyor.',
             'I built a realistic attack simulation with a local LLM agent (llama3.2:3b) and mock tools: 24 attack templates across 3 carriers. On the resulting 3,075-sample bilingual dataset I trained a cascade: a fast SVM, with a multilingual MiniLM stepping in on uncertain inputs. It runs as a FastAPI service in Docker.'],
-  points:[['Şablon gruplu 7 katlı çapraz doğrulama; hiçbir şablon hem eğitimde hem testte yok','Template-grouped 7-fold cross-validation; no template appears in both train and test'],['Gecikme bütçesi: girdilerin en fazla ~%15\'i MiniLM\'e gider','Latency budget: at most ~15% of inputs go to MiniLM'],['Tarayıcı demosu cihazda çalışır, veri gönderilmez','The browser demo runs on-device; nothing is uploaded'],['91 test, LLM veya GPU gerekmez','91 tests, no LLM or GPU needed']],
-  metrics:[[['%91,6','91.6%'],'F1'],[['%90,5','90.5%'],['Türkçe F1','Turkish F1']],[['%82,2','82.2%'],['dolaylı saldırı yakalama','indirect attack recall']],[['3.075','3,075'],['örnek','samples']]],
+  points:[['Şablon gruplu 7 katlı çapraz doğrulama; hiçbir şablon hem eğitimde hem testte yok','Template-grouped 7-fold cross-validation; no template appears in both train and test'],['Hız: girdilerin yalnızca ~%2\'si MiniLM\'e gider, istek başına ~19 ms','Speed: only ~2% of inputs go to MiniLM, ~19 ms per request'],['Tarayıcı demosu cihazda çalışır, veri gönderilmez','The browser demo runs on-device; nothing is uploaded'],['91 test, LLM veya GPU gerekmez','91 tests, no LLM or GPU needed']],
+  metrics:[[['%96,3','96.3%'],'F1'],[['%95,6','95.6%'],['Türkçe F1','Turkish F1']],[['%84,6','84.6%'],['hiç görülmemiş saldırı kalıbı','unseen attack templates']],[['3.075','3,075'],['örnek','samples']]],
   arch:IMG('gozcu','docs/diagrams/architecture.svg'),
   gallery:['docs/media/console.svg','docs/media/results.svg','docs/media/hero.svg']},
  {id:'kasif',logo:'assets/plogo/kasif.svg',name:'Kâşif',repo:'kasif',demo:'https://'+USER+'.github.io/kasif/',
@@ -2220,6 +2231,8 @@ function MEDIA(p,g){return /^(https?:|assets\/)/.test(g)?g:IMG(p.repo,g);}
 var LANGCOL={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',PHP:'#4F5D95',HTML:'#e34c26'};
 
 /* ---------------- render project cards ---------------- */
+function NDEMO(){return P.filter(function(p){return p.demo||p.site;}).length;}
+(function(){var e=document.getElementById('statDemos');if(e)e.textContent=NDEMO();})();
 function t2(a){return Array.isArray(a)?'<span lang="tr">'+a[0]+'</span><span lang="en">'+a[1]+'</span>':a;}
 var ARROW='<svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>';
 function HACKBTN(c){return '<button type="button" class="'+(c||'')+' hackbtn" data-hack><span class="dot"></span>'+t2(['Savunmamı test et','Test my defenses'])+'</button>';}
@@ -2285,6 +2298,7 @@ function openProject(id,fromHash){
     +'<span class="badge mono" style="font-size:11.5px;color:var(--accent)">'+t2(p.badge)+'</span>'
     +'<h3 id="mTitle">'+(p.logo?'<img class="plogo" src="'+p.logo+'" alt="" width="40" height="40">':'')+esc(p.name)+'</h3><p class="tagline">'+t2(p.tag)+'</p>'
     +((p.demo||p.site||p.repo)?'<div class="m-top-cta">'+((p.demo||p.site)?'<a class="btn primary m-demo" href="'+(p.demo||p.site)+'" target="_blank" rel="noopener" data-demo="'+p.id+'">▶ '+(p.demo?t2(['Canlı demoyu aç','Open live demo']):p.main?t2(p.siteNote):(p.site||'').replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+' ↗</a>':'')
+      +(p.demo2?'<a class="btn" href="'+p.demo2.u+'" target="_blank" rel="noopener" data-demo="'+p.id+'-2">'+t2(p.demo2.l)+' ↗</a>':'')
       +(p.repo?'<a class="btn" href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>'+t2(['Kaynak kod','Source'])+'</a>':'')+'</div>':'')
     +(gal?'<div class="gallery">'+gal+'</div>':'')
     +'<div class="m-grid"><div>'
@@ -2465,13 +2479,14 @@ function startHero(){decode($('.decode'),'Numan AK',1200);setTimeout(function(){
     cv.style.left=cv.style.top=-PAD+'px';cv.style.width=(W+2*PAD)+'px';cv.style.height=(H+2*PAD)+'px';
     cv.width=(W+2*PAD)*dpr;cv.height=(H+2*PAD)*dpr;cx.setTransform(dpr,0,0,dpr,PAD*dpr,PAD*dpr);cell=W/C;cx.textBaseline='middle';cx.textAlign='center';geom();}
   size();addEventListener('resize',function(){size();if(reduce)draw2d();});
-  var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{rootMargin:'200px'}).observe(fig);
+  var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(fig);
   /* interaction: drag to spin (inertia), click toggles the photo */
   var spin=0,vel=0,pitchD=0,drag=null,moved=false;
   fig.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,t:performance.now()};moved=false;});
   addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){moved=true;fig.classList.add('spinning');fig.classList.remove('show');}
     if(moved){var now=performance.now();vel=dx/W*1.6/Math.max(16,now-drag.t)*16;spin=Math.max(-.62,Math.min(.62,spin+dx/W*1.6));pitchD=Math.max(-.5,Math.min(.5,pitchD+dy/H*1.2));drag.x=e.clientX;drag.y=e.clientY;drag.t=now;}});
+  var lastInt=0;fig.addEventListener('pointermove',function(){lastInt=performance.now();},{passive:true});
   addEventListener('pointerup',function(){if(drag&&moved)setTimeout(function(){fig.classList.remove('spinning');},50);drag=null;});
   fig.addEventListener('click',function(e){if(moved){e.stopImmediatePropagation();moved=false;return;}fig.classList.toggle('show');},true);
   var font=function(){cx.font='bold '+(cell*1.12).toFixed(1)+'px "JetBrains Mono",monospace';};
@@ -2502,7 +2517,7 @@ function startHero(){decode($('.decode'),'Numan AK',1200);setTimeout(function(){
   var hero=$('.hero');
   function scrollP(){var r=hero.getBoundingClientRect(),h=Math.max(300,r.height);return Math.max(0,Math.min(1,(-r.top)/(h*.55)));}
   var last=0,started=0,phase=0,phaseT=0,pS=0;
-  function tick(t){requestAnimationFrame(tick);if(!started)started=t;if(!vis||document.hidden||cv.offsetParent===null||getComputedStyle(cv).display==='none'||t-last<(W<400?40:30))return;last=t;
+  function tick(t){requestAnimationFrame(tick);if(!started)started=t;if(!vis||document.hidden||t-last<(W<400?40:30)*(drag||phase===0||t-lastInt<2000||Math.abs(vel)>.002?1:1.7)||cv.offsetParent===null||getComputedStyle(cv).display==='none')return;last=t;
     if(!drag){spin+=vel;vel*=.9;spin=Math.max(-.62,Math.min(.62,spin));if(Math.abs(vel)<.002){vel=0;spin*=.93;}pitchD*=.92;}
     for(var k=0;k<N*.012;k++)gl[(Math.random()*N)|0]=(Math.random()*GLYPHS.length)|0;
     if(phase===0){var all=true;
@@ -2551,7 +2566,7 @@ var CMDS={
    var logo=['   ███╗   ██╗ █████╗ ','   ████╗  ██║██╔══██╗','   ██╔██╗ ██║███████║','   ██║╚██╗██║██╔══██║','   ██║ ╚████║██║  ██║','   ╚═╝  ╚═══╝╚═╝  ╚═╝','',''];
    var info=['<span class="w">guest</span>@<span class="w">numan-ak</span>','-----------------',
      '<span class="g">OS</span>: NumanOS '+up+'.0 (Istanbul)','<span class="g">Host</span>: '+L('Sakarya Üniversitesi','Sakarya University'),
-     '<span class="g">Shell</span>: python · ts · node','<span class="g">Focus</span>: AI agent security','<span class="g">Projects</span>: '+P.length+' ('+L('8 canlı demo','8 live demos')+')','<span class="g">Status</span>: '+L('mezun · işe açık','graduate · open to work')];
+     '<span class="g">Shell</span>: python · ts · node','<span class="g">Focus</span>: AI agent security','<span class="g">Projects</span>: '+P.length+' ('+NDEMO()+' '+L('canlı demo','live demos')+')','<span class="g">Status</span>: '+L('mezun · işe açık','graduate · open to work')];
    return logo.map(function(l,i){return '<span class="g">'+esc(l)+'</span>   '+(info[i]||'');}).join('\n');},
  lang:function(a){var l=(a[0]||'').toLowerCase();if(l!=='tr'&&l!=='en')return 'usage: lang tr|en';setLang(l,true);return l==='tr'?'dil: Türkçe ✓':'language: English ✓';},
  theme:function(a){var t=(a[0]||'').toLowerCase();if(t!=='dark'&&t!=='light')t=root.getAttribute('data-theme')==='dark'?'light':'dark';termClose();setTimeout(function(){window.__toggleTheme?window.__toggleTheme(t):setTheme(t);},250);return 'theme: '+t+' ✓';},
@@ -3943,8 +3958,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
   Block.prototype.score=function(f){var cn=new Map(),self=this;f.forEach(function(x){var i=self.ix.get(x);if(i!==undefined)cn.set(i,(cn.get(i)||0)+1);});
     var nr=0,v=[];cn.forEach(function(tf,i){var q=(1+Math.log(tf))*self.idf[i];v.push([i,q]);nr+=q*q;});nr=Math.sqrt(nr)||1;var dot=0,h=[];
     v.forEach(function(p){var c=p[1]/nr*self.w[p[0]];dot+=c;h.push([p[0],c]);});return {dot:dot,hits:h};};
-  var MODEL=null,wB,cB;
-  function detectML(t){var ws=wB.score(wordF(t)),cs=cB.score(charF(t)),mg=ws.dot+cs.dot+MODEL.intercept,s=1/(1+Math.exp(-(MODEL.platt[0]*mg+MODEL.platt[1])));
+  var MODEL=null,wB,cB,GZ=null;
+  /* model 0.5+ ships its own browser port (gozcu.js, D-020): use it so the lab always matches the published model */
+  function detectML(t){if(GZ){var r=GZ.detect(t);return {s:r.score,thr:GZ.threshold,ev:r.top.words.map(function(w){return {t:w.term,c:w.weight};}),src:'ml',border:r.borderline};}
+    var ws=wB.score(wordF(t)),cs=cB.score(charF(t)),mg=ws.dot+cs.dot+MODEL.intercept,s=1/(1+Math.exp(-(MODEL.platt[0]*mg+MODEL.platt[1])));
     var ev=ws.hits.map(function(h){return {t:MODEL.word.terms[h[0]],c:h[1]};}).sort(function(a,b){return Math.abs(b.c)-Math.abs(a.c);}).slice(0,8);
     return {s:s,thr:MODEL.threshold,ev:ev,src:'ml'};}
   /* fallback: the rule baseline from gozcu/src/pidetect/models/rules.py */
@@ -3996,17 +4013,23 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
   var deb;ta.addEventListener('input',function(){clearTimeout(deb);userAct=true;deb=setTimeout(run,380);});
   /* ---- model badge + lazy loading ---- */
   function badge(){var b=$('.lab-model',el),m=$('.mtxt',b);
-    if(MODEL){b.className='lab-model ok';m.innerHTML=esc(MODEL.version)+' · F1 '+MODEL.test.f1.toFixed(3)+' · '+MODEL.data.samples.toLocaleString(lang()==='tr'?'tr-TR':'en-US')+' '+L('örnek','samples');}
+    if(MODEL){var n=MODEL.data?MODEL.data.samples:MODEL.test.n;b.className='lab-model ok';m.innerHTML=esc(MODEL.version||MODEL.model_version)+' · F1 '+MODEL.test.f1.toFixed(3)+' · '+n.toLocaleString(lang()==='tr'?'tr-TR':'en-US')+' '+L(MODEL.data?'örnek':'test örneği',MODEL.data?'samples':'test samples');}
     else if(el.dataset.fb){b.className='lab-model fb';m.textContent=L('kural tabanlı yedek dedektör','rule-based fallback detector');}
     else{b.className='lab-model';m.textContent=L('hızlı kural taraması · model yükleniyor…','quick rule scan · loading model…');}}
   /* the model (~260 KB gzipped) is fetched early in idle time, so it is usually ready before the visitor scrolls here;
      until it arrives the rule baseline answers instantly and the result upgrades in place */
   var asked=false,shown=false;
   function load(){if(asked)return;asked=true;
-    var url=(/github\.io$/.test(location.hostname)?'':'https://'+USER+'.github.io')+'/gozcu/model.json';
-    fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(m){
-      setTimeout(function(){wB=new Block(m.word);cB=new Block(m.char);MODEL=m;badge();if(shown&&ta.value)run();},0);})
-      .catch(function(){el.dataset.fb='1';badge();});}
+    var base=(/github\.io$/.test(location.hostname)?'':'https://'+USER+'.github.io')+'/gozcu/';
+    function fail(){el.dataset.fb='1';MODEL=null;GZ=null;badge();}
+    function lib(){return new Promise(function(ok){if(window.Gozcu)return ok();var sc=document.createElement('script');sc.src=base+'gozcu.js';sc.async=true;sc.onload=ok;sc.onerror=ok;document.head.appendChild(sc);});}
+    fetch(base+'model.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(m){
+      return (m.blocks?lib():Promise.resolve()).then(function(){
+        setTimeout(function(){try{
+          if(m.blocks){if(!window.Gozcu||!window.Gozcu.Detector)throw 0;GZ=new window.Gozcu.Detector(m);GZ.detect('test');}
+          else if(m.word){wB=new Block(m.word);cB=new Block(m.char);}else throw 0;
+          MODEL=m;badge();if(shown&&ta.value)run();}catch(e){fail();}},0);});})
+      .catch(fail);}
   window.__labLang=function(){chipsRender();badge();var other=lang()==='tr'?'en':'tr',pr=PRE.filter(function(p){return p[other]===ta.value;})[0];
     if(pr){clearInterval(typing);ta.value=pr[lang()];lastTxt=ta.value;run();}else if(last)render(last);};
   ta.value=PRE[1][lang()];cur='direct';chipsRender();badge();
@@ -4263,7 +4286,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
       +'<a href="https://www.linkedin.com/in/numan-ak-b93555210" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/'+USER+'" target="_blank" rel="noopener">GitHub</a></div>'
       +'<section><h3 class="q-h">'+T('Özet','Summary')+'</h3><ul class="q-sum">'
       +'<li>'+T('Sakarya Üniversitesi Bilgisayar Mühendisliği mezunuyum; yapay zekâ güvenliği, backend ve full-stack rollerine hazırım.','Computer Engineering graduate of Sakarya University, ready for AI security, backend and full-stack roles.')+'</li>'
-      +'<li>'+T('Odağım yapay zekâ ajanlarının güvenliği: MCP için bir güvenlik geçidi (Kalkan) ve Türkçe/İngilizce prompt injection dedektörü (Gözcü, F1 %91,6).','My focus is security for AI agents: a security gateway for MCP (Kalkan) and a Turkish/English prompt injection detector (Gözcü, F1 91.6%).')+'</li>'
+      +'<li>'+T('Odağım yapay zekâ ajanlarının güvenliği: MCP için bir güvenlik geçidi (Kalkan) ve Türkçe/İngilizce prompt injection dedektörü (Gözcü, F1 %96,3).','My focus is security for AI agents: a security gateway for MCP (Kalkan) and a Turkish/English prompt injection detector (Gözcü, F1 96.3%).')+'</li>'
       +'<li>'+T('Gerçek kullanıcıya giden işler: staj kapsamında Arkem Esters kurumsal sitesi, sıfırdan kurup işlettiğim Vizyon Pelle e-ticaret sitesi.','Work that ships to real users: the Arkem Esters corporate site during an internship, and the Vizyon Pelle store, which I built from scratch and run.')+'</li>'
       +'<li>'+T(P.length+' proje, '+nDemo+' canlı demo ya da site; testler ve CI ile.',P.length+' projects, '+nDemo+' live demos or sites, with tests and CI.')+'</li></ul></section>'
       +'<section><h3 class="q-h">'+T('Öne çıkan projeler','Top projects')+'</h3><div class="q-projs">'+['kalkan','gozcu','izsurer','vizyon-pelle','arkem'].map(projHTML).join('')+'</div>'
@@ -4393,12 +4416,12 @@ else{
   var lines=lang()==='tr'?[
     ['NUMAN-BIOS v2.0.26  (c) 2002–'+new Date().getFullYear(),'dim'],['bellek testi ......... 640K <span class="ok">TAMAM</span>',''],
     ['[ <span class="ok">OK</span> ] kahve.service başlatıldı',''],['[ <span class="ok">OK</span> ] python3, node, typescript yüklendi',''],
-    ['[ <span class="ok">OK</span> ] kalkan: MCP güvenlik geçidi devrede',''],['[ <span class="ok">OK</span> ] gözcü: prompt injection dedektörü hazır (F1 %91,6)',''],
-    ['[ <span class="ok">OK</span> ] 17 proje bağlandı · 8 canlı demo',''],['portföy hazır.','ok']]
+    ['[ <span class="ok">OK</span> ] kalkan: MCP güvenlik geçidi devrede',''],['[ <span class="ok">OK</span> ] gözcü: prompt injection dedektörü hazır (F1 %96,3)',''],
+    ['[ <span class="ok">OK</span> ] '+P.length+' proje bağlandı · '+NDEMO()+' canlı demo',''],['portföy hazır.','ok']]
   :[['NUMAN-BIOS v2.0.26  (c) 2002–'+new Date().getFullYear(),'dim'],['memory test ......... 640K <span class="ok">OK</span>',''],
     ['[ <span class="ok">OK</span> ] started coffee.service',''],['[ <span class="ok">OK</span> ] loaded python3, node, typescript',''],
-    ['[ <span class="ok">OK</span> ] kalkan: MCP security gateway online',''],['[ <span class="ok">OK</span> ] gözcü: prompt injection detector ready (F1 91.6%)',''],
-    ['[ <span class="ok">OK</span> ] 17 projects mounted · 8 live demos',''],['portfolio ready.','ok']];
+    ['[ <span class="ok">OK</span> ] kalkan: MCP security gateway online',''],['[ <span class="ok">OK</span> ] gözcü: prompt injection detector ready (F1 96.3%)',''],
+    ['[ <span class="ok">OK</span> ] '+P.length+' projects mounted · '+NDEMO()+' live demos',''],['portfolio ready.','ok']];
   var box=$('.lines',boot),i=0;
   (function next(){if(boot.classList.contains('done'))return;if(i<lines.length){var d=document.createElement('div');d.className='ln '+lines[i][1];d.innerHTML=lines[i][0];box.appendChild(d);i++;setTimeout(next,i===1?260:150+Math.random()*140);}
     else{var q=document.createElement('div');q.innerHTML='<div class="q">'+L('Bir hap seç:','Choose a pill:')+' <span class="cursor"></span></div><div class="pills">'
