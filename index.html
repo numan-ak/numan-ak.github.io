@@ -1082,6 +1082,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
     .fp-a a,.fp-a button{min-height:40px;display:inline-flex;align-items:center}
     .frow a,.frow .flink{padding:9px 0!important}
   }
+  .plab-band.pgame{margin-top:12px;border-color:rgba(255,198,92,.35);background:linear-gradient(100deg,rgba(255,198,92,.09),transparent 70%)}
   /* ---------- tabs ---------- */
 
   .tabs{position:sticky;top:66px;z-index:20;background:var(--header);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -2231,6 +2232,10 @@ function MEDIA(p,g){return /^(https?:|assets\/)/.test(g)?g:IMG(p.repo,g);}
 var LANGCOL={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',PHP:'#4F5D95',HTML:'#e34c26'};
 
 /* ---------------- render project cards ---------------- */
+/* Paket (the game) lives in /game.js and is only fetched when someone opens it */
+function openPaket(){if(window.Paket){window.Paket.open();return;}window.__paketQueued=1;if(document.getElementById('pkjs'))return;
+  var s=document.createElement('script');s.id='pkjs';s.src='/game.js?v=1';s.async=true;s.onerror=function(){window.__paketQueued=0;s.remove();if(window.toast)toast(L('Oyun yüklenemedi, bağlantını kontrol et.','Could not load the game, check your connection.'));};document.head.appendChild(s);}
+window.openPaket=openPaket;
 function NDEMO(){return P.filter(function(p){return p.demo||p.site;}).length;}
 (function(){var e=document.getElementById('statDemos');if(e)e.textContent=NDEMO();})();
 function t2(a){return Array.isArray(a)?'<span lang="tr">'+a[0]+'</span><span lang="en">'+a[1]+'</span>':a;}
@@ -2369,11 +2374,13 @@ $$('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);
   if(id==='top') a.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});});});
 function routeHash(initial){
   var h=(location.hash||'').slice(1);
+  if(h==='paket'){if(initial)openTab('projeler',false,true);if(!(window.Paket&&document.querySelector('.pk.on')))setTimeout(function(){window.openPaket&&window.openPaket();},initial?300:0);return;}
   if(/^p\//.test(h)){openTab('projeler',false,true);setTimeout(function(){openProject(h.slice(2),true);},initial?400:0);return;}
   if(h&&openTab(h,false,true)){setTimeout(function(){openTab(h,true,true);},60);return;}
   if(initial) openTab('projeler',false,true);
 }
 routeHash(true);
+document.addEventListener('click',function(e){var b=e.target.closest('[data-paket]');if(b){e.preventDefault();window.openPaket();}});
 
 /* ---------------- phone, copy, toast ---------------- */
 $$('.ph').forEach(function(a){var n=atob(a.dataset.p).split('').reverse().join('');a.href='tel:'+n;
@@ -2546,7 +2553,7 @@ var CMDS={
  help:function(){return [
   ['whoami',L('kısaca ben','who I am')],['about',L('hakkımda','about me')],['projects',L('projeleri listele','list projects')],['open <proje>',L('proje ayrıntılarını aç','open project details')],
   ['experience',L('deneyim','experience')],['skills',L('beceriler','skills')],['contact',L('iletişim bilgileri','contact details')],['cv',L('CV indir','download CV')],
-  ['hizli',L('30 saniyelik özet (işe alımcılar için)','30-second summary (for recruiters)')],['demo',L('canlı demolar · demo &lt;ad&gt;','live demos · demo &lt;name&gt;')],['lab',L('canlı saldırı laboratuvarı','live attack lab')],['defter',L('gizli komutların keşif defteri','notebook of secret commands')],['palette',L('komut paleti (Ctrl K)','command palette (Ctrl K)')],['github / linkedin',L('profilleri aç','open profiles')],['neofetch',L('sistem bilgisi','system info')],['lang tr|en',L('dil değiştir','switch language')],['theme dark|light',L('tema değiştir','switch theme')],['ses on|off|test',L('efekt sesleri','effect sounds')],
+  ['hizli',L('30 saniyelik özet (işe alımcılar için)','30-second summary (for recruiters)')],['demo',L('canlı demolar · demo &lt;ad&gt;','live demos · demo &lt;name&gt;')],['lab',L('canlı saldırı laboratuvarı','live attack lab')],['defter',L('gizli komutların keşif defteri','notebook of secret commands')],['palette',L('komut paleti (Ctrl K)','command palette (Ctrl K)')],['github / linkedin',L('profilleri aç','open profiles')],['neofetch',L('sistem bilgisi','system info')],['lang tr|en',L('dil değiştir','switch language')],['theme dark|light',L('tema değiştir','switch theme')],['oyun',L('Paket oyununu aç','play Paket')],['ses on|off|test',L('efekt sesleri','effect sounds')],
   ['clear / exit',L('temizle / kapat','clear / close')]].map(function(r){return '<span class="hrow"><span class="w">'+esc(r[0])+'</span><span class="d">'+r[1]+'</span></span>';}).join('')
   +'\n\n<span class="d">'+L('ipucu: Tab ile tamamla, ↑/↓ ile geçmiş. Bazı komutlar gizli… (cat .secrets)','tip: Tab completes, ↑/↓ for history. Some commands are hidden… (cat .secrets)')+'</span>';},
  whoami:function(){return L('<span class="w">Numan AK</span> — Bilgisayar Mühendisi, İstanbul.\nYapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları.\n<span class="g">Mezun · tam zamanlı işe açık.</span>','<span class="w">Numan AK</span> — Computer Engineer, Istanbul.\nSecurity for AI agents, LLM tools and web apps.\n<span class="g">Graduate · open to full-time roles.</span>');},
@@ -3418,6 +3425,7 @@ window.sfx=(function(){
   S.demo=function(){var L1=[['key',0],['key',.12],['key',.2],['scan',.5],['deny',1.2],['warn',2.1],['ok',3.1],['blip',4],['beep',5.2],['alarm',6],['thud',7.9],['zap',8.6],['whoosh',9.3],['powerdown',10.4],['powerup',12],['boom',13.6]];
     L1.forEach(function(x){setTimeout(function(){x[0]==='blip'?[0,1,2,3,4,5].forEach(function(k){setTimeout(function(){S.blip(k);},k*110);}):S[x[0]]();},x[1]*1000);});};
   return S;})();
+CMDS.oyun=CMDS.game=CMDS.paket=function(){setTimeout(function(){if(window.termClose)termClose();openPaket();},250);return '<span class="g">▶ '+L('Paket yükleniyor…','loading Paket…')+'</span>';};
 CMDS.ses=CMDS.sound=function(a){var v=(a[0]||'').toLowerCase();if(v==='test'||v==='demo'){if(!sfx.enabled())sfx.set(true);sfx.unlock();sfx.demo();return '<span class="g">🔊 '+L('tüm efekt sesleri sırayla çalıyor (~16 sn)','playing every effect sound in turn (~16 s)')+'</span>';}var nv=/^(on|aç|ac|1)$/.test(v)?true:/^(off|kapat|kapa|0)$/.test(v)?false:!sfx.enabled();sfx.set(nv);if(nv){sfx.unlock();sfx.ok();}
   return nv?'<span class="g">🔊 '+L('efekt sesleri açık','effect sounds on')+'</span>':'<span class="d">🔇 '+L('efekt sesleri kapalı','effect sounds off')+'</span>';};
 /* iPhone Safari has no navigator.vibrate; toggling a native switch control gives a light taptic tick (iOS 18+) */
@@ -4074,6 +4082,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
     I.push({g:L('Öne çıkan','Featured'),i:'act',t:L('⚡ Hızlı bakış: 30 saniyelik özet','⚡ Quick view: 30-second summary'),k:'hizli bakis quick view ozet summary recruiter ik ise alim cv',hot:1,run:function(){window.__quick&&__quick('palet');}});
     I.push({g:L('Öne çıkan','Featured'),i:'act',t:L('Keşif defteri: gizli komutlar','Discovery notebook: secret commands'),k:'defter notebook gizli secret komut easter egg',run:function(){window.__notebook&&__notebook();}});
     I.push({g:L('Eylemler','Actions'),i:'act',t:L('Terminali aç','Open terminal'),d:'`',k:'terminal shell konsol cli',run:function(){termOpen();}});
+    I.push({g:L('Eylemler','Actions'),i:'act',t:L('Oyun: Paket','Game: Paket'),d:'12 '+L('bölüm','levels'),k:'oyun game paket play oyna',run:function(){openPaket();}});
     I.push({g:L('Bağlantılar','Links'),i:'link',t:'GitHub',d:'github.com/numan-ak',k:'github kod source',run:function(){open('https://github.com/'+USER,'_blank','noopener');}});
     I.push({g:L('Bağlantılar','Links'),i:'link',t:'LinkedIn',d:'in/numan-ak-b93555210',k:'linkedin',run:function(){open('https://www.linkedin.com/in/numan-ak-b93555210','_blank','noopener');}});
     I.push({g:L('Bağlantılar','Links'),i:'link',t:'Instagram',d:'@numanak._',k:'instagram ig',run:function(){open('https://www.instagram.com/numanak._/','_blank','noopener');}});
@@ -4198,6 +4207,8 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
     +'<div class="plab-band"><div class="plb-t"><b>⚡ '+T('Kalkan\'ı kandırabilir misin?','Can you fool Kalkan?')+'</b><span>'+T('Bir e-postaya gizli talimat yaz; Gözcü taraması ve Kalkan politikası canlı karar versin.','Hide an instruction in an email; the Gözcü scan and the Kalkan policy decide live.')+'</span></div>'
     +'<button type="button" class="btn primary plb-btn" aria-expanded="false" aria-controls="plabWrap">'+T('Laboratuvarı aç','Open the lab')+' <span aria-hidden="true">↓</span></button></div>'
     +'<div class="plab-wrap" id="plabWrap" hidden></div>'
+    +'<div class="plab-band pgame"><div class="plb-t"><b>🎮 '+T('Paket: güvenlik duvarından kaç','Paket: escape the firewall')+'</b><span>'+T('Tarayıcılara yakalanmadan anahtarları topla. 12 bölüm, hepsi çözücüyle doğrulandı; mobilde de oynanır.','Grab the keys without touching a scanner. 12 levels, each proven beatable by a solver; plays on phones too.')+'</span></div>'
+    +'<button type="button" class="btn plb-btn" data-paket>'+T('Oyunu aç','Play')+' <span aria-hidden="true">▶</span></button></div>'
     +'<div class="plist"><div class="pl-head"><h3>'+T('Diğer projeler','More projects')+'</h3><span class="mono">'+(P.length-FEAT.length)+' '+T('proje','projects')+'</span></div>'
     +GROUPS.map(function(g){var ids=g[1].filter(function(id){return byId[id]&&FEAT.indexOf(id)<0;});if(!ids.length)return '';
       var head='<span>'+t2(g[0])+'</span><i class="mono">'+ids.length+'</i>';
