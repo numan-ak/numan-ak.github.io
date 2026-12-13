@@ -17,8 +17,9 @@ var PK=(function(){
     var a=h.pts[i],b=h.pts[(i+1)%h.pts.length],f=h.seg[i]?d/h.seg[i]:0;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];}
   function load(def){
     var m=def.map.map(function(r){return (r+'####################').slice(0,W);});
-    var lv={def:def,m:m,hz:[],keys:[],zones:[],P:def.P};
-    (function add(h){if(Array.isArray(h))h.forEach(add);else lv.hz.push(prep(JSON.parse(JSON.stringify(h))));})(def.hz);
+    /* sp < 1 speeds a level up: every period (and the level period) shrinks by that factor */
+    var sp=def.sp||1,lv={def:def,m:m,hz:[],keys:[],zones:[],P:def.P*sp};
+    (function add(h){if(Array.isArray(h))h.forEach(add);else{var c=prep(JSON.parse(JSON.stringify(h)));c.p*=sp;lv.hz.push(c);}})(def.hz);
     for(var y=0;y<H;y++)for(var x=0;x<W;x++){var c=m[y][x];if(c==='k')lv.keys.push([x+.5,y+.5]);}
     /* safe zones: connected groups of S / C / E tiles, each with a spawn point */
     var seen={};
@@ -49,21 +50,21 @@ var L=PK.L,O=PK.O,R=PK.R,SP=PK.SP;
 function cols(xs,y0,y1,p,alt){return xs.map(function(x,i){return L(x,y0,x,y1,p,alt?(i%2?.5:0):i/xs.length);});}
 function rows(ys,x0,x1,p,alt){return ys.map(function(y,i){return L(x0,y,x1,y,p,alt?(i%2?.5:0):i/ys.length);});}
 var ALL=[
-{name:['El sıkışma','Handshake'],tip:['Aynı fikir, daha hızlı tarayıcılar.','Same idea, faster scanners.'],P:2.5,
+{name:['El sıkışma','Handshake'],tip:['Her sütun kendi ritminde. Anahtar en üstte.','Every column keeps its own beat. The key is at the top.'],P:2.5,
  map:[
  '####################',
  '####################',
- '####################',
- '##SSS..........EEE##',
- '##SSS..........EEE##',
- '##SSS..........EEE##',
- '##SSS..........EEE##',
- '##SSS..........EEE##',
- '####################',
- '####################',
+ '##SS......k.....EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
  '####################',
  '####################'],
- hz:[cols([6,8,10,12],3,7,2.5,true)]},
+ hz:[cols([5,6,7,8,9,10,11,12,13,14],2,9,2.5,true)]},
 
 {name:['Paket kaybı','Packet loss'],tip:['Çıkış, bütün anahtarları toplayınca açılır.','The exit opens once you hold every key.'],P:5,
  map:[
@@ -161,7 +162,7 @@ var ALL=[
  '####################'],
  hz:[cols([5,6,7,8,9,10,11,12,13,14],1,9,5,false)]},
 
-{name:['Çapraz ateş','Crossfire'],tip:['Satırlar ve sütunlar aynı anda tarıyor.','Rows and columns sweep at the same time.'],P:5,
+{name:['Çapraz ateş','Crossfire'],tip:['Satırlar, sütunlar ve anahtar bekçileri aynı anda.','Rows, columns and key guards, all at once.'],P:5,
  map:[
  '####################',
  '#SS..............###',
@@ -175,7 +176,7 @@ var ALL=[
  '#SS..............EE#',
  '####################',
  '####################'],
- hz:[rows([2,5,8],4,16,5,true),cols([6,10,14],1,9,5,true)]},
+ hz:[rows([2,5,8],4,16,2.5,true),cols([6,10,14],1,9,2.5,true),O(10,3,.9,2.5,0,1),O(8,5,.9,2.5,.5,-1),O(12,5,.9,2.5,.25,1),O(10,7,.9,2.5,.75,-1)]},
 
 {name:['Kasa','Vault'],tip:['Her anahtarın kendi bekçisi var.','Every key has its own guard.'],P:5,
  map:[
@@ -243,21 +244,21 @@ var ALL=[
  '####################'],
  hz:[cols([3,4,5,6,7,8,9,10],1,4,2.5,true),SP(15.5,2.5,[1,1.75],3.75,0,3,1),
      SP(16,7.5,[1,1.85],2.5,0,2,-1),rows([6,7,8,9],3,11,3.75,true),cols([5,8],6,9,1.875,true)]},
-{name:['Ping','Ping'],tip:['Kırmızı tarayıcılara değme. Yeşil alanlar güvenli.','Don\'t touch the red scanners. Green zones are safe.'],P:5,
+{name:['Ping','Ping'],tip:['Satırlar karşılıklı tarıyor. Köşelerdeki anahtarlar için boşluğu bekle.','Rows sweep against each other. Wait for the gap to reach the corner keys.'],P:3.75,
  map:[
  '####################',
  '####################',
- '####################',
- '###SS..........EE###',
- '###SS..........EE###',
- '###SS..........EE###',
- '###SS..........EE###',
- '####################',
- '####################',
- '####################',
+ '##SSk..........kEE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SSk..........kEE##',
  '####################',
  '####################'],
- hz:[L(7,3,7,6,5,0),L(11,6,11,3,5,0)]},
+ hz:[rows([2,3,4,5,6,7,8,9],5,14,3.75,true)]},
 
 {name:['Kapı','Gate'],tip:['Duvardaki boşluğu bir bekçi koruyor.','One guard watches the gap in the wall.'],P:5,
  map:[
@@ -307,7 +308,7 @@ var ALL=[
  '####################'],
  hz:[SP(9.5,5.5,[1,2,3,4],3.125,0,1,1),SP(9.5,5.5,[1.5,2.5,3.5],3.125,.5,1,-1)]},
 
-{name:['Kafes','Cage'],tip:['Her hücrede küçük bir yörünge dönüyor.','A small orbit spins in every cell.'],P:5,
+{name:['Kafes','Cage'],tip:['Kırmızı tarayıcılara değme. Anahtarları topla; çıkış ancak o zaman açılır.','Don\'t touch the red scanners. Grab the keys; only then does the exit open.'],P:5,
  map:[
  '####################',
  '##SS............EE##',
@@ -375,8 +376,8 @@ var ALL=[
 
 ];
 /* easiest → hardest, ranked by the solver: how much extra hitbox a level tolerates and how slow a packet can still clear it */
-var ORDER=['Ping','Handshake','Packet loss','Gate','Cage','Crossfire','Port scan','Turnstile','Traffic','Pillars','Zero-day','Vault','Snake','Clock','Wave','Mirror','Spiral','Privilege','Orbit','Root'];
-return ORDER.map(function(n){var d=ALL.filter(function(x){return x.name[1]===n;})[0];if(!d)throw new Error('missing '+n);return d;});
+var ORDER=[['Cage',10],['Gate',10],['Handshake',16],['Packet loss',14],['Turnstile',12],['Port scan',14],['Traffic',12],['Zero-day',12],['Pillars',12],['Crossfire',10],['Vault',12],['Ping',16],['Snake',12],['Wave',12],['Clock',14],['Spiral',14],['Privilege',14],['Mirror',14],['Orbit',16],['Root',10]];
+return ORDER.map(function(o){var d=ALL.filter(function(x){return x.name[1]===o[0];})[0];if(!d)throw new Error('missing '+o[0]);return Object.assign({},d,{sp:o[1]/16});});
 })();
 if(typeof module!=='undefined')module.exports=PK_LEVELS;
 
@@ -406,6 +407,25 @@ var AU=(function(){
     env(g,t,o.a||.002,dur,o.v||.2);s.connect(f);f.connect(g);var last=g;if(o.pan!=null&&C.createStereoPanner){var p=C.createStereoPanner();p.pan.value=o.pan;g.connect(p);last=p;}last.connect(dest);s.start(t,Math.random()*.5);s.stop(t+dur*2+.1);}
   function hz(n){return 440*Math.pow(2,(n-69)/12);}
   var PENTA=[0,3,5,7,10];
+  /* recorded sounds: Kenney's CC0 interface and starter-kit packs, trimmed to small MP3s */
+  var BUF={},NAMES=['key2','allkeys','checkpoint','lock','die','glitch','respawn','start','win','star','ui','near'],loading=false;
+  function loadAll(base){if(loading||!ctx())return;loading=true;NAMES.forEach(function(n){fetch(base+'pk-'+n+'.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
+      .then(function(a){return new Promise(function(ok,no){var p=C.decodeAudioData(a,ok,no);if(p&&p.then)p.then(ok,no);});}).then(function(b){BUF[n]=b;}).catch(function(){});});}
+  function smp(n,o){var b=BUF[n];if(!b)return false;o=o||{};var t=C.currentTime+(o.at||0),s=C.createBufferSource(),g=C.createGain();s.buffer=b;
+    s.playbackRate.value=(o.rate||1)*(1+(Math.random()-.5)*(o.vary==null?.04:o.vary));g.gain.value=(o.v==null?1:o.v)*.42;s.connect(g);var last=g;
+    if(o.pan&&C.createStereoPanner){var p=C.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,o.pan));g.connect(p);last=p;}last.connect(SFX);s.start(t);return true;}
+  var REC={
+    key:function(n){return smp('key2',{rate:1+((n-1)%5)*.09,v:.9});},
+    allkeys:function(){return smp('allkeys',{v:.6,at:.02});},
+    die:function(){var a=smp('die',{v:.75,vary:.08});smp('glitch',{v:.8,at:.03,rate:.9});return a;},
+    respawn:function(){return smp('respawn',{v:.5,rate:1.05});},
+    checkpoint:function(){return smp('checkpoint',{v:.8});},
+    start:function(){return smp('start',{v:.6});},
+    win:function(){var a=smp('win',{v:.9});smp('allkeys',{v:.6,at:.18,rate:1.12});return a;},
+    star:function(i){return smp('star',{v:1.9,rate:1+i*.12,vary:0});},
+    near:function(pan){return smp('near',{v:.9,rate:1.25,pan:pan});},
+    ui:function(){return smp('ui',{v:.5});},
+    lock:function(){return smp('lock',{v:.7});}};
   var S={
     key:function(n){var t=C.currentTime,b=76+PENTA[(n-1)%5]+12*Math.floor((n-1)/5);osc(SFX,'triangle',hz(b),t,.18,{v:.16});osc(SFX,'sine',hz(b+12),t+.05,.25,{v:.12});noise(SFX,t,.08,{ft:'highpass',f:6000,v:.05});},
     allkeys:function(){var t=C.currentTime;[72,76,79,84].forEach(function(n,i){osc(SFX,'triangle',hz(n),t+i*.06,.5,{v:.11,pan:(i-1.5)*.3});});},
@@ -432,7 +452,9 @@ var AU=(function(){
   function startMusic(){if(!on.mus||playing||!wake())return;playing=true;next=C.currentTime+.08;MUS.gain.cancelScheduledValues(C.currentTime);MUS.gain.setTargetAtTime(.9,C.currentTime,.6);timer=setInterval(sched,30);}
   function stopMusic(){if(!playing||!C)return;playing=false;clearInterval(timer);MUS.gain.cancelScheduledValues(C.currentTime);MUS.gain.setTargetAtTime(0,C.currentTime,.15);}
   return {
-    play:function(n,a){if(!on.sfx)return;if(!wake()||!S[n])return;try{S[n](a);}catch(e){}},
+    play:function(n,a){if(!on.sfx)return;if(!wake()||!S[n])return;try{if(!(REC[n]&&REC[n](a)))S[n](a);}catch(e){}},
+    load:function(base){loadAll(base);},
+    _ready:function(){return Object.keys(BUF).length;},
     music:function(v){if(v)startMusic();else stopMusic();},
     tier:function(t){tier=t;},
     muffle:function(v){if(!C||muffled===v)return;muffled=v;MF.frequency.setTargetAtTime(v?520:16000,C.currentTime,.12);},
@@ -445,10 +467,10 @@ var AU=(function(){
     stopAll:function(){stopMusic();if(C&&C.suspend)setTimeout(function(){if(!playing)try{C.suspend();}catch(e){}},400);}};
 })();
 
-var PK_PAR=[3.75,4.92,6.25,6.33,5.94,8.36,8.98,10.86,5.78,8.2,5.7,8.91,14.3,14.38,4.77,15,5.16,16.25,6.09,22.97];
+var PK_PAR=[5.47,6.56,5.16,6.25,11.8,8.67,6.72,6.25,8.75,10.08,8.91,9.45,14.84,5.31,14.84,5.39,15.39,15.63,6.09,21.8];
 /* Paket: overlay, rendering, input, menus. Opened with window.Paket.open() */
 (function(){
-var LV=PK_LEVELS,PAR=PK_PAR,CELL=40,GW=PK.W*CELL,GH=PK.H*CELL,STEP=1/120;
+var SFXBASE=(/github\.io$/.test(location.hostname)||/^localhost|^127\./.test(location.hostname)?'/':'https://numan-ak.github.io/')+'assets/',LV=PK_LEVELS,PAR=PK_PAR,CELL=40,GW=PK.W*CELL,GH=PK.H*CELL,STEP=1/120;
 var tr=function(){return (window.lang?window.lang():(document.documentElement.lang||'tr'))!=='en';};
 function L2(a,b){return tr()?a:b;}
 function nm(i){return LV[i].name[tr()?0:1];}
@@ -457,7 +479,7 @@ var SFX=function(n,a){try{if(window.sfx&&window.sfx[n])window.sfx[n](a);}catch(e
 var BUZ=function(p){try{if(window.fxBuzz)window.fxBuzz(p);}catch(e){}};
 var EV=function(n){try{if(window.gcEvent)window.gcEvent('oyun/'+n);}catch(e){}};
 /* ---------- saved progress ---------- */
-var KEY='paket.v2',SV,TIERS=[['Kolay','Easy'],['Orta','Medium'],['Zor','Hard'],['Uzman','Expert']];
+var KEY='paket.v3',SV,TIERS=[['Kolay','Easy'],['Orta','Medium'],['Zor','Hard'],['Uzman','Expert']];
 function tierOf(i){return Math.min(3,Math.floor(i/5));}
 var touch=matchMedia('(pointer:coarse)').matches;
 function load(){try{SV=JSON.parse(localStorage.getItem(KEY)||'')||null;}catch(e){SV=null;}if(!SV||!SV.best)SV={open:1,best:{},deaths:0};
@@ -576,7 +598,7 @@ function frameOf(lv){var x0=PK.W,y0=PK.H,x1=0,y1=0;for(var j=0;j<PK.H;j++)for(va
   x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);x1=Math.min(PK.W-1,x1+1);y1=Math.min(PK.H-1,y1+1);return {x0:x0,y0:y0,w:x1-x0+1,h:y1-y0+1};}
 function startLevel(i){var lv=PK.load(LV[i]);
   G={i:i,lv:lv,p:lv.start.spawn.slice(),spawn:lv.start.spawn.slice(),T:0,time:0,deaths:0,keys:lv.keys.map(function(){return 0;}),saved:lv.keys.map(function(){return 0;}),
-     dead:0,parts:[],marks:[],trail:[],shake:0,flash:0,won:0,moved:false,banner:2.2,cp:lv.start.id,pop:[],view:frameOf(lv),rot:false,near:0,nearT:{},lockT:0,assist:!!SV.opt.assist};
+     dead:0,parts:[],marks:[],trail:[],shake:0,flash:0,won:0,moved:false,banner:2.2,cp:lv.start.id,pop:[],view:frameOf(lv),rot:false,near:0,nearT:{},lockT:0,assist:!!SV.opt.assist,rec:[],recT:0,ghost:loadGhost(i)};
   show(null);fit();hud();
   var b=$('.pk-banner');b.querySelector('small').textContent=L2('BÖLÜM ','LEVEL ')+String(i+1).padStart(2,'0')+' / '+LV.length+' · '+TIERS[tierOf(i)][tr()?0:1].toUpperCase()+(G.assist?' · '+L2('RAHAT MOD','RELAXED'):'');b.querySelector('b').textContent=nm(i);b.querySelector('span').textContent=LV[i].tip[tr()?0:1];b.classList.add('on');
   $('.pk-tip').textContent=LV[i].tip[tr()?0:1];$('.pk-brand i').textContent=String(i+1).padStart(2,'0')+' · '+nm(i);
@@ -595,6 +617,7 @@ function update(dt){var g=G;if(!g)return;g.T+=g.won||g.dead>0?dt:dt*(g.assist?.7
   if(m>0.01){if(!g.moved){g.moved=true;$('.pk-touchhint').style.opacity=0;}}
   if(g.moved||g.T>0)g.time+=dt;
   var v=PK.SPEED*dt;PK.move(g.lv,g.p,ix*v,iy*v);
+  while(g.recT<=g.time){g.rec.push(Math.round(g.p[0]*50),Math.round(g.p[1]*50));g.recT+=.05;}
   if(m>0.01){g.trail.push([g.p[0],g.p[1]]);if(g.trail.length>7)g.trail.shift();}else if(g.trail.length)g.trail.shift();
   if(PK.hit(g.lv,g.p[0],g.p[1],g.T)){die();return;}
   /* near miss: a scanner brushed past within a hair of the packet */
@@ -612,7 +635,7 @@ function die(){var g=G;g.deaths++;SV.deaths++;save();g.dead=.75;g.trail=[];g.mar
   g.shake=reduce?0:1;g.flash=1;AU.play('die');AU.duck();BUZ([30,40,70]);hud();}
 function respawn(){var g=G;g.p=g.spawn.slice();g.keys=g.saved.slice();AU.play('respawn');hud();}
 function win(){var g=G;g.won=1;g.banner=0;$('.pk-banner').classList.remove('on');var i=g.i,st=stars(i,g.time,g.deaths,g.assist),b=SV.best[i];
-  var rec=!b||g.time<b.t;SV.best[i]={t:rec?+g.time.toFixed(2):b.t,d:b?Math.min(b.d,g.deaths):g.deaths,s:Math.max(st,b?b.s:0)};SV.open=Math.max(SV.open,Math.min(LV.length,i+2));save();
+  var rec=!b||g.time<b.t;if(rec&&!g.assist)saveGhost(i,g.rec);SV.best[i]={t:rec?+g.time.toFixed(2):b.t,d:b?Math.min(b.d,g.deaths):g.deaths,s:Math.max(st,b?b.s:0)};SV.open=Math.max(SV.open,Math.min(LV.length,i+2));save();
   AU.play('win');BUZ([20,40,20,40,60]);EV('gecti-'+(i+1));
   setTimeout(function(){if(i===LV.length-1){done();return;}
     var s=$('[data-s="clear"]');s.innerHTML='<div class="pk-card"><p class="pk-h"><small>'+L2('BÖLÜM ','LEVEL ')+String(i+1).padStart(2,'0')+L2(' GEÇİLDİ',' CLEARED')+'</small>'+esc(nm(i))+'</p>'
@@ -621,6 +644,9 @@ function win(){var g=G;g.won=1;g.banner=0;$('.pk-banner').classList.remove('on')
       +'<p class="pk-sub" style="margin:10px auto 18px">'+(g.assist?L2('Rahat modda en fazla 2 yıldız alınır.','Relaxed mode caps the run at 2 stars.'):st<3?L2('3 yıldız için ölmeden ve hedef sürenin altında bitir.','For 3 stars: no deaths and under the target time.'):L2('Kusursuz geçiş.','Flawless run.'))+'</p>'
       +'<div class="pk-acts"><button class="pk-btn pri" data-act="next" type="button">'+L2('Sonraki bölüm →','Next level →')+'</button><button class="pk-btn" data-act="retry" type="button">'+L2('Tekrar dene','Retry')+'</button><button class="pk-btn" data-act="select" type="button">'+L2('Bölümler','Levels')+'</button></div></div>';
     show('clear');var sp=s.querySelectorAll('.pk-reveal span');for(var q=0;q<st;q++)(function(q){setTimeout(function(){sp[q].className='pop';AU.play('star',q);},280+q*260);})(q);},650);}
+/* ghost: the best run of each level, replayed as an outline while you play it again */
+function loadGhost(i){try{var s=localStorage.getItem('paket.ghost.'+LV[i].name[1]);return s?s.split(',').map(Number):null;}catch(e){return null;}}
+function saveGhost(i,r){try{if(r.length<20000)localStorage.setItem('paket.ghost.'+LV[i].name[1],r.join(','));}catch(e){}}
 function starHtml(n){var h='';for(var k=1;k<=3;k++)h+=k<=n?'★':'<span class="off">★</span>';return h;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function done(){var tt=0,dd=0,ss=0;LV.forEach(function(_,i){var b=SV.best[i];if(b){tt+=b.t;dd+=b.d;ss+=b.s;}});AU.play('win');EV('bitti');
@@ -655,8 +681,12 @@ function draw(){if(!cx||!G){if(cx){cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#0
     c.fillStyle='#ff3b5c';c.beginPath();c.arc(x,y,PK.HR*CELL,0,7);c.fill();
     c.strokeStyle='#ffd0d8';c.lineWidth=1.6;c.beginPath();c.arc(x,y,PK.HR*CELL-2.5,t*5,t*5+3.6);c.stroke();
     c.fillStyle='#fff';c.beginPath();c.arc(x,y,2.2,0,7);c.fill();});
-  /* player */
+  /* ghost of the best run */
   var s=PK.HALF*CELL;
+  if(g.ghost&&!g.won){var gi=Math.min(g.ghost.length/2-1,Math.floor(g.time/.05)),f=g.time/.05-Math.floor(g.time/.05),gx=g.ghost[gi*2],gy=g.ghost[gi*2+1];
+    if(gi*2+3<g.ghost.length){gx+=(g.ghost[gi*2+2]-gx)*f;gy+=(g.ghost[gi*2+3]-gy)*f;}gx=gx/50*CELL;gy=gy/50*CELL;
+    c.strokeStyle='rgba(150,220,255,.55)';c.lineWidth=1.5;c.setLineDash([4,3]);c.strokeRect(gx-s,gy-s,s*2,s*2);c.setLineDash([]);c.fillStyle='rgba(150,220,255,.08)';c.fillRect(gx-s,gy-s,s*2,s*2);}
+  /* player */
   if(g.dead<=0&&!g.won||g.won){
     g.trail.forEach(function(q,i){var a=(i+1)/(g.trail.length+1)*.25;c.fillStyle='rgba(46,245,154,'+a+')';c.fillRect(q[0]*CELL-s,q[1]*CELL-s,s*2,s*2);});
     var px=g.p[0]*CELL,py=g.p[1]*CELL;if(g.won){var f=Math.min(1,(g.won+=.016)/1);c.globalAlpha=Math.max(0,1-f*1.4);}
@@ -706,7 +736,7 @@ function title(){var s=$('[data-s="title"]'),cont=SV.open>1&&SV.open<=LV.length;
   s.innerHTML='<div class="pk-card"><p class="pk-logo">PAKET</p>'
    +'<p class="pk-sub">'+L2('Güvenlik duvarına sızan bir veri paketisin. Kırmızı tarayıcılara yakalanmadan anahtarları topla ve çıkışa ulaş. '+LV.length+' bölüm, kolaydan zora; hepsi çözülebilir.','You are a data packet slipping through a firewall. Dodge the red scanners, grab every key and reach the exit. '+LV.length+' levels from easy to brutal, all beatable.')+'</p>'
    +'<div class="pk-acts"><button class="pk-btn pri" data-act="play" type="button">'+(cont?L2('Devam et · Bölüm ','Continue · Level ')+SV.open:L2('Başla','Start'))+'</button><button class="pk-btn" data-act="select" type="button">'+L2('Bölümler','Levels')+'</button><button class="pk-btn" data-act="help" type="button">'+L2('Nasıl oynanır','How to play')+'</button><button class="pk-btn" data-act="opts" type="button">⚙ '+L2('Ayarlar','Settings')+'</button></div>'
-   +'<p class="pk-cred">'+L2('The World\'s Hardest Game\'den esinlenildi · tasarım ve kod: Numan AK','Inspired by The World\'s Hardest Game · design and code by Numan AK')+'</p></div>';
+   +'<p class="pk-cred">'+L2('The World\'s Hardest Game\'den esinlenildi · tasarım ve kod: Numan AK · ses kayıtları: Kenney (CC0)','Inspired by The World\'s Hardest Game · design and code by Numan AK · recorded sounds: Kenney (CC0)')+'</p></div>';
   G=null;show('title');}
 function select(){var s=$('[data-s="select"]'),h='';
   var TC=['#2ef59a','#5fb8ff','#ffc65c','#ff5c7a'],tot=0;
@@ -723,6 +753,7 @@ function help(){var s=$('[data-s="help"]');
    +'<div>'+sq+'<span>'+L2('Sen bu paketsin. Klavyede ok tuşları veya WASD, telefonda ekranda parmağını sürükle. Oyun kolu da çalışır.','This is you. Arrow keys or WASD on a keyboard; on a phone, drag anywhere. Gamepads work too.')+'</span></div>'
    +'<div>'+dot+'<span>'+L2('Tarayıcılara değersen paket düşer ve son güvenli noktadan başlarsın.','Touch a scanner and you drop back to the last safe spot.')+'</span></div>'
    +'<div>'+key+'<span>'+L2('Bütün anahtarları topla; çıkış kilidi ancak o zaman açılır.','Collect every key; the exit only unlocks then.')+'</span></div>'
+   +'<div>'+'<svg width="30" height="30" viewBox="0 0 30 30"><rect x="6" y="6" width="18" height="18" fill="rgba(150,220,255,.1)" stroke="rgba(150,220,255,.8)" stroke-dasharray="4 3"/></svg>'+'<span>'+L2('Kesikli mavi kare, o bölümdeki en iyi koşun. Onu geçmeye çalış.','The dashed blue square is your best run of that level. Try to beat it.')+'</span></div>'
    +'<div>'+zone+'<span>'+L2('Yeşil alanlar güvenli. Ortadakiler kontrol noktasıdır, o ana kadarki anahtarları da kaydeder.','Green zones are safe. Middle ones are checkpoints and keep the keys you hold.')+'</span></div>'
    +'</div><div class="pk-acts"><button class="pk-btn pri" data-act="play" type="button">'+L2('Anladım, başla','Got it, play')+'</button><button class="pk-btn" data-act="title" type="button">← '+L2('Geri','Back')+'</button></div></div>';
   show('help');}
@@ -775,7 +806,7 @@ function open(){if(running)return;load();if(!root)build();prevFocus=document.act
   addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);addEventListener('blur',blur);addEventListener('resize',fit);
   document.addEventListener('visibilitychange',vis);
   var st=$('.pk-stage');st.addEventListener('touchstart',td,{passive:false});st.addEventListener('touchmove',tm,{passive:false});st.addEventListener('touchend',te);st.addEventListener('touchcancel',te);
-  AU.unlock();AU.tier(0);AU.music(SV.opt.mus);
+  AU.unlock();AU.load(SFXBASE);AU.tier(0);AU.music(SV.opt.mus);
   fit();title();last=0;raf=requestAnimationFrame(frame);EV('acildi');
   if(location.hash!=='#paket')try{history.replaceState(null,'',location.pathname+location.search+'#paket');}catch(e){}}
 function vis(){if(!running)return;if(document.hidden){AU.music(false);if(G&&!scr)pause();}else AU.music(SV.opt.mus);}

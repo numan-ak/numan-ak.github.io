@@ -2234,7 +2234,7 @@ var LANGCOL={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',PHP:'#4F
 /* ---------------- render project cards ---------------- */
 /* Paket (the game) lives in /game.js and is only fetched when someone opens it */
 function openPaket(){if(window.Paket){window.Paket.open();return;}window.__paketQueued=1;if(document.getElementById('pkjs'))return;
-  var s=document.createElement('script');s.id='pkjs';s.src='/game.js?v=2';s.async=true;s.onerror=function(){window.__paketQueued=0;s.remove();if(window.toast)toast(L('Oyun yüklenemedi, bağlantını kontrol et.','Could not load the game, check your connection.'));};document.head.appendChild(s);}
+  var s=document.createElement('script');s.id='pkjs';s.src='/game.js?v=3';s.async=true;s.onerror=function(){window.__paketQueued=0;s.remove();if(window.toast)toast(L('Oyun yüklenemedi, bağlantını kontrol et.','Could not load the game, check your connection.'));};document.head.appendChild(s);}
 window.openPaket=openPaket;
 function NDEMO(){return P.filter(function(p){return p.demo||p.site;}).length;}
 (function(){var e=document.getElementById('statDemos');if(e)e.textContent=NDEMO();})();
