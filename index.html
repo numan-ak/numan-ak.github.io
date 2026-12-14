@@ -2234,7 +2234,7 @@ var LANGCOL={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',PHP:'#4F
 /* ---------------- render project cards ---------------- */
 /* Paket (the game) lives in /game.js and is only fetched when someone opens it */
 function openPaket(){if(window.Paket){window.Paket.open();return;}window.__paketQueued=1;if(document.getElementById('pkjs'))return;
-  var s=document.createElement('script');s.id='pkjs';s.src='/game.js?v=5';s.async=true;s.onerror=function(){window.__paketQueued=0;s.remove();if(window.toast)toast(L('Oyun yüklenemedi, bağlantını kontrol et.','Could not load the game, check your connection.'));};document.head.appendChild(s);}
+  var s=document.createElement('script');s.id='pkjs';s.src='/game.js?v=6';s.async=true;s.onerror=function(){window.__paketQueued=0;s.remove();if(window.toast)toast(L('Oyun yüklenemedi, bağlantını kontrol et.','Could not load the game, check your connection.'));};document.head.appendChild(s);}
 window.openPaket=openPaket;
 function NDEMO(){return P.filter(function(p){return p.demo||p.site;}).length;}
 (function(){var e=document.getElementById('statDemos');if(e)e.textContent=NDEMO();})();
@@ -4207,7 +4207,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
     +'<div class="plab-band"><div class="plb-t"><b>⚡ '+T('Kalkan\'ı kandırabilir misin?','Can you fool Kalkan?')+'</b><span>'+T('Bir e-postaya gizli talimat yaz; Gözcü taraması ve Kalkan politikası canlı karar versin.','Hide an instruction in an email; the Gözcü scan and the Kalkan policy decide live.')+'</span></div>'
     +'<button type="button" class="btn primary plb-btn" aria-expanded="false" aria-controls="plabWrap">'+T('Laboratuvarı aç','Open the lab')+' <span aria-hidden="true">↓</span></button></div>'
     +'<div class="plab-wrap" id="plabWrap" hidden></div>'
-    +'<div class="plab-band pgame"><div class="plb-t"><b>🎮 '+T('Paket: güvenlik duvarından kaç','Paket: escape the firewall')+'</b><span>'+T('Tarayıcılara yakalanmadan anahtarları topla. 25 bölüm, 5 perde: kapılar, lazerler, ışınlanma, şifreler, karanlık. Her bölüm çözücüyle kanıtlandı; zorluk insan modeliyle ölçüldü.','Grab the keys without touching a scanner. 25 levels in 5 acts: gates, lasers, teleports, ciphers, darkness. Every level proven beatable; difficulty measured with a human model.')+'</span></div>'
+    +'<div class="plab-band pgame"><div class="plb-t"><b>🎮 '+T('Paket: güvenlik duvarından kaç','Paket: escape the firewall')+'</b><span>'+T('Tarayıcılara yakalanmadan anahtarları topla. 25 bölüm, 5 perde: kapılar, lazerler, ışınlanma, şifreler, karanlık. Her gün herkese aynı yeni bir bölüm, 12 rozet. Her bölüm çözücüyle kanıtlandı; zorluk insan modeliyle ölçüldü.','Grab the keys without touching a scanner. 25 levels in 5 acts: gates, lasers, teleports, ciphers, darkness. A new daily level, the same for everyone, and 12 badges. Every level proven beatable; difficulty measured with a human model.')+'</span></div>'
     +'<button type="button" class="btn plb-btn" data-paket>'+T('Oyunu aç','Play')+' <span aria-hidden="true">▶</span></button></div>'
     +'<div class="plist"><div class="pl-head"><h3>'+T('Diğer projeler','More projects')+'</h3><span class="mono">'+(P.length-FEAT.length)+' '+T('proje','projects')+'</span></div>'
     +GROUPS.map(function(g){var ids=g[1].filter(function(id){return byId[id]&&FEAT.indexOf(id)<0;});if(!ids.length)return '';
