@@ -664,6 +664,8 @@ var TIERS=ACT.map(function(a){return a.n;});
 var touch=matchMedia('(pointer:coarse)').matches;
 function load(){try{SV=JSON.parse(localStorage.getItem(KEY)||'')||null;}catch(e){SV=null;}if(!SV||!SV.best)SV={open:1,best:{},deaths:0};
   var site=!window.sfx||window.sfx.enabled();SV.opt=SV.opt||{sfx:site,mus:site,assist:false};SV.acts=SV.acts||{};AU.set('sfx',SV.opt.sfx);}
+/* the best-run ghost was removed; tidy up what older versions stored */
+function dropGhosts(){try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k.indexOf('paket.ghost.')===0)localStorage.removeItem(k);}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(SV));}catch(e){}}
 function stars(i,t,d,assist){var s=1;if(d<=3)s=2;if(d===0&&t<=PAR[i]*1.6+1.5)s=3;return assist?Math.min(s,2):s;}
 function fmt(t){var m=Math.floor(t/60),s=t-m*60;return (m?m+':'+(s<10?'0':''):'')+s.toFixed(2)+(m?'':' sn').replace(' sn',tr()?' sn':' s');}
@@ -787,7 +789,7 @@ function frameOf(lv){var x0=PK.W,y0=PK.H,x1=0,y1=0;for(var j=0;j<PK.H;j++)for(va
   x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);x1=Math.min(PK.W-1,x1+1);y1=Math.min(PK.H-1,y1+1);return {x0:x0,y0:y0,w:x1-x0+1,h:y1-y0+1};}
 function startLevel(i,skipAct){if(!skipAct&&i%5===0&&!SV.acts[i]){actCard(i);return;}var lv=PK.load(LV[i]);
   G={i:i,lv:lv,p:lv.start.spawn.slice(),spawn:lv.start.spawn.slice(),T:0,time:0,deaths:0,keys:lv.keys.map(function(){return 0;}),saved:lv.keys.map(function(){return 0;}),
-     dead:0,parts:[],marks:[],trail:[],shake:0,flash:0,won:0,moved:false,banner:2.2,cp:lv.start.id,pop:[],view:frameOf(lv),rot:false,lzOn:{},drShut:{},tpT:-9,near:0,nearT:{},lockT:0,assist:!!SV.opt.assist,rec:[],recT:0,ghost:loadGhost(i)};
+     dead:0,parts:[],marks:[],trail:[],shake:0,flash:0,won:0,moved:false,banner:2.2,cp:lv.start.id,pop:[],view:frameOf(lv),rot:false,lzOn:{},drShut:{},tpT:-9,near:0,nearT:{},lockT:0,assist:!!SV.opt.assist,rec:[],recT:0};
   show(null);fit();hud();
   var b=$('.pk-banner');b.querySelector('small').textContent=L2('PERDE ','ACT ')+(actOf(i)+1)+' · '+ACT[actOf(i)].n[tr()?0:1].toUpperCase()+' · '+String(i+1).padStart(2,'0')+'/'+LV.length+(G.assist?' · '+L2('RAHAT MOD','RELAXED'):'');b.querySelector('small').style.color='rgb('+ACT[actOf(i)].c+')';b.querySelector('b').textContent=nm(i);b.querySelector('span').textContent=LV[i].tip[tr()?0:1];b.classList.add('on');
   $('.pk-tip').textContent=LV[i].tip[tr()?0:1];$('.pk-brand i').textContent=String(i+1).padStart(2,'0')+' · '+nm(i);
@@ -806,7 +808,6 @@ function update(dt){var g=G;if(!g)return;g.T+=g.won||g.dead>0?dt:dt*(g.assist?.7
   if(g.moved||g.T>0)g.time+=dt;
   var v=PK.SPEED*dt,prev=[g.p[0],g.p[1]];PK.move(g.lv,g.p,ix*v,iy*v,g.T);
   if(PK.teleport(g.lv,prev,g.p)){g.tpT=g.T;g.trail=[];g.pop.push({x:prev[0],y:prev[1],t:.45,tp:1},{x:g.p[0],y:g.p[1],t:.45,tp:1});AU.play('teleport');BUZ(18);}
-  while(g.recT<=g.time){g.rec.push(Math.round(g.p[0]*50),Math.round(g.p[1]*50));g.recT+=.05;}
   if(m>0.01){g.trail.push([g.p[0],g.p[1]]);if(g.trail.length>7)g.trail.shift();}else if(g.trail.length)g.trail.shift();
   var hitBy=PK.hit(g.lv,g.p[0],g.p[1],g.T);if(hitBy){die(hitBy);return;}
   cues(g);
@@ -830,7 +831,7 @@ function die(cause){var g=G;g.deaths++;SV.deaths++;save();g.cause=cause;g.dead=.
   floatText(cause==='laser'?L2('LAZER','LASERED'):cause==='door'?L2('EZİLDİN','CRUSHED'):L2('YAKALANDIN','CAUGHT'),'#ff7088');g.shake=reduce?0:(cause==='door'?1.4:1);g.flash=1;AU.play(cause==='laser'?'zap':cause==='door'?'crush':'die');AU.duck();BUZ([30,40,70]);hud();}
 function respawn(){var g=G;g.p=g.spawn.slice();g.keys=g.saved.slice();AU.play('respawn');hud();}
 function win(){var g=G;g.won=1;g.banner=0;$('.pk-banner').classList.remove('on');var i=g.i,st=stars(i,g.time,g.deaths,g.assist),b=SV.best[i];
-  var rec=!b||g.time<b.t;if(rec&&!g.assist)saveGhost(i,g.rec);SV.best[i]={t:rec?+g.time.toFixed(2):b.t,d:b?Math.min(b.d,g.deaths):g.deaths,s:Math.max(st,b?b.s:0)};SV.open=Math.max(SV.open,Math.min(LV.length,i+2));save();
+  var rec=!b||g.time<b.t;SV.best[i]={t:rec?+g.time.toFixed(2):b.t,d:b?Math.min(b.d,g.deaths):g.deaths,s:Math.max(st,b?b.s:0)};SV.open=Math.max(SV.open,Math.min(LV.length,i+2));save();
   AU.play('win');BUZ([20,40,20,40,60]);EV('gecti-'+(i+1));
   setTimeout(function(){if(i===LV.length-1){done();return;}
     var s=$('[data-s="clear"]');s.innerHTML='<div class="pk-card"><p class="pk-h"><small>'+L2('BÖLÜM ','LEVEL ')+String(i+1).padStart(2,'0')+L2(' GEÇİLDİ',' CLEARED')+'</small>'+esc(nm(i))+'</p>'
@@ -839,9 +840,6 @@ function win(){var g=G;g.won=1;g.banner=0;$('.pk-banner').classList.remove('on')
       +'<p class="pk-sub" style="margin:10px auto 18px">'+(g.assist?L2('Rahat modda en fazla 2 yıldız alınır.','Relaxed mode caps the run at 2 stars.'):st<3?L2('3 yıldız için ölmeden ve hedef sürenin altında bitir.','For 3 stars: no deaths and under the target time.'):L2('Kusursuz geçiş.','Flawless run.'))+'</p>'
       +'<div class="pk-acts"><button class="pk-btn pri" data-act="next" type="button">'+L2('Sonraki bölüm →','Next level →')+'</button><button class="pk-btn" data-act="retry" type="button">'+L2('Tekrar dene','Retry')+'</button><button class="pk-btn" data-act="select" type="button">'+L2('Bölümler','Levels')+'</button></div></div>';
     show('clear');var sp=s.querySelectorAll('.pk-reveal span');for(var q=0;q<st;q++)(function(q){setTimeout(function(){sp[q].className='pop';AU.play('star',q);},280+q*260);})(q);},650);}
-/* ghost: the best run of each level, replayed as an outline while you play it again */
-function loadGhost(i){try{var s=localStorage.getItem('paket.ghost.'+LV[i].name[1]);return s?s.split(',').map(Number):null;}catch(e){return null;}}
-function saveGhost(i,r){try{if(r.length<20000)localStorage.setItem('paket.ghost.'+LV[i].name[1],r.join(','));}catch(e){}}
 function starHtml(n){var h='';for(var k=1;k<=3;k++)h+=k<=n?'★':'<span class="off">★</span>';return h;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function done(){var tt=0,dd=0,ss=0;LV.forEach(function(_,i){var b=SV.best[i];if(b){tt+=b.t;dd+=b.d;ss+=b.s;}});AU.play('win');EV('bitti');
@@ -875,11 +873,7 @@ function draw(){if(!cx)return;if(!G){cx.setTransform(1,0,0,1,0,0);cx.fillStyle='
   drawKeys(c,g,t,1);
   g.pop.forEach(function(q){var f=1-q.t/(q.cp?.6:q.tp?.45:.5),col=q.cp?'46,245,154':q.tp?'190,140,255':'255,198,92';c.strokeStyle='rgba('+col+','+(1-f)+')';c.lineWidth=3*(1-f)+1;c.beginPath();c.arc(q.x*CELL,q.y*CELL,8+f*(q.tp?22:30),0,7);c.stroke();});
   drawHazards(c,g,t,1);drawLasers(c,g,t,1);
-  /* ghost of the best run */
   var s=PK.HALF*CELL;
-  if(g.ghost&&!g.won){var gi=Math.min(g.ghost.length/2-1,Math.floor(g.time/.05)),f=g.time/.05-Math.floor(g.time/.05),gx=g.ghost[gi*2],gy=g.ghost[gi*2+1];
-    if(gi*2+3<g.ghost.length){gx+=(g.ghost[gi*2+2]-gx)*f;gy+=(g.ghost[gi*2+3]-gy)*f;}gx=gx/50*CELL;gy=gy/50*CELL;
-    c.strokeStyle='rgba(150,220,255,.55)';c.lineWidth=1.5;c.setLineDash([4,3]);c.strokeRect(gx-s,gy-s,s*2,s*2);c.setLineDash([]);c.fillStyle='rgba(150,220,255,.08)';c.fillRect(gx-s,gy-s,s*2,s*2);}
   /* darkness: only a pool of light round the packet; the radar ring flashes the scanners */
   if(lv.dark){var pc=toScreen(g.p[0],g.p[1]),px=pc[0]*dpr,py=pc[1]*dpr,R1=2*CELL*cam.k,R2=3.3*CELL*cam.k;c.setTransform(1,0,0,1,0,0);
     var dg=c.createRadialGradient(px,py,R1,px,py,R2);dg.addColorStop(0,'rgba(1,3,2,0)');dg.addColorStop(1,'rgba(1,3,2,.985)');c.fillStyle=dg;c.fillRect(0,0,cv.width,cv.height);
@@ -974,7 +968,6 @@ function help(){var s=$('[data-s="help"]');
    +'<div>'+sq+'<span>'+L2('Sen bu paketsin. Klavyede ok tuşları veya WASD, telefonda ekranda parmağını sürükle. Oyun kolu da çalışır.','This is you. Arrow keys or WASD on a keyboard; on a phone, drag anywhere. Gamepads work too.')+'</span></div>'
    +'<div>'+dot+'<span>'+L2('Tarayıcılara değersen paket düşer ve son güvenli noktadan başlarsın.','Touch a scanner and you drop back to the last safe spot.')+'</span></div>'
    +'<div>'+key+'<span>'+L2('Bütün anahtarları topla; çıkış kilidi ancak o zaman açılır.','Collect every key; the exit only unlocks then.')+'</span></div>'
-   +'<div>'+'<svg width="30" height="30" viewBox="0 0 30 30"><rect x="6" y="6" width="18" height="18" fill="rgba(150,220,255,.1)" stroke="rgba(150,220,255,.8)" stroke-dasharray="4 3"/></svg>'+'<span>'+L2('Kesikli mavi kare, o bölümdeki en iyi koşun. Onu geçmeye çalış.','The dashed blue square is your best run of that level. Try to beat it.')+'</span></div>'
    +'<div>'+zone+'<span>'+L2('Yeşil alanlar güvenli. Ortadakiler kontrol noktasıdır, o ana kadarki anahtarları da kaydeder.','Green zones are safe. Middle ones are checkpoints and keep the keys you hold.')+'</span></div>'
    +'<div><svg width="30" height="30" viewBox="0 0 30 30"><rect x="11" y="3" width="8" height="24" fill="#ff7a3d" stroke="#ffd2b0"/></svg><span>'+L2('Turuncu kapılar zamanla açılıp kapanır; kapanırken içinde kalma.','Orange gates open and close on a timer; don\'t be inside when they shut.')+'</span></div>'
    +'<div><svg width="30" height="30" viewBox="0 0 30 30"><line x1="3" y1="15" x2="27" y2="15" stroke="#ff6e6e" stroke-width="3"/><line x1="3" y1="22" x2="27" y2="22" stroke="#ff6e6e" stroke-width="1" stroke-dasharray="3 4"/></svg><span>'+L2('Lazerler: kesikli çizgi, ateşlenmek üzere demek.','Lasers: a dashed line means one is about to fire.')+'</span></div>'
@@ -1019,7 +1012,7 @@ function act(a,i){
     if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){if(window.toast)window.toast(L2('Panoya kopyalandı','Copied to clipboard'));});}}
 /* ---------- open / close ---------- */
 var prevFocus=null,prevOverflow='';
-function open(){if(running)return;load();if(!root)build();prevFocus=document.activeElement;prevOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
+function open(){if(running)return;load();dropGhosts();if(!root)build();prevFocus=document.activeElement;prevOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
   root.style.display='flex';requestAnimationFrame(function(){root.classList.add('on');});running=true;
   addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);addEventListener('blur',blur);addEventListener('resize',fit);
   document.addEventListener('visibilitychange',vis);
