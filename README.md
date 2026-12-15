@@ -84,6 +84,6 @@ Yerelde çalıştırmak için `index.html`'i tarayıcıda açman yeterli. To run
 
 ## İletişim · Contact
 
-**Numan AK** · numanak42@gmail.com · [LinkedIn](https://www.linkedin.com/in/numan-ak-b93555210) · [GitHub](https://github.com/numan-ak)
+**Numan AK** · numanak42@gmail.com · [LinkedIn](https://www.linkedin.com/in/numan-ak) · [GitHub](https://github.com/numan-ak)
 
 © 2026 Numan AK. Tüm hakları saklıdır · All rights reserved.
