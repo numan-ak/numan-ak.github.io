@@ -18,6 +18,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="canonical" href="https://numan-ak.github.io/">
+<link rel="alternate" hreflang="tr" href="https://numan-ak.github.io/">
+<link rel="alternate" hreflang="en" href="https://numan-ak.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://numan-ak.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://numan-ak.github.io/">
 <meta property="og:title" content="Numan AK · Bilgisayar Mühendisi / Computer Engineer">
@@ -74,7 +77,9 @@
 (function(){var d=document.documentElement,t=null,l=null;
 try{t=localStorage.getItem('theme');l=localStorage.getItem('lang');}catch(e){}
 var q=new URLSearchParams(location.search);
-l=q.get('lang')||l||((navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en');
+/* /en/ is the English address; on / search engines always get Turkish, people get their browser's language */
+var en=/^\/en(\/|$)/.test(location.pathname),bot=/bot|crawl|spider|slurp|google|bing|yandex|lighthouse/i.test(navigator.userAgent||'');
+l=q.get('lang')||(en?'en':bot?'tr':l)||((navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en');
 d.setAttribute('data-lang',l==='en'?'en':'tr');d.setAttribute('lang',l==='en'?'en':'tr');
 d.setAttribute('data-theme',t==='light'?'light':'dark');})();
 </script>
