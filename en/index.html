@@ -81,7 +81,8 @@ var q=new URLSearchParams(location.search);
 var en=/^\/en(\/|$)/.test(location.pathname),bot=/bot|crawl|spider|slurp|google|bing|yandex|lighthouse/i.test(navigator.userAgent||'');
 l=q.get('lang')||(en?'en':bot?'tr':l)||((navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en');
 d.setAttribute('data-lang',l==='en'?'en':'tr');d.setAttribute('lang',l==='en'?'en':'tr');
-d.setAttribute('data-theme',t==='light'?'light':'dark');})();
+d.setAttribute('data-theme',t==='light'?'light':'dark');
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f3f6f4':'#05090a';})();
 </script>
 <style>
   :root{
@@ -96,7 +97,7 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
     --accent:#3ee89a; --accent-ink:#04110a; --accent-dim:rgba(62,232,154,.12); --accent-line:rgba(62,232,154,.35);
     --rain:#2fc583; --rain-head:#eafff3; --glow:rgba(62,232,154,.35);
     --header:rgba(5,9,10,.84); --overlay:rgba(2,5,5,.82); --shadow:0 30px 80px rgba(0,0,0,.55);
-    color-scheme:dark;
+    color-scheme:only dark;
   }
   html[data-theme="light"]{
     --bg:#f3f6f4; --bg2:#e9efec; --card:#ffffff; --card2:#f7faf8;
@@ -105,10 +106,11 @@ d.setAttribute('data-theme',t==='light'?'light':'dark');})();
     --accent:#077a46; --accent-ink:#ffffff; --accent-dim:rgba(7,122,70,.09); --accent-line:rgba(7,122,70,.35);
     --rain:#0a9a5a; --rain-head:#04331f; --glow:rgba(10,154,90,.2);
     --header:rgba(243,246,244,.86); --overlay:rgba(230,236,233,.86); --shadow:0 30px 80px rgba(20,40,30,.18);
-    color-scheme:light;
+    color-scheme:only light;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  /* the page, not the phone, picks light or dark: Safari 26 tints its bars from this background, and 'only' stops browsers from re-darkening the light theme */
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
   html,body{overflow-x:clip}
   body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
   a{color:inherit}
@@ -4510,9 +4512,8 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
   else if(/^mailto:/.test(h))gcEvent('iletisim/eposta','E-posta tıklandı');},true);
 (function(){var done=false;var ta=document.getElementById('labTxt');if(ta)ta.addEventListener('input',function(){if(!done){done=true;gcEvent('lab/deneme','Laboratuvar kullanıldı');}});})();
 /* ---------------- boot sequence ---------------- */
-var boot=$('#boot'),booted=false;
-try{booted=sessionStorage.getItem('booted')==='1';}catch(e){}
-if(new URLSearchParams(location.search).has('boot'))booted=false;
+/* the intro is retired: the site opens straight away; ?boot still plays the BIOS lines once, without the pill choice */
+var boot=$('#boot'),booted=!new URLSearchParams(location.search).has('boot');
 function finishBoot(choice){if(choice)setTheme(choice);try{sessionStorage.setItem('booted','1');}catch(e){}
   boot.classList.add('done');document.removeEventListener('keydown',bootKey);setTimeout(function(){boot.hidden=true;},600);
   startHero(); if(window.__portraitStart) window.__portraitStart();}
@@ -4531,40 +4532,7 @@ else{
     ['[ <span class="ok">OK</span> ] '+P.length+' projects mounted · '+NDEMO()+' live demos',''],['portfolio ready.','ok']];
   var box=$('.lines',boot),i=0;
   (function next(){if(boot.classList.contains('done'))return;if(i<lines.length){var d=document.createElement('div');d.className='ln '+lines[i][1];d.innerHTML=lines[i][0];box.appendChild(d);i++;setTimeout(next,i===1?260:150+Math.random()*140);}
-    else{var q=document.createElement('div');q.innerHTML='<div class="q">'+L('Bir hap seç:','Choose a pill:')+' <span class="cursor"></span></div><div class="pills">'
-      +'<button class="pill red" type="button" data-c="dark"><canvas class="pillcv" data-col="red" aria-hidden="true"></canvas><span><b>'+L('Kırmızı hap','Red pill')+'</b><small>'+L('kodun içine gir · koyu tema','enter the code · dark theme')+'</small></span></button>'
-      +'<button class="pill blue" type="button" data-c="light"><canvas class="pillcv" data-col="blue" aria-hidden="true"></canvas><span><b>'+L('Mavi hap','Blue pill')+'</b><small>'+L('yüzeyde kal · açık tema','stay on the surface · light theme')+'</small></span></button></div>';
-      box.appendChild(q);$$('.pill',q).forEach(function(b){b.addEventListener('click',function(){finishBoot(b.dataset.c);});});$('.pill',q).focus();pillModels(q);}})();
-  function pillModels(q){
-    var cvs=$$('.pillcv',q),G='01アイウエオカキクケコ<>{}';
-    var P=cvs.map(function(cv,i){var W=84,H=48,dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
-      var red=cv.dataset.col==='red';var drops=[];for(var k=0;k<7;k++)drops.push({x:Math.random(),y:Math.random(),v:.25+Math.random()*.4,g:G[(Math.random()*G.length)|0]});
-      var btn=cv.closest('.pill'),hov=false;btn.addEventListener('pointerenter',function(){hov=true;});btn.addEventListener('pointerleave',function(){hov=false;});btn.addEventListener('focus',function(){hov=true;});btn.addEventListener('blur',function(){hov=false;});
-      return {x:x,W:W,H:H,red:red,drops:drops,ph:i*1.7,hov:function(){return hov||document.activeElement===btn;}};});
-    var c1={red:['#ff8a80','#e53935','#7f0000'],blue:['#9ec5ff','#3d7bff','#0b2a7a']};
-    function cap(x,cx,cy,L,R,a){x.save();x.translate(cx,cy);x.rotate(a);x.beginPath();x.moveTo(-L/2,-R);x.lineTo(L/2,-R);x.arc(L/2,0,R,-Math.PI/2,Math.PI/2);x.lineTo(-L/2,R);x.arc(-L/2,0,R,Math.PI/2,Math.PI*1.5);x.closePath();}
-    (function loop(t){if(boot.classList.contains('done'))return;requestAnimationFrame(loop);var s=t/1000;
-      P.forEach(function(p){var x=p.x,W=p.W,H=p.H,h=p.hov(),c=p.red?c1.red:c1.blue,sp=h?2.2:1;
-        var a=-.35+Math.sin(s*1.1*sp+p.ph)*.18,fy=Math.sin(s*1.6+p.ph)*2.5,cx=W/2,cy=H/2+fy,L=34,R=11+(h?1:0);
-        x.clearRect(0,0,W,H);
-        /* glow + shadow */
-        x.save();x.translate(cx,cy);x.scale(1.7,1);var gl=x.createRadialGradient(0,0,2,0,0,H*.44);gl.addColorStop(0,(p.red?'rgba(229,57,53,':'rgba(61,123,255,')+(h?.45:.25)+')');gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.beginPath();x.arc(0,0,H*.44,0,7);x.fill();x.restore();
-        x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.ellipse(cx,H-5,20-fy,3,0,0,7);x.fill();
-        /* body */
-        cap(x,cx,cy,L,R,a);var bg=x.createLinearGradient(0,-R,0,R);bg.addColorStop(0,c[0]);bg.addColorStop(.45,c[1]);bg.addColorStop(1,c[2]);x.fillStyle=bg;x.fill();
-        x.clip();
-        /* code rain inside the pill */
-        x.font='700 8px monospace';x.textAlign='center';p.drops.forEach(function(d){d.y+=d.v*(h?.05:.025);if(d.y>1.2){d.y=-.2;d.x=Math.random();d.g=G[(Math.random()*G.length)|0];}
-          x.fillStyle='rgba(255,255,255,'+(h?.55:.32)+')';x.fillText(d.g,-L/2-R+d.x*(L+2*R),-R+d.y*2*R);});
-        /* rotating band: seam between the two halves moves like the pill spins */
-        var band=Math.sin(s*2*sp+p.ph);x.fillStyle='rgba(255,255,255,.10)';x.fillRect(band*L/2-3,-R,6,2*R);
-        /* specular highlight */
-        var hg=x.createLinearGradient(0,-R,0,0);hg.addColorStop(0,'rgba(255,255,255,.75)');hg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=hg;
-        x.beginPath();x.ellipse(-L*.05,-R*.5,L*.55,R*.28,0,0,7);x.fill();
-        x.restore();
-        cap(x,cx,cy,L,R,a);x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=1;x.stroke();x.restore();
-      });})(performance.now());
-  }
+    else setTimeout(function(){finishBoot();},700);})();
 }
 addEventListener('hashchange',function(){routeHash(false);});
 setLang(lang(),false);
