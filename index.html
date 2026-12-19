@@ -2565,8 +2565,8 @@ function startHero(){decode($('.decode'),'Numan AK',1200);setTimeout(function(){
   function tick(t){requestAnimationFrame(tick);if(!started)started=t;if(!vis||document.hidden||t-last<(W<400?40:30)*(drag||phase===0||t-lastInt<2000||Math.abs(vel)>.002?1:1.7)||cv.offsetParent===null||getComputedStyle(cv).display==='none')return;last=t;
     if(!drag){spin+=vel;vel*=.9;spin=Math.max(-.62,Math.min(.62,spin));if(Math.abs(vel)<.002){vel=0;spin*=.93;}pitchD*=.92;}
     for(var k=0;k<N*.012;k++)gl[(Math.random()*N)|0]=(Math.random()*GLYPHS.length)|0;
-    /* no code-rain build-up any more: the portrait opens already formed as the 3D glyph cloud */
-    if(phase===0){lock.fill(1);phase=1;phaseT=t-1400;fig.classList.add('is3d');}
+    /* scrolling during the code-rain intro jumps straight to the 3D cloud, so the scatter works from the first second */
+    if(phase===0&&scrollP()>.02){lock.fill(1);phase=1;phaseT=t-1400;fig.classList.add('is3d');}
     if(phase===0){var all=true;
       for(var c=0;c<C;c++){var prev=heads[c]|0;heads[c]+=spd[c]*(t-started<5000?2.2:.8);var now=heads[c]|0;
         for(var r=Math.max(0,prev);r<=Math.min(R-1,now);r++)lock[r*C+c]=1;
