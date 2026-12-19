@@ -2524,6 +2524,7 @@ function startHero(){decode($('.decode'),'Numan AK',1200);setTimeout(function(){
     cv.style.left=cv.style.top=-PAD+'px';cv.style.width=(W+2*PAD)+'px';cv.style.height=(H+2*PAD)+'px';
     cv.width=(W+2*PAD)*dpr;cv.height=(H+2*PAD)*dpr;cx.setTransform(dpr,0,0,dpr,PAD*dpr,PAD*dpr);cell=W/C;cx.textBaseline='middle';cx.textAlign='center';geom();}
   size();addEventListener('resize',function(){size();if(reduce)draw2d();});
+  window.__portraitResize=function(){size();if(reduce)draw2d();};
   var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(fig);
   /* interaction: drag to spin (inertia), click toggles the photo */
   var spin=0,vel=0,pitchD=0,drag=null,moved=false;
@@ -2576,6 +2577,17 @@ function startHero(){decode($('.decode'),'Numan AK',1200);setTimeout(function(){
     m3=Math.min(1,(t-phaseT)/1400);m3=m3*m3*(3-2*m3);
     pS+=(scrollP()-pS)*.2;draw3d(t,pS<.002?0:pS);}
   window.__portraitStart=function(){requestAnimationFrame(tick);};
+  /* phones: the portrait may be big, but the GitHub / LinkedIn row must still sit fully above the bottom tab bar
+     on first open, so the portrait gives back exactly the height that would hide it */
+  function fitHero(){var nav=$('.tabs'),cta=$('.hero .cta');if(!nav||!cta)return;
+    fig.style.removeProperty('height');
+    if(innerWidth>760||getComputedStyle(nav).position!=='fixed'){window.__portraitResize();return;}
+    for(var k=0;k<3;k++){var limit=innerHeight-nav.offsetHeight-14,bottom=cta.getBoundingClientRect().bottom+scrollY,over=bottom-limit;
+      if(over<=1)break;var h=Math.max(130,fig.getBoundingClientRect().height-over);fig.style.setProperty('height',h+'px','important');}
+    window.__portraitResize();}
+  var fitT=0;function refit(){if(scrollY>8)return;clearTimeout(fitT);fitT=setTimeout(fitHero,60);}
+  fitHero();addEventListener('load',fitHero);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHero);
+  addEventListener('resize',refit);addEventListener('orientationchange',refit);
 })();
 
 /* ---------------- terminal ---------------- */
