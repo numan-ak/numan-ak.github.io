@@ -4218,12 +4218,12 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
   var grid=$('#projGrid');if(!grid)return;
   var T=function(a,b){return t2([a,b]);};
   var byId={};P.forEach(function(p){byId[p.id]=p;});
-  var FEAT=['kalkan','gozcu','arkem','vizyon-pelle','izsurer','kasif'];
+  var FEAT=['arkem','vizyon-pelle','kalkan','gozcu','izsurer','kasif'];
   var GROUPS=[
+    [['Web ve e-ticaret','Web & e-commerce'],['arkem','vizyon-pelle','antiko']],
     [['Yapay zekâ güvenliği','AI security'],['kalkan','gozcu']],
     [['Coğrafi bilgi · arama kurtarma','GIS · search & rescue'],['izsurer']],
     [['LLM araçları','LLM tools'],['dayanak','kasif','mizan','katip','tellal','dm-satis-asistani']],
-    [['Web ve e-ticaret','Web & e-commerce'],['vizyon-pelle','arkem','antiko']],
     [['Oyun ve grafik','Games & graphics'],['meydan','opengl']],
     [['Okul projeleri','School projects'],['qgis','sau-kampus','sakaryafitness','tarsau'],'school']];
   var listed={};GROUPS.forEach(function(g){g[1].forEach(function(id){listed[id]=1;});});
