@@ -60,6 +60,7 @@ A single-page portfolio collecting my projects, experience and contact details. 
 | [Tellal](https://github.com/numan-ak/tellal) | Küçük işletmeler için Instagram asistanı · Instagram assistant for small businesses | [demo](https://numan-ak.github.io/tellal/) |
 | [DM Satış Asistanı](https://github.com/numan-ak/dm-satis-asistani) | Instagram DM satış asistanı · AI sales assistant for Instagram DMs |  |
 | [Meydan](https://github.com/numan-ak/meydan) | 10 oyun, 10 yapay zekâ tekniği · 10 games, 10 AI techniques | [demo](https://numan-ak.github.io/meydan/) |
+| [Kod Adı Martı](https://github.com/numan-ak/kod-adi-marti) | İstanbul'da geçen 3B ajan oyunu · 3D spy game set in Istanbul | [oyna · play](https://numan-ak.github.io/kod-adi-marti/) |
 | [OpenGL Collision Sandbox](https://github.com/numan-ak/opengl-collision-sandbox) | Gerçek zamanlı 3B çarpışma sahnesi · Real-time 3D collision scene |  |
 | [Vizyon Pelle](https://github.com/numan-ak/vizyon-pelle) | Kürk ve deri atölyesinin e-ticaret sitesi · E-commerce for a fur & leather atelier | [site](https://vizyonpelle.com) |
 | [Türkiye Kartografik Harita](https://github.com/numan-ak/qgis-turkiye-kartografik-harita) | Ölçeğe bağlı QGIS haritası · Scale-dependent QGIS map |  |
