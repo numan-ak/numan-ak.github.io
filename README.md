@@ -58,6 +58,7 @@ A single-page portfolio collecting my projects, experience and contact details. 
 | [Mizan](https://github.com/numan-ak/mizan) | Hesabı kontrol eden fatura okuyucu · Invoice extraction that checks the math | [demo](https://numan-ak.github.io/mizan/) |
 | [Kâtip](https://github.com/numan-ak/katip) | Cihazda çalışan sesten yazıya not defteri · On-device speech-to-text | [demo](https://numan-ak.github.io/katip/) |
 | [Tellal](https://github.com/numan-ak/tellal) | Küçük işletmeler için Instagram asistanı · Instagram assistant for small businesses | [demo](https://numan-ak.github.io/tellal/) |
+| [Ufuk](https://github.com/numan-ak/ufuk) | Namaz vakitlerini gökyüzünden okuyan uygulama · Prayer times you read from the sky | [demo](https://numan-ak.github.io/ufuk/) |
 | [DM Satış Asistanı](https://github.com/numan-ak/dm-satis-asistani) | Instagram DM satış asistanı · AI sales assistant for Instagram DMs |  |
 | [Meydan](https://github.com/numan-ak/meydan) | 10 oyun, 10 yapay zekâ tekniği · 10 games, 10 AI techniques | [demo](https://numan-ak.github.io/meydan/) |
 | [Kod Adı Martı](https://github.com/numan-ak/kod-adi-marti) | İstanbul'da geçen 3B ajan oyunu · 3D spy game set in Istanbul | [oyna · play](https://numan-ak.github.io/kod-adi-marti/) |

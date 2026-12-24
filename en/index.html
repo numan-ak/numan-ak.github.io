@@ -1698,7 +1698,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
 <noscript><div style="max-width:760px;margin:120px auto 40px;padding:0 24px;font:16px/1.6 system-ui,sans-serif;color:#cfe">
 <h2>Numan AK — Bilgisayar Mühendisi / Computer Engineer</h2>
 <p>Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. Mezun, tam zamanlı işe açık. · Security for AI agents, LLM tools and web apps. Graduate, open to full-time roles.</p>
-<p>Projeler / Projects: <a href="https://numan-ak.github.io/kalkan/">Kalkan</a> · <a href="https://numan-ak.github.io/gozcu/">Gözcü</a> · <a href="https://numan-ak.github.io/izsurer/">İzsürer</a> · <a href="https://numan-ak.github.io/dayanak/">Dayanak</a> · <a href="https://numan-ak.github.io/kasif/">Kâşif</a> · <a href="https://numan-ak.github.io/mizan/">Mizan</a> · <a href="https://numan-ak.github.io/katip/">Kâtip</a> · <a href="https://numan-ak.github.io/tellal/">Tellal</a> · <a href="https://numan-ak.github.io/meydan/">Meydan</a> · <a href="https://vizyonpelle.com">Vizyon Pelle</a></p>
+<p>Projeler / Projects: <a href="https://numan-ak.github.io/kalkan/">Kalkan</a> · <a href="https://numan-ak.github.io/gozcu/">Gözcü</a> · <a href="https://numan-ak.github.io/izsurer/">İzsürer</a> · <a href="https://numan-ak.github.io/dayanak/">Dayanak</a> · <a href="https://numan-ak.github.io/kasif/">Kâşif</a> · <a href="https://numan-ak.github.io/mizan/">Mizan</a> · <a href="https://numan-ak.github.io/katip/">Kâtip</a> · <a href="https://numan-ak.github.io/tellal/">Tellal</a> · <a href="https://numan-ak.github.io/ufuk/">Ufuk</a> · <a href="https://numan-ak.github.io/meydan/">Meydan</a> · <a href="https://vizyonpelle.com">Vizyon Pelle</a></p>
 <p><a href="mailto:numanak42@gmail.com">numanak42@gmail.com</a> · <a href="https://www.linkedin.com/in/numan-ak-b93555210">LinkedIn</a> · <a href="https://github.com/numan-ak">GitHub</a> · <a href="https://www.instagram.com/numanak._/">Instagram</a> · <a href="/cv/Numan_AK_CV_TR.pdf">CV (TR)</a> · <a href="/cv/Numan_AK_CV_EN.pdf">CV (EN)</a></p>
 </div></noscript>
 <main id="top">
@@ -2120,6 +2120,20 @@ var P=[
   points:[['Konuşurken canlı yazıya dökme; her ses ya da video dosyasını açma','Live transcription while you speak; opens any audio or video file'],['Cümleye tıklayınca o anı dinleme; anahtar kelime ve öne çıkanlar','Click a sentence to hear it; keywords and highlights'],['TXT, Markdown, SRT, VTT dışa aktarma','TXT, Markdown, SRT and VTT export'],['Kayıt sırasında ekran açık kalır; Android\'de sesli mesajlar doğrudan paylaşılabilir','Screen stays on while recording; Android voice notes can be shared straight in'],['20 birim testi','20 unit tests']],
   metrics:[['0',['sunucuya giden bayt','bytes uploaded']],['~80 MB',['varsayılan model','default model']],['4',['dışa aktarma biçimi','export formats']],['TR/EN',['ses ve arayüz','speech & UI']]],
   gallery:['docs/note.jpg','docs/record.jpg','docs/phone.jpg']},
+ {id:'ufuk',card:'/assets/cards/en/ufuk.jpg',logo:'/assets/plogo/ufuk.svg',name:'Ufuk',repo:'ufuk',demo:'https://'+USER+'.github.io/ufuk/',
+  cover:IMG('ufuk','docs/aksam.jpg'),
+  badge:['GÜNLÜK HAYAT · PWA','EVERYDAY · PWA'],
+  tag:['Namaz vakitlerini gökyüzünden okuyan uygulama','Prayer times you read from the sky'],
+  desc:['Gökyüzü, güneşin o anki gerçek yüksekliğine göre renk değiştirir. Vakit, kıble, zikir, Kur\'an, sünnet ve namaz takibi tek yerde. Ücretsiz, reklamsız, üyeliksiz.',
+        'The sky changes with the real height of the sun where you are. Prayer times, qibla, dhikr, Quran and prayer tracking in one place. Free, no ads, no account.'],
+  tags:['JavaScript','Canvas','Web Audio','Web Push','Node.js','PWA'],
+  problem:['Namaz vakti uygulamalarının çoğu kalabalık, reklamlı ya da abonelik istiyor. Üstelik yalnızca vaktin girdiğini söylüyor, vakit çıkarken susuyor.',
+           'Most prayer time apps are crowded, carry ads or ask for a subscription. They announce when a prayer starts and stay silent while it is about to end.'],
+  solution:['Vakitler Diyanet yöntemiyle cihazda hesaplanır, internet gerekmez. Vakit çıkmadan 30 dakika önce uyarır, kıldım dediğin namaz için susar. Bildirimleri küçük bir Node.js sunucusu gönderir, geri kalan her şey tarayıcıda çalışır.',
+            'Times are computed on the device with the Diyanet method, no connection needed. It warns 30 minutes before a prayer ends and stays quiet for the ones you marked as prayed. A small Node.js server sends the notifications; everything else runs in the browser.'],
+  points:[['Ezan dalgası: ezanın 81 ili doğudan batıya dolaşmasını canlı gösterir','Adhan wave: watch the call to prayer cross 81 provinces from east to west, live'],['Kandil ve Ramazan gecelerinde gökyüzünde mahya','Mahya lights strung across the sky on holy nights'],['Manyetik sapması düzeltilmiş pusula; pusula yoksa güneşe göre kıble','Compass corrected for magnetic declination, or qibla by the sun when there is none'],['Kur\'an, meal, tefsir ve kıraat','Quran with Turkish translation, commentary and recitation'],['Not: vakitler yalnızca İstanbul için resmî takvimle karşılaştırıldı','Note: times were compared with the official calendar for Istanbul only']],
+  metrics:[['89/90',['vakit resmî takvime en fazla 1 dakika uzak','times within 1 minute of the official calendar']],['81',['il','provinces']],['114',['sure','surahs']],['0',['reklam','ads']]],
+  gallery:['docs/aksam.jpg','docs/mahya.jpg','docs/ezan-dalgasi.jpg','docs/kuran.jpg','docs/takip.jpg','docs/kandil-masaustu.jpg']},
  {id:'dm-satis-asistani',card:'/assets/cards/en/dm-satis-asistani.jpg',name:'DM Satış Asistanı',repo:'dm-satis-asistani',
   cover:IMG('dm-satis-asistani','docs/demo.svg'),pos:'center top',
   badge:['YAPAY ZEKÂ · SATIŞ','AI · SALES'],
@@ -2281,9 +2295,9 @@ var P=[
   points:[['Yalnızca ASCII metin dosyalarını kabul eder, ikili dosyaları reddeder','Accepts only ASCII text files and rejects binaries'],['En fazla 32 dosya ve toplam 200 MB sınırı','Limits of 32 files and 200 MB in total'],['Makefile ile derleme','Built with a Makefile']],
   metrics:[['32',['dosya sınırı','file limit']],['200 MB',['kapasite','capacity']],['10 B','header'],['mode_t',['izinler korunur','permissions kept']]]}
 ];
-var ORDER=['kalkan','gozcu','izsurer','dayanak','kasif','mizan','katip','tellal','dm-satis-asistani','meydan','opengl','vizyon-pelle','arkem','antiko','qgis','sau-kampus','sakaryafitness','tarsau'];
+var ORDER=['kalkan','gozcu','izsurer','dayanak','kasif','mizan','katip','tellal','ufuk','dm-satis-asistani','meydan','opengl','vizyon-pelle','arkem','antiko','qgis','sau-kampus','sakaryafitness','tarsau'];
 P.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
-var CATS={izsurer:['data'],kalkan:['ai'],gozcu:['ai'],dayanak:['ai'],kasif:['ai','data'],mizan:['ai'],katip:['ai'],tellal:['ai','web'],'dm-satis-asistani':['ai'],meydan:['gfx','ai'],opengl:['gfx'],'vizyon-pelle':['web'],arkem:['web'],antiko:['web'],qgis:['data'],'sau-kampus':['data'],sakaryafitness:['web'],tarsau:['sys']};
+var CATS={izsurer:['data'],kalkan:['ai'],gozcu:['ai'],dayanak:['ai'],kasif:['ai','data'],mizan:['ai'],katip:['ai'],tellal:['ai','web'],ufuk:['web'],'dm-satis-asistani':['ai'],meydan:['gfx','ai'],opengl:['gfx'],'vizyon-pelle':['web'],arkem:['web'],antiko:['web'],qgis:['data'],'sau-kampus':['data'],sakaryafitness:['web'],tarsau:['sys']};
 P.forEach(function(p){p.cats=CATS[p.id]||[];});
 var SCENE_IDS=['kalkan','gozcu','izsurer','kasif','tellal','meydan','dayanak','mizan','katip','dm-satis-asistani','qgis','sau-kampus','sakaryafitness','tarsau','antiko','arkem','vizyon-pelle'];
 function MEDIA(p,g){return /^(https?:|assets\/)/.test(g)?g:IMG(p.repo,g);}
@@ -4251,6 +4265,7 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
     [['Yapay zekâ güvenliği','AI security'],['kalkan','gozcu']],
     [['Coğrafi bilgi · arama kurtarma','GIS · search & rescue'],['izsurer']],
     [['LLM araçları','LLM tools'],['dayanak','kasif','mizan','katip','tellal','dm-satis-asistani']],
+    [['Günlük hayat','Everyday life'],['ufuk']],
     [['Oyun ve grafik','Games & graphics'],['meydan','opengl']],
     [['Okul projeleri','School projects'],['qgis','sau-kampus','sakaryafitness','tarsau'],'school']];
   var listed={};GROUPS.forEach(function(g){g[1].forEach(function(id){listed[id]=1;});});
@@ -4359,7 +4374,7 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
   document.addEventListener('visibilitychange',function(){if(document.hidden)stop();});}
   var nDemo=P.filter(function(p){return p.demo||p.site;}).length;
   var pv=document.createElement('div');pv.className='pv';pv.id='pv';
-  var DEMOS=['kalkan','gozcu','izsurer','dayanak','kasif','mizan','katip','tellal','dm-satis-asistani','meydan','vizyon-pelle','arkem','antiko'].filter(function(id){return byId[id]&&(byId[id].demo||byId[id].site);});
+  var DEMOS=['kalkan','gozcu','izsurer','dayanak','kasif','mizan','katip','tellal','ufuk','dm-satis-asistani','meydan','vizyon-pelle','arkem','antiko'].filter(function(id){return byId[id]&&(byId[id].demo||byId[id].site);});
   P.forEach(function(p){if((p.demo||p.site)&&DEMOS.indexOf(p.id)<0&&!/qgis|sau-kampus|sakaryafitness|tarsau/.test(p.id))DEMOS.push(p.id);});
   pv.innerHTML='<div class="pdemos" role="navigation" aria-label="'+L('Canlı demolar','Live demos')+'"><span class="pd-l mono"><i></i>'+T('Canlı demolar','Live demos')+'<em>'+T('tek dokunuşla aç','one tap away')+'</em></span><div class="pd-s">'
     +DEMOS.map(function(id){var p=byId[id];return '<a href="'+demoUrl(p)+'" target="_blank" rel="noopener" data-demo="'+id+'">'+(p.logo?'<img src="'+p.logo+'" alt="" width="18" height="18" loading="lazy">':'')+esc(p.name)+' <span aria-hidden="true">↗</span></a>';}).join('')+'</div></div>'
