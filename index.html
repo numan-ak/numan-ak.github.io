@@ -2007,6 +2007,9 @@ var GLYPHS='アイウエオカキクケコサシスセソタチツテトナニ�
 var USER='numan-ak', CDN='https://cdn.jsdelivr.net/gh/'+USER+'/';
 function lang(){return root.getAttribute('data-lang');}
 function L(tr,en){return lang()==='tr'?tr:en;}
+function cardL(s){if(!s)return s;var e=lang()==='en';s=s.replace(e?'/cards/tr/':'/cards/en/',e?'/cards/en/':'/cards/tr/');var P=[['vizyonpelle-og.jpg','vizyonpelle-og-en.jpg'],['arkemesters-og.jpg','arkemesters-og-en.jpg']];P.forEach(function(p){s=e?s.replace(p[0],p[1]):s.replace(p[1],p[0]);});return s;}
+function swapCards(){document.querySelectorAll('img').forEach(function(i){var a=i.getAttribute('src');if(!a)return;var b=cardL(a);if(b!==a)i.setAttribute('src',b);});}
+
 function $(s,c){return (c||document).querySelector(s);}
 function $$(s,c){return [].slice.call((c||document).querySelectorAll(s));}
 function css(v){return getComputedStyle(root).getPropertyValue(v).trim();}
@@ -2324,7 +2327,7 @@ function card(p){
   return cardHTML(p,shot);
 }
 function cardMedia(p){
-  if(p.card)return '<img class="pcard" loading="lazy" src="'+p.card+'" alt="'+esc(p.name)+'">';
+  if(p.card)return '<img class="pcard" loading="lazy" src="'+cardL(p.card)+'" alt="'+esc(p.name)+'">';
   return p.video
     ? '<video class="cvid" muted loop playsinline preload="none" poster="'+p.cover+'" data-src="'+p.video+'" aria-label="'+esc(p.name)+'"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'></video>'
     : p.noimg&&p.code ? '<div class="codebox" aria-hidden="true">'+p.code.map(function(l){return '<div>'+l+'</div>';}).join('')+'</div>'
@@ -2420,7 +2423,7 @@ function setLang(l,animate){
   $$('.langsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false');});
   $$('.cv-link').forEach(function(a){a.href='cv/Numan_AK_CV_'+(l==='tr'?'TR':'EN')+'.pdf';});
   if(animate) typeRole(l); else tw.textContent=tw.dataset[l];
-  moveInd(); renderGH(); if(window.__fclock)window.__fclock(); if(window.__labLang)window.__labLang(); if(window.__pager)setTimeout(window.__pager.size,60);
+  swapCards(); moveInd(); renderGH(); if(window.__fclock)window.__fclock(); if(window.__labLang)window.__labLang(); if(window.__pager)setTimeout(window.__pager.size,60);
 }
 $$('.langsw button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set,true);});});
 function setTheme(t){root.setAttribute('data-theme',t);store('theme',t);
@@ -4433,7 +4436,7 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
   var byId={};P.forEach(function(p){byId[p.id]=p;});
   function phone(){var el=$('.ph');if(!el||!el.dataset.p)return null;try{var n=atob(el.dataset.p).split('').reverse().join('');var t=$('.ph .ph-t');return {n:n,t:t?t.textContent:n};}catch(e){return null;}}
   function projHTML(id){var p=byId[id];if(!p)return '';
-    var cover=p.card||p.cover||'';
+    var cover=cardL(p.card||p.cover||'');
     var live=p.demo?'<a class="ql-live" href="'+p.demo+'" target="_blank" rel="noopener">▶ '+T('Canlı demo','Live demo')+'</a>'
       :p.main?'<a class="ql-live" href="'+p.site+'" target="_blank" rel="noopener">▶ '+t2(p.siteNote)+'</a><a href="'+p.main+'" target="_blank" rel="noopener">'+p.main.replace(/^https:\/\/(www\.)?/,'')+' <small class="lnote">'+t2(p.mainNote)+'</small></a>'
       :p.site?'<a class="ql-live" href="'+p.site+'" target="_blank" rel="noopener">▶ '+p.site.replace(/^https:\/\/(www\.)?/,'')+'</a>':'';
