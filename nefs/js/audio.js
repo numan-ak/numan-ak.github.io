@@ -125,6 +125,10 @@ export class Audio {
   // Yaşlı bir soluk: oyunun başında ve sonunda aynı
   old(inn, v = 1) { this.oi = ((this.oi ?? -1) + (inn ? 1 : 0)) || 0; if (!this.ek(inn ? 'al' : 'ver', 0.75 * v, { i: this.oi, send: 0.1 })) this.smp(inn ? 'alis' : 'birak', 0.36 * v, { rate: 0.68, lp: 3400, i: 1, tune: true }); }
   flood() { this.duck(0.2, 5); if (this.mu) { this.mu.g.cancelScheduledValues(0); this.mu.g.setTargetAtTime(0, this.c.currentTime, 0.15); } this.ek('sel', 1); for (let i = 0; i < 9; i++) this.smp('derinvur', 0.14 + i * 0.04, { at: i * 0.55, rate: 0.5 }); }
+  // Son ezgi: aynı ney, bu kez tamamı. Dem tutan ses ve uzaktan bendir
+  son() { if (!this.on) return; const c = this.c, n = c.currentTime; this.mT = n + 200; this.get('son').then((b) => { const t = c.currentTime, s = c.createBufferSource(), g = this.G(0); if (this.mu) { this.mu.g.cancelScheduledValues(0); this.mu.g.setTargetAtTime(0, t, 1.2); } this.cur?.b.g.setTargetAtTime(0, t, 3); s.buffer = b; s.connect(g); g.connect(this.master); g.gain.linearRampToValueAtTime(0.95, t + 2); s.start(t); this.sonS = g; }).catch(() => {}); }
+  sonBit() { if (this.sonS) { this.sonS.gain.cancelScheduledValues(0); this.sonS.gain.setTargetAtTime(0, this.c.currentTime, 0.8); this.sonS = null; } this.mT = 0; }
+  sus() { if (this.mu) { this.mu.g.cancelScheduledValues(0); this.mu.g.setTargetAtTime(0, this.c.currentTime, 0.04); this.mu.end = 0; } this.duck(0.08, 2.5); }
   cry(k) { this.smp('solal', 0.12 * k, { rate: 1.5, lp: 4200 }); this.smp('veris', 0.1 * k, { rate: 1.55, at: 0.26, lp: 3600 }); }
   whisper() { for (let i = 0; i < 3; i++) this.smp('fis', 0.13, { at: i * 0.28, pan: rand(-1, 1), rate: 0.94 }); }
   lie(n) { for (let i = 0; i < Math.max(2, n / 3); i++) this.smp('fis', 0.24, { at: i * 0.3, pan: Math.sin(i * 1.9) * 0.9, rate: 0.96 }); }

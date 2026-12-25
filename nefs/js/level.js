@@ -14,7 +14,7 @@ export function buildLevel() {
     spikes: [], checkpoints: [], chase: null, lurker: null, memories: [], decor: [],
     chapters: [], bells: [], hints: [], start: { x: -60, y: 0 }, finale: null, marks: {}, thoughts: [], sky: null, loop: null,
     plates: [], gates: [], stones: [], scales: [], belts: [], drives: [], echoes: [], shades: [], rooms: [],
-    well: null, lamp: null, ropes: [], levers: [], views: [], lifts: [], hunters: [], cares: [], quiet: [], lures: [], drowse: [], calls: [], pro: null, kursu: null, whispers: [], fakes: [], stalks: [], izler: [], vexes: [], slabs: [], dooms: [],
+    well: null, lamp: null, ropes: [], levers: [], views: [], lifts: [], hunters: [], cares: [], quiet: [], lures: [], drowse: [], calls: [], pro: null, kursu: null, whispers: [], fakes: [], stalks: [], izler: [], sanma: [], vexes: [], slabs: [], dooms: [],
   };
   // İlk ve son sahnenin yeri: köy, ağaç ve saman arabası
   const b = new Builder(-5600, 0); b.flat(1500).step(-420).flat(3200);
@@ -51,7 +51,7 @@ export function buildLevel() {
   decor('house', -5420, 0, { w: 170, h: 140, t: 'past' }); decor('tree', -5075, 0, { t: 'past' }); decor('house', -4860, 0, { w: 190, h: 150, t: 'past' }); decor('house', -4400, 0, { w: 160, h: 130, t: 'past' });
   b.flat(600).step(420);
   decor('wreck', -130, 0);
-  think(345, 'Dede?');
+  think(345, 'Kim var orada?');
   b.flat(420);
   solid(b.x, -18, 40, 18, { look: 'log' });
   b.flat(240).step(-42).flat(170).step(-60).flat(150).slope(240, 90).flat(150);
@@ -201,6 +201,8 @@ export function buildLevel() {
   // Gölge: arkanı dönünce gelir ve büyür. Yüzüne bakınca durur, üstüne yürüyünce geriler
   room('golge1', 'Arkandaki', '', ['Sırtın dönükken yaklaşıyor. Dönüp bakınca ne yapıyor?', 'Durdurmak yetmez. Üstüne yürüdüğünde geri çekilen odur.', 'Önce geri dön ve onu iyice uzağa sür. Sonra sandığı duvara it ve tırman.']);
   e = b.x; crate(e + 290, b.y); L.marks.golge1C = L.crates.length - 1; b.flat(600).step(-116); L.marks.golge1R = b.x; L.stalks.push({ x0: e, x1: b.x + 8, from: -190, lim: -480 }); b.flat(220).slope(240, 116).flat(160);
+  // Buldum sandığı ilk yer: sıcak bir ev. Oyun burada biter gibi yapar
+  cp(-40); mark('ev'); e = b.x; b.flat(760); L.sanma.push({ x0: e, x: e + 400, x1: b.x, y: b.y });
 
   // ───────── IV. GÖL ─────────
   b.flat(260); cp(-120);
@@ -329,6 +331,11 @@ export function buildLevel() {
   room('golge2', 'Onun ağırlığı', '', ['Bu kapı çok ağır açılıyor ve yavaş kapanıyor. Levhada uzun durmak gerek.', 'Seninle gelen birinin de ağırlığı var. Onu nasıl durduruyordun?', 'Levhayı geç, bekle. O levhaya basınca dönüp yüzüne bak. Kapı tamamen açılınca koş.']);
   e = b.x; plate(e + 150, 60, 'golge2'); b.flat(560); door(b.x, ['golge2'], { rise: 2.5, slow: 4 }); L.marks.golge2R = b.x + 60; L.stalks.push({ x0: e, x1: b.x + 50, from: -190, lim: -400 });
   b.flat(320);
+  // Buldum sandığı ikinci yer: alkış. Alkışlayanlar da kendisidir
+  mark('alkis'); e = b.x; b.flat(340); cp(-60); b.step(-26).flat(150).step(26).flat(150);
+  L.sanma.push({ x0: e, x: e + 400, x1: 0, y: b.y });
+  b.step(260).flat(50).step(-260).flat(170).step(-32).flat(150).step(260).flat(54).step(-260).flat(160).step(-32).flat(170).step(290).flat(52).step(-226).flat(330);
+  L.sanma[1].x1 = b.x - 60; L.marks.alkisR = b.x; b.flat(200); cp(-120);
 
   // ───────── VII. FISILTI ─────────
   // Baştan beri konuşan ses. İlgi gördükçe büyür, yürünüp geçilince söner. Ve hep yalan söyler.
@@ -464,6 +471,14 @@ export function buildLevel() {
   b.flat(1740); cp(-60);
   goat(b.x + 660, b.y - 940);
   b.flat(280);
+  // Gece: ışıklar yaklaşınca söner. Yolu gösteren, eğilince her şeyin içinden gelen ışıktır
+  mark('gece'); e = b.x; b.flat(60); cp(); b.flat(230);
+  const cukur = (w, dy = 0) => b.step(260).flat(w).step(dy - 260);
+  L.gece = { x0: e, y: b.y, sonen: [], son: 0, x1: 0 };
+  const sonen = (dx, dy, k) => L.gece.sonen.push({ x: b.x + dx, y: b.y - dy, k });
+  sonen(29, 74, 0); cukur(58); b.flat(74); cukur(60, -30).flat(96); cp(-60);
+  sonen(66, 66, 1); cukur(46, 14).flat(44); cukur(46, -28).flat(70); cukur(56, 44).flat(230); cp(-150);
+  L.marks.geceK = b.x; solid(b.x, b.y, 300, 8, { nur: true, look: 'nur' }); sonen(330, 52, 2); cukur(300); L.gece.son = b.x + 40; b.flat(700); L.marks.geceR = L.gece.x1 = b.x;
   // Saat kulesi: son tırmanış
   mark('tower');
   e = b.x; ey = b.y;
@@ -494,12 +509,13 @@ export function buildLevel() {
     ['chase', 'Göl', 'Durma. Uzun boşlukta eskiden bir kalas vardı.', 'Sonunda kaçacak yer kalmayacak. Belki de kaçmak gerekmiyordur.'], ['lure', 'Çan', 'Sudaki, sese gider.', 'Çanı çal, tümseğe kadar tek nefeste koş, soluklan, devam et.'],
     ['lock', 'Savak', 'Su iki seviyede durabilir.', 'Sandığı kuru dipte sağ duvara it, üstüne çık, bırak, yükselince zincire zıpla.'], ['press', 'Tokmaklar', 'Bugün çamur var, geçmişte tokmak. Aradaki boşluklar güvenli.'],
     ['swim1', 'Kuru göl', 'Artık su geçmişte. Nefesini tutunca yüzersin.'], ['swim2', 'Derin yamaç', 'Tek nefes yetmez. Duvardaki rafta soluklan.'],
-    ['loop', 'Dönen yol', 'Kaç kere aynı ağacın yanından geçtin?', 'Aradığın ileride değilse nerede olabilir?'], ['tower', 'Saat kulesi', 'Raflar soldan sağa, sağdan sola. Her rafta soluklan.'],
+    ['loop', 'Dönen yol', 'Kaç kere aynı ağacın yanından geçtin?', 'Aradığın ileride değilse nerede olabilir?'], ['gece', 'Gece', 'Gördüğün her ışık, sen varınca sönüyor.', 'Karanlıkta koşma. Dur, eğil, bekle. Sonra gördüğünü unutmadan yürü.', 'Son boşlukta ayağa kalkarsan yol da söner.'], ['tower', 'Saat kulesi', 'Raflar soldan sağa, sağdan sola. Her rafta soluklan.'],
+    ['ev', 'Sıcak ev', 'Burada çözülecek bir şey yok.', 'Işık gerçekten içeriden mi geliyor?'], ['alkis', 'Alkış', 'Durduklarında arkana bakma.', 'Koş. Boşlukların kenarında yavaşlama.'],
   ]) L.rooms.push({ x0: L.marks[id] - 200, id, name, h });
   // Bulmacanın bütün parçaları aynı karede görünsün diye kameranın geri çekildiği yerler
   const M = L.marks; L.views.push({ x0: M.kursu + 120, x1: M.kursuR, z: 0.66, dy: -30 }, { x0: M.arzu + 100, x1: M.arzuR, z: 0.9, dy: 0 }, { x0: -5600, x1: -4000, z: 0.92, dy: 0 }, { x0: M.asans - 40, x1: M.asansR + 160, z: 0.74, dy: -36 }, { x0: M.yem - 20, x1: M.yemR, z: 0.76, dy: 0 }, { x0: M.winch - 60, x1: M.winchR + 40, z: 0.74, dy: -10 }, { x0: M.golge1 - 420, x1: M.golge1R + 20, z: 0.8, dy: -14 }, { x0: M.golge2 - 100, x1: M.golge2R, z: 0.74, dy: 0 }, { x0: M.golge3 - 60, x1: M.golge3R, z: 0.86, dy: 0 }, { x0: M.kapan - 20, x1: M.kapanR, z: 0.84, dy: 0 }, { x0: M.ladder - 20, x1: M.ladderR + 40, z: 0.76, dy: -60 }, { x0: M.climb1 + 20, x1: M.climb1R + 40, z: 0.86, dy: -34 }, { x0: M.swing1 - 60, x1: M.swing1R + 30, z: 0.84, dy: -6 }, { x0: M.swing2 - 60, x1: M.swing2R + 30, z: 0.78, dy: -6 }, { x0: M.esik - 40, x1: M.esikR + 20, z: 0.86, dy: 0 }, { x0: M.late - 40, x1: M.lateR + 10, z: 0.8, dy: 0 }, { x0: M.load2 + 120, x1: M.load2R + 20, z: 0.9, dy: 0 });
   // Fenerli adam: geçmişin her yerinde birini arar, yaklaşınca kaybolur
-  L.dede = [[M.isle + 520, 'Dede?'], [M.bridge2 + 800, 0], [M.ball2 + 1060, 0], [M.lure + 1300, 0], [M.echo1 + 250, 0], [M.echo2 + 330, 0], [M.swing2R + 70, 0], [M.wish1 + 60, 0], [M.ladderR + 170, 'Seslendim, duymadı.'], [M.wish2 + 420, 0], [M.swim1R + 90, 0], [M.deepR + 210, 'Adımı söylüyor.']].map(([x, text]) => ({ x, y: groundY(b.pts, x), text }));
+  L.dede = [[M.isle + 520, 0], [M.bridge2 + 800, 0], [M.ball2 + 1060, 0], [M.lure + 1300, 0], [M.echo1 + 250, 0], [M.echo2 + 330, 0], [M.swing2R + 70, 0], [M.wish1 + 60, 0], [M.ladderR + 170, 'Seslendim, duymadı.'], [M.wish2 + 420, 0], [M.swim1R + 90, 0], [M.deepR + 210, 'Adımı söylüyor.']].map(([x, text]) => ({ x, y: groundY(b.pts, x), text }));
   // Gölgenin uzaktan göründüğü yerler. Her bölümde biraz daha geç kaybolur
   L.izler = [[M.pool2 + 760, 260], [M.bridge2 + 900, 230], [M.load1 - 130, 200], [M.gaflet - 170, 170], [M.echo5 - 150, 140], [M.doubt1 - 150, 110], [M.ladderR + 100, 85], [M.self1 - 130, 60]].map(([x, near]) => ({ x, y: groundY(b.pts, x), near }));
   L.rooms.sort((a, c) => a.x0 - c.x0);

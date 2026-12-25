@@ -9,6 +9,12 @@ export const K = {
 // Her ölümün kendi süresi vardır; bir saniyeden sonra zıplamak beklemeyi keser
 export const DUR = { fish: 2.7, beast: 2.7, spike: 2.1, drown: 2.9, ball: 2, press: 2.1, crush: 2.2, shade: 2.4, vex: 2.8, maw: 2.1, fall: 2, uyku: 4.4, buried: 2, trap: 2.2 };
 export const SKY = [[0, 0.8, 3.4], [1, 4.4, 8.2], [2, 9.2, 15]], SKY_END = 17;
+// Sahte sonların yazıları: [an, süre, küçük, büyük]
+const SAN = [
+  [[5, 4, '', 'Bir Numan AK oyunu'], [10.4, 3.4, 'Arayan', 'Nefes'], [15.2, 3.4, 'Bulan', 'Nefes'], [20, 5, '', 'Son']],
+  [[4.2, 2.3, 'Çalışan', 'Nefes'], [7.4, 2.2, 'Kazanan', 'Nefes'], [10.4, 2.1, 'Alkışlanan', 'Nefes'], [13.2, 2.2, 'Alkışlayan', 'Nefes']],
+  [[8, 5.5, '', 'Son']],
+];
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const toward = (v, t, d) => (v < t ? Math.min(t, v + d) : Math.max(t, v - d));
 
@@ -20,7 +26,7 @@ export class Sim {
     this.time = 0;
     this.cp = 0;
     this.deaths = 0;
-    this.memories = new Set(opts.memories || []); this.cared = new Set(opts.cared || []); this.called = new Set(opts.called || []); this.pro = null;
+    this.memories = new Set(opts.memories || []); this.cared = new Set(opts.cared || []); this.called = new Set(opts.called || []); this.pro = null; this.sandi = new Set(); this.kacti = false;
     this.walls = [];
     for (let i = 1; i < level.pts.length; i++) {
       const [ax, ay] = level.pts[i - 1], [bx, by] = level.pts[i];
@@ -65,7 +71,7 @@ export class Sim {
     this.rec = null; this.echo = null; this.driven = false; this.trail = null; this.shade = null; this.nefs = null; this.whole = this.L.stalks.some((q) => q.son && this.p.x > q.c);
     this.ropes = this.L.ropes.map((r) => ({ ...r, th: 0, om: 0 }));
     this.finale = 0; this.finaleHeld = 0;
-    this.skyT = 0; this.belly = null; this.loops = 0; this.loopOpen = cp >= 0 && at.x > this.L.loop.x0 + this.L.loop.len; this.far = -1e9;
+    this.san = null; this.sur = null; this.nur = 0; this.sabah = cp >= 0 && at.x > this.L.gece.son; this.skyT = 0; this.belly = null; this.loops = 0; this.loopOpen = cp >= 0 && at.x > this.L.loop.x0 + this.L.loop.len; this.far = -1e9;
   }
 
   // Kıza en yakın avcı
@@ -77,7 +83,7 @@ export class Sim {
     for (const [i, a, b] of SKY) if (t > a && t < b) return { i, k: (t - a) / (b - a) };
     return t > SKY_END ? { i: 3, k: 1 } : { i: -1, k: 0 };
   }
-  active(o) { if (o.light !== undefined) return this.skyPhase().i === o.light; return !o.t || (o.t === 'past') === this.past; }
+  active(o) { if (o.nur) return this.nur > 0.3; if (o.light !== undefined) return this.skyPhase().i === o.light; return !o.t || (o.t === 'past') === this.past; }
   waterAt(x, y) {
     for (const w of this.L.waters) if (x > w.x0 && x < w.x1 && w.cur < w.floor - 0.5 && y > w.cur && y <= w.floor + 2) return w;
     return null;
@@ -133,6 +139,7 @@ export class Sim {
     }
     if (this.belly) { this.inBelly(inp, dt); return; }
     if (this.pro) { this.proStep(inp, dt); return; }
+    if (this.san) { this.sanStep(inp, dt); return; }
     if (this.sleep) { this.sleep += dt; if (this.past) this.setPast(false); if (this.sleep > DUR.uyku || (inp.jump && this.sleep > 1.6)) { this.spawn(); this.emit('spawn'); } return; }
     if (p.bound) { // vesvese kilitler: ne yürünür ne nefes tutulur. Yalnız sığınılır
       p.bound += dt; inp = { x: 0, y: inp.y, hold: false }; if (p.kn > 1.5) { p.bound = 0; this.vex = 0; this.emit('sigin'); } else if (p.bound > 11) { this.die('vex'); return; }
@@ -144,7 +151,7 @@ export class Sim {
     this.machines(dt);
     this.moveCrates(dt);
     this.moveStones(dt);
-    this.shadows(); this.stalk(dt); if (this.dead) return;
+    this.shadows(); this.stalk(dt); if (this.dead) return; this.sanma(dt); if (this.dead || this.san) return;
     this.trials(dt); this.swingRopes(dt); p.offT = 0; p.regrab = Math.max(0, (p.regrab || 0) - dt); if (!this.load) p.full = false;
     if (p.state === 'mantle') this.mantle(dt);
     else if (p.state === 'hang') this.hang(dt);
@@ -167,6 +174,28 @@ export class Sim {
     } else if (q.st === 'bul') { const tx = q.n === 2 ? L.hide - 104 : p.x + (q.dx < p.x ? -34 : 34); q.dir = Math.sign(p.x - q.dx) || 1; q.dx = toward(q.dx, tx, 90 * dt); if (q.n === 2) { if (Math.abs(q.dx - tx) < 2 && q.t > 1) go('son'); } else if (q.t > 6 && Math.abs(q.dx - tx) < 2) this.startPro(1); }
     else if (q.st === 'son') { q.dir = 1; p.x = toward(p.x, L.hide - 70, 34 * dt); p.vx = p.x > L.hide - 70 ? -34 : 0; p.face = -1; if (q.t > 8.5) { this.ended = true; this.emit('end'); } }
     else if (q.st === 'su') { q.dx += 26 * Math.max(0, 1 - q.t / 1.6) * dt; if (q.t > 1.9) q.dir = -1; if (q.t > 6) { if (q.n === 1) { this.pro = null; this.past = false; this.spawn(-1); this.emit('basla'); } else { q.loops++; this.startPro(2); } } }
+  }
+  // ── Buldum sanmak: oyun üç kez bitmiş gibi yapar. k 0: rahatlık, 1: alkış, 2: vazgeçmek
+  sanBas(k) { this.san = { k, t: 0, i: 0, fresh: false }; const p = this.p; if (this.past) this.setPast(false); p.vy = 0; p.face = 1; this.breath = this.maxBreath; this.emit('san', { k }); }
+  sanStep(inp, dt) {
+    const q = this.san, p = this.p, t = (q.t += dt), S = SAN[q.k]; p.vx = toward(p.vx, 0, 300 * dt); p.x += p.vx * dt; p.jheld = !!inp.jump;
+    if (q.k === 2 && t > 1.2) { p.low = true; p.kn += dt; }
+    while (q.i < S.length && t >= S[q.i][0]) { this.emit('sanyaz', { k: q.k, d: S[q.i][1], a: S[q.i][2], b: S[q.i][3] }); q.i++; }
+    const any = !!(inp.hold || inp.x || inp.jump || inp.act); if (!any) q.fresh = true; let end = false;
+    if (q.k === 0) { if (t > 19) this.breath = this.maxBreath * clamp(1 - (t - 19) / 8, 0, 1); end = t > 27 || (q.fresh && inp.hold && t > 3); }
+    else if (q.k === 1) { if (t < 15.6 && (q.a = (q.a || 0) - dt) < 0) { q.a = 0.05; this.emit('alkis', { v: clamp(t / 3, 0, 1) }); } if (t > 15.6 && !q.dur) { q.dur = t; this.emit('dondu'); } if (t > 17.8 && !q.bak) { q.bak = t; this.emit('baktilar'); } end = t > 19.6; }
+    else end = t > 30 || (t > 15 && q.fresh && any);
+    if (end) { this.san = null; this.sandi.add(q.k); p.low = false; p.kn = 0; if (q.k === 2) p.face = -1; if (q.k === 0) this.emit('gasp'); this.emit('sanbit', { k: q.k }); }
+  }
+  // Alkışlayan kalabalık, alkış bitince peşine düşer
+  sanma(dt) {
+    const p = this.p, [A, B] = this.L.sanma;
+    if (p.x > A.x - 34 && p.x < A.x + 90 && p.ground && !this.sandi.has(0)) return this.sanBas(0);
+    if (p.x > B.x && p.x < B.x1) {
+      if (!this.sandi.has(1)) { if (p.ground) this.sanBas(1); return; }
+      if (!this.kacti && !this.sur) { this.sur = { x: p.x - 250, t: 0 }; this.emit('kos'); }
+    }
+    const s = this.sur; if (s) { s.t += dt; s.x += Math.min(123, 40 + s.t * 90) * dt; s.x = Math.max(s.x, p.x - 150); if (s.x > p.x - 9) { this.die('shade'); return; } if (p.x > B.x1) { this.sur = null; this.kacti = true; this.emit('dagildi', { x: s.x }); } }
   }
   // Balığın karnı: çırpındıkça kararır, durunca açılır
   inBelly(inp, dt) {
@@ -648,10 +677,19 @@ export class Sim {
     const sk = L.sky;
     if (p.x > sk.x0 && p.x < sk.x1 + 40) { const a = this.skyPhase().i; this.skyT += dt; const b = this.skyPhase().i; if (a !== b) this.emit('sky', { from: a, to: b }); } else if (p.x < sk.x0 && this.skyT < SKY_END) this.skyT = 0;
     // dönen yol
+    // gece: nefesini tutmadan eğilene dünya görünür, ayağa kalkınca yavaşça söner
+    const G = L.gece; if (p.x > G.x0 && p.x < G.x1 + 60 || this.sabah) {
+      if (this.sabah) this.nur = Math.min(1, this.nur + dt * 0.5);
+      else if (this.past) this.nur = Math.max(0, this.nur - dt * 2.4);
+      else if (p.low && p.ground) { if (p.kn > 0.5) { const o = this.nur; this.nur = Math.min(1, o + dt * 0.6); if (o < 0.02 && this.nur >= 0.02) this.emit('nur'); } }
+      else this.nur = Math.max(0, this.nur - dt * (p.x > L.marks.geceK - 6 ? 0.55 : 0.27));
+      G.sonen.forEach((q, i) => { if (!this.said.has('s' + i) && p.x > q.x - (q.k === 2 ? 352 : 118)) { this.said.add('s' + i); this.emit('sondu', { i, x: q.x }); } });
+      if (!this.sabah && p.x > G.son && p.ground) { this.sabah = true; this.emit('sabah'); }
+    } else this.nur = 0;
     const lp = L.loop;
     if (!this.loopOpen && p.x > lp.x0 - 200) {
       this.far = Math.max(this.far, p.x);
-      if (p.x > lp.x0 + lp.len) { p.x -= lp.len; this.far = p.x; this.loops++; this.emit('loop', { dx: -lp.len, n: this.loops }); }
+      if (p.x > lp.x0 + lp.len) { p.x -= lp.len; this.far = p.x; this.loops++; this.emit('loop', { dx: -lp.len, n: this.loops }); if (this.loops === 2 && !this.sandi.has(2)) this.sanBas(2); }
       else if (this.loops > 0 && p.x < this.far - 70) { this.loopOpen = true; this.emit('loopopen', { x: p.x }); }
     }
     // kapan ve avcı

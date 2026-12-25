@@ -307,7 +307,7 @@ export class Renderer {
     for (const q of s.crates) if (q.x < x1 && q.x + q.w > x0) this.crate(c, q, inkS, css(fog, 0.16), t);
     // zemin
     for (let k = Math.floor(x0 / this.CW); k <= Math.floor(x1 / this.CW); k++) { const o = this.terrainPath(k, t); c.fillStyle = inkS; c.fill(o.g); c.strokeStyle = css(sun, past ? 0.2 : 0.12); c.lineWidth = 0.9; c.stroke(o.top); }
-    this.wellBack(c, x0, x1, t, inkS, pal, T); this.lampBeasts(c, x0, x1, inkS, pal, T);
+    this.sicakEv(c, x0, x1, inkS, T); this.wellBack(c, x0, x1, t, inkS, pal, T); this.lampBeasts(c, x0, x1, inkS, pal, T);
     this.belts(c, x0, x1, t, inkS, pal, T); this.trials(c, x0, x1, inkS, pal, T, t); this.drawLife(c, x0, x1, inkS, sun, T, ch === 4 && !past);
     if (past) for (const d of this.L.dede) if (d.x > x0 - 60 && d.x < x1 + 60) { // fenerli adam
       const a = clamp((Math.abs(d.x - s.p.x) - 95) / 150, 0, 1); if (a > 0.01) { const w = Math.sin(T * 0.5 + d.x), bend = Math.max(0, Math.sin(T * 0.33 + d.x * 0.01)) ** 3, dir = Math.cos(T * 0.5 + d.x) > 0 ? 1 : -1, x = d.x + w * 26; c.save(); c.globalAlpha = a * 0.92; c.fillStyle = c.strokeStyle = back; person(c, x, d.y + 1, 46, { hat: true, dir, lean: 0.1 + bend * 0.75, walk: T * 3.2, a1: [0.8, -0.25 + bend * 0.8], a2: [-0.2, 0.9] }); const lx = x + dir * (15 + bend * 12), ly = d.y - 31 + bend * 17; lantern(c, lx, ly, 62 + Math.sin(T * 7) * 3, '255,206,120'); c.fillStyle = '#ffe9b0'; c.fillRect(lx - 2, ly - 3, 4, 6); c.restore(); }
@@ -325,7 +325,7 @@ export class Renderer {
     // dönen yolda önden yürüyen gölge
     const lp = this.L.loop, inLoop = s.p.x > lp.x0 - 260 && s.p.x < lp.x0 + lp.len + 80;
     if (inLoop && this.sh2 < 1 && s.p.x < this.L.end) { const k = this.sh2, a = clamp((s.p.x - lp.x0 + 260) / 160, 0, 1); c.save(); if (s.loops) c.globalAlpha = 0.62 * (1 - k * 0.5); else c.globalAlpha = 0.62 * a; c.translate(165 * (1 - k) ** 2, 0); this.girl.draw(c, s, inkS, inkS); c.restore(); }
-    this.gems(c, x0, x1, inkS, T);
+    this.gems(c, x0, x1, inkS, T); this.kalabalik(c, x0, x1, inkS, T);
     // yankı ışıktan, peşten gelen dumandandır
     if (s.echo && this.echoG.q && !past) { const e = s.echoAt(), k = 1; c.save(); c.globalAlpha = 0.34 * k; lantern(c, e.x, e.y - 18, 40, '214,226,255'); c.restore(); c.save(); c.globalAlpha = 0.85 * k; this.echoG.draw(c, { p: { x: e.x, y: e.y }, dead: 0 }, css(mix(sun, [255, 255, 255], 0.4)), css(sun)); c.restore(); }
     if (s.shade && this.shadeG.q) { c.save(); c.globalAlpha = 0.9; this.shadeG.draw(c, { p: { x: s.shade.x, y: s.shade.y }, dead: 0 }, '#000', '#1a0405'); c.restore(); }
@@ -343,7 +343,7 @@ export class Renderer {
     if (!past) this.fishFront(c, inkS, T, sun);
     // parçacıklar
     this.particles(c, pal, past, inkS);
-    this.lampDark(c, x0, x1, T);
+    this.lampDark(c, x0, x1, T); this.gece(c, x0, x1, T);
     // ── ekran uzayı: toz, yağmur, ön plan
     c.setTransform(v.s, 0, 0, v.s, 0, 0);
     const flood = past && ch === 4;
@@ -459,7 +459,7 @@ export class Renderer {
     c.fillStyle = c.strokeStyle = back;
   }
 
-  solid(c, o, t, inkS, pal) {
+  solid(c, o, t, inkS, pal) { if (o.nur) return;
     const past = t === 'past', r = rng((o.x | 0) + 7), { x, y, w, h } = o; c.fillStyle = c.strokeStyle = inkS;
     if (o.look === 'light') { // ışıktan köprü; güneşten sonra yalnız ince, sabit bir çizgi
       const { i, k } = this.s.skyPhase(), T = this.T, col = [[214, 230, 255], [226, 232, 240], [255, 214, 140], [255, 250, 236]][i] || [255, 255, 255], a = i === 3 ? 1 : clamp(k * 8, 0, 1) * (k > 0.72 ? 0.55 + 0.45 * Math.sin(T * 34) * (k - 0.6) : 1), hh = i === 3 ? 1.6 : 5 + i * 5;
@@ -593,6 +593,60 @@ export class Renderer {
     const m = this.L.lamp, s = this.s, tgt = s.p.x > m.x - 40 && s.p.x < m.x1 + 60 ? (s.lamp === 1 ? 1 : s.lamp === 2 ? 1 - s.lampT : 0.35) : 0; this.ld2 = lerp(this.ld2 || 0, tgt, 0.06); const a = this.ld2; if (s.lampT > 0 && s.p.x < m.x1 + 500) { const q = s.lampT * clamp((m.x1 + 500 - s.p.x) / 400, 0, 1), h = c.createLinearGradient(0, m.y - 340, 0, m.y + 60); h.addColorStop(0, `rgba(255,196,120,${0.12 * q})`); h.addColorStop(1, `rgba(255,214,150,${0.42 * q})`); c.save(); c.globalCompositeOperation = 'soft-light'; c.fillStyle = h; c.fillRect(x0 - 200, m.y - 900, x1 - x0 + 400, 1400); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.3; c.fillRect(x0 - 200, m.y - 900, x1 - x0 + 400, 900); c.restore(); } if (a < 0.01) return;
     const r = s.lamp === 2 ? 40 : 118 + Math.sin(T * 7) * 3, g = c.createRadialGradient(s.p.x, s.p.y - 20, r * 0.3, s.p.x, s.p.y - 20, r); g.addColorStop(0, 'rgba(1,2,3,0)'); g.addColorStop(1, `rgba(1,2,3,${0.965 * a})`); c.fillStyle = g; c.fillRect(x0 - 200, s.p.y - 900, x1 - x0 + 400, 1800);
     if (s.lamp !== 2) for (const b of m.beasts) if (Math.abs(b.x - s.p.x) < 420) { c.fillStyle = `rgba(255,208,140,${a * (0.5 + 0.4 * Math.sin(T * 1.7 + b.k * 2))})`; disc(c, b.x - 9, m.y - 90, 2.4); disc(c, b.x + 8, m.y - 91, 2.4); }
+  }
+  // Sıcak ev: uzaktan görülen ilk ılık renk. Sahte son bitince yüzü devrilir, arkasında ev yoktur
+  sicakEv(c, x0, x1, ink, T) {
+    const A = this.L.sanma[0], s = this.s; if (x1 < A.x0 - 300 || x0 > A.x1 + 200) return;
+    const w = 250, h = 168, X = A.x - w / 2, Y = A.y, done = s.sandi.has(0) || s.p.x > A.x + 90; if (done && this.dev === undefined) this.dev = s.san === null && this.evg ? 0 : 1;
+    if (!done) { this.evg = true; this.dev = undefined; } const q = done ? (this.dev = Math.min(1, this.dev + Math.min(0.05, Math.max(0, T - (this.evT ?? T))) * 1.35)) : 0, u = q * q, sy = Math.max(0.03, Math.cos(u * Math.PI / 2));
+    this.evT = T; c.save(); c.fillStyle = c.strokeStyle = ink; c.lineCap = 'round';
+    for (const dx of [18, w - 18]) { line(c, 4, X + dx, Y, X + dx, Y - h * 0.8); line(c, 3, X + dx, Y - h * 0.62, X + dx + (dx < 90 ? 44 : -44), Y); } line(c, 3, X + 18, Y - h * 0.5, X + w - 18, Y - h * 0.5); // gerideki destekler
+    c.translate(0, Y); c.scale(1, sy); c.translate(0, -Y); const k = 1 - q, f = 0.92 + 0.05 * Math.sin(T * 5.3) + 0.03 * Math.sin(T * 11.7);
+    if (q < 0.98) {
+      const n = clamp(1 - (Math.abs(s.p.x - A.x) - 60) / 700, 0.35, 1);
+      c.save(); c.globalCompositeOperation = 'lighter'; const g0 = c.createRadialGradient(A.x, Y - 60, 20, A.x, Y - 60, 360); g0.addColorStop(0, `rgba(255,150,64,${0.34 * k * f * n})`); g0.addColorStop(1, 'rgba(255,120,40,0)'); c.fillStyle = g0; c.fillRect(A.x - 360, Y - 420, 720, 430); c.restore();
+      const g = c.createRadialGradient(A.x + 34, Y - 74, 8, A.x + 20, Y - 60, 190); g.addColorStop(0, `rgb(${255 * (0.3 + 0.7 * k) | 0},${214 * (0.25 + 0.75 * k) | 0},${148 * (0.25 + 0.75 * k) | 0})`); g.addColorStop(0.45, `rgb(${226 * (0.2 + 0.8 * k) | 0},${142 * (0.2 + 0.8 * k) | 0},${74 * (0.2 + 0.8 * k) | 0})`); g.addColorStop(1, `rgb(${96 * (0.3 + 0.7 * k) | 0},${50 * (0.3 + 0.7 * k) | 0},${28 * (0.3 + 0.7 * k) | 0})`);
+      c.fillStyle = g; c.fillRect(X + 10, Y - h + 26, w - 20, h - 26); c.fillStyle = c.strokeStyle = '#2a120a';
+      // sofra, üç kişi, boş bir yer, asılı lamba, raf
+      c.fillRect(A.x + 8, Y - 33, 78, 5); line(c, 3.4, A.x + 16, Y - 30, A.x + 14, Y); line(c, 3.4, A.x + 78, Y - 30, A.x + 80, Y); for (const d of [24, 44, 64]) { c.beginPath(); c.ellipse(A.x + d, Y - 35, 6, 2.6, 0, 0, TAU); c.fill(); }
+      person(c, A.x + 100, Y - 1, 50, { sit: true, dir: -1, lean: 0.12 + Math.sin(T * 0.9) * 0.03, a1: [0.8, 0.35 + Math.sin(T * 1.3) * 0.12], a2: [0.6, 0.5] }); person(c, A.x + 52, Y - 12, 44, { skirt: true, dir: 1, lean: Math.sin(T * 0.7) * 0.05, a1: [0.5, 0.6], a2: [-0.4, 0.7] }); person(c, A.x + 28, Y - 12, 31, { dir: 1, lean: 0.08 + Math.sin(T * 1.1 + 1) * 0.05, a1: [0.6, 0.4], a2: [-0.2, 0.8] });
+      line(c, 1.2, A.x + 46, Y - h + 26, A.x + 46, Y - 92); c.beginPath(); c.moveTo(A.x + 34, Y - 84); c.lineTo(A.x + 58, Y - 84); c.lineTo(A.x + 51, Y - 93); c.lineTo(A.x + 41, Y - 93); c.fill(); if (k > 0.4) lantern(c, A.x + 46, Y - 80, 34 * f, '255,226,160');
+      c.fillRect(X + 24, Y - 98, 52, 3.4); for (const [d, a, b] of [[30, 7, 11], [41, 5, 15], [52, 9, 8], [65, 6, 12]]) c.fillRect(X + d, Y - 98 - b, a, b);
+      if (k > 0.5) { c.strokeStyle = 'rgba(255,232,196,.34)'; for (let i = 0; i < 3; i++) { const yy = Y - 40, o = T * 1.1 + i * 2; c.lineWidth = 1.4; c.beginPath(); c.moveTo(A.x + 24 + i * 20, yy); c.bezierCurveTo(A.x + 24 + i * 20 + Math.sin(o) * 5, yy - 8, A.x + 24 + i * 20 - Math.sin(o + 1) * 5, yy - 15, A.x + 24 + i * 20 + Math.sin(o + 2) * 4, yy - 23); c.stroke(); } }
+    }
+    c.fillStyle = ink; c.fillRect(X, Y - h + 14, 11, h - 14); c.fillRect(X + w - 11, Y - h + 14, 11, h - 14); c.beginPath(); c.moveTo(X - 18, Y - h + 27); c.lineTo(A.x, Y - h - 46); c.lineTo(X + w + 18, Y - h + 27); c.fill(); c.fillRect(X + 34, Y - h - 34, 17, 40);
+    c.restore(); c.fillStyle = c.strokeStyle = ink;
+  }
+  // Alkışlayanlar: hepsi aynı kız. Önce alkışlar, sonra durup bakar, sonra koşarlar
+  kalabalik(c, x0, x1, ink, T) {
+    const B = this.L.sanma[1], s = this.s; if (x1 < B.x0 - 200 || x0 > B.x1 + 700) return; const q = s.san?.k === 1 ? s.san : null; c.save();
+    if (!s.kacti && !s.sur && !s.sandi.has(1)) { const near = clamp(1 - (Math.abs(s.p.x - B.x) - 40) / 420, 0, 1);
+      for (let r = 0; r < 2; r++) for (let i = 0; i < 17; i++) { const side = i - 8, x = B.x + side * 27 + (r ? 13 : 0) + Math.sin(i * 7.1) * 6; if (!r && Math.abs(side) < 3) continue; if (r && !q && Math.abs(side) < 2) continue; const y = groundY(this.L.pts, x) + (r ? 1 : 3), H = (r ? 40 : 47) + ((i * 13) % 7) - 3, dir = x > s.p.x ? -1 : 1, cl = q && !q.dur ? Math.sin(T * 13 + i * 1.9) : 0;
+        c.globalAlpha = r ? 0.72 : 1; c.fillStyle = c.strokeStyle = r ? css([22, 26, 28]) : '#040506'; const st = q?.bak; person(c, x, y - (q && !q.dur ? Math.abs(Math.sin(T * 6.5 + i)) * 2.4 : 0), H, { skirt: true, dir, lean: st ? 0.22 * clamp((q.t - q.bak) * 2, 0, 1) : 0.02 * Math.sin(T + i), a1: q && !q.dur ? [0.62, -0.75 - cl * 0.12] : [0.3, 0.92], a2: q && !q.dur ? [0.5 + cl * 0.18, -0.8] : [-0.2, 0.94] });
+        if (st) { const a = clamp((q.t - q.bak) * 3 - i * 0.05, 0, 1); c.fillStyle = `rgba(236,240,236,${a * (r ? 0.6 : 0.95)})`; disc(c, x + dir * H * 0.055, y - H * 0.94, 1.1); disc(c, x + dir * H * 0.11, y - H * 0.94, 0.9); } }
+      if (near > 0.01) { c.globalAlpha = 1; c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(0, B.y - 400, 0, B.y); const a = near * (q?.dur ? 0.1 : 0.3); g.addColorStop(0, `rgba(255,236,196,${a})`); g.addColorStop(1, `rgba(255,214,150,${a * 0.35})`); c.fillStyle = g; c.beginPath(); c.moveTo(B.x - 14, B.y - 420); c.lineTo(B.x + 14, B.y - 420); c.lineTo(B.x + 100, B.y + 2); c.lineTo(B.x - 100, B.y + 2); c.fill(); }
+    } else if (s.sur) { const w = s.sur, b = clamp(1 - (s.p.x - w.x) / 260, 0, 1);
+      for (let i = 0; i < 30; i++) { const x = w.x - (i * 17.3) % 250 - Math.sin(i * 3 + T * 2) * 7, gy = Math.min(groundY(this.L.pts, x), groundY(this.L.pts, x - 40), groundY(this.L.pts, x + 40)), H = 42 + ((i * 29) % 34) * (0.6 + b * 0.5), y = gy + 3 - Math.abs(Math.sin(T * 9 + i * 1.3)) * 7; c.fillStyle = c.strokeStyle = i % 3 ? '#020303' : '#0b0e0f'; person(c, x, y, H, { skirt: true, dir: 1, lean: 0.5 + 0.12 * Math.sin(T * 8 + i), walk: T * 15 + i * 1.7, a1: [0.95, -0.2 + 0.35 * Math.sin(T * 11 + i)], a2: [0.8, 0.25 * Math.sin(T * 12 + i * 2) - 0.3] }); if (i % 2) { c.fillStyle = 'rgba(236,240,236,.9)'; const hx = x + H * 0.24, hy = y - H * 0.86; disc(c, hx, hy, 1.2); disc(c, hx + H * 0.05, hy, 1); } }
+      const g = c.createLinearGradient(w.x - 420, 0, w.x + 40, 0); g.addColorStop(0, 'rgba(0,0,0,.96)'); g.addColorStop(0.6, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(w.x - 900, s.p.y - 700, 940, 1400); }
+    c.restore(); c.fillStyle = c.strokeStyle = ink;
+  }
+  // Gece: önce her şey söner. Eğilince ışık bir yerden gelmez, her şeyin içinden çıkar
+  gece(c, x0, x1, T) {
+    const G = this.L.gece, s = this.s, p = s.p; if (x1 < G.x0 - 500 || x0 > G.x1 + 1400 || s.finale) return; const n = s.nur, on = s.sabah ? 0 : clamp((p.x - G.x0 + 240) / 280, 0, 1) * clamp((G.x1 - p.x) / 200, 0, 1);
+    const du = Math.min(0.1, Math.max(0, T - (this.gT ?? T))); this.gT = T; this.gd = lerp(this.gd || 0, on, 1 - Math.exp(-du * 3)); const D = this.gd * (0.988 - 0.62 * n); this.gr = lerp(this.gr || 0, n, 1 - Math.exp(-du * 4.5));
+    if (D > 0.004) { const r = 46, g = c.createRadialGradient(p.x, p.y - 16, 4, p.x, p.y - 16, r); g.addColorStop(0, `rgba(1,2,4,${D * 0.62})`); g.addColorStop(1, `rgba(1,2,4,${D})`); c.fillStyle = g; c.fillRect(x0 - 300, p.y - 1100, x1 - x0 + 600, 2200); }
+    c.save(); c.globalCompositeOperation = 'lighter';
+    G.sonen.forEach((q, i) => { this.sk ||= [1, 1, 1]; const lit = !s.said.has('s' + i) && !s.sabah; this.sk[i] = clamp(this.sk[i] + (lit ? 1.2 : -2) * du, 0, 1); const a = this.sk[i] * Math.min(1, this.gd * 1.4); if (a < 0.01) return; const f = 1 + 0.06 * Math.sin(T * 2.1 + i); c.globalAlpha = a;
+      if (q.k === 0) { lantern(c, q.x, q.y, 26 * f, '214,232,255'); c.fillStyle = '#f2f8ff'; disc(c, q.x, q.y, 1.9); } else if (q.k === 1) { lantern(c, q.x, q.y, 62 * f, '206,220,236'); c.fillStyle = '#e9eff6'; disc(c, q.x, q.y, 9); c.globalCompositeOperation = 'source-over'; c.fillStyle = '#05080c'; disc(c, q.x + 4.6, q.y - 2.2, 8); c.globalCompositeOperation = 'lighter'; } else { lantern(c, q.x, q.y, 170 * f, '255,178,92'); c.fillStyle = '#ffe2ae'; disc(c, q.x, q.y, 15); } });
+    const k = this.gr; if (k > 0.01) { const R = 60 + 560 * k, a0 = Math.max(x0 - 20, p.x - R), a1 = Math.min(x1 + 20, p.x + R); c.lineCap = 'round';
+      for (let i = Math.ceil(a0 / 4.6); i * 4.6 < a1; i++) { const h = Math.abs(Math.sin(i * 91.7) * 4375.5) % 1, h2 = Math.abs(Math.sin(i * 37.3) * 9241.3) % 1, x = i * 4.6 + h * 3, y = groundY(this.L.pts, x); if (y > G.y + 120 || Math.abs(groundY(this.L.pts, x + 3) - y) > 20 || Math.abs(groundY(this.L.pts, x - 3) - y) > 20) continue; const d = Math.abs(x - p.x) / R, a = k * (1 - d) ** 0.7 * (0.35 + 0.65 * Math.sin(T * 1.3 + h * 6.3) ** 2), H = (3 + h2 * 9) * (0.4 + 0.6 * k), sw = Math.sin(T * 0.9 + x * 0.02) * 2.2; if (a < 0.02) continue;
+        c.strokeStyle = `rgba(${226 + h * 29 | 0},${232 + h2 * 16 | 0},${196 + h * 34 | 0},${a * 0.95})`; c.lineWidth = 1.1; c.beginPath(); c.moveTo(x, y + 1); c.quadraticCurveTo(x, y - H * 0.6, x + sw, y - H); c.stroke(); if (h > 0.62) { c.fillStyle = `rgba(255,250,226,${a})`; disc(c, x + sw, y - H, 0.9 + h2 * 0.7); } if (h2 > 0.9) { const up = (T * 9 + h * 200) % 90; c.fillStyle = `rgba(255,246,214,${a * (1 - up / 90) * 0.8})`; disc(c, x + Math.sin(T + h * 9) * 6, y - up, 1); } }
+      // kenarlar: düşülecek yer de görünür
+      for (const w of s.walls) if (w.x > a0 && w.x < a1 && w.x > G.x0 && w.x < G.x1) { const a = k * (1 - Math.abs(w.x - p.x) / R) * 0.5, g = c.createLinearGradient(0, w.top, 0, w.top + 90); g.addColorStop(0, `rgba(250,244,214,${a})`); g.addColorStop(1, 'rgba(250,244,214,0)'); c.strokeStyle = g; c.lineWidth = 1.3; c.beginPath(); c.moveTo(w.x, w.top); c.lineTo(w.x, w.top + 90); c.stroke(); }
+      // eğilene görünen geçit: ışıktan teller
+      const b = this.L.solids.find((o) => o.nur), e = clamp((n - 0.12) / 0.4, 0, 1); if (e > 0) for (let i = 0; i <= 75; i++) { const x = b.x + i * 4, fl = n < 0.45 && !s.sabah ? 0.5 + 0.5 * Math.sin(T * 30 + i) : 1, a = e * fl * (0.55 + 0.45 * Math.sin(T * 2 + i * 0.7) ** 2) * (1 - clamp((Math.abs(x - p.x) - R * 0.7) / 200, 0, 1)); c.strokeStyle = `rgba(255,246,216,${a * 0.75})`; c.lineWidth = 1; c.beginPath(); c.moveTo(x, b.y); c.lineTo(x + Math.sin(T + i) * 2, b.y + 10 + 14 * Math.abs(Math.sin(i * 1.7 + T * 0.6))); c.stroke(); c.fillStyle = `rgba(255,252,236,${a})`; c.fillRect(x, b.y - 0.6, 4.2, 1.6); }
+      c.globalAlpha = 0.16 * k; lantern(c, p.x, p.y - 14, 90 + 90 * k, '255,244,214'); c.globalAlpha = 1; }
+    c.restore();
   }
   // Fısıltının sürüsü: ilgi gördükçe çoğalan kara kelebekler
   moths(c, s, T) {

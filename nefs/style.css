@@ -57,7 +57,7 @@ html.dik #line{bottom:calc(27*var(--vh))}html.dik #menu{background:linear-gradie
 @media(prefers-reduced-motion:reduce){#b-hold.call{animation:none;box-shadow:0 0 0 8px rgba(238,240,232,.2)}nav button{transition:none}}
 .e{font-style:normal;opacity:.24;transition:opacity 1.9s}
 #drop.full .e{opacity:1;transition:none}#drop p:empty{display:none}#drop.full p{opacity:0;transition:opacity .4s}
-#cred{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 20px calc(26*var(--vh));text-align:center;pointer-events:auto;opacity:0;transition:opacity 1.3s;background:radial-gradient(60% 40% at 50% 40%,rgba(5,10,13,.62),transparent)}#cred.show{opacity:1}#cred small{font-size:20px;letter-spacing:.06em;opacity:.78}#cred b{font-weight:400;font-size:clamp(38px,8vmin,76px);line-height:1.12;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.6)}#cred small:empty{display:none}
+#cred{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 20px calc(26*var(--vh));text-align:center;pointer-events:auto;opacity:0;transition:opacity 1.3s;background:radial-gradient(60% 40% at 50% 40%,rgba(5,10,13,.62),transparent)}#cred.show{opacity:1}#cred small{font-size:20px;letter-spacing:.06em;opacity:.78}#cred b{font-weight:400;font-size:clamp(38px,8vmin,76px);line-height:1.12;text-wrap:balance;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 22px rgba(0,0,0,.75)}#cred small:empty{display:none}
 #fin h1 .e{animation:don 5s 1.8s both}@keyframes don{0%{opacity:.24}100%{opacity:1;color:#ffe2a8;text-shadow:0 0 34px rgba(255,200,110,.55)}}
 @media(prefers-reduced-motion:reduce){#fin h1 .e{animation:none;opacity:1;color:#ffe2a8}}
 #breath{position:relative;width:168px;height:168px;display:grid;place-content:center;text-align:center;border-radius:50%;touch-action:none;margin-left:-6px;transform:scale(calc(1 + var(--k,0)*.1));background:radial-gradient(circle,rgba(238,240,232,calc(.05 + var(--k,0)*.3)),transparent 70%)}
@@ -98,3 +98,11 @@ html.yan #sub{touch-action:pan-x pan-y}
 #kur p{grid-column:1/-1;display:flex;justify-content:flex-end;flex-direction:row-reverse;gap:22px;margin-top:8px}#kur p button{min-height:46px;font-size:22px}#ui.hush #kur{visibility:inherit}
 html.kisa #kur img{width:46px;height:46px}
 #kur .pay{width:30px;height:30px;vertical-align:-6px;stroke:#ffd58a;animation:pay 1.8s ease-in-out infinite}#kur small b.ek{display:inline;font-size:inherit;color:#ffd58a}@keyframes pay{50%{transform:translateY(-4px)}}
+
+@font-face{font-family:"Amiri Quran";src:url(fonts/amiri-quran-arabic-400-normal.woff2) format("woff2");font-display:block;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+25CC}
+#ayet{position:absolute;inset:0 0 auto;height:calc(52*var(--vh));display:grid;grid-template-rows:1fr auto auto;justify-items:center;align-items:end;row-gap:calc(1.6*var(--vh));padding:calc(5*var(--vh)) 24px 0;text-align:center;pointer-events:none;color:#fff8e8;text-shadow:0 1px 3px rgba(20,28,32,.55),0 0 26px rgba(20,28,32,.6)}#ayet[hidden]{display:none}#ayet::before{content:'';position:absolute;inset:0 0 -14%;z-index:-1;background:linear-gradient(rgba(12,22,28,.7),rgba(12,22,28,.5) 58%,transparent);opacity:0;transition:opacity 4s ease}#ayet.on::before{opacity:1}
+#ayet>*{margin:0;opacity:0;transition:opacity 3.2s ease}#ayet>.show{opacity:1}
+#ayet>:nth-child(1){grid-area:1/1/4/2;align-self:center;font-size:clamp(26px,calc(6.4*var(--vh)),52px)}
+#ayet>:nth-child(2){font:400 clamp(30px,calc(9.4*var(--vh)),84px)/1.75 "Amiri Quran",serif}
+#ayet>:nth-child(3){font-size:clamp(20px,calc(4.9*var(--vh)),40px);line-height:1.25;text-wrap:balance}
+#ayet>:nth-child(4){font-size:clamp(14px,calc(2.9*var(--vh)),22px);opacity:0;letter-spacing:.03em}#ayet>small.show{opacity:.82}
