@@ -1,6 +1,7 @@
 // Oyunun saf benzetimi: ekran, ses ve ağdan habersizdir; Node içinde de çalışır.
 import { groundY } from './level.js';
 import { canliBas, canliAdim, canliEl, agacVar, gulle, gulleEl } from './canli.js';
+import { avcilar, tikirti } from './avci.js';
 
 export const K = {
   DT: 1 / 120, RUN: 140, WALK: 86, PACE: 0.68, ACC: 560, DEC: 860, AIR: 700, G: 980, JUMP: 304, HW: 6, H: 34, LOW: 17, CROUCH: 46,
@@ -315,7 +316,7 @@ export class Sim {
       const open = g.ids.every((i) => this.signals[i] || this.flags[i]), under = p.x + K.HW + 2 > g.x && p.x - K.HW - 2 < g.x + g.w;
       let prop = 0; if (!open) { for (const c of this.crates) if (c.x + c.w > g.x && c.x < g.x + g.w && Math.abs(c.y + c.h - g.y - g.full) < 8) prop = Math.max(prop, (c.h + 1) / g.full); for (const q of this.stones) if (!q.held && q.x > g.x - 5 && q.x < g.x + g.w + 5 && Math.abs(q.y - g.y - g.full) < 8) prop = Math.max(prop, 13 / g.full); } // altına konan şey kapıyı tutar
       const k0 = g.k; const T = open ? g.rise || 0.75 : g.slow || 0.9, yer = Math.min(prop, g.k); if (open !== g.yon) { g.yon = open; g.v = 0; }
-      if (open) { g.v = Math.min(1.12 / T, g.v + (5.2 / T / T) * dt); g.k = Math.min(1, g.k + g.v * dt); } else if (under || g.k <= yer) { g.v = 0; } else { g.v = g.slow > 1.5 ? Math.min(1.03 / T, g.v + (18 / T / T) * dt) : g.v + (2 / T / T) * dt; g.k = Math.max(yer, g.k - g.v * dt); } // zincire bağlı kapı makaranın izin verdiği hızda iner
+      if (open) { g.v = Math.min(1.12 / T, g.v + (5.2 / T / T) * dt); g.k = Math.min(1, g.k + g.v * dt); } else if (under || g.k <= yer) { g.v = 0; } else { g.v = g.slow > 1.5 ? Math.min(1.03 / T, g.v + (18 / T / T) * dt) : g.v + (2 / T / T) * dt; const kk = g.k - g.v * dt; if (prop && kk <= yer && !g.sik) { g.sik = true; const c = this.crates.find((c) => c.x + c.w > g.x && c.x < g.x + g.w && Math.abs(c.y + c.h - g.y - g.full) < 8); if (c) c.ez = 1; this.emit('sikisti', { x: g.x + g.w / 2, y: g.y + g.full, v: g.v, tas: !c }); } g.k = Math.max(yer, kk); } if (open) g.sik = false; // zincire bağlı kapı makaranın izin verdiği hızda iner
       if ((k0 === 0) !== (g.k === 0) && Math.abs(p.x - g.x) < 700) this.emit('gate', { open: g.k > 0, x: g.x });
       g.h = g.full * (1 - g.k);
     }
@@ -348,7 +349,7 @@ export class Sim {
     for (const c of this.crates) if (c.x + c.w > s.x + 1 && c.x < s.x + s.w - 1 && Math.abs(c.y + c.h - old) < 4) c.y = y - c.h;
     for (const o of this.stones) if (!o.held && o.x > s.x && o.x < s.x + s.w && Math.abs(o.y - old) < 4) o.y = y;
   }
-  birakTas() { const p = this.p, s = this.stones.find((q) => q.held); if (!s) return; const dik = p.ground && Math.abs(p.vx) < 30; s.held = false; this.load = 0; const x = p.x + p.face * 11; s.x = this.free(x, p.y) ? x : p.x; s.y = p.y - (dik ? 3 : 14); s.vy = 20; s.vx = dik ? 0 : p.vx * 0.55; this.emit('put', { x: s.x }); }
+  birakTas() { const p = this.p, s = this.stones.find((q) => q.held); if (!s) return; const dik = p.ground && Math.abs(p.vx) < 30; s.held = false; this.load = 0; const x = p.x + p.face * 11; s.x = this.free(x, p.y) ? x : p.x; s.y = p.y - (dik ? 3 : 14); s.vy = 20; s.vx = dik ? 0 : p.vx * 0.55; this.emit('put', { x: s.x }); tikirti(this, s.x, p.y, 320, 1); }
   // El: taş alıp bırakır, kol çeker, kulplu sandığı tutar
   hands(inp, dt) {
     const p = this.p, e = !!inp.act && !p.aheld; p.aheld = !!inp.act; this.near = null; p.eg = Math.max(0, (p.eg || 0) - dt);
@@ -611,7 +612,7 @@ export class Sim {
     }
 
     // ── x ekseni
-    p.push = false;
+    p.push = false; p.duvT = Math.max(0, (p.duvT || 0) - dt);
     let belt = 0; for (const c of this.L.belts) if (this.active(c) && p.y <= c.y + 6 && this.over(c, p.x, p.y, p.ground ? 6 : 74)) belt = c.v; // bant üstünde zıplamak da kurtarmaz
     const dx = (p.vx + belt) * dt;
     if (dx) {
@@ -644,7 +645,7 @@ export class Sim {
       }
       p.x = nx;
       if (hit) {
-        p.vx = 0;
+        p.vx = 0; if (ax && Math.sign(ax) === dir && p.ground && hit.top < p.y - 20) p.duvT = 0.12;
         if (ax && Math.sign(ax) === dir && this.tryMantle(hit.top, dir, hit.ref)) return;
       }
     }
@@ -665,7 +666,7 @@ export class Sim {
     if (p.vy >= 0 && (ny >= g || stick)) {
       if (!was) {
         const h = g - p.fall;
-        this.emit('land', { x: p.x, v: p.vy, look, wet: depth });
+        this.emit('land', { x: p.x, v: p.vy, look, wet: depth }); if (p.vy > 190) tikirti(this, p.x, g, 90 + p.vy * 0.5, (p.vy - 120) / 420);
         if (h > K.FALL && !(w && (!w.inv || this.past))) { p.y = g; this.die('fall'); return; }
         if (h > K.HARD && !w) { p.stun = 0.42; p.limp = 3.6; this.emit('hard', { x: p.x }); } // orta yükseklik: diz çöküp sendeler
       }
@@ -685,7 +686,8 @@ export class Sim {
     if (groundY(this.L.pts, lead) < c.y + c.h - 4) return false;
     for (const wl of this.walls) if (c.y + c.h > wl.top + 4 && c.y < wl.bot && (m > 0 ? c.x + c.w <= wl.x + 0.01 && lead > wl.x : c.x >= wl.x - 0.01 && lead < wl.x)) return false;
     for (const s of this.solidsNear(nx, nx + c.w, c)) if (s.y < c.y + c.h - 1 && s.y + s.h > c.y) return false;
-    c.x = nx; c.pushed = this.time; if (this.past) c.moved = true;
+    const ust = this.crates.filter((o) => o !== c && !o.hung && Math.abs(o.y + o.h - c.y) < 3 && o.x + o.w / 2 > c.x && o.x + o.w / 2 < c.x + c.w); c.x = nx; c.pushed = this.time; if (this.past) c.moved = true;
+    for (const o of ust) this.pushCrate(o, m * 0.94); // üstteki sürtünmeyle gelir, biraz geride kalır
     return true;
   }
 
@@ -722,15 +724,7 @@ export class Sim {
     }
     // kapan ve avcı
     for (const c of this.crates) if (c.trap && c.open && p.ride === c && Math.abs(c.x + c.w / 2 - p.x) < 9) { c.open = false; this.die('trap'); }
-    for (const hu of this.hunters) {
-      // Silüet yemdir: avcı, kız burnunun dibine inmedikçe ona gider. Yerdeki silüeti kapar, yüksektekinin altında bekler
-      const bait = hu.bait && this.echo && !(Math.abs(p.y - hu.y) < 40 && Math.abs(p.x - hu.x) < 130) ? this.echoAt() : null;
-      const seen = p.x > hu.x0 - 260 && p.x < hu.x1, tr = this.crates.find((c) => c.trap), d = p.x - hu.x; hu.t += dt;
-      if (hu.st === 'uyku') { if (Math.abs(d) < 270 && seen) { hu.st = 'uyan'; hu.t = 0; this.emit('beast', { x: hu.x }); } } else if (hu.st === 'uyan') { hu.f = Math.sign(d) || -1; if (hu.t > 0.75) hu.st = 'av'; } else if (hu.st === 'av') {
-        const tx = clamp(bait ? bait.x : p.x, hu.x0, hu.x1); if (Math.abs(tx - hu.x) > 14) hu.f = Math.sign(tx - hu.x); hu.v = toward(hu.v, Math.abs(tx - hu.x) > 6 ? hu.f * 178 : 0, 420 * dt); hu.x = clamp(hu.x + hu.v * dt, hu.x0, hu.x1); if (bait && Math.abs(bait.y - hu.y) < 34 && Math.abs(bait.x - hu.x) < 30) { this.echo = null; this.emit('echoend'); this.emit('eaten', { x: bait.x, y: bait.y }); } hu.lost = !bait && (!seen || Math.abs(d) > 620) ? (hu.lost || 0) + dt : 0;
-        if (tr && tr.open && Math.abs(tr.y + tr.h - hu.y) < 6 && Math.abs(hu.x - tr.x - tr.w / 2) < 15) { tr.open = false; tr.grip = false; hu.x = tr.x + tr.w / 2; hu.st = 'kapan'; hu.t = 0; hu.v = 0; this.emit('snared', { x: hu.x }); } else if (Math.abs(p.y - hu.y) < 34 && d * hu.f > -20 && d * hu.f < 52) this.die('beast'); else if (hu.lost > 3.5) hu.st = 'don';
-      } else if (hu.st === 'don') { hu.f = Math.sign(hu.home - hu.x) || 1; hu.x = toward(hu.x, hu.home, 60 * dt); if (hu.x === hu.home) hu.st = 'uyku'; else if (Math.abs(d) < 270 && seen) hu.st = 'av'; } else if (hu.st === 'kapan') { if (hu.t < 3 && Math.abs(p.y - hu.y) < 34 && d * hu.f > 8 && d * hu.f < 46) this.die('beast'); if (hu.t > 3 && hu.t < 3 + dt * 1.5) this.emit('tired'); } else if (hu.st === 'ozgur') { hu.f = 1; hu.x += (hu.t > 1.4 ? 34 : 0) * dt; }
-    }
+    avcilar(this, dt); if (this.dead) return;
     // geçmişte ağlayan çocuk: yanında durmak yeter
     for (const q of this.cares) if (q.kind === 'cocuk' && !this.cared.has(q.i)) { q.k = this.past && Math.abs(p.x - q.x) < 46 && Math.abs(p.vx) < 8 && Math.abs(p.y - q.y) < 10 ? q.k + dt : Math.max(0, q.k - dt); if (q.k > 2.4) { this.cared.add(q.i); this.emit('cared', { kind: q.kind, x: q.x, i: q.i }); } }
     this.doom = !p.ground && p.state === 'free' && !p.swim && p.vy > 130 && (L.spikes.some((q) => p.x > q.x0 && p.x < q.x1 && p.y > q.y - 215 && p.y < q.y) || this.floorUnder(p.x, p.y) - p.y + (p.vy * p.vy) / (2 * K.G) > 185) && !this.waterAt?.(p.x, this.floorUnder(p.x, p.y) - 4);

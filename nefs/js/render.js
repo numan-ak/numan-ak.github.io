@@ -2,6 +2,7 @@ import { VIEW } from './ekran.js';
 import { groundY, kaziklar } from './level.js';
 import { Hayvan, hayvanCiz } from './hayvan.js';
 import { evArka, evOrtu, yerSofrasi, fener, fenerSalla } from './ev.js';
+import { ipAdim, ipCiz } from './ip.js';
 import { agaclar, makine, sinekCiz, karincalar, deveCiz, uzakAslan, evAgi, tasCiz, duvarCiz, moloz, gulleCiz, kuleBalik, mekanik, kapiYeri, carkCiz, nabizCiz } from './canliciz.js';
 import { rng, person, lantern, goat, house, minaret, poplar, crane, pylon, excavator, cart, wreck, catfish, line, disc, hoard, crowd, arches, frame, head } from './art.js';
 import { Girl } from './girl.js';
@@ -152,7 +153,13 @@ export class Renderer {
 
   update(dt, T) {
     this.T = T; const s = this.s, p = s.p;
+    const chN = Math.max(0, this.L.chapters.filter((q) => q.x <= p.x).length - 1), ev = !!s.pro, acik = !ev && !this.L.solids.some((o) => o.look === 'plant' && p.x > o.x - 60 && p.x < o.x + o.w + 60);
+    this.girl.ruz = ev ? 0 : this.ruzgar(p.x); this.girl.yagis = acik && !s.past && (chN === 2 || chN === 3 || chN === 8); this.girl.soguk = !ev && !s.past && !p.swim && (this.girl.yagis || chN === 1 || (this.girl.wet || 0) > 0.4); this.es = (this.es || 0) + (ev ? 0 : this.ruzgar(p.x)) * dt;
     this.girl.update(s, dt, T); const G0 = this.girl;
+    if (!s.dead && !p.swim && G0.q) { // ıslak elbiseden damlar, bastığı yerde iz kalır
+      if (G0.wet > 0.06 && Math.random() < dt * 11 * G0.wet) { const h = G0.toWorld(p, (Math.random() - 0.5) * 9, G0.q.hip + 7); this.burst('drop', h[0], h[1], 1, { v: 7, r: 1, w: 2, life: 0.6 }); }
+      const a = Math.floor(G0.ph * 2); if (a !== this.adim0) { this.adim0 = a; if (G0.wet > 0.1 && p.ground && !p.ride && !s.waterAt(p.x, p.y)) { (this.izs ||= []).push({ x: p.x + p.face * 5, y: groundY(this.L.pts, p.x + p.face * 5), t: 0, k: G0.wet, sl: p.sl || 0 }); if (this.izs.length > 26) this.izs.shift(); } }
+    } if (this.izs) for (const q of this.izs) q.t += dt;
     if (G0.puff) { const e = G0.puff, f = Math.sign(G0.face || 1), h = G0.q ? G0.toWorld(p, 6.5, G0.q.hip - 13.5) : [p.x, p.y - 28]; G0.puff = 0; if (!p.swim && !s.dead) for (let i = 0; i < 3 + e * 8; i++) this.parts.push({ kind: 'breath', x: h[0] + f * i * 0.7, y: h[1] + (Math.random() - 0.5), vx: f * (16 + e * 44) * (0.6 + Math.random() * 0.6) + p.vx * 0.7, vy: 3 + Math.random() * 7 * e, r: 0.5 + e * 0.6 * Math.random(), rot: Math.random() * TAU, spin: Math.random() - 0.5, life: -i * 0.02, max: 0.9 + e * 0.8 }); this.onBreath?.(false, e); }
     if (G0.inh) { this.onBreath?.(true, G0.inh); G0.inh = 0; }
     const hz = s.dead ? 1.13 : s.past ? 1.035 + 0.05 * ease3((G0.low || 0)) : 1; this.hzoom = lerp(this.hzoom || 1, hz, 1 - Math.exp(-dt * (s.past ? 1.4 : 4)));
@@ -172,7 +179,7 @@ export class Renderer {
     this.fade += (this.fadeT - this.fade) * (1 - Math.exp(-dt * (this.fadeT > this.fade ? 2.6 : 5)));
     for (const q of this.parts) {
       q.life += dt; q.x += q.vx * dt; q.y += q.vy * dt;
-      if (q.kind === 'bubble') { q.vy = lerp(q.vy, -34, dt * 3); q.vx = Math.sin(T * 5 + q.r * 9) * 9; } else if (q.kind === 'breath') { q.vx *= 1 - dt * 2.6; q.vy = lerp(q.vy, -7, dt * 1.6); } else if (q.kind === 'drop' && s.waterAt(q.x, q.y)) { this.poke(q.x, 5 + q.r * 4, 0); q.life = q.max; } else if (q.kind === 'smoke') { q.vy = lerp(q.vy, -16, dt * 2); q.vx *= 0.97; } else if (q.kind === 'chip') { q.vy += 620 * dt; const g = groundY(this.L.pts, q.x); if (q.y > g) { q.y = g; q.vy *= -0.3; q.vx *= 0.6; } } else if (q.kind === 'dust') { q.vx *= 0.94; q.vy = q.vy * 0.94 - 3 * dt; } else q.vy += 420 * dt;
+      if (q.kind === 'bubble') { q.vy = lerp(q.vy, -34, dt * 3); q.vx = Math.sin(T * 5 + q.r * 9) * 9; } else if (q.kind === 'breath') { q.vx += ((s.pro ? 0 : this.ruzgar(q.x) * 34) - q.vx * 0.4) * dt; q.vx *= 1 - dt * 2.2; q.vy = lerp(q.vy, -7, dt * 1.6); } else if (q.kind === 'drop' && s.waterAt(q.x, q.y)) { this.poke(q.x, 5 + q.r * 4, 0); q.life = q.max; } else if (q.kind === 'drop' && q.vy > 0 && q.y > groundY(this.L.pts, q.x)) { q.life = q.max; } else if (q.kind === 'smoke') { q.vy = lerp(q.vy, -16, dt * 2); q.vx *= 0.97; } else if (q.kind === 'chip') { q.vy += 620 * dt; const g = groundY(this.L.pts, q.x); if (q.y > g) { q.y = g; q.vy *= -0.3; q.vx *= 0.6; } } else if (q.kind === 'dust') { q.vx = q.vx * 0.94 + (s.pro ? 0 : this.ruzgar(q.x)) * 70 * dt; q.vy = q.vy * 0.94 - 3 * dt; } else q.vy += 420 * dt;
     }
     this.parts = this.parts.filter((q) => q.life < q.max);
     if (s.past && !s.dead && s.p.swim && Math.random() < dt * 7) { const h = this.girl.toWorld(p, 6, -28); this.burst('bubble', h[0], h[1], 1, { v: 14, r: 1.5, life: 1.8, w: 2 }); }
@@ -186,8 +193,19 @@ export class Renderer {
   spring(w) { let q = this.springs.get(w); if (!q) { const n = Math.max(4, Math.ceil((w.x1 - w.x0) / 9)); q = { n, h: new Float32Array(n + 2), v: new Float32Array(n + 2) }; this.springs.set(w, q); } return q; }
   poke(x, power, wide = 2) { for (const w of this.L.waters) if (x > w.x0 && x < w.x1 && w.cur < w.floor - 2) { const q = this.spring(w), i = Math.round((x - w.x0) / 9); for (let k = -wide; k <= wide; k++) if (i + k > 0 && i + k <= q.n) q.v[i + k] += power * (1 - Math.abs(k) / (wide + 1)); } }
   waveAt(w, x) { const q = this.springs.get(w); if (!q) return 0; const u = (x - w.x0) / 9, i = Math.max(0, Math.min(q.n, u | 0)); return lerp(q.h[i], q.h[i + 1], u - i); }
+  // Tek rüzgâr: esinti dünyayı soldan sağa tarar; ot, atkı, ip, toz ve sis aynı anda eğilir
+  ruzgar(x) { const T = this.T, a = Math.sin(T * 0.23 - x * 0.0011), b = Math.sin(T * 0.61 - x * 0.0034 + 1.7), d = Math.sin(T * 1.9 - x * 0.011); return (0.16 + 0.84 * Math.max(0, a * 0.7 + b * 0.5) ** 1.5) * (1 + 0.22 * d) * (this.s.past ? 0.45 : 1); }
+  // Basılan tahta esner, çöken taş yaylanır; kızın ayağı da onunla iner
+  esneme(dt) {
+    const s = this.s, p = s.p; let c = 0; for (const q of s.slabs) { if (Math.abs(q.x - p.x) > 500 || q.gone) continue; const on = p.ground && Math.abs(p.y - q.y) < 3 && p.x > q.x - 5 && p.x < q.x + q.w + 5; q.sg ??= 0; q.sv ??= 0; if (on) q.sx = p.x; const u = on ? 1 - Math.abs((p.x - q.x) / q.w - 0.5) * 1.5 : 0; q.sv += (((on ? (1.6 + 3.4 * (q.age / q.hold || 0)) * Math.max(0.2, u) : 0) - q.sg) * 330 - q.sv * 12) * dt; if (on && !q.on0) q.sv += 26; q.on0 = on; q.sg += q.sv * dt; if (on) c = q.sg; }
+    for (const o of this.L.solids) if (o.sira !== undefined && o.bk && p.ground && Math.abs(p.y - o.y) < 3 && Math.abs(p.x - o.x - 15.5) < 16) c = Math.max(c, o.bk);
+    this.cokme = lerp(this.cokme || 0, c, 1 - Math.exp(-dt * 26));
+    // çekiç inince yer sıçrar, yakındaki taşlar da
+    for (const h of this.L.hammers) { if (Math.abs(h.x - p.x) > 700) continue; const k = s.hammerY(h).k; if (k > 0.98 && !(h.k0 > 0.98) && s.past) { this.zip = { x: h.x + h.w / 2, y: h.y1, t: 0 }; const u = 1 - Math.abs(h.x - p.x) / 700; this.shake = Math.max(this.shake, 5 * u * u); this.burst('dust', h.x + h.w / 2, h.y1, 9, { v: 90, w: h.w, r: 2.6, spread: 3 }); this.burst('chip', h.x + h.w / 2, h.y1, 3, { v: 80, w: h.w, r: 1.1, life: 0.7 }); } h.k0 = k; } if (this.zip) { this.zip.t += dt; if (this.zip.t > 0.6) this.zip = null; }
+  }
+  sicra(x, y) { const z = this.zip; if (!z || Math.abs(x - z.x) > 260 || Math.abs(y - z.y) > 90) return 0; const t = z.t - Math.abs(x - z.x) / 1500, v = 70 * (1 - Math.abs(x - z.x) / 260), h = v * t - 490 * t * t; return t > 0 && h > 0 ? h : 0; }
   life(dt, T) {
-    mekanik(this, dt);
+    mekanik(this, dt); ipAdim(this, dt); this.esneme(dt);
     const s = this.s, p = s.p, w = s.waterAt(p.x, p.y);
     if (w && Math.abs(p.y - 34 - w.cur) < 60 && p.y > w.cur) this.poke(p.x + p.face * 5, Math.abs(p.vx) * dt * 5 * (Math.random() + 0.4), 1);
     for (const c of s.crates) if (c.vy && Math.abs(c.x - p.x) < 500 && Math.abs(c.vy) > 8) this.poke(c.x + c.w / 2, clamp(c.vy, -60, 60) * dt * 3, 2);
@@ -207,7 +225,7 @@ export class Renderer {
     c.lineWidth = 1.1; c.beginPath();
     for (let k = Math.floor(x0 / 13); k < x1 / 13; k++) {
       const m = ((k % 960) + 960) % 960, r = rng(m + 91), q = r(); if (q < (dry ? 0.9 : 0.66) || inPlant) continue; const x = k * 13 + r() * 9; if (bare.some((f) => x > f.x0 - 4 && x < f.x1 + 4)) continue; const y = groundY(this.L.pts, x); if (Math.abs(groundY(this.L.pts, x + 3) - y) > 8 || this.L.spikes.some((g) => x > g.x0 - 16 && x < g.x1 + 16)) continue;
-      const st = (r() - 0.5) * 15, h = 7 + r() ** 1.6 * 17, d = x - p.x, near = Math.abs(d) < 30 && Math.abs(p.y - y) < 40 ? (1 - Math.abs(d) / 30) : 0, b = st + Math.sin(T * 1.5 + x * 0.05) * 2.4 + near * (Math.sign(d || 1) * 9 + p.vx * 0.05); c.moveTo(x, y + 1); c.quadraticCurveTo(x + b * 0.25, y - h * 0.6, x + b, y - h * (1 - near * 0.35));
+      const st = (r() - 0.5) * 15, h = 7 + r() ** 1.6 * 17, d = x - p.x, near = Math.abs(d) < 30 && Math.abs(p.y - y) < 40 ? (1 - Math.abs(d) / 30) : 0, b = st + this.ruzgar(x) * (9 + h * 0.35) + Math.sin(T * 3.1 + x * 0.05) * 1.1 + near * (Math.sign(d || 1) * 9 + p.vx * 0.05); c.moveTo(x, y + 1); c.quadraticCurveTo(x + b * 0.25, y - h * 0.6, x + b, y - h * (1 - near * 0.35));
     }
     c.stroke();
     for (const b of this.birds) if (b.x > x0 && b.x < x1) { const y = b.fly ? b.y : groundY(this.L.pts, b.x); if (!b.fly) { const pk = Math.max(0, Math.sin(T * 1.3 + b.s * 3)) ** 8; c.save(); c.translate(b.x, y - 4); c.scale(b.d, 1); disc(c, 0, 0, 3.6, 2.3); disc(c, 3.2, -2.6 + pk * 4.4, 1.7); line(c, 0.9, 4.6, -2.6 + pk * 4.6, 6.6, -2.1 + pk * 4.8); line(c, 1.4, -3, 0.2, -6.6, 1.4); line(c, 0.7, 0.4, 2, 0.4, 4.4); c.restore(); } else { const f = Math.sin(T * 21 + b.s) * 6; line(c, 1.7, b.x - 8, b.y - f, b.x - 2, b.y - 1.4, b.x, b.y, b.x + 2, b.y - 1.4, b.x + 8, b.y - f); } }
@@ -215,7 +233,7 @@ export class Renderer {
   mist(c, v, X, T, col, a, seed) {
     this.pf ||= (() => { const o = document.createElement('canvas'); o.width = 256; o.height = 96; const x = o.getContext('2d'), r = rng(5); for (let i = 0; i < 46; i++) { const px = 40 + r() * 176, py = 34 + r() * 30, q = 14 + r() * 24, g = x.createRadialGradient(px, py, 0, px, py, q); g.addColorStop(0, 'rgba(255,255,255,.1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(px - q, py - q, q * 2, q * 2); } return o; })();
     const key = col.map((n) => n >> 3).join(); this.pc ||= new Map(); let o = this.pc.get(key); if (!o) { if (this.pc.size > 24) this.pc.clear(); o = document.createElement('canvas'); o.width = 256; o.height = 96; const x = o.getContext('2d'); x.drawImage(this.pf, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = css(col); x.fillRect(0, 0, 256, 96); this.pc.set(key, o); }
-    for (let i = 0; i < 4; i++) { const w = 330 + i * 90, sp = v.w + w, x = ((((i * 211 + seed * 97 + T * (5 + i * 2) - X * (0.55 + i * 0.12)) % sp) + sp) % sp) - w; c.globalAlpha = a * (0.65 + 0.35 * Math.sin(T * 0.2 + i * 2 + seed)); c.drawImage(o, x, v.h * (0.44 + ((i * 0.37 + seed * 0.21) % 0.42)), w, 110 + i * 14); }
+    for (let i = 0; i < 4; i++) { const w = 330 + i * 90, sp = v.w + w, x = ((((i * 211 + seed * 97 + T * (3 + i * 1.2) + (this.es || 0) * (16 + i * 6) - X * (0.55 + i * 0.12)) % sp) + sp) % sp) - w; c.globalAlpha = a * (0.65 + 0.35 * Math.sin(T * 0.2 + i * 2 + seed)); c.drawImage(o, x, v.h * (0.44 + ((i * 0.37 + seed * 0.21) % 0.42)), w, 110 + i * 14); }
     c.globalAlpha = 1;
   }
   // Derinlik: her yüzey kaçış noktasına doğru uzanır, böylece kamera kaydıkça yan ve üst yüzler açılıp kapanır
@@ -242,6 +260,7 @@ export class Renderer {
       if (r.agac !== undefined) continue;
       if (r.kind === 'ladder') { const a = r.x - 6.5, b = r.x + 6.5, y1 = r.y0 + r.len + 14; for (const x of [a, b]) { line(c, 2.4, x, r.y0 - 4, x, y1); c.strokeStyle = hi; line(c, 0.5, x - 0.9, r.y0 - 3, x - 0.9, y1); c.strokeStyle = inkS; } for (let y = Math.ceil(r.y0 / 11) * 11; y < y1; y += 11) { const k = Math.sin(y * 3.7) * 0.9; line(c, 2, a - 1.6, y + k, b + 1.6, y - k); c.strokeStyle = hi; line(c, 0.5, a, y + k - 0.9, b, y - k - 0.9); c.strokeStyle = inkS; } for (const x of [a, b]) { c.beginPath(); c.moveTo(x - 1.4, y1 - 1); c.lineTo(x, y1 + 5); c.lineTo(x + 1.4, y1 - 1); c.fill(); } continue; }
       if (r.kind === 'root') { const q = rng(r.x | 0); for (let i = 0; i < 5; i++) { const o = (i - 2) * 2.6, end = r.y0 + r.len * (i === 2 ? 1 : 0.35 + q() * 0.55), f = q() * 6; c.lineWidth = i === 2 ? 3.4 : 1.2 + q(); c.beginPath(); c.moveTo(r.x + 14 + o, r.y0 - 3); c.quadraticCurveTo(r.x + 3 + o, r.y0 - 6, r.x + o * 0.6, r.y0 + 12); for (let y = r.y0 + 12; y < end; y += 9) c.lineTo(r.x + o * 0.8 + Math.sin(y * 0.09 + f) * 2 + (y - r.y0) / r.len * Math.sin(T * 1.1 + i) * 1.4, y); c.stroke(); } c.strokeStyle = hi; c.lineWidth = 0.6; c.beginPath(); for (let y = r.y0 + 12; y < r.y0 + r.len; y += 9) c.lineTo(r.x - 1.6 + Math.sin(y * 0.09) * 2, y); c.stroke(); for (let y = r.y0 + 22; y < r.y0 + r.len; y += 27) { const d = (y / 27 | 0) % 2 ? 1 : -1; c.save(); c.translate(r.x + d * 4, y); c.rotate(d * 0.7 + Math.sin(T * 1.6 + y) * 0.12); c.beginPath(); c.ellipse(0, 0, 3.6, 1.5, 0, 0, TAU); c.fill(); c.restore(); } continue; }
+      if (r.B) { ipCiz(this, c, r, inkS, hi); continue; }
       // ip: tutulan yere kadar gergin, aşağısı geriden gelir
       const g = Math.sin(r.th), k = Math.cos(r.th), h = mine ? Math.min(r.len, p.rr + p.rlen - 4) : r.len * 0.5, hx = r.x + g * h, hy = r.y0 + k * h, lag = clamp(r.om * (mine ? 0.42 : 0.26), -0.8, 0.8), rest = Math.max(mine ? 10 : 0, r.len - h), th2 = r.th - lag, ex = hx + Math.sin(th2) * rest, ey = hy + Math.cos(th2) * rest, mx = hx + g * rest * 0.5, my = hy + k * rest * 0.5, sl = mine ? 0 : Math.sin(T * 0.9 + r.x) * 2;
       const way = (o) => { c.beginPath(); c.moveTo(r.x + o, r.y0); c.lineTo(hx + o + sl * 0.4, hy); c.quadraticCurveTo(mx + o + sl * 0.7, my, ex + o + sl, ey); c.stroke(); };
@@ -314,8 +333,9 @@ export class Renderer {
     for (const q of s.crates) if (q.x < x1 && q.x + q.w > x0) this.crate(c, q, inkS, css(fog, 0.16), t);
     // zemin
     for (let k = Math.floor(x0 / this.CW); k <= Math.floor(x1 / this.CW); k++) { const o = this.terrainPath(k, t); c.fillStyle = inkS; c.fill(o.g); c.strokeStyle = css(sun, past ? 0.2 : 0.12); c.lineWidth = 0.9; c.stroke(o.top); }
+    if (this.izs) for (const q of this.izs) if (q.t < 7 && q.x > x0 && q.x < x1) { c.save(); c.globalAlpha = Math.min(1, 1.3 * q.k) * (1 - q.t / 7); c.translate(q.x, q.y + 0.7); c.rotate(Math.atan(q.sl)); c.fillStyle = css(mix(pal[4] || sun, sun, 0.55), 0.75); c.beginPath(); c.ellipse(0, 0, 4.6, 0.75, 0, 0, TAU); c.ellipse(4.8, 0.1, 1.5, 0.55, 0, 0, TAU); c.fill(); c.restore(); } c.fillStyle = c.strokeStyle = inkS;
     if (this.dev > 0.9 && Math.abs(this.L.sanma[0].x - s.p.x) < 700) evAgi(c, this.L.sanma[0].x - 107, this.L.sanma[0].y - 134, 74, T, sun);
-    this.sicakEv(c, x0, x1, inkS, T); this.wellBack(c, x0, x1, t, inkS, pal, T); this.lampBeasts(c, x0, x1, inkS, pal, T);
+    this.sicakEv(c, x0, x1, inkS, T); this.wellBack(c, x0, x1, t, inkS, pal, T); { const m = this.L.lamp, G = this.girl, sk = s.lamp === 1 && !past ? Math.sin(G.ph * TAU) * 0.035 * Math.min(1, Math.abs(s.p.vx) / 60) + Math.sin(T * 1.3) * 0.008 : 0; c.save(); if (sk) { c.translate(0, m.y); c.transform(1, 0, sk, 1, 0, 0); c.translate(0, -m.y); } this.lampBeasts(c, x0, x1, inkS, pal, T); c.restore(); }
     this.belts(c, x0, x1, t, inkS, pal, T); this.trials(c, x0, x1, inkS, pal, T, t); this.drawLife(c, x0, x1, inkS, sun, T, ch === 4 && !past);
     agaclar(this, c, x0, x1, inkS, pal, T); makine(this, c, x0, x1, inkS, pal, T); karincalar(this, c, x0, x1, inkS, pal, T); deveCiz(this, c, x0, x1, inkS, pal, T); c.fillStyle = c.strokeStyle = inkS;
     for (const d of this.L.sofralar) if (d.x > x0 - 60 && d.x < x1 + 60) { yerSofrasi(c, d.x, d.y, T, past, Math.abs(d.x - s.p.x)); if (d.x > this.L.marks.ladderR) { c.fillStyle = 'rgb(74,40,70)'; for (const k of [0, 1, 2]) { c.beginPath(); c.arc(d.x - 13 + k * 3.6, d.y - 7.4 - (k % 2) * 1.6, 2, 0, 7); c.fill(); c.fillRect(d.x - 13.4 + k * 3.6, d.y - 11 - (k % 2) * 1.6, 0.8, 2); } c.fillStyle = 'rgb(92,104,52)'; for (let k = 0; k < 6; k++) { c.beginPath(); c.ellipse(d.x + 9 + (k % 3) * 2.6, d.y - 7 - (k > 2 ? 1.7 : 0), 1.3, 1, 0.5, 0, 7); c.fill(); } } }
@@ -345,8 +365,12 @@ export class Renderer {
     // kız
     if (s.kum > 0.05) { c.save(); c.beginPath(); c.rect(s.p.x - 90, s.p.y - 120, 180, 121); c.clip(); c.translate(0, Math.min(30, s.kum * 7)); }
     const gc = s.pro?.gec || 0; if (gc) { const E = this.L.pro, kx = E.x1 - 21, k = 1 - 0.2 * gc; c.save(); c.beginPath(); c.rect(gc > 0.3 ? E.x1 - 38 : E.x1 - 120, E.y - 88, gc > 0.3 ? 35 : 200, 90); c.clip(); c.translate(kx, E.y - 5 * gc); c.scale(k, k); c.translate(-kx, -E.y); c.globalAlpha = clamp((1 - gc) * 3.2, 0, 1); }
+    if (s.pro?.fener && !gc && s.pro.st !== 'son' && this.girl.q) { // elindeki ışık sallandıkça duvardaki gölgesi de sallanır, büyür küçülür
+      const E = this.L.pro, a = this.fs?.a || 0, d = Math.sign(this.girl.face) || 1, k = 1.42 + 0.12 * a * d; c.save(); c.beginPath(); c.rect(E.x0, E.y - 196, E.x1 - E.x0, 196); c.clip(); c.globalAlpha = 0.3; c.translate(s.p.x - d * 9, E.y); c.transform(1, 0, d * 0.42 + a * 0.75, 1, 0, 0); c.scale(k, k * 1.08); c.translate(-s.p.x, -E.y); { const o = (this.gol ||= Object.assign(document.createElement('canvas'), { width: 520, height: 260 })), g = o.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 520, 260); g.setTransform(2, 0, 0, 2, (130 - s.p.x) * 2, (120 - s.p.y) * 2); this.girl.draw(g, s, '#0a0402', '#0a0402'); c.globalAlpha = 0.17; for (const [u, v] of [[-0.7, 0], [0.7, 0.4], [0, -0.6]]) c.drawImage(o, s.p.x - 130 + u, s.p.y - 120 + v, 260, 130); } c.restore();
+    }
+    const cok = !gc && this.cokme > 0.05 ? this.cokme : 0; if (cok) { c.save(); c.translate(0, cok); }
     { const f = this.toLight(sx, sy, v), al = ch === 4 && !past ? 0.55 : 1; const k = 0.24; this.footShade(c, s, f, ink); this.girl.draw(c, s, s.pro ? '#0b0705' : inkS, RED[t], { d: f, c: css(mix(sun, [255, 255, 255], 0.25), al), skin: s.pro ? '#5a3320' : css(mix(ink, sun, k)), cloth: s.pro ? '#23130d' : css(mix(ink, fog, 0.17)), far: s.pro ? '#2a1810' : css(mix(ink, fog, 0.2)), carry: s.load ? (k) => { const n = this.girl.toWorld(s.p, 8.2, -17.4 + (this.girl.q.h1[1] + 14)); if (s.stones.some((q) => q.held && q.ek)) this.ekmek(k, n[0], n[1] - 2, T); else this.rock(k, n[0], n[1], 0.2 * Math.sign(this.girl.face), T); } : null }); }
-    if (s.kum > 0.05) c.restore(); if (s.pro) evOrtu(this, c);
+    if (cok) c.restore(); if (s.kum > 0.05) c.restore(); if (s.pro) evOrtu(this, c);
     this.front(c, t, inkS, pal, T); if (gc) c.restore(); sinekCiz(this, c, inkS, pal, T); deveCiz(this, c, x0, x1, inkS, pal, T, true);
     // suyun önü
     for (const w of this.L.waters) if (w.x1 > x0 && w.x0 < x1 && w.cur < w.floor - 1) this.waterFront(c, cv, w, x0, x1, t, pal, v, T);
@@ -358,11 +382,11 @@ export class Renderer {
     c.setTransform(v.s, 0, 0, v.s, 0, 0);
     const flood = past && ch === 4;
     for (const m of this.motes) {
-      const dr = flood ? -16 : past ? -5 : ch === 4 ? 3 : 8, mx = (((m.x * v.w * 1.3 - (X + this.off) * 0.5 * m.z + Math.sin(T * 0.4 + m.s) * 14 + T * (past ? 5 : 9)) % (v.w + 20)) + v.w + 20) % (v.w + 20) - 10, my = (((m.y * v.h * 1.2 - Y * 0.5 * m.z + T * dr * m.z) % (v.h + 20)) + v.h + 20) % (v.h + 20) - 10;
+      const dr = flood ? -16 : past ? -5 : ch === 4 ? 3 : 8, mx = (((m.x * v.w * 1.3 - (X + this.off) * 0.5 * m.z + Math.sin(T * 0.4 + m.s) * 14 + T * (past ? 3 : 4) + (this.es || 0) * 46 * m.z) % (v.w + 20)) + v.w + 20) % (v.w + 20) - 10, my = (((m.y * v.h * 1.2 - Y * 0.5 * m.z + T * dr * m.z) % (v.h + 20)) + v.h + 20) % (v.h + 20) - 10;
       c.fillStyle = css(sun, (past ? 0.5 : 0.3) * (0.5 + 0.5 * Math.sin(T * 0.8 + m.s))); disc(c, mx, my, m.r * m.z * 0.8);
     }
     const inside = this.L.solids.find((o) => o.look === 'plant' && s.p.x > o.x - 60 && s.p.x < o.x + o.w + 60);
-    if (!past && (ch === 2 || ch === 3 || ch === 8) && !inside) { c.strokeStyle = css(sun, 0.13); c.lineWidth = 0.7; c.beginPath(); for (let i = 0; i < 80; i++) { const m = this.motes[i % 70], q = i * 0.317, x = (((q * v.w * 1.9 - X * 0.8 * m.z - T * 60) % (v.w + 60)) + v.w + 60) % (v.w + 60), y = ((m.y + i * 0.13) * v.h + T * (420 + m.z * 160) - Y * 0.6) % (v.h + 40) - 20; c.moveTo(x, y); c.lineTo(x - 2.4, y + 17); } c.stroke(); }
+    if (!past && (ch === 2 || ch === 3 || ch === 8) && !inside) { c.strokeStyle = css(sun, 0.13); c.lineWidth = 0.7; c.beginPath(); for (let i = 0; i < 80; i++) { const m = this.motes[i % 70], q = i * 0.317, x = (((q * v.w * 1.9 - X * 0.8 * m.z + (this.es || 0) * 180) % (v.w + 60)) + v.w + 60) % (v.w + 60), y = ((m.y + i * 0.13) * v.h + T * (420 + m.z * 160) - Y * 0.6) % (v.h + 40) - 20; c.moveTo(x, y); c.lineTo(x + 1 + 7 * this.ruzgar(this.s.p.x), y + 17); } c.stroke(); }
     if (!flood) this.mist(c, v, (X + this.off) * 1.3, T * 1.4, fog, 0.5, 5);
     this.passing(c, v, T, sun, ink);
     this.lid = lerp(this.lid || 0, s.sleep ? 1 : s.drow * (s.past ? 0.2 + 0.8 * s.breath / s.maxBreath : 1), 0.12); if (this.lid > 0.02 || s.sleep) { const k = this.lid, h2 = v.h * (s.sleep ? Math.min(0.52, 0.2 + s.sleep * 0.2) : k * k * 0.2) * (s.sleep ? 1 : 0.8 + 0.2 * Math.sin(T * 1.3)); c.fillStyle = `rgba(255,206,140,${0.16 * k})`; c.fillRect(0, 0, v.w, v.h); c.fillStyle = 'rgba(8,5,4,.94)'; for (const q of [0, 1]) { c.beginPath(); const y = q ? v.h : 0, d = q ? -1 : 1; c.moveTo(-10, y); c.lineTo(-10, y + d * h2 * 0.35); c.quadraticCurveTo(v.w / 2, y + d * h2 * 1.7, v.w + 10, y + d * h2 * 0.35); c.lineTo(v.w + 10, y); c.fill(); } }
@@ -521,7 +545,7 @@ export class Renderer {
     }
     for (const q of s.slabs) if (see(q.x, q.x + q.w)) {
       const k = q.age / q.hold, sh = q.age && !q.gone ? Math.sin(T * 60) * k * 1.4 : 0; c.fillStyle = ink;
-      if (!q.gone) { c.fillRect(q.x + sh, q.y + k * 1.5, q.w, q.h); if (q.age) { const r = rng(q.x | 0); c.strokeStyle = css(sun, 0.25 + 0.5 * k); c.lineWidth = 1; c.beginPath(); for (let i = 0; i < 5; i++) { let x = q.x + r() * q.w, y = q.y; c.moveTo(x, y); for (let j = 0; j < 3; j++) { x += (r() - 0.5) * 14 * k; y += q.h / 3; c.lineTo(x, y); } } c.stroke(); } } else if (q.gone < 1.6) { const n = Math.max(2, Math.round(q.w / 22)), r = rng(q.x | 0); for (let i = 0; i < n; i++) { const t = q.gone, x = q.x + (i + 0.5) * (q.w / n), y = q.y + 490 * t * t * (0.8 + r() * 0.4); c.save(); c.translate(x, y + 6); c.rotate(t * (r() - 0.5) * 7); c.fillRect(-q.w / n / 2, -6, q.w / n - 2, 12); c.restore(); } }
+      if (!q.gone) { const sg = q.sg || 0, m = clamp(((q.sx ?? q.x + q.w / 2) - q.x) / q.w, 0.15, 0.85), eg = (u) => q.y + k * 1.5 + sg * (u < m ? 1 - ((m - u) / m) ** 2 : 1 - ((u - m) / (1 - m)) ** 2); c.beginPath(); for (let i = 0; i <= 12; i++) c.lineTo(q.x + sh + q.w * i / 12, eg(i / 12)); for (let i = 12; i >= 0; i--) c.lineTo(q.x + sh + q.w * i / 12, eg(i / 12) + q.h); c.fill(); if (q.age) { const r = rng(q.x | 0); c.strokeStyle = css(sun, 0.25 + 0.5 * k); c.lineWidth = 1; c.beginPath(); for (let i = 0; i < 5; i++) { let x = q.x + r() * q.w, y = q.y; c.moveTo(x, y); for (let j = 0; j < 3; j++) { x += (r() - 0.5) * 14 * k; y += q.h / 3; c.lineTo(x, y); } } c.stroke(); } } else if (q.gone < 1.6) { const n = Math.max(2, Math.round(q.w / 22)), r = rng(q.x | 0); for (let i = 0; i < n; i++) { const t = q.gone, x = q.x + (i + 0.5) * (q.w / n), y = q.y + 490 * t * t * (0.8 + r() * 0.4); c.save(); c.translate(x, y + 6); c.rotate(t * (r() - 0.5) * 7); c.fillRect(-q.w / n / 2, -6, q.w / n - 2, 12); c.restore(); } }
     }
     for (const d of s.dooms) if (see(d.x0, d.x1)) { // kaya zaten defalarca inmiştir: izleri zeminde durur
       c.fillStyle = ink; const w = d.x1 - d.x0; c.fillRect(d.x0, d.cy - 300, w, 300); c.strokeStyle = ink; for (const k of [0.12, 0.88]) line(c, 5, d.x0 + w * k, d.cy - 300, d.x0 + w * k, d.cy - 900); c.fillStyle = css(sun, 0.16); for (let i = 0; i < 9; i++) c.fillRect(d.x0 + 14 + i * (w / 9), d.cy - 3, w / 9 - 18, 1.3); if (!d.on) { const r = rng(d.x0 | 0); c.strokeStyle = css(sun, 0.3); c.lineWidth = 1; c.beginPath(); for (let i = 0; i < 16; i++) { const x = d.x0 + 20 + r() * (w - 40); c.moveTo(x, d.y + 1); c.lineTo(x + (r() - 0.5) * 24, d.y + 5 + r() * 9); } c.stroke(); }
@@ -545,7 +569,9 @@ export class Renderer {
   }
   // Avcı: uyur, uyanır, atılır, yakalanır, yorulur
   hunterDraw(c, x0, x1, ink, pal, T, h) {
-    if (!h || !h.hv || h.x < x0 - 200 || h.x > x1 + 200) return; const e = this.eks?.h === h ? this.eks : null; this.postu(c, h.hv, e ? e.x : h.x, h.y, h.f, ink, pal, T, h.yat > 0.6 ? 0 : 1);
+    if (!h || !h.hv || h.x < x0 - 200 || h.x > x1 + 200) return; const e = this.eks?.h === h ? this.eks : null; this.postu(c, h.hv, e ? e.x : h.x, h.y - (e ? 0 : h.hz || 0), h.f * (h.cev ? Math.max(0.34, Math.abs(1 - 2 * h.cev)) : 1), ink, pal, T, h.yat > 0.6 && !(h.duy > 0.3) ? 0 : 1);
+    if (!e && h.hz > 1) { c.save(); c.globalAlpha *= 0.5 * (1 - h.hz / 44); c.fillStyle = ink; c.beginPath(); c.ellipse(h.x, h.y - 0.6, 46 - h.hz * 0.4, 2.4, 0, 0, TAU); c.fill(); c.restore(); }
+    if (h.yor > 0.4 && h.st === 'av' && Math.random() < 0.09 * h.yor) this.burst('breath', h.x + h.f * 66, h.y - 52, 2, { v: 22, r: 0.8, life: 0.9 });
     if (h.yat > 0.8 && Math.random() < 0.02) this.burst('breath', h.x + h.f * 62, h.y - 14, 2, { v: 8, r: 0.6, life: 1.4 });
   }
   wellFront(c, x0, x1, t, ink, pal, T) {
@@ -557,10 +583,11 @@ export class Renderer {
   hayvanlar(dt, T) {
     const s = this.s, p = s.p; if (!s.dead) this.eks = null; const e = this.eks;
     for (const h of s.hunters) {
-      const hv = (h.hv ||= new Hayvan('sirtlan')); if (h.yat === undefined) h.yat = h.st === 'uyku' ? 1 : 0; const lie = h.st === 'uyku' || (h.st === 'kapan' && h.t > 3) || (h.st === 'ozgur' && h.t < 1.4); h.yat = lerp(h.yat, lie ? 1 : 0, 1 - Math.exp(-dt * (lie ? 3 : 7))); if (Math.abs(h.x - p.x) > 1600) continue;
+      const hv = (h.hv ||= new Hayvan('sirtlan')); if (h.yat === undefined) h.yat = h.st === 'uyku' ? 1 : 0; const lie = (h.st === 'uyku' && (h.duy || 0) < 0.75) || (h.st === 'kapan' && h.t > 3) || (h.st === 'ozgur' && h.t < 1.4); h.yat = lerp(h.yat, lie ? 1 - 0.3 * (h.duy || 0) : 0, 1 - Math.exp(-dt * (lie ? 3 : 7))); if (Math.abs(h.x - p.x) > 1600) continue;
       if (e?.h === h) { hv.adim(e.x, h.f, { ...e, yat: 0, dt }); continue; }
-      const d = (p.x - h.x) * h.f, near = h.st === 'av' && Math.abs(p.y - h.y) < 40 && d > 0, sic = near && h.v * h.f > 60 ? ease3(clamp((118 - d) / 62, 0, 1)) : 0, tut = h.st === 'kapan' && h.t < 3 ? 1 - h.t / 3.4 : 0;
-      h.sic = lerp(h.sic || 0, sic, 1 - Math.exp(-dt * 22)); hv.adim(h.x, h.f, { dt, yat: h.yat, sic: h.sic, cok: h.st === 'uyan' ? 0.55 : near ? clamp((260 - d) / 120, 0, 1) * 0.35 * (1 - h.sic) : 0, bas: h.st === 'uyan' ? -0.1 : h.st === 'don' ? 0.55 : tut ? Math.sin(T * 9) * 0.5 : near ? 0.3 : 0.1, sar: tut ? Math.sin(T * 13) * 0.22 * tut : 0, cene: tut ? 0.35 + 0.3 * Math.sin(T * 11) : h.st === 'uyan' ? 0.5 : 0.12 + h.sic * 0.85 });
+      const d = (p.x - h.x) * h.f, near = h.st === 'av' && Math.abs(p.y - h.y) < 40 && d > 0, ger = h.at && h.at < 0.2 ? ease3(h.at / 0.2) : 0, sic = h.at > 0.2 ? Math.sin(clamp((h.at - 0.2) / 0.46, 0, 1) * Math.PI) ** 0.6 : 0, pant = (h.yor || 0) * Math.sin(T * 15), tut = h.st === 'kapan' && h.t < 3 ? 1 - h.t / 3.4 : 0;
+      h.sic = lerp(h.sic || 0, sic, 1 - Math.exp(-dt * 22)); hv.adim(h.x, h.f, { dt, yat: h.yat, sic: h.sic, cok: h.st === 'uyan' ? 0.55 : ger ? ger : h.top ? 0.6 * (h.top / 0.42) : h.kay ? 0.42 : near ? clamp((260 - d) / 120, 0, 1) * 0.3 * (1 - h.sic) + 0.06 * pant : 0.05 * pant, bas: h.st === 'uyku' ? -0.75 * (h.duy || 0) + 0.1 : ger ? 0.55 * ger : h.kay ? -0.3 : h.st === 'uyan' ? -0.1 : h.st === 'don' ? 0.55 : tut ? Math.sin(T * 9) * 0.5 : near ? 0.3 : 0.1, sar: tut ? Math.sin(T * 13) * 0.22 * tut : 0, cene: tut ? 0.35 + 0.3 * Math.sin(T * 11) : h.st === 'uyan' ? 0.5 : ger ? 0.3 : 0.12 + h.sic * 0.85 + (h.yor || 0) * (0.22 + 0.08 * Math.sin(T * 15)) });
+      if (h.kay && Math.random() < dt * 60) this.burst('dust', h.x + h.f * 34, h.y, 1, { v: 40, r: 2.4, w: 26, spread: 2.6 });
     }
     const w = s.well; if (!w.on) this.kov = null; else { const hv = (this.kov ||= new Hayvan('aslan')); if (e?.kov) hv.adim(e.x, 1, { ...e, dt }); else { const d = p.x - w.x, stop = w.st || p.y > this.L.well.y + 20; hv.adim(w.x, 1, { dt, sic: stop ? 0 : ease3(clamp((112 - d) / 60, 0, 1)), cok: stop ? 0.35 : 0, bas: stop ? 0.75 : 0.12, cene: stop ? 0.3 + 0.25 * Math.max(0, Math.sin(T * 1.3)) : 0.2 + 0.12 * Math.sin(T * 8) }); } }
   }
@@ -699,7 +726,7 @@ export class Renderer {
   }
   gems(c, x0, x1, ink, T) {
     const s = this.s;
-    for (const q of s.stones) if (!q.held && q.x > x0 && q.x < x1) q.ek ? this.ekmek(c, q.x, q.y - 5, T) : this.rock(c, q.x, q.y - 5.4, (q.rot || 0) + (q.x % 3) * 0.12, T);
+    for (const q of s.stones) if (!q.held && q.x > x0 && q.x < x1) q.ek ? this.ekmek(c, q.x, q.y - 5 - this.sicra(q.x, q.y), T) : this.rock(c, q.x, q.y - 5.4 - this.sicra(q.x, q.y), (q.rot || 0) + (q.x % 3) * 0.12, T);
     c.fillStyle = c.strokeStyle = ink;
   }
   gem(c, x, y, sd, T, k = 1) {
@@ -726,7 +753,7 @@ export class Renderer {
     }
     if (q.hung) { c.strokeStyle = ink; const sw = q.creak ? Math.sin(this.T * 34) * 1.6 : Math.sin(this.T * 0.9) * 1; line(c, 1.8, q.x + 5, q.y, q.x + q.w / 2 + sw, q.y - 30, q.x + q.w - 5, q.y); line(c, 2, q.x + q.w / 2 + sw, q.y - 30, q.x + q.w / 2, q.y - 72); }
     if (q.mem) { const o = this.s.past ? q.N : q.P, pale = css([238, 234, 220], 0.8); if (Math.abs(o.x - q.x) > 3) { c.save(); c.setLineDash([4, 4]); c.strokeStyle = css([238, 234, 220], 0.42 + 0.14 * Math.sin(this.T * 2)); c.lineWidth = 1.2; c.strokeRect(o.x + 1, o.y + 1, q.w - 2, q.h - 2); c.restore(); } hi = pale; }
-    c.save(); c.translate(q.x + q.w / 2, q.y + q.h / 2); c.translate(0, q.bt || 0); c.rotate(q.ac || 0);
+    const ac = q.ac || 0, sn = Math.sin(ac) ** 2, W = q.w, H = q.h, dw = lerp(W, H, sn), dh = lerp(H, W, sn), yk = q.inw || q.hung ? 0 : (Math.abs(Math.sin(ac)) * dw + Math.abs(Math.cos(ac)) * dh) / 2 - H / 2, ez = q.ez ? 1 - 0.07 * q.ez * (0.6 + 0.4 * Math.sin(this.T * 60)) : 1; c.save(); c.translate(q.x + W / 2, q.y + H / 2 - yk); c.translate(0, (q.bt || 0) + H * (1 - ez) * 0.5); c.rotate(ac); c.scale(1 + (1 - ez) * 0.6, ez); q = { ...q, w: dw, h: dh };
     if (q.grip) { c.strokeStyle = ink; c.lineWidth = 1.7; for (const d of [-1, 1]) { c.beginPath(); c.arc(d * (q.w / 2 + 0.5), 0.5, 4.2, d > 0 ? -1.4 : Math.PI - 1.4, d > 0 ? 1.4 : Math.PI + 1.4); c.stroke(); } }
     c.fillStyle = ink; c.fillRect(-q.w / 2, -q.h / 2, q.w, q.h + 1); c.strokeStyle = hi; c.lineWidth = 1.2; c.strokeRect(-q.w / 2 + 3, -q.h / 2 + 3, q.w - 6, q.h - 6); line(c, 1.2, -q.w / 2 + 3, -q.h / 2 + 3, q.w / 2 - 3, q.h / 2 - 3); c.restore();
   }
@@ -737,7 +764,7 @@ export class Renderer {
         const q = this.s.ballPos(b); c.strokeStyle = c.fillStyle = ink; line(c, 2, b.x, b.y, q.x, q.y); disc(c, q.x, q.y, b.r); disc(c, q.x - Math.sin(q.a) * b.r, q.y - Math.cos(q.a) * b.r, 5);
         line(c, 8, b.x, b.y, b.x + 230, b.y - 260); line(c, 3, b.x, b.y - 4, b.x + 300, b.y - 280); c.fillStyle = css(pal[3], 0.16); disc(c, q.x - b.r * 0.35, q.y - b.r * 0.4, b.r * 0.35, b.r * 0.25);
       }
-      for (const h of this.L.hammers) if (h.x > x0 - 60 && h.x < x1) { const q = this.s.hammerY(h); c.fillStyle = ink; c.fillRect(h.x + 9, h.y0 - 40, h.w - 18, q.y - h.y0 + 24); c.fillRect(h.x, q.y - 18, h.w, 18); c.fillStyle = css(pal[3], 0.28); c.fillRect(h.x + 2, q.y - 3, h.w - 4, 1.4); }
+      for (const h of this.L.hammers) if (h.x > x0 - 60 && h.x < x1) { const q = this.s.hammerY(h); c.fillStyle = ink; const ti = !q.down && q.k > 0.02 && q.k < 0.98 ? Math.sin(T * 52 + h.x) * 0.55 : 0; c.save(); c.translate(ti, 0); c.fillRect(h.x + 9, h.y0 - 40, h.w - 18, q.y - h.y0 + 24); c.strokeStyle = css(pal[3], 0.2); c.lineWidth = 0.9; c.beginPath(); for (let y = q.y - 26; y > h.y0; y -= 9) { c.moveTo(h.x + 11, y); c.lineTo(h.x + h.w - 11, y - 4); } c.stroke(); c.fillStyle = ink; c.fillRect(h.x, q.y - 18, h.w, 18); c.fillStyle = css(pal[3], 0.28); c.fillRect(h.x + 2, q.y - 3, h.w - 4, 1.4); c.restore(); if (ti && Math.random() < 0.05) this.burst('dust', h.x + 9 + Math.random() * 26, h.y0 + 4, 1, { v: 6, r: 1.1, w: 3 }); }
     }
     for (const z of this.L.spikes) if (z.x1 > x0 && z.x0 < x1) { c.fillStyle = ink; c.beginPath(); for (const q of kaziklar(z)) { const tx = q.x + q.b, ty = z.y - q.h, w = q.w, m = q.x + q.b * 0.62; c.moveTo(q.x - w * 1.25, z.y + 2); c.lineTo(m - w * 0.8, z.y - q.h * 0.66); c.lineTo(tx - 0.4, ty); c.lineTo(tx + 0.4, ty); c.lineTo(m + w * 0.8, z.y - q.h * 0.62); c.lineTo(q.x + w * 1.25, z.y + 2); } c.fill();
       c.strokeStyle = css(pal[3], 0.34); c.lineWidth = 0.8; c.beginPath(); for (const q of kaziklar(z)) { const m = q.x + q.b * 0.62; c.moveTo(q.x + q.b, z.y - q.h); c.lineTo(m + q.w * 0.75, z.y - q.h * 0.62); c.lineTo(q.x + q.w * 1.1, z.y - 8); } c.stroke(); }

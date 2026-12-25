@@ -425,7 +425,7 @@ export function buildLevel() {
   { const z0 = b.x - 160; stone(b.x + 60); b.flat(190).step(64); const kx = b.x; plate(kx + 6, 46, 'yem'); solid(kx + 60, b.y - 64, 402, 10, { look: 'ledge2' }); b.flat(800); L.hunters.push({ x: kx + 270, y: b.y, x0: kx + 40, x1: kx + 740, bait: true }); door(b.x, ['yem']); b.flat(60); L.echoes.push({ x0: z0, x1: b.x }); L.marks.yemR = b.x; b.slope(180, -64); }
   b.flat(330); cp(-190);
   // Avcı: korktuğun şey de bir gün yakalanır
-  room('kapan', 'Kapan', '', ['Ondan hızlı değilsin. Burada ikinizden biri yakalanacak.', 'Kapan kimin geçtiğine bakmaz. Zinciri var, sürüklenebilir.', 'Kapanı basamaktan aşağı it. Uyandır onu, basamağa dön ve bekle. Sana ulaşmak için kapandan geçecek.']);
+  room('kapan', 'Kapan', '', ['Ondan hızlı değilsin. Burada ikinizden biri yakalanacak.', 'Seni sesinden bulur. Atlamadan önce çöker, o an eğilirsen üstünden geçer. Kapan ise kimin geçtiğine bakmaz.', 'Kapanı basamaktan aşağı it. Uyandır onu, basamağa dön ve bekle. Sana ulaşmak için kapandan geçecek.']);
   e = b.x; crate(e + 40, b.y, 34, 7); Object.assign(L.crates.at(-1), { grip: true, trap: true, open: true }); L.marks.kapanC = L.crates.length - 1; b.flat(190).step(64); const kx = b.x; solid(kx - 2, b.y - 64, 66, 10, { look: 'ledge2' }); b.flat(980); L.hunters.push({ x: kx + 590, y: b.y, x0: kx + 74, x1: kx + 960 }); L.marks.kapanR = b.x; b.slope(180, -64);
   b.flat(260); cp(-170);
   room('self3', 'Kendini tartmak', '', ['Terazide ondan başka kimse sana yardım edemez.', 'Sen nerede durduysan o da orada duracak. Ama senden sonra.', 'Taşı sol kefeye bırak, üstünde kısa bir süre oyalan, sonra sağ kefeye geç. O sol kefeye gelince yükselirsin.']);

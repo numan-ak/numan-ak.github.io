@@ -120,14 +120,19 @@ export class Girl {
       const r = { ...o, lean, hip, f1, f2, h1: hn(ph), h2: hn(up), z1: 3.4 - 1.5 * w, z2: -3.4 + 1.5 * w, head: -lean * 0.5 + 0.06 + load * 0.12 + 0.03 * Math.sin(ph * 2 * TAU), k: 52 };
       if ((this.slope || 0) < -0.55) { const u = Math.min(1, (-this.slope - 0.55) / 0.5), s2 = Math.sin(ph * TAU); r.lean += 0.52 * u; r.hip += 2.2 * u; r.h1 = [lerp(r.h1[0], 11 + s2 * 3, u), lerp(r.h1[1], -9 - Math.max(0, s2) * 6, u)]; r.h2 = [lerp(r.h2[0], 9 - s2 * 3, u), lerp(r.h2[1], -7 - Math.max(0, -s2) * 6, u)]; r.head -= 0.35 * u; } else if ((this.slope || 0) > 0.2) { r.lean -= 0.16 * Math.min(1, this.slope); r.hip += 1.1 * Math.min(1, this.slope); } // yokuşta ellerinden destek alır, inişte geriye yaslanır
       if (p.limp > 0) { const w = Math.min(1, p.limp / 1.2), c = Math.max(0, Math.cos(ph * TAU)); r.hip += c * 2.1 * w; r.lean += 0.1 * w + c * 0.07 * w; r.f1 = [r.f1[0] * (1 - 0.3 * w), r.f1[1] * (1 - 0.45 * w)]; r.h2 = [lerp(r.h2[0], 2.6, w), lerp(r.h2[1], -12, w)]; r.head += 0.08 * w; } // sert düşüşün ardından topallar
-      if (this.land > 0) { const w = this.land / 0.2; r.hip += 3.6 * w; r.lean += 0.2 * w; r.head += 0.12 * w; }
+      if (this.land > 0) { const w = (this.land / (this.land0 || 0.2)) * clamp((this.land0 || 0.2) / 0.2, 0.7, 1.7); r.hip += 3.6 * w; r.lean += 0.2 * w; r.head += 0.12 * w; }
       if (load) { const jg = Math.cos(ph * 2 * TAU) * 0.5; r.h1 = [8.6, -14 + jg]; r.h2 = [7.8, -12.6 + jg]; r.z1 = 1.8; r.z2 = -1.8; r.k = 26; if (past) r.head += 0.1; return r; }
       if (past && (this.ht < 0.95 || this.low > 0.72)) { r.h1 = this.nose; r.z1 = 0.5; } // önce ağzını kapar, sonra dudaklarını sıkıp koşar
       else if (!past && this.exert > 0.5) { r.lean += 0.1; r.head -= 0.06; }
       return r;
     }
+    if (p.duvT > 0 && !s.load && !past) { const w = Math.sin(t * 2.2) * 0.5; return { ...o, ox: -5.6, lean: 0.3, hip: -15, f1: [3.6, 0], f2: [-4.4, 0], h1: [12.4, -28.5 + w], h2: [12.2, -20 - w], z1: 3, z2: -2.6, head: -0.26, k: 13 }; } // önü kapalı: avuçlarını duvara dayar, yukarı bakar
+    if (Math.abs(this.uc || 0) > 0.25 && !s.load && !past) { // uçurum dibinde ayak uçları boşta: kollarıyla denge arar
+      const e = this.uc, w = Math.sin(t * 7.3) * 0.6 + Math.sin(t * 11.9) * 0.4, u = Math.sin(t * 5.1); return { ...o, lean: -0.2 * e + 0.05 * w, hip: -14.6 + 0.35 * u, f1: [1.8, 0], f2: [-3.2, 0], h1: [7.4 + u * 1.4, -21.5 - w * 4.6], h2: [-8.2 - u * 1.2, -21 + w * 4.8], z1: 5.4, z2: -5.4, head: 0.34 * e, k: 10 };
+    }
+    const usu = (this.wet || 0) > 0.3 && !past ? Math.sin(t * 41) * 0.32 * this.wet : 0;
     const idle = this.idle || 0, look = idle > 5 && idle % 11 > 7 ? -0.42 : 0;
-    const r = { ...o, hip: -16.15 + br * 0.12, h1: [3.2, -13.6 + br * 0.4], h2: [-2.6, -13.6 + br * 0.4], head: Math.sin(t * 0.37) * 0.1 + look, lean: acc };
+    const r = { ...o, hip: -16.15 + br * 0.12, h1: usu ? [lerp(3.2, 4.8, this.wet), lerp(-13.6, -20, this.wet) + usu] : [3.2, -13.6 + br * 0.4], h2: usu ? [lerp(-2.6, 3.4, this.wet), lerp(-13.6, -18.4, this.wet) - usu] : [-2.6, -13.6 + br * 0.4], head: Math.sin(t * 0.37) * 0.1 + look + (usu ? 0.16 * this.wet : 0), lean: acc + (usu ? 0.12 * this.wet : 0) };
     if (s.gok && s.L.sky && p.x > s.L.sky.x0 && p.x < s.L.sky.x1 && !past) { // ışığa bakar, eli ona uzanır; batınca eli boş iner
       const g = s.gok, u = g.st === 'dogdu' ? ease(clamp(g.k * 7, 0, 1)) * (1 - ease(clamp((g.k - 0.72) / 0.28, 0, 1))) : 0, b = g.st === 'gece' || (g.st === 'bekle' && g.i >= 0) ? ease(clamp(g.t / 1.4, 0, 1)) : 0;
       if (g.st === 'gece' && g.t > 1.6 && g.t < 5.6) return { ...o, hip: -6.8, lean: 0.62, f1: [6.5, 0], f2: [-8, 0], h1: [7, -5], h2: [5, -5], head: 0.75, k: 4 }; // güneş de batınca dizlerinin üstüne çöker
@@ -135,7 +140,7 @@ export class Girl {
     }
     if (s.load) return { ...r, lean: -0.13, hip: -15 + br * 0.15, h1: [8.6, -14 + br * 0.25], h2: [7.8, -12.6 + br * 0.25], f1: [3.2, 0], f2: [-3.4, 0], z1: 1.8, z2: -1.8, head: 0.14 };
     if (idle > 16 && !past) return { ...r, hip: -6.4 + br * 0.15, lean: 0.34, f1: [10.5, 0], f2: [8, 0], h1: [9, -9], h2: [7.5, -9], head: 0.34 + Math.sin(t * 0.5) * 0.08, k: 3.2 }; // oturup bekler
-    if (this.land > 0) { r.hip = -11.5; r.lean = 0.3; r.h1 = [6, -13]; }
+    if (this.land > 0) { const w = Math.sin(clamp(this.land / (this.land0 || 0.2), 0, 1) * Math.PI * 0.75 + 0.5), g = clamp((this.land0 || 0.2) / 0.2, 0.7, 1.8); r.hip = -16 + 4 * w * g; r.lean = 0.26 * w * g; r.h1 = [6 + 2 * g, -14 + 2 * g]; r.h2 = [-7 - g, -17 - 2 * g]; r.z1 = 4; r.z2 = -4; }
     if (past) { // burnunu kapar, öteki eli göğsünde; hava bittikçe içine kapanır
       const w = ease(clamp((this.low - 0.45) / 0.5, 0, 1)); r.h1 = this.nose; r.z1 = 0.5; r.h2 = this.ht < 0.4 ? [-1, -15] : [lerp(4.4, 5, w), lerp(-20.5, -18, w)]; r.z2 = -0.4; r.lean = lerp(-0.03, 0.34, w); r.hip = lerp(-16.1, -12.8, w); r.head = lerp(0.02, 0.34, w); r.f1 = [lerp(2, 3.4, w), 0]; r.f2 = [lerp(-2.4, -3.6, w), 0];
     } else if (this.exert > 0.55) { // eller dizde, soluk soluğa
@@ -190,7 +195,7 @@ export class Girl {
     } else {
       if (this.was) { this.rt = 0; this.exert = Math.max(this.exert, clamp(this.wl * 1.15 - 0.08, 0, 1)); this.bph = this.wl > 0.9 ? 0 : 0.42; this.puff = 0.35 + this.wl * 0.65; }
       this.rt += dt; const mv = Math.min(1, Math.abs(s.p.vx) / 140) * 0.24 + (s.p.state === 'climb' && s.p.cl ? 0.3 : 0); this.exert = Math.max(mv, this.exert - dt * (this.exert > 0.55 ? 0.13 : 0.19));
-      const e = this.exert, o = this.bph; this.bph += dt * (0.24 + e * 1.05); if (o < 0.42 && this.bph >= 0.42 && e > 0.22) this.puff = e; if (o < 1 && this.bph >= 1) { this.bph -= 1; this.inh = e > 0.3 ? e : 0; }
+      const e = this.exert, o = this.bph; this.bph += dt * (0.24 + e * 1.05); if (o < 0.42 && this.bph >= 0.42 && (e > 0.22 || this.soguk)) this.puff = Math.max(e, this.soguk ? 0.24 : 0); if (o < 1 && this.bph >= 1) { this.bph -= 1; this.inh = e > 0.3 ? e : 0; }
       const f = this.bph, w = f < 0.42 ? ease(f / 0.42) : (1 - ease((f - 0.42) / 0.58)); ch = (0.4 + 1.5 * e) * w - 0.2; sh = (0.15 + 1.3 * e) * w; lean = -0.05 * e * w; hd = -0.12 * e * w; b.j = 0;
     }
     this.was = held; this.wl = low; const a = 1 - Math.exp(-dt * 24); b.ch = lerp(b.ch, ch, a); b.sh = lerp(b.sh, sh, a); b.hd = lerp(b.hd, hd, a); b.lean = lerp(b.lean, lean, a); b.cheek = lerp(b.cheek, ck, a); b.dy = lerp(b.dy, dy, a);
@@ -204,7 +209,12 @@ export class Girl {
     const p = s.p; this.low = s.breath === undefined ? 0 : 1 - s.breath / s.maxBreath; this.sg = p.face; this.breathe(s, dt, t);
     { let tx = null, ty = 0, fear = 0; const see = (x, y, r, f) => { const d = Math.hypot(x - p.x, y - p.y); if (d < r) { tx = x; ty = y; fear = Math.max(fear, f * (1 - d / r)); } };
       if (s.L) { if (s.pro) see(s.L.pro.masa, p.y - 40, 150, 0); for (const q of s.L.lures) see(q.x, q.y, 260, 0); for (const q of s.L.sofralar) see(q.x, q.y - 4, 160, 0); if (s.shade) see(s.shade.x, s.shade.y - 20, 300, 1); if (s.nefs) see(s.nefs.x, s.nefs.y - 22, 460, 1); if (s.hunters) for (const h of s.hunters) if (h.st !== 'uyku' && h.st !== 'ozgur') see(h.x, h.y - 40, 420, 1); if (s.well?.on && !s.well.st) see(s.well.x, p.y - 30, 420, 1); if (s.fish?.on) see(s.fish.x, p.y, 420, 1); if (s.sur && t % 2.6 < 0.7) see(s.sur.x, p.y - 34, 460, 1); if (s.san?.bak) see(p.x + (Math.sin(t * 2.2) > 0 ? 90 : -90), p.y - 30, 300, 1); if (s.san?.k === 0) see(p.x + 60, p.y - 20, 300, 0); if (s.L.gece && !s.sabah) for (const q of s.L.gece.sonen) if (!s.said.has('s' + q.k)) see(q.x, q.y, 330, 0); }
-      const dx = tx === null ? 0 : tx - p.x, front = dx * p.face > 0, up = tx === null ? 0 : clamp(Math.atan2(ty - (p.y - 28), Math.abs(dx) + 6), -0.6, 0.5); this.lk = lerp(this.lk || 0, front ? up * 0.8 : tx !== null ? -0.16 : 0, 1 - Math.exp(-dt * 5)); this.fear = lerp(this.fear || 0, fear, 1 - Math.exp(-dt * 4)); this.blink = (t % 4.3 < 0.13 || (t % 9.7 > 9.5)) && this.fear < 0.5; }
+      this.tx0 = tx; const dx = tx === null ? 0 : tx - p.x, front = dx * p.face > 0, up = tx === null ? 0 : clamp(Math.atan2(ty - (p.y - 28), Math.abs(dx) + 6), -0.6, 0.5); this.lk = lerp(this.lk || 0, front ? up * 0.8 : tx !== null ? -0.16 : 0, 1 - Math.exp(-dt * 5)); this.fear = lerp(this.fear || 0, fear, 1 - Math.exp(-dt * 4)); this.blink = (t % 4.3 < 0.13 || (t % 9.7 > 9.5)) && this.fear < 0.5; }
+    { // ıslaklık, uçurum, omuzdan bakış
+      const w = s.waterAt ? s.waterAt(p.x, p.y) : null, de = w ? p.y - w.cur : 0; this.wet = clamp((this.wet || 0) + (p.swim || de > 16 ? 4 : de > 5 ? 0.5 : (this.yagis ? 0.05 : -0.06)) * dt, 0, p.swim || de > 5 ? 1 : this.yagis ? Math.max(0.35, this.wet || 0) : 1);
+      const du = p.ground && p.state === 'free' && Math.abs(p.vx) < 5 && !p.ride && s.floorUnder ? (s.floorUnder(p.x + 9, p.y - 3) - p.y > 44 ? 1 : s.floorUnder(p.x - 9, p.y - 3) - p.y > 44 ? -1 : 0) : 0; this.uc = lerp(this.uc || 0, du * p.face, 1 - Math.exp(-dt * 6));
+      const ar = this.tx0 !== null && this.tx0 !== undefined && (this.tx0 - p.x) * p.face < 0 && this.fear > 0.12 && !p.low && p.state === 'free' && !s.dead, bak = ar && (Math.abs(p.vx) < 12 || (t + 0.4) % 2 < 0.72) ? 1 : 0; this.om = lerp(this.om || 0, bak, 1 - Math.exp(-dt * 13)); this.hy = this.om * 2.4 * (Math.cos(this.yaw) >= 0 ? 1 : -1);
+    }
     this.nose = [5 + Math.sin(this.q ? this.q.lean : 0) * 13, -29.2 + (this.q ? (1 - Math.cos(this.q.lean)) * 12 + (this.q.hip + 15.5) : 0)];
     this.dt = dt; if (p.state === 'climb' && p.rope) this.dangle(p, dt); else this.hr = null;
     this.ac = lerp(this.ac || 0, dt > 0 ? (p.vx - (this.ov || 0)) / dt * p.face : 0, 0.25); this.ov = p.vx;
@@ -216,7 +226,7 @@ export class Girl {
     const g = this.pose(s, t); if (s.pro && s.pro.fener && !s.pro.al && !s.pro.gec && s.pro.dene <= 0 && !p.low) { g.h2 = [5.4 + (p.ground && Math.abs(p.vx) > 10 ? Math.sin(this.ph * TAU) * 0.8 : 0), -16 + Math.sin(this.ph * 2 * TAU) * 0.35]; g.z2 = -2.6; } g.z1 ??= 3; g.z2 ??= -3; g.fz ??= 1.5; g.roll ??= 0; g.ox ??= 0; if (p.ground && p.state === 'free' && !g.flat && Math.abs(this.slope || 0) > 0.03) for (const f of ['f1', 'f2', 'h1', 'h2']) if (g[f][1] > -11) g[f] = [g[f][0], g[f][1] + g[f][0] * this.slope]; if (p.state !== 'climb') this.gr = null;
     // gövde yarım turu omuzdan döner: önden geçerek
     const skid = p.ground && p.state === 'free' && !p.swim && !p.pull && p.vx * p.face < -25; const tw = p.ground && p.state === 'free' && !p.pull && !p.push && !p.low ? Math.sin(this.ph * TAU) * 0.2 * rn : 0; const ty = (g.yaw === undefined ? tw : 0) + (g.yaw ?? (skid ? (p.vx > 0 ? REST : Math.PI - REST) : p.face > 0 ? REST : Math.PI - REST)); this.yaw += (ty - this.yaw) * (1 - Math.exp(-dt * (g.yaw === undefined ? 11 : 9))); this.face = Math.cos(this.yaw);
-    this.skv += ((-Math.abs(p.vx) * 0.026 - this.sk) * 90 - this.skv * 9 - (this.ac || 0) * 0.05) * dt; this.sk = clamp(this.sk + this.skv * dt, -6, 5);
+    this.skv += ((-Math.abs(p.vx) * 0.026 - this.sk) * 90 - this.skv * 9 - (this.ac || 0) * 0.05) * dt; this.sk = clamp(this.sk + this.skv * dt, -6 + 4 * (this.wet || 0), 5 - 3 * (this.wet || 0));
     if (!this.q || !this.qb) { this.qb = structuredClone(g); this.so = this.sv = this.tl = this.tv = 0; }
     const a = 1 - Math.exp(-dt * g.k), q = this.qb;
     for (const k of ['lean', 'hip', 'head', 'rot', 'z1', 'z2', 'fz', 'roll', 'ox']) q[k] = lerp(q[k], g[k], a);
@@ -225,9 +235,9 @@ export class Girl {
     // boyun noktasını dünya uzayında bul
     const n = this.toWorld(p, Math.sin(this.q.lean) * 11, this.q.hip - Math.cos(this.q.lean) * 10.5);
     const h = this.toWorld(p, Math.sin(this.q.lean) * 13 - 3.8, this.q.hip - Math.cos(this.q.lean) * 15.5 + this.bz.dy);
-    const still = p.swim ? 0.25 : 1, wd = (-p.vx * 1.6 - 40 * this.face) * still;
+    const still = p.swim ? 0.25 : 1, agir = this.wet || 0, wd = (-p.vx * 1.6 - 40 * this.face) * still * (1 - 0.45 * agir) + (this.ruz || 0) * 170 * still * (1 - 0.6 * agir);
     if (s.dead && this.rd) { this.stepRag(s, dt); n[0] = this.rd[1].x; n[1] = this.rd[1].y; h[0] = this.rd[0].x; h[1] = this.rd[0].y; } else if (!s.dead) { this.rd = null; this.rside = undefined; this.pin = null; this.nofloor = false; }
-    this.scarf.step(n[0], n[1], wd, p.swim ? -10 : 95, Math.min(dt, 0.03), t, s.dead && this.rd && !this.nofloor ? s.floorUnder(n[0], n[1] - 5) - 1 : p.ground ? p.y - 1.4 : 1e9);
+    this.scarf.step(n[0], n[1], wd, p.swim ? -10 : 95 + 190 * agir, Math.min(dt, 0.03), t, s.dead && this.rd && !this.nofloor ? s.floorUnder(n[0], n[1] - 5) - 1 : p.ground ? p.y - 1.4 : 1e9);
     this.braid.step(h[0], h[1], wd * 0.5, p.swim ? 5 : 260, Math.min(dt, 0.03), t + 4, s.dead && this.rd && !this.nofloor ? s.floorUnder(h[0], h[1] - 5) - 1 : 1e9);
   }
   // Ağırlık: gövde pozun peşinden yay gibi gelir. Yere basınca çöker, hızlanınca geride kalır, durunca öne taşar
@@ -332,8 +342,8 @@ export class Girl {
         c.strokeStyle = light.c; c.lineWidth = 0.5; for (const [u, v2, a] of [[-0.45, -0.62, 0.1], [0.05, 0.02, 0.13], [0.5, 0.58, 0.1]]) { c.globalAlpha = a; c.beginPath(); c.moveTo(u * wst * 1.1 + 0.4, hy - 1.6); c.quadraticCurveTo(hx * 0.4 + u * hem * 0.8, hy + 4, hx + v2 * hem, hb - 0.4); c.stroke(); } c.globalAlpha = 0.5; c.strokeStyle = '#000'; c.lineWidth = 1; c.beginPath(); c.moveTo(-wst + L * 3 * cy, hy - 2.8); c.lineTo(wst + L * 3 * cy, hy - 2.8); c.stroke(); c.globalAlpha = 1;
       }
     };
-    const headY = ny - 0.9 - b.sh * 0.25, face = (c) => {
-      at(c); c.translate(P(nx + L * 1.6, 0)[0], headY); c.rotate((lean * 0.45 + q.head + b.hd + (p.ground && !p.low ? this.lk || 0 : 0)) * (Math.abs(cy) > 0.2 ? Math.sign(cy) : 0.3)); const f = cy, front = Math.max(0, sy);
+    const headY = ny - 0.9 - b.sh * 0.25, face = ((P0, cy, sy, P) => (c) => {
+      at(c); c.translate(P0(nx + L * 1.6, 0)[0], headY); c.rotate((lean * 0.45 + q.head + b.hd + (p.ground && !p.low ? this.lk || 0 : 0)) * (Math.abs(cy) > 0.2 ? Math.sign(cy) : 0.3)); const f = cy, front = Math.max(0, sy);
       c.fillStyle = skin; c.fillRect(-1.15, -2.8, 2.3, 4.6); // boyun
       if (sy > -0.55) { const cw = 3.75 + b.cheek * 0.42; c.beginPath(); c.ellipse(f * 1.05, -5.35, cw, 4.35, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(f * 1.9, -2.9 + (this.exert > 0.4 && !this.was ? 0.35 : 0), 2.1 + b.cheek * 0.4, 1.7, 0, 0, TAU); c.fill(); // yanak ve çene
         const nz = f * 4.55; if (Math.abs(f) > 0.35) { c.beginPath(); c.moveTo(nz * 0.86, -6.7); c.quadraticCurveTo(nz * 1.02, -5.6, nz + f * 1.05, -4.95); c.lineTo(nz * 0.96, -4.2); c.lineTo(nz * 0.7, -4.2); c.fill(); c.beginPath(); c.arc(nz * 0.88, -3.45, 0.62 + b.cheek * 0.2, 0, TAU); c.fill(); }
@@ -342,7 +352,7 @@ export class Girl {
       c.beginPath(); c.moveTo(f * 4.2 - front * 3.6, -7.2); c.quadraticCurveTo(f * 3.4, -11.4, -f * 1.5, -11.2); c.quadraticCurveTo(-f * 6.4 - front * 2.4, -10.2, -f * 5.4 - front * 3.6, -4.4); c.quadraticCurveTo(-f * 3.4 - front * 3.2, -2, -f * 1.9 - front * 2.6, -3); c.quadraticCurveTo(-f * 0.6 - front * 3, -7.2, f * 1.6, -8.3); c.quadraticCurveTo(f * 3.2, -8.4, f * 4.2 + front * 3.6, -7); c.closePath(); c.fill();
       if (front > 0.6) { c.beginPath(); c.arc(0, -6.4, 4.7, Math.PI * 1.02, Math.PI * 1.98); c.quadraticCurveTo(1, -8.6, -4.6, -6); c.fill(); }
       if (light) { c.strokeStyle = light.c; c.lineWidth = 0.4; for (const u of [0.2, 0.9, 1.6]) { c.globalAlpha = 0.16; c.beginPath(); c.arc(-f * 1.2, -6.3, 4.2 - u, light.d[0] > 0 ? -1.3 : -2.6, light.d[0] > 0 ? -0.5 : -1.8); c.stroke(); } c.globalAlpha = 1; }
-    };
+    })(P, Math.cos(this.yaw + (this.hy || 0)), Math.sin(this.yaw + (this.hy || 0)), (x, y, z = 0) => [x * Math.cos(this.yaw + (this.hy || 0)) - z * Math.sin(this.yaw + (this.hy || 0)), y]);
     const wrap = (c) => { at(c); const w = wide(3.1, 3.4), X = P(nx + 0.3, 0)[0]; c.rotate(0); c.fillStyle = red; c.beginPath(); c.ellipse(X, ny - 0.5 - b.sh * 0.5, w, 1.9, lean * cy, 0, TAU); c.fill(); c.globalAlpha = 0.34; c.fillStyle = '#000'; c.beginPath(); c.ellipse(X - 0.2, ny + 0.35 - b.sh * 0.5, w * 0.92, 1, lean * cy, 0, TAU); c.fill(); c.globalAlpha = 0.5; c.strokeStyle = '#000'; c.lineWidth = 0.35; c.beginPath(); c.ellipse(X, ny - 0.6 - b.sh * 0.5, w * 0.8, 0.9, lean * cy, 0.2, 2.8); c.stroke(); c.globalAlpha = 1; };
     const A = [[q.h1, 3, q.z1], [q.h2, -3, q.z2]].sort((u, v) => near(u[1]) + u[2] * 0.01 - near(v[1])), F = [[q.f1, q.fz], [q.f2, -q.fz]].sort((u, v) => near(u[1]) - near(v[1])), X = p.x, Y = p.y - 20, run = (k, ...fs) => this.lit(ctx, X, Y, light, k, (c) => fs.forEach((f) => { c.save(); f(c); c.restore(); }));
     // eli yüzündeyken o kol öndedir

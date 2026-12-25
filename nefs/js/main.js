@@ -159,7 +159,7 @@ function onEvent(e) {
     case 'release': R.switchTime(false); au.release(e.left); suSesi(false); break;
     case 'gasp': au.gasp(); buzz([30, 40, 30]); break;
     case 'jump': au.jump(); break;
-    case 'land': if (e.v > 60) { if (e.wet > 4) au.step(e.look, e.wet); else au.landing(e.v, e.look); if (e.v > 200) { R.girl.land = 0.2; if (e.wet < 3) R.burst('dust', p.x, p.y, 6, { v: 34, spread: 2.8, r: 2.4 }); } } break;
+    case 'land': if (e.v > 60) { if (e.wet > 4) au.step(e.look, e.wet); else au.landing(e.v, e.look); if (e.v > 150) { R.girl.land = R.girl.land0 = Math.max(0.14, Math.min(0.36, e.v * 0.0008 + Math.abs(p.vx) * 0.0004)); if (e.v > 200) if (e.wet < 3) R.burst('dust', p.x, p.y, 6, { v: 34, spread: 2.8, r: 2.4 }); } } break;
     case 'hard': au.thud(0.55); buzz(30); R.shake = 2.5; R.burst('dust', p.x, p.y, 12, { v: 60, spread: 3, r: 2.8 }); break;
     case 'mantle': au.mantle(); break;
     case 'splash': au.splash(0.7); R.poke(p.x, 130, 3); R.burst('drop', p.x, p.y - 30, 14, { v: 130 }); break;
@@ -239,6 +239,11 @@ function onEvent(e) {
     case 'stonehit': au.put?.(Math.min(1, e.v / 260)); R.burst('dust', e.x, p.y, 4, { v: 30, r: 2, spread: 3 }); break;
     case 'grip': if (e.demir) { au.smp('demir', 0.12, { rate: 0.7, lp: 1400 }); au.smp('zincir', 0.2, { rate: 0.7 }); } else au.rope?.('wood', 0.7); buzz(10); break;
     case 'slide': au.smp('cakil', 0.26, { rate: 0.7 }); break;
+    case 'sikisti': au.can('carp', 0.55, { rate: 1.2 }); au.creak(); au.smp(e.tas ? 'tas' : 'kalas', 0.5, { at: 0.05, rate: 0.8 }); R.shake = 2.5; buzz(24); R.burst('dust', e.x, e.y - 10, 8, { v: 50, w: 26, r: 2.2 }); if (!e.tas) R.burst('chip', e.x, e.y - 30, 7, { v: 80, w: 22, life: 1.1 }); break;
+    case 'kulak': au.can('aslan', 0.12, { rate: 1.25, lp: 900 }); break;
+    case 'atla': au.roar(0.75); buzz(26); R.burst('dust', e.x - e.f * 30, sim.hunter.y, 9, { v: 70, w: 24, r: 2.6, spread: 2.6 }); break;
+    case 'indi': au.thud(0.7); R.shake = 4; R.burst('dust', e.x, sim.hunter.y, 14, { v: 80, w: 60, r: 3, spread: 3 }); break;
+    case 'kaydi': au.smp('cakil', 0.45, { rate: 0.6 }); break;
     case 'snared': au.can('kapan', 1) || au.strike('bite'); au.roar(1); R.shake = 9; buzz(90); R.burst('dust', e.x, sim.hunter.y, 24, { v: 110, w: 60, r: 3, spread: 3 }); break;
     case 'tired': think('Nefes alıyor. Benim gibi.', 0, true); break;
     case 'freed': au.gate(true); au.song(false); sv.freed = R.freed = true; keep(); break;
