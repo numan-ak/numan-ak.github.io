@@ -153,27 +153,26 @@ export function buildLevel() {
   e = b.x;
   b.slope(90, 122).flat(385).slope(50, -40).step(-82);
   water(e, b.x, b.y + 9);
-  L.balls.push({ x: e + 265, y: b.y + 122 - 238, len: 200, r: 23, amp: 1.05, period: 4, phase: 0 });
+  L.balls.push({ x: e + 265, y: b.y + 122 - 298, len: 260, r: 23, amp: 0.9, period: 3.41, phase: 0 });
   L.memories.push({ x: e + 370, y: b.y + 60, id: 2 });
   b.flat(180); cp(-100);
   mark('ball2');
   e = b.x;
   b.slope(90, 122).flat(385).slope(40, -40).step(-78); L.marks.mound = b.x + 36;
   water(e, b.x, b.y + 9); b.flat(72); cp(-36); b.step(78).slope(40, 40).flat(405).slope(50, -40).step(-82);
-  L.balls.push({ x: e + 272, y: b.y + 122 - 238, len: 200, r: 22, amp: 1.05, period: 3.8, phase: 0 });
-  // Serbest gülle: itildikçe büyür, çıkışı kapatan duvarı yalnız o yıkar
-  solid(e + 989, b.y - 74, 28, 196, { look: 'orme', duvar: true }); L.gulle = { x: e + 817, y: b.y + 122 - 238, len: 200, r: 22, duvar: e + 989, zemin: b.y + 122 }; L.marks.gulle = e + 566; L.marks.gulleR = b.x;
+  L.balls.push({ x: e + 272, y: b.y + 122 - 283, len: 245, r: 22, amp: 0.92, period: 3.32, phase: 0 });
+  // Serbest gülle: tutulur, geri çekilir, bırakılır. Çıkışı kapatan duvarı yalnız onun ağırlığı yıkar
+  solid(e + 989, b.y - 74, 28, 196, { look: 'orme', duvar: true }); L.gulle = { x: e + 902, y: b.y + 122 - 438, len: 400, r: 22, duvar: e + 989, zemin: b.y + 122 }; L.marks.gulle = e + 566; L.marks.gulleR = b.x;
   goat(b.x + 220, b.y);
 
   // Batan ışıklar: yıldız, ay ve güneş köprü kurar, sonra batar
   b.flat(230); cp(-120);
   mark('sky');
   e = b.x;
-  for (let i = 0; i < 4; i++) solid(e, b.y, 930, 8, { light: i, look: 'light' });
-  whisper(-90, 'Koş! Batmadan yetişirsin!', 90);
-  L.sky = { x0: e - 60, x1: e + 930, y: b.y };
-  L.spikes.push({ x0: e, x1: e + 930, y: b.y + 330 });
-  b.step(330).flat(930).step(-330);
+  // Üç ışık, iki ada. Her ışık bir öncekinden büyük, her yol bir öncekinden uzun; üçü de batar
+  { const G = [250, 300, 330], A = 78; L.sky = { x0: e - 60, x1: e + G[0] + G[1] + G[2] + A * 2, y: b.y, ada: [[e + G[0], e + G[0] + A], [e + G[0] + A + G[1], e + G[0] + G[1] + A * 2]] };
+    whisper(-90, 'Koş! Batmadan yetişirsin!', 90);
+    G.forEach((w, i) => { solid(b.x, b.y, w, 8, { light: i, look: 'light' }); if (i === 2) solid(b.x, b.y, w, 8, { light: 3, look: 'light' }); L.spikes.push({ x0: b.x, x1: b.x + w, y: b.y + 330 }); b.step(330).flat(w).step(-330); if (i < 2) { b.flat(A); if (i === 1) { cp(-A / 2); L.marks.ada2 = b.x - A / 2; } else L.marks.ada1 = b.x - A / 2; } }); }
   L.marks.skyR = b.x;
 
   // ───────── III. YÜK ─────────
@@ -522,8 +521,8 @@ export function buildLevel() {
     ['pool1', 'İlk su', 'Yüzmeyi bilmiyorsun. Suyu değil, nefesini tut.'], ['pool2', 'Ada', 'Karşıya tek nefeste varamazsan ortada soluklan.'],
     ['bridge1', 'Köprü', 'Köprü artık yok. Ama bir zamanlar vardı.', 'Taşlar bir bir yerine konuyor. Koşana yetişemezler.'], ['bridge2', 'Yarım köprü', 'Yarısı dünde, yarısı bugünde.', 'Ortadaki ayağın üstünde nefesini bırak.'],
     ['yard', 'Avlu', 'Su bir duvar olduğu kadar bir merdivendir.', 'Sandığı kuru avluda sağ duvara it, üstüne çık, sonra nefesini bırak.'],
-    ['ball', 'Gülle', 'Ritmi nefesini tutmadan da duyabilirsin.', 'Gülle sana doğru yükselirken altından geç.'], ['ball2', 'Duvar', 'Gülleden hep kaçtın. Bir kere de sen itsen?', 'İt, dönerken eğil, üstünden geçince arkasından yine it. Her itişte daha uzağa varır.'],
-    ['sky', 'Işıklar', 'Işığın üstünde yürüyen, ışıkla birlikte batar.', 'Acele etme. Hepsi batana kadar bekle.'],
+    ['ball', 'Gülle', 'Ritmi nefesini tutmadan da duyabilirsin.', 'Gülle sana doğru yükselirken altından geç.'], ['ball2', 'Duvar', 'Kaçtığın ağırlık, tuttuğunda senin olabilir.', 'Gülleyi tut, ayağın dayanana kadar geri çek, bırak. Bıraktığın yerden öteye gelmez. Kıpırdama.'],
+    ['sky', 'Işıklar', 'Her ışık seni bir yere kadar götürür. En büyüğü ne kadar götürür?', 'Güneşin yoluna çıkma. O da batsın. Karanlıkta kalan çizgi kimsenin ışığı değil.'],
     ['chase', 'Göl', 'Durma. Uzun boşlukta eskiden bir kalas vardı.', 'Sonunda kaçacak yer kalmayacak. Belki de kaçmak gerekmiyordur.'], ['lure', 'Çan', 'Sudaki, sese gider.', 'Çanı çal, tümseğe kadar tek nefeste koş, soluklan, devam et.'],
     ['lock', 'Savak', 'Su iki seviyede durabilir.', 'Sandığı kuru dipte sağ duvara it, üstüne çık, bırak, yükselince zincire zıpla.'], ['press', 'Tokmaklar', 'Bugün çamur var, geçmişte tokmak. Aradaki boşluklar güvenli.'],
     ['swim1', 'Kuru göl', 'Artık su geçmişte. Nefesini tutunca yüzersin.'], ['swim2', 'Derin yamaç', 'Tek nefes yetmez. Duvardaki rafta soluklan.'],

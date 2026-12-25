@@ -8,7 +8,7 @@ export function canliBas(s) {
   s.sinek = L.sinek ? { x: L.sinek.hx, y: L.sinek.hy - 40, vx: 0, vy: 0, st: 'uzak', t: 0, muhur: { x: L.sinek.hx, y: L.sinek.hy, st: 0, vy: 0 }, ag: 1 } : null;
   s.karinca = L.karinca ? { sak: 0, gor: 0 } : null;
   s.deve = L.deve ? { x: L.deve.x0 + 90, y: L.deve.y, k: 0, st: 'bekler', t: 0, i: 0, v: 0, yol: 0, fir: 0, ik: 0, bin: 0 } : null; s.kum = 0;
-  s.kpr = s.kprT = 0; s.gul = { a: 0, w: 0, it: 0, n: 0 }; s.tb = { y: 0, k: 0, d: 0, tas: false, var: false };
+  s.kpr = s.kprT = 0; s.gul = { a: 0, w: 0, v: 0, c: 0, gec: 0, itv: 0, tut: 0, zor: 0, yor: 0, hasar: 0 }; s.tb = { y: 0, k: 0, d: 0, tas: false, var: false };
 }
 // Ağaca bağlı dal ve gövde yalnız ağaç büyümüşse, yalnız bugün vardır
 export const agacVar = (s, o) => { const q = s.tohum[o.agac]; return q.st === 2 && q.yer === o.yer && q.k >= 1 && !s.past; };
@@ -17,17 +17,17 @@ export function canliEl(s, e) { // el: tohumu alır, diker, söker
   const p = s.p; if (!p.ground || s.load) return false;
   if (s.elde !== null) {
     const q = s.tohum[s.elde], t = s.L.toprak.findIndex((o) => Math.abs(o.x - p.x) < 26 && Math.abs(o.y - p.y) < 8), dolu = t >= 0 && s.tohum.some((o) => o.st === 2 && o.yer === t);
-    if (t >= 0 && !dolu) { s.near = 'dik'; if (e) { p.lev = 0.5; s.elde = null; q.x = s.L.toprak[t].x; q.y = s.L.toprak[t].y; if (s.past) { q.st = 2; q.yer = t; q.k = 0; s.emit('dikti', { x: q.x, soy: q.soy }); } else { q.st = 0; s.emit('filiz', { x: q.x }); } } return true; }
+    if (t >= 0 && !dolu) { s.near = 'dik'; if (e) { p.eg = 0.5; s.elde = null; q.x = s.L.toprak[t].x; q.y = s.L.toprak[t].y; if (s.past) { q.st = 2; q.yer = t; q.k = 0; s.emit('dikti', { x: q.x, soy: q.soy }); } else { q.st = 0; s.emit('filiz', { x: q.x }); } } return true; }
     s.near = 'birak'; if (e) { s.elde = null; q.st = 0; q.x = p.x + p.face * 9; q.y = p.y; s.emit('put', { x: q.x }); } return true;
   }
   const i = s.tohum.findIndex((q) => (q.st === 0 || (q.st === 2 && s.past)) && Math.abs(q.x - p.x) < 20 && Math.abs(q.y - p.y) < 12); if (i < 0) return false;
-  s.near = 'al'; if (e) { const q = s.tohum[i]; if (q.st === 2) s.emit('soktu', { x: q.x }); q.st = 1; q.yer = -1; q.k = 0; s.elde = i; p.lev = 0.4; s.emit('pick', { x: q.x, kucuk: true }); } return true;
+  s.near = 'al'; if (e) { const q = s.tohum[i]; if (q.st === 2) s.emit('soktu', { x: q.x }); q.st = 1; q.yer = -1; q.k = 0; s.elde = i; p.eg = 0.42; s.emit('pick', { x: q.x, kucuk: true }); } return true;
 }
 
 export function canliAdim(s, inp, dt) {
   const L = s.L, p = s.p;
   for (const q of s.tohum) { if (q.st === 1) { q.x = p.x + p.face * 6; q.y = p.y - 14; } else if (q.st === 2 && !s.past && q.k < 1) { if (!q.k) s.emit('buyur', { x: q.x, soy: q.soy }); q.k = Math.min(1, q.k + dt / 1.7); } }
-  kopru(s, dt); gulle(s, inp, dt); kule(s, inp, dt);
+  kopru(s, dt); kule(s, inp, dt);
   if (s.sinek) sinek(s, dt); if (s.karinca) karinca(s, dt); if (s.deve) deve(s, inp, dt);
 }
 // Köprü: her taş, geleceği adımdan az önce yerine konur. Koşan boşluğa basar
@@ -35,21 +35,47 @@ function kopru(s, dt) {
   const D = s.L.kopru, p = s.p; if (!s.past || p.x < D.x0 - 90 || p.x > D.x1 + 40) { s.kpr = s.kprT = 0; return; }
   s.kprT += dt; const k = Math.min(D.n, Math.max(0, (s.kprT - 0.25) * 3.1)); if ((k | 0) > (s.kpr | 0)) s.emit('taskondu', { i: k | 0, x: D.x0 + 48 + (k | 0) * 31 - 15 }); s.kpr = k;
 }
-// Serbest gülle: giderken itilir, gelirken ezer, eğilenin üstünden geçer. Yeterince büyüyünce duvarı yıkar
-function gulle(s, inp, dt) {
-  const G = s.L.gulle, g = s.gul, p = s.p; if (Math.abs(p.x - G.x) > 700) return;
-  g.w += -2.73 * Math.sin(g.a) * dt; g.w *= 1 - 0.018 * dt; g.a += g.w * dt; g.it = Math.max(0, g.it - dt); g.gec = Math.max(0, (g.gec || 0) - dt);
-  const x = G.x + Math.sin(g.a) * G.len, y = G.y + Math.cos(g.a) * G.len, v = g.w * G.len * Math.cos(g.a);
-  if (!s.flags.duvar && x + G.r > G.duvar && g.w > 0) { if (g.w * G.len > 45) { s.flags.duvar = true; g.w *= 0.35; s.emit('yikildi', { x: G.duvar + 14, y, z: G.zemin }); } else { g.w *= -0.4; g.c = (g.c || 0) + 1; s.emit('degdi', { x: G.duvar, y }); } }
+// Gülle: gerçek sarkaç. Kız onun yanında hafiftir; kuvveti sınırlıdır, gülle bıraktığı yerden öteye kendiliğinden gelmez
+// Ağırlık (G/len)·sin a ile geri çeker. En çok g·0,215 karşılayabilir: çekişin sınırı buradan doğar
+const CEK = 0.215, ITME = 0.13;
+export const gulleYer = (s) => { const G = s.L.gulle, a = s.gul.a; return { x: G.x + Math.sin(a) * G.len, y: G.y + Math.cos(a) * G.len, a }; };
+export function gulleEl(s) { // el ulaşıyor mu: yanında, yavaşken, kol boyunda
+  const G = s.L.gulle, p = s.p; if (!p.ground || p.low || Math.abs(p.x - G.x) > 260 || Math.abs(p.y - G.zemin) > 3) return false;
+  const q = gulleYer(s), d = Math.abs(q.x - p.x) - G.r; return d > 2 && d < 19 && Math.abs(s.gul.w * G.len) < 80 && q.y + G.r * 0.7 > p.y - 38;
+}
+export function gulle(s, inp, dt) {
+  const G = s.L.gulle, g = s.gul, p = s.p, L = G.len; if (Math.abs(p.x - G.x) > 760) return;
+  const g0 = 980, su = s.waterAt(G.x, G.zemin - 30), tut = p.pull === g; g.gec = Math.max(0, g.gec - dt); g.itv = Math.max(0, g.itv - dt * 5);
+  if (tut) { // eller güllede: ikisi tek kütle gibi yürür
+    const q = gulleYer(s), dir = Math.sign(q.x - p.x) || 1, ax = clamp(inp.x || 0, -1, 1); if (!g.tut) { g.tut = 1; g.tt = 0; g.v = g.w * L * Math.cos(g.a) * 0.9; g.yan = dir; }
+    const yuk = -g0 * Math.sin(g.a) * Math.cos(g.a); g.tt += dt; g.zor = Math.min(1, Math.abs(yuk) / (g0 * CEK)); if (g.zor > 0.8) g.yor = Math.min(1, g.yor + dt * 0.13); else g.yor = Math.max(0, g.yor - dt * 0.3);
+    const F = g0 * CEK * (1 - 0.45 * Math.max(0, g.yor - 0.35)), ist = ax * 56 * (ax * yuk < 0 ? Math.sqrt(clamp(1.04 - Math.abs(yuk) / (g0 * CEK), 0, 1)) : 1), el = clamp((ist - g.v) * 9 - yuk, -F, F); // durana karşı ayağını direr
+    g.v += (yuk + el) * dt; if (s.past && su) g.v *= 1 - 0.8 * dt;
+    let nx = q.x + g.v * dt; const ara = G.r + 7 - 15 * g.zor, px = nx - g.yan * ara; if (!s.free(px, p.y) || Math.abs(s.floorUnder(px, p.y - 6) - p.y) > 3) { nx = q.x; g.v = 0; }
+    g.a = Math.asin(clamp((nx - G.x) / L, -0.6, 0.6)); g.w = g.v / (L * Math.cos(g.a)); const hedef = nx - g.yan * ara; p.x += clamp(hedef - p.x, -130 * dt, 130 * dt); p.vx = g.v; p.face = g.yan; p.fall = p.y; p.push = false;
+    g.cek = Math.max(g.cek || 0, Math.abs(nx - G.x)); if (g.zor > 0.9 && !g.son) { g.son = true; s.emit('sonuna', { x: nx }); } if (g.zor < 0.7) g.son = false; return;
+  }
+  if (g.tut) { g.tut = 0; g.son = false; const k = Math.min(1, Math.abs(g.a) / CEK); if (k > 0.15) { p.vx = -g.yan * 95 * k; } g.zor = 0; g.yor = 0; s.emit('birakti', { k, x: p.x }); }
+  if (Math.abs(g.a) < 0.0004 && Math.abs(g.w) < 0.0004) g.w = g.a = 0; // durgunluk
+  g.w += (-(g0 / L) * Math.sin(g.a)) * dt; g.w *= 1 - (0.035 + (s.past && su ? 0.9 : 0)) * dt; g.a += g.w * dt;
+  let x = G.x + Math.sin(g.a) * L; const y = G.y + Math.cos(g.a) * L, v = g.w * L * Math.cos(g.a);
+  if (!s.flags.duvar && x + G.r > G.duvar && v > 0) { // çarpma: enerji duvarda kalır, çatlak birikir
+    g.a = Math.asin((G.duvar - G.r - G.x) / L); x = G.duvar - G.r; const h = v / 90; if (v > 48) g.hasar += h * h * 0.8;
+    if (g.hasar >= 1) { s.flags.duvar = true; g.w *= 0.42; s.emit('yikildi', { x: G.duvar + 14, y, z: G.zemin }); } else { g.w *= -0.24; g.c++; s.emit('degdi', { x: G.duvar, y, k: Math.min(1.2, h), son: g.hasar > 0.5 }); }
+  }
   if (p.state !== 'free' || s.dead || p.y < G.zemin - 60) return;
-  if (g.it > 0.62 && !p.low && Math.abs(p.x - x) < 70) p.push = true;
-  const h = s.h, cx = clamp(x, p.x - 6, p.x + 6), cy = clamp(y, p.y - h, p.y), d = Math.hypot(cx - x, cy - y) - G.r, dir = Math.sign(x - p.x) || 1, uz = v * dir; // uz > 0: kızdan uzaklaşıyor
-  if (p.low || !p.ground) { if (d < -2 && Math.abs(v) > 150) vur(); return; }
-  const bas = (inp.x || 0) * dir > 0.2;
-  if (bas && uz > -40 && d < (uz > 40 ? 32 : 5) && y + G.r > p.y - 34) { p.push = true; if (g.it <= 0) { g.w += dir * 0.54; g.it = 1.1; g.n++; s.emit('itti', { x: x - dir * G.r, n: g.n }); } }
-  if (d < -1) { if (uz < -150) vur(); else if (uz < -45 && g.gec <= 0) { g.gec = 1; p.stun = 0.8; p.vx = Math.sign(v) * 150; g.w *= 0.75; s.breath = Math.max(0.3, s.breath - 1); s.emit('graze', { x: cx, y: cy, d: Math.sign(v) }); } else { p.x -= dir * Math.min(60 * dt, -d); if (p.vx * dir > 0) p.vx *= 0.5; } }
-  else if (d < 26 && Math.abs(v) > 90 && !(g.yel > s.time)) { g.yel = s.time + 1; s.emit('whoosh', { x, d: Math.sign(v), k: 1 - d / 30 }); }
-  function vur() { p.vx = clamp(v * 0.9, -240, 240); p.vy = -70 - Math.abs(v) * 0.25; s.hitAt = { x: cx, y: cy }; s.die('ball'); }
+  const hh = s.h, cx = clamp(x, p.x - 6, p.x + 6), cy = clamp(y, p.y - hh, p.y), d = Math.hypot(cx - x, cy - y) - G.r, dir = Math.sign(x - p.x) || 1, uz = v * dir; // uz > 0: kızdan uzaklaşıyor
+  if (p.low || !p.ground) { if (d < -2 && Math.abs(v) > 120) vur(); return; }
+  const bas = (inp.x || 0) * dir > 0.2, ulas = y + G.r * 0.7 > p.y - 38;
+  if (bas && d < 7 && ulas && uz > -40) { // iki eliyle yaslanır: kuvvet dokunduğu sürece işler, gülle hızlandıkça azalır
+    const f = g0 * ITME * clamp(1 - uz / 170, 0, 1); g.w += (dir * f * dt) / L; p.push = true; if (g.itv <= 0) { s.emit('itti', { x: x - dir * G.r }); } g.itv = 1; const en = Math.max(uz + 14, 0); if (p.vx * dir > en) p.vx = dir * en;
+  }
+  if (d < 0) {
+    if (uz < -112) vur();
+    else if (uz < -48 && g.gec <= 0) { g.gec = 1; p.stun = 0.8; p.vx = Math.sign(v) * 130; g.w *= 0.86; s.breath = Math.max(0.3, s.breath - 1); s.emit('graze', { x: cx, y: cy, d: Math.sign(v) }); }
+    const nx = p.x + dir * d; if (s.free(nx, p.y)) p.x = nx; else { g.w = 0; } if (p.vx * dir > Math.max(0, uz)) p.vx = dir * Math.max(0, uz);
+  } else if (d < 26 && Math.abs(v) > 80 && !(g.yel > s.time)) { g.yel = s.time + 1; s.emit('whoosh', { x, d: Math.sign(v), k: 1 - d / 30 }); }
+  function vur() { p.vx = clamp(v * 1.25, -240, 240); p.vy = -60 - Math.abs(v) * 0.4; s.hitAt = { x: cx, y: cy }; s.die('ball'); }
 }
 // Kulede balık: çırpınandan uzak durur, kendini bırakanı yukarı taşır
 function kule(s, inp, dt) {

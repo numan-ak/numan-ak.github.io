@@ -28,7 +28,7 @@ export class Audio {
     if (this.rk === k) return; this.rk = k; const c = this.c, [sec, damp] = ROOM[k], n = (c.sampleRate * sec) | 0, b = c.createBuffer(2, n, c.sampleRate); for (let h = 0; h < 2; h++) { const d = b.getChannelData(h); let l = 0, m = 0; for (let i = 0; i < n; i++) { const u = i / n, a = Math.min(0.9, (damp / 9000) * (1 - u * 0.75) + 0.02); l += a * (Math.random() * 2 - 1 - l); m += 0.004 * (l - m); d[i] = (l - m) * Math.exp(-6.2 * u) * Math.min(1, i / 300) / Math.sqrt(a); } for (let q = 0; q < 7; q++) { const i = (c.sampleRate * (0.011 + q * 0.009 * (1 + Math.random()))) | 0; d[i] += (0.5 - q * 0.06) * (q % 2 ? -1 : 1); } }
     const v = c.createConvolver(), g = this.G(0), t = c.currentTime; v.buffer = b; this.send.connect(v); v.connect(g); g.connect(this.wet); g.gain.setTargetAtTime(1, t, 0.8); const o = this.vb; this.vb = { v, g }; if (o) { o.g.gain.setTargetAtTime(0, t, 0.8); setTimeout(() => { try { this.send.disconnect(o.v); } catch { /* kapandı */ } o.v.disconnect(); o.g.disconnect(); }, 5000); }
   }
-  get(name) { let q = this.buf.get(name); if (!q) { q = fetch(`snd/${name}.mp3?v=23`).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => new Promise((ok, no) => this.c.decodeAudioData(b, ok, no))); q.catch(() => this.buf.delete(name)); this.buf.set(name, q); } return q; }
+  get(name) { let q = this.buf.get(name); if (!q) { q = fetch(`snd/${name}.mp3?v=24`).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => new Promise((ok, no) => this.c.decodeAudioData(b, ok, no))); q.catch(() => this.buf.delete(name)); this.buf.set(name, q); } return q; }
   // Konuşmalar önce iner: ilk cümle sessiz kalmasın. ms kadar bekler, sonra yine de sürer
   bekle(ms) { return this.sozB || !this.on ? Promise.resolve() : Promise.race([this.sozP, new Promise((r) => setTimeout(r, ms))]); }
   async load() { this.sozP = this.get('soz').then((b) => { this.sozB = b; }).catch(() => {}); try { this.foley = await this.get('foley'); this.bW = this.bed('ruzgar', this.now, 3000); this.bS = this.bed('su', this.air, 3000); this.bC = this.bed('cagil', this.air, 1400); const g = await this.get('gecmis'); this.spin(g, GEC, this.past, 0.9, 0.1); this.neyB = await this.get('ney'); this.ekB = await this.get('ek'); this.canB = await this.get('can'); } catch { /* ses inmezse oyun sessiz sürer */ } }
@@ -72,6 +72,7 @@ export class Audio {
       for (const q of s.scales) { const m = Math.abs(q.d - (q.sd ?? q.d)) > 1e-4; if (m && !q.sm && !(q.st > s.time) && Math.abs(q.A.x - p.x) < 600) { q.st = s.time + 1.6; this.can('terazi', 0.7, { pan: yan(q.A.x) }); } q.sm = m; q.sd = q.d; }
       let bt = 0, bx = p.x; for (const q of L.belts) if (s.active(q)) { const x = clamp(p.x, q.x, q.x + q.w), y = yak(x, 520); if (y > bt) { bt = y; bx = x; } } this.dongu('bant', 0.4 * bt, yan(bx));
       this.dongu('surt', (p.pull || p.push) && Math.abs(p.vx) > 6 ? 0.55 : 0, 0, 0.85 + Math.min(0.3, Math.abs(p.vx) / 260)); }
+    { const g = s.gul, z = p.pull === g ? g.zor : 0; this.dongu('gerilme', z > 0.12 ? 0.25 + 0.7 * z : 0, 0, 0.8 + 0.3 * z); }
     { const G = L.gulle, g = s.gul; if (Math.abs(p.x - G.x) < 560) { const q = Math.abs(g.a) < 0.14 && Math.abs(g.w) > 0.3; if (q && !this.gq) { const k = Math.min(1, Math.abs(g.w) / 1.4), pan = (G.x - p.x) / 320; this.can('gecis', 0.7 * k, { pan }) || this.hit('lowpass', 260, 1, 0.5 * k, 0.14, 0.3, { to: 120, pan }); } this.gq = q; } }
     if (s.kum > 0.35) { if (!this.kms) { this.kms = 1; this.can('kum', 0.8); } } else if (!s.kum) this.kms = 0;
     for (const q of L.uzakAslan) if (!q.ses && !s.past && Math.abs(q.x - p.x) < 260) { q.ses = 1; this.can('aslan', 0.42, { pan: -0.5, lp: 2600 }); }
@@ -118,12 +119,22 @@ export class Audio {
   bigBell() { this.duck(0.3, 2.4); this.smp('can', 0.62, { rate: 0.5, tune: true }); this.smp('can', 0.24, { rate: 0.752, tune: true, at: 0.02 }); this.smp('derinvur', 0.3); }
   roar(k) { if (!this.ek('canavar', 0.8 * k, { rate: 0.9 + 0.1 * Math.random() })) this.smp('gicirti', 0.6 * k, { rate: 0.2, lp: 900 }); this.smp('derinvur', 0.4 * k, { rate: 0.7 }); }
   strike(k) { // yakalanış: diş, su, sarsma
+    if (this.canB && CAN.dusme) { if (k === 'bite2') { if (this.cz === 'spike') this.can('kazik', 1); return; } if (k === 'maul') { this.can('pence', 1); this.smp('yumusak', 0.4); return; } if (k === 'bite') { this.can(this.cz === 'fish' ? 'cene' : 'pence', this.cz === 'fish' ? 1 : 0.55, { rate: this.cz === 'fish' ? 1 : 1.12 }); return; } if (k === 'grab') { this.can('pence', 0.8, { rate: 0.85 }); return; } }
     if (k === 'bite2') { this.smp('demir', 0.6, { rate: 0.9 }); this.smp('zincir', 0.4); this.smp('derinvur', 0.4); } else if (k === 'bite') { this.smp('kalas', 0.4, { rate: 0.7, lp: 2600 }); this.smp('derinvur', 0.5); this.smp('dal', 0.4, { len: 1.2 }); } else if (k === 'dive') { this.smp('dal', 0.46, { rate: 0.8 }); for (let i = 0; i < 4; i++) this.smp('kabar', 0.2, { at: 0.3 + i * 0.2, rate: 0.6, lp: 1200 }); } else if (k === 'maul') { this.roar(0.9); this.smp('kumas', 0.5, { rate: 0.8 }); this.smp('yumusak', 0.5); } else if (k === 'shake') { this.smp('kumas', 0.4, { rate: 0.9 }); this.smp('cakil', 0.3, { rate: 0.7 }); this.roar(0.35); } else { this.smp('kumas', 0.4, { rate: 0.6 }); this.roar(0.5); }
   }
   splash(v = 1) { this.smp(v > 0.9 ? 'dal' : 'sicra', 0.42 * Math.min(1.3, v), { len: 1.6 }); this.smp('kabar', 0.15 * v, { at: 0.18 }); this.smp('derinvur', 0.16 * v); }
   thud(v = 1) { this.smp('sandik', 0.42 * v, { rate: 0.82 }); this.smp('yumusak', 0.4 * v, { rate: 0.7, lp: 900 }); this.smp('derinvur', 0.4 * v); if (v > 0.6) this.duck(0.5, 0.35); }
   death(cause) { // ölünce dünya susar
     if (!this.on) return; this.duck(0.05, 1.7); this.ten = 0; this.cur?.t.g.setTargetAtTime(0, this.c.currentTime, 0.12);
+    this.cz = cause; if (this.canB && CAN.dusme) { // her ölümün kendi kaydı; soluğu kesilen hep aynı kız
+      const c = (n, g, o) => this.can(n, g, o), sol = (g, at, o = {}) => this.can('soluk', g, { at, ...o });
+      if (cause === 'drown') c('bogul', 1); else if (cause === 'fish') sol(0.45, 0); else if (cause === 'fall') { c('dusme', 1); sol(0.6, 0.07); this.smp('cakil', 0.25, { at: 0.12, rate: 0.7 }); }
+      else if (cause === 'ball') { c('carpis', 1); sol(0.75, 0.05); c('dusme', 0.6, { at: 0.62, rate: 1.08 }); this.smp('zincir', 0.3, { at: 0.08, rate: 0.6 }); }
+      else if (cause === 'crush' || cause === 'press') { sol(0.4, 0); c('blok', 0.9, { at: 0.03, rate: 0.75 }); c('dusme', 0.9, { at: 0.03, rate: 0.72 }); this.smp('dal', 0.3, { at: 0.06, len: 0.6 }); }
+      else if (cause === 'spike') sol(0.8, 0.04); else if (cause === 'trap') { c('kapan', 1); sol(0.85, 0.05); c('dusme', 0.4, { at: 0.5 }); } else if (cause === 'beast' || cause === 'maw') { sol(0.8, 0); if (cause === 'maw') c('pence', 0.9, { rate: 0.7, at: 0.1 }); }
+      else if (cause === 'buried') { c('kum', 0.9); sol(0.6, 0.1); } else { sol(0.55, 0, { rate: 0.94 }); this.smp('kumas', 0.3, { at: 0.5, rate: 0.7 }); this.smp('yumusak', 0.5, { at: 0.75, rate: 0.7 }); }
+      this.smp('derinvur', 0.3, { rate: 0.6, at: 0.1 }); this.quietFor(1.8); return;
+    }
     if (cause === 'drown') { this.splash(0.8); for (let i = 0; i < 5; i++) this.smp('kabar', 0.2, { at: 0.2 + i * 0.22, rate: rand(0.6, 0.9), lp: 1400 }); } else if (cause === 'fish') { this.thud(1.1); this.splash(1.2); this.smp('gicirti', 0.4, { rate: 0.22, lp: 700 }); } else { this.thud(0.95); this.smp('kumas', 0.24); this.smp('solver', 0.3); }
     this.smp('derinvur', 0.4, { rate: 0.6, at: 0.1 }); this.quietFor(1.8);
   }

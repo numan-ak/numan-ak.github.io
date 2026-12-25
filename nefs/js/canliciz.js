@@ -94,18 +94,21 @@ export function evAgi(c, x, y, r, T, sun) { // yıkılan evin çatısında: evle
 const yaz = (k) => 1 - (1 - k) ** 3;
 export function tasCiz(R, c, o, ink, pal, T) { // taş uçurumdan dönerek yükselir, yerine oturunca durur
   const s = R.s, k = s.kpr - o.sira + 1.15; if (k <= 0) { if (s.past) { const y = o.y + 214 + Math.sin(T * 0.9 + o.sira * 2.1) * 5; c.save(); c.globalAlpha *= 0.35; c.translate(o.x + 16, y); c.rotate(Math.sin(T * 0.5 + o.sira) * 0.35 + o.sira); c.fillRect(-15, -8, 30, 16); c.restore(); } return; }
+  { const p = s.p, u = p.ground && Math.abs(p.y - o.y) < 3 && Math.abs(p.x - o.x - 15.5) < 18; o.bk ??= 0; o.bv ??= 0; o.br ??= 0; o.bv += (((u ? 1.7 : 0) - o.bk) * 300 - o.bv * 13) / 60; o.bk += o.bv / 60; o.br += ((u ? (p.x - o.x - 15.5) * 0.0035 : 0) - o.br) * 0.16; } // basılan taş ağırlıkla çöker, bastığın yana yatar
   const e = yaz(clamp(k / 1.15, 0, 1)), y = lerp(o.y + 214, o.y, e), a = (1 - e) * (o.sira % 2 ? 2.4 : -2.1), son = clamp((k - 1.15) * 3, 0, 1), vur = Math.sin(son * Math.PI) * 1.6;
-  c.save(); c.translate(o.x + 15.5, y + 8 + vur); c.rotate(a); c.beginPath(); c.moveTo(-15.8, -8); c.lineTo(15.8, -8); c.lineTo(13.2 - (o.sira % 3), 9 + (o.sira % 2) * 4); c.lineTo(-12.6 + (o.sira % 2) * 2, 11 - (o.sira % 3) * 2); c.closePath(); c.fill();
+  c.save(); c.translate(o.x + 15.5, y + 8 + vur + o.bk); c.rotate(a + o.br); c.beginPath(); c.moveTo(-15.8, -8); c.lineTo(15.8, -8); c.lineTo(13.2 - (o.sira % 3), 9 + (o.sira % 2) * 4); c.lineTo(-12.6 + (o.sira % 2) * 2, 11 - (o.sira % 3) * 2); c.closePath(); c.fill();
   c.strokeStyle = rgb(pal[3], 0.35 + 0.4 * (1 - son)); c.lineWidth = 1; c.beginPath(); c.moveTo(-15, -7.6); c.lineTo(15, -7.6); c.stroke(); c.restore();
 }
 export function duvarCiz(R, c, o, ink, pal) { // örme duvar ve yıkıldıktan sonra kalan taşlar
   const s = R.s, G = s.L.gulle; if (!s.flags.duvar) {
     c.fillRect(o.x, o.y, o.w, o.h); c.fillRect(o.x - 4, o.y - 5, o.w + 8, 7); c.strokeStyle = rgb(pal[3], 0.16); c.lineWidth = 1; c.beginPath(); for (let i = 0, y = o.y + 13; y < o.y + o.h; y += 14, i++) { c.moveTo(o.x + 1, y); c.lineTo(o.x + o.w - 1, y); const m = o.x + (i % 2 ? 9 : 19); c.moveTo(m, y); c.lineTo(m, y - 14); } c.stroke();
-    const n = Math.min(3, s.gul.c || 0); if (n) { c.strokeStyle = rgb(pal[3], 0.5); c.lineWidth = 1.2; c.beginPath(); const y = G.y + 126; for (let i = 0; i < n * 3; i++) { const a = i * 2.2; c.moveTo(o.x + 3, y); c.lineTo(o.x + 3 + (8 + (i % 3) * 5), y + Math.sin(a) * (14 + i * 4)); } c.stroke(); } }
+    const k = Math.min(1, s.gul.hasar); if (k > 0.02) { // çatlak vuruş noktasından ağ gibi yayılır, eksilen taşlar dökülür
+      const y0 = G.y + Math.cos(0.2) * G.len, r = rng(5); c.strokeStyle = rgb(pal[3], 0.36); c.lineWidth = 0.75; c.beginPath(); for (let i = 0; i < 9; i++) { let x = o.x + 2, y = y0, a = (i / 8 - 0.5) * 2.7; const m = 2 + Math.round(k * 5); for (let q = 0; q < m; q++) { c.moveTo(x, y); a += (r() - 0.5) * 2.1; const l = 3 + r() * 7 * k; x = clamp(x + Math.cos(a) * l * 0.55, o.x + 1, o.x + o.w - 1); y = clamp(y + Math.sin(a) * l * 1.7, o.y + 3, o.y + o.h - 3); c.lineTo(x, y); } } c.stroke();
+      if (k > 0.4) { c.save(); c.globalCompositeOperation = 'destination-out'; c.globalCompositeOperation = 'source-over'; c.fillStyle = rgb(pal[1] || pal[3], 0.55); for (const [u, v, w, h] of [[0, -9, 6, 8], [0, 4, 4, 7], [22, -26, 6, 7]]) c.fillRect(o.x + u, y0 + v, w * k, h); c.restore(); } } }
 }
 export function moloz(R, c, ink, pal, T) { // düşen taşlar: kendi ağırlıklarıyla savrulur, yerde kalır
   const s = R.s, G = s.L.gulle; if (!s.flags.duvar) { R.moloz = null; return; }
-  if (!R.moloz) { R.moloz = []; for (let i = 0; i < 26; i++) { const r = Math.random, y = G.zemin - 186 + (i / 26) * 180, d = 1 - Math.abs(y - G.y - 126) / 170; R.moloz.push({ x: G.duvar + 4 + r() * 20, y, vx: 60 + d * 190 * (0.5 + r()), vy: -40 - d * 130 * r(), a: r() * 6, w: (r() - 0.5) * 12, b: 7 + r() * 8, h: 6 + r() * 5, dur: false }); } }
+  if (!R.moloz) { R.moloz = []; for (let i = 0; i < 26; i++) { const r = Math.random, y = G.zemin - 186 + (i / 26) * 180, d = 1 - Math.abs(y - G.y - 392) / 170; R.moloz.push({ x: G.duvar + 4 + r() * 20, y, vx: 60 + d * 190 * (0.5 + r()), vy: -40 - d * 130 * r(), a: r() * 6, w: (r() - 0.5) * 12, b: 7 + r() * 8, h: 6 + r() * 5, dur: false }); } }
   const dt = clamp(T - (R.moT ?? T), 0, 0.05); R.moT = T;
   for (const q of R.moloz) { if (!q.dur) { q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.a += q.w * dt; const g = groundY(s.L.pts, q.x) - q.h * 0.4; if (q.y > g && q.vy > 0) { q.y = g; if (q.vy < 70) { q.dur = true; } else { q.vy *= -0.28; q.vx *= 0.45; q.w *= 0.4; } } } c.save(); c.translate(q.x, q.y); c.rotate(q.a); c.fillRect(-q.b / 2, -q.h / 2, q.b, q.h); c.restore(); }
   c.fillRect(G.duvar + 2, G.zemin - 12, 24, 14);
@@ -113,8 +116,14 @@ export function moloz(R, c, ink, pal, T) { // düşen taşlar: kendi ağırlıkl
 export function gulleCiz(R, c, ink, pal, T) {
   const s = R.s, G = s.L.gulle, g = s.gul, x = G.x + Math.sin(g.a) * G.len, y = G.y + Math.cos(g.a) * G.len; c.strokeStyle = c.fillStyle = ink;
   c.lineWidth = 5; c.beginPath(); c.moveTo(G.x - 46, G.y - 6); c.lineTo(G.x + 46, G.y - 6); c.moveTo(G.x - 40, G.y - 6); c.lineTo(G.x - 64, G.y - 330); c.moveTo(G.x + 40, G.y - 6); c.lineTo(G.x + 64, G.y - 330); c.stroke();
-  const n = 15; c.lineWidth = 1.6; for (let i = 0; i < n; i++) { const k = (i + 0.5) / n; c.save(); c.translate(lerp(G.x, x, k * 0.89), lerp(G.y, y, k * 0.89)); c.rotate(-g.a); c.beginPath(); c.ellipse(0, 0, i % 2 ? 1.2 : 2.8, 6.6, 0, 0, 7); c.stroke(); c.restore(); }
-  c.beginPath(); c.arc(x, y, G.r, 0, 7); c.fill(); c.beginPath(); c.arc(x - Math.sin(g.a) * G.r, y - Math.cos(g.a) * G.r, 5, 0, 7); c.fill(); c.fillStyle = rgb(pal[3], 0.17); c.beginPath(); c.ellipse(x - G.r * 0.35, y - G.r * 0.4, G.r * 0.35, G.r * 0.25, -0.5, 0, 7); c.fill();
+  // zincir gergin: gülle hızlıyken ince titrer, bırakınca bir dalga yukarı koşar
+  const L = G.len - G.r - 6, n = 34, dx = Math.sin(g.a), dy = Math.cos(g.a), tit = Math.min(1.1, Math.abs(g.w) * 1.6); c.lineWidth = 1.7;
+  for (let i = 0; i < n; i++) { const k = (i + 0.5) / n, q = Math.sin(k * Math.PI) * Math.sin(T * 37 + k * 9) * tit * 0.6; c.save(); c.translate(G.x + dx * L * k + dy * q, G.y + dy * L * k - dx * q); c.rotate(-g.a); c.beginPath(); c.ellipse(0, 0, i % 2 ? 1.1 : 3, 7.2, 0, 0, 7); c.stroke(); c.restore(); }
+  // demir: halka, perçinli kuşak, ezikler; ışık hep üstten gelir, gövde zincirle döner
+  c.save(); c.translate(x, y); c.rotate(-g.a); c.lineWidth = 3; c.beginPath(); c.ellipse(0, -G.r - 4, 3, 5, 0, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-10, -G.r + 3); c.lineTo(-5, -G.r - 2.4); c.lineTo(5, -G.r - 2.4); c.lineTo(10, -G.r + 3); c.fill(); c.beginPath(); c.arc(0, 0, G.r, 0, 7); c.fill();
+  c.save(); c.beginPath(); c.arc(0, 0, G.r - 0.6, 0, 7); c.clip(); c.rotate(g.a); const gr = c.createRadialGradient(-7, -10, 1, -2, -3, G.r * 1.05); gr.addColorStop(0, rgb(pal[3], 0.34)); gr.addColorStop(0.5, rgb(pal[3], 0.1)); gr.addColorStop(1, rgb(pal[3], 0)); c.fillStyle = gr; c.fillRect(-G.r, -G.r, G.r * 2, G.r * 2); c.rotate(-g.a);
+  c.strokeStyle = rgb(pal[3], 0.17); c.lineWidth = 1; c.beginPath(); c.ellipse(0, 1, G.r, 5, 0, 0.1, Math.PI - 0.1); c.stroke(); c.beginPath(); c.ellipse(0, 6, G.r, 5, 0, 0.1, Math.PI - 0.1); c.stroke(); c.fillStyle = rgb(pal[3], 0.24); for (let i = -2; i <= 2; i++) { c.beginPath(); c.arc(i * 8, 8.6 - i * i * 0.6, 0.95, 0, 7); c.fill(); } c.restore(); c.restore();
+  if (s.p.pull === g && g.zor > 0.6 && Math.random() < 0.3 * g.zor) R.burst('dust', s.p.x + s.p.face * 9, s.p.y, 1, { v: 18, r: 1.5, w: 6, spread: 3 });
 }
 export function kuleBalik(R, c, col, T) {
   const s = R.s, q = s.tb; if (q.k < 0.01 || !s.past) return; const D = s.L.kule, x = lerp((D.x0 + D.x1) / 2, s.p.x, q.tas ? 0.9 : 0.4); R.kbx = lerp(R.kbx ?? x, x, 0.08);
@@ -135,6 +144,13 @@ export function mekanik(R, dt) {
     // kapının kütlesi vardır: geç kalkar, üstte vurup oturur, inince zeminden bir kez seker
     g.vv += ((g.k - g.vk) * 420 - g.vv * 25) * dt; g.vk += g.vv * dt; if (g.vk < 0) { g.vk = 0; if (g.vv < -0.35) { g.vv *= -0.22; g.sars = 1; R.burst('dust', g.x + g.w / 2, g.y + g.full, 14, { v: 70, w: 34, r: 2.6, spread: 3 }); } else g.vv = 0; } if (g.vk > 1.02) { g.vk = 1.02; g.vv *= -0.25; g.sars = 0.6; }
     if (g.hz > 0.2 && Math.random() < dt * 9) R.burst('dust', g.x + Math.random() * g.w, g.y - 2, 1, { v: 10, r: 1.3, w: 6, life: 1.1 }); g.sars = Math.max(0, (g.sars || 0) - dt * 3.4); g.k0 = g.k;
+  }
+  // sandık: kenardan taşınca ağırlık merkezi devirir, havada dönüşünü sürdürür, inince sarsılıp oturur; suda binenin ayağına yatar
+  for (const o of s.crates) {
+    if (o.trap || Math.abs(o.x - p.x) > 900) continue; o.ac ??= 0; o.av ??= 0; o.bt ??= 0; o.bv ??= 0; const cx = o.x + o.w / 2, bot = o.y + o.h, bin = p.ride === o; let h = 0, k = 240, d = 15;
+    if (o.inw) { h = Math.sin(R.T * 1.3 + cx * 0.02) * 0.028 + (bin ? clamp((p.x - cx) / o.w, -0.5, 0.5) * 0.24 : 0); k = 26; d = 4.2; const b = bin ? 3.4 : 0; o.bv += ((b - o.bt) * 60 - o.bv * 6) * dt; }
+    else { o.bv += (-o.bt * 200 - o.bv * 20) * dt; if (o.hung) h = Math.sin(R.T * 0.9) * 0.03; else if (Math.abs(o.vy) > 40) { k = 0; d = 0.3; } else { const L = groundY(s.L.pts, o.x + 2) > bot + 10, Q = groundY(s.L.pts, o.x + o.w - 2) > bot + 10; if (L !== Q) { let n = 0; for (let i = 0; i < 9; i++) if (groundY(s.L.pts, o.x + 2 + (i / 8) * (o.w - 4)) > bot + 10) n++; h = (L ? -1 : 1) * Math.max(0, n / 9 - 0.4) * 1.3; k = 60; d = 6; } else if (R.T - (o.pushed ?? -9) < 0.1 || s.time - (o.pushed ?? -9) < 0.1) h = Math.sin(cx * 0.35) * 0.008; } }
+    if (o.vy0 > 160 && Math.abs(o.vy) < 40 && !o.inw) { o.av += (Math.sign(o.ac) || 1) * Math.min(1.6, o.vy0 / 260); } o.vy0 = o.vy; o.av += ((h - o.ac) * k - o.av * d) * dt; o.ac = clamp(o.ac + o.av * dt, -0.62, 0.62); o.bt += o.bv * dt;
   }
   for (const l of s.levers) { const h = l.on ? 0.62 : -0.55; if (l.a === undefined) { l.a = h; l.av = 0; } l.av += ((h - l.a) * 260 - l.av * 17) * dt; l.a += l.av * dt; }
 }

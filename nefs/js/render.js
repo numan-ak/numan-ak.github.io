@@ -1,7 +1,7 @@
 import { VIEW } from './ekran.js';
 import { groundY, kaziklar } from './level.js';
 import { Hayvan, hayvanCiz } from './hayvan.js';
-import { evArka, yerSofrasi, fener } from './ev.js';
+import { evArka, evOrtu, yerSofrasi, fener, fenerSalla } from './ev.js';
 import { agaclar, makine, sinekCiz, karincalar, deveCiz, uzakAslan, evAgi, tasCiz, duvarCiz, moloz, gulleCiz, kuleBalik, mekanik, kapiYeri, carkCiz, nabizCiz } from './canliciz.js';
 import { rng, person, lantern, goat, house, minaret, poplar, crane, pylon, excavator, cart, wreck, catfish, line, disc, hoard, crowd, arches, frame, head } from './art.js';
 import { Girl } from './girl.js';
@@ -166,7 +166,7 @@ export class Renderer {
     if (s.shade && Math.random() < dt * 26) this.burst('smoke', s.shade.x, s.shade.y - 16, 1, { v: 12, r: 3.4, life: 1.1, w: 12 });
     this.hayvanlar(dt, T); this.deathScene(dt, T); this.life(dt, T); this.updateCam(dt);
     const sk = this.L.sky, ph = s.skyPhase().i; this.skyOn = p.x > sk.x0 - 20 && p.x < sk.x1 + 60;
-    this.dk = lerp(this.dk, this.skyOn ? (ph === 3 ? 0.86 : ph < 0 ? 0.74 : 0.62 - ph * 0.13) : 0, 1 - Math.exp(-dt * 2.2));
+    this.dk = lerp(this.dk, this.skyOn ? (ph === 3 ? 0.84 : ph < 0 ? (s.gok.st === 'gece' ? 0.9 : 0.74) : lerp([0.6, 0.46, 0.06][ph], 0.74, clamp((s.skyPhase().k - 0.62) / 0.38, 0, 1) ** 1.4)) : 0, 1 - Math.exp(-dt * 2.2));
     if (s.loopOpen) this.sh2 = Math.min(1, this.sh2 + dt * 0.7);
     this.trans.t += dt; this.flash = Math.max(0, this.flash - dt * 1.5);
     this.fade += (this.fadeT - this.fade) * (1 - Math.exp(-dt * (this.fadeT > this.fade ? 2.6 : 5)));
@@ -230,7 +230,7 @@ export class Renderer {
     c.strokeStyle = top; c.lineWidth = 0.9; c.beginPath(); if (!(t === 'now' && x0 > this.L.chapters.at(-1).x)) for (const g of T) for (let i = 0; i < 5; i++) { const m = (((g[0] * 1.7 + i * 131) % 97) + 97) % 97, x = lerp(g[0], g[2], m / 97), y = lerp(g[1], g[3], m / 97), hh = 3 + (m % 7); c.moveTo(X(x), Y(y) + 0.6); c.quadraticCurveTo(X(x), Y(y) - hh * 0.6, X(x) + (m % 5) - 2, Y(y) - hh); } c.stroke();
     const box = (o) => { const { x, y, w, h } = o; if (h < 1 || x > x1 || x + w < x0) return; c.fillStyle = side; c.beginPath(); if (vx < x) quad(x, y, x, y + h); else if (vx > x + w) quad(x + w, y, x + w, y + h); c.fill(); if (vy > y + h) { c.fillStyle = low; c.beginPath(); quad(x, y + h, x + w, y + h); c.fill(); } if (vy < y) { c.fillStyle = top; c.beginPath(); quad(x, y, x + w, y); c.fill(); } };
     for (const o of this.L.solids) if (BOXY.has(o.look) && (!o.t || (o.t === 'past') === past)) box(o);
-    for (const o of s.gates) if (!o.t || (o.t === 'past') === past) box(o); for (const o of s.crates) box(o); for (const o of s.slabs) if (!o.gone) box(o); for (const q of s.scales) { box(q.A); box(q.B); } for (const q of s.lifts) box(q);
+    for (const o of s.gates) if (!o.t || (o.t === 'past') === past) box(o); for (const o of s.crates) if (Math.abs(o.ac || 0) < 0.045) box(o); for (const o of s.slabs) if (!o.gone) box(o); for (const q of s.scales) { box(q.A); box(q.B); } for (const q of s.lifts) box(q);
   }
   // İp, kök ve merdiven
   ropes(c, x0, x1, t, inkS, pal, T) {
@@ -344,9 +344,10 @@ export class Renderer {
     if (s.driven) this.strings(c, s, T, sun);
     // kız
     if (s.kum > 0.05) { c.save(); c.beginPath(); c.rect(s.p.x - 90, s.p.y - 120, 180, 121); c.clip(); c.translate(0, Math.min(30, s.kum * 7)); }
+    const gc = s.pro?.gec || 0; if (gc) { const E = this.L.pro, kx = E.x1 - 21, k = 1 - 0.2 * gc; c.save(); c.beginPath(); c.rect(gc > 0.3 ? E.x1 - 38 : E.x1 - 120, E.y - 88, gc > 0.3 ? 35 : 200, 90); c.clip(); c.translate(kx, E.y - 5 * gc); c.scale(k, k); c.translate(-kx, -E.y); c.globalAlpha = clamp((1 - gc) * 3.2, 0, 1); }
     { const f = this.toLight(sx, sy, v), al = ch === 4 && !past ? 0.55 : 1; const k = 0.24; this.footShade(c, s, f, ink); this.girl.draw(c, s, s.pro ? '#0b0705' : inkS, RED[t], { d: f, c: css(mix(sun, [255, 255, 255], 0.25), al), skin: s.pro ? '#5a3320' : css(mix(ink, sun, k)), cloth: s.pro ? '#23130d' : css(mix(ink, fog, 0.17)), far: s.pro ? '#2a1810' : css(mix(ink, fog, 0.2)), carry: s.load ? (k) => { const n = this.girl.toWorld(s.p, 8.2, -17.4 + (this.girl.q.h1[1] + 14)); if (s.stones.some((q) => q.held && q.ek)) this.ekmek(k, n[0], n[1] - 2, T); else this.rock(k, n[0], n[1], 0.2 * Math.sign(this.girl.face), T); } : null }); }
-    if (s.kum > 0.05) c.restore();
-    this.front(c, t, inkS, pal, T); sinekCiz(this, c, inkS, pal, T); deveCiz(this, c, x0, x1, inkS, pal, T, true);
+    if (s.kum > 0.05) c.restore(); if (s.pro) evOrtu(this, c);
+    this.front(c, t, inkS, pal, T); if (gc) c.restore(); sinekCiz(this, c, inkS, pal, T); deveCiz(this, c, x0, x1, inkS, pal, T, true);
     // suyun önü
     for (const w of this.L.waters) if (w.x1 > x0 && w.x0 < x1 && w.cur < w.floor - 1) this.waterFront(c, cv, w, x0, x1, t, pal, v, T);
     if (!past) this.fishFront(c, inkS, T, sun);
@@ -404,8 +405,8 @@ export class Renderer {
   }
   // Kuşağına asılı fener: sönük durur, kendi ışığı bölümünde eline alır
   front(c, t, ink, pal, T) {
-    const s = this.s, G = this.girl, q = s.pro; if (!G.q || s.belly) return; if (q ? !q.fener : s.lamp || s.p.x > this.L.lamp.x || s.p.swim) return; const h = s.dead && G.rd ? [G.rd[2].x, G.rd[2].y - 2] : G.toWorld(s.p, q ? G.q.h2[0] + 1 : -2.6, q ? G.q.h2[1] + 1 : G.q.hip + 1); if (s.p.state === 'hang' || (s.dead && !G.rd)) return;
-    if (q) return fener(c, h[0], h[1], T, 54); c.save(); c.translate(h[0], h[1]); c.scale(0.46, 0.46); c.fillStyle = c.strokeStyle = ink; c.lineWidth = 1; c.fillRect(-3.8, 0, 7.6, 1.6); c.fillStyle = 'rgba(255,204,130,0.34)'; c.fillRect(-2.8, 1.6, 5.6, 7); c.strokeRect(-3, 1.4, 6, 7.4); c.fillStyle = ink; c.fillRect(-4, 8.6, 8, 1.8); c.restore();
+    const s = this.s, G = this.girl, q = s.pro; if (!G.q || s.belly) return; if (q ? !q.fener : s.lamp || s.p.x > this.L.lamp.x || s.p.swim) return; const h = s.dead && G.rd ? [G.rd[2].x, G.rd[2].y - 2] : G.toWorld(s.p, q ? G.q.h2[0] + (q.gec ? 0 : 1) : -2.6, q ? G.q.h2[1] + 1 : G.q.hip + 1, q?.gec ? G.q.z2 : 0); if (s.p.state === 'hang' || (s.dead && !G.rd)) return;
+    if (q) return fenerSalla(this, c, h[0], h[1], T); c.save(); c.translate(h[0], h[1]); c.scale(0.46, 0.46); c.fillStyle = c.strokeStyle = ink; c.lineWidth = 1; c.fillRect(-3.8, 0, 7.6, 1.6); c.fillStyle = 'rgba(255,204,130,0.34)'; c.fillRect(-2.8, 1.6, 5.6, 7); c.strokeRect(-3, 1.4, 6, 7.4); c.fillStyle = ink; c.fillRect(-4, 8.6, 8, 1.8); c.restore();
   }
   seeker(c, v, Y, hor, ink, T) {
     const s = this.s; if (s.p.x < 900 || s.pro) return; const near = clamp((s.finaleHeld || 0) / 6, 0, 1), k = near * near;
@@ -416,9 +417,10 @@ export class Renderer {
   heavens(c, v, pal, T) {
     if (this.dk > 0.004) { c.fillStyle = `rgba(3,6,9,${this.dk})`; c.fillRect(0, 0, v.w, v.h); }
     const { i, k } = this.s.skyPhase(); if (i < 0 || i > 2 || !this.skyOn) return;
-    const x = v.w * (0.42 + k * 0.3), y = v.h * (0.66 - 0.46 * Math.sin(Math.PI * Math.min(1, k * 1.02)) ** 0.8), a = clamp(k * 6, 0, 1), col = ['220,234,255', '228,234,240', '255,212,140'][i];
-    c.save(); c.globalAlpha = a; lantern(c, x, y, [70, 150, 330][i], col);
-    if (i === 0) { c.strokeStyle = '#fff'; line(c, 0.9, x - 11, y, x + 11, y); line(c, 0.9, x, y - 11, x, y + 11); c.fillStyle = '#fff'; disc(c, x, y, 2.4); } else if (i === 1) { c.fillStyle = '#f2f5f4'; c.beginPath(); c.arc(x, y, 17, -1.9, 1.9); c.arc(x - 9, y, 14.5, 1.35, -1.35, true); c.closePath(); c.fill(); } else { c.fillStyle = '#fff1cf'; disc(c, x, y, 34); }
+    const x = v.w * (0.5 + k * 0.26), y = v.h * (0.7 - [0.42, 0.46, 0.5][i] * Math.sin(Math.PI * Math.min(1, k * 1.01)) ** 0.75), a = clamp(k * 6, 0, 1), kiz = clamp((k - 0.5) * 2, 0, 1), col = ['220,234,255', '228,234,240', `255,${lerp(212, 128, kiz) | 0},${lerp(140, 66, kiz) | 0}`][i];
+    if (i === 2) { const g = c.createLinearGradient(0, 0, 0, v.h); g.addColorStop(0, `rgba(${lerp(255, 120, kiz) | 0},${lerp(196, 50, kiz) | 0},${lerp(120, 60, kiz) | 0},${0.17 * a})`); g.addColorStop(0.7, `rgba(255,${lerp(206, 120, kiz) | 0},${lerp(140, 60, kiz) | 0},${0.27 * a * (1 - 0.5 * clamp((k - 0.8) * 5, 0, 1))})`); g.addColorStop(1, 'rgba(255,190,110,0)'); c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.fillRect(0, 0, v.w, v.h); c.restore(); }
+    c.save(); c.globalAlpha = a; lantern(c, x, y, [70, 150, lerp(210, 330, kiz)][i], col);
+    if (i === 0) { c.strokeStyle = '#fff'; line(c, 0.9, x - 11, y, x + 11, y); line(c, 0.9, x, y - 11, x, y + 11); c.fillStyle = '#fff'; disc(c, x, y, 2.4); } else if (i === 1) { c.fillStyle = '#f2f5f4'; c.beginPath(); c.arc(x, y, 17, -1.9, 1.9); c.arc(x - 9, y, 14.5, 1.35, -1.35, true); c.closePath(); c.fill(); } else { c.fillStyle = `rgb(255,${lerp(241, 176, kiz) | 0},${lerp(207, 104, kiz) | 0})`; disc(c, x, y, lerp(38, 46, kiz)); }
     c.restore();
   }
   // Balığın karnı: iç içe üç karanlık
@@ -724,7 +726,7 @@ export class Renderer {
     }
     if (q.hung) { c.strokeStyle = ink; const sw = q.creak ? Math.sin(this.T * 34) * 1.6 : Math.sin(this.T * 0.9) * 1; line(c, 1.8, q.x + 5, q.y, q.x + q.w / 2 + sw, q.y - 30, q.x + q.w - 5, q.y); line(c, 2, q.x + q.w / 2 + sw, q.y - 30, q.x + q.w / 2, q.y - 72); }
     if (q.mem) { const o = this.s.past ? q.N : q.P, pale = css([238, 234, 220], 0.8); if (Math.abs(o.x - q.x) > 3) { c.save(); c.setLineDash([4, 4]); c.strokeStyle = css([238, 234, 220], 0.42 + 0.14 * Math.sin(this.T * 2)); c.lineWidth = 1.2; c.strokeRect(o.x + 1, o.y + 1, q.w - 2, q.h - 2); c.restore(); } hi = pale; }
-    c.save(); c.translate(q.x + q.w / 2, q.y + q.h / 2); if (!this.s.past && Math.abs(q.vy) < 40) c.rotate(Math.sin(this.T * 1.5 + q.x) * 0.02);
+    c.save(); c.translate(q.x + q.w / 2, q.y + q.h / 2); c.translate(0, q.bt || 0); c.rotate(q.ac || 0);
     if (q.grip) { c.strokeStyle = ink; c.lineWidth = 1.7; for (const d of [-1, 1]) { c.beginPath(); c.arc(d * (q.w / 2 + 0.5), 0.5, 4.2, d > 0 ? -1.4 : Math.PI - 1.4, d > 0 ? 1.4 : Math.PI + 1.4); c.stroke(); } }
     c.fillStyle = ink; c.fillRect(-q.w / 2, -q.h / 2, q.w, q.h + 1); c.strokeStyle = hi; c.lineWidth = 1.2; c.strokeRect(-q.w / 2 + 3, -q.h / 2 + 3, q.w - 6, q.h - 6); line(c, 1.2, -q.w / 2 + 3, -q.h / 2 + 3, q.w / 2 - 3, q.h / 2 - 3); c.restore();
   }
