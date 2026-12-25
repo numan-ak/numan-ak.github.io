@@ -1420,6 +1420,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   @media (max-width:880px){.proj.feature .shotwrap{border-right:0}}
   .scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s;z-index:2;border-bottom:1px solid var(--line)}
   .scene.on{opacity:1}
+  @media (max-width:880px){.shotwrap:has(.scene-chip) .shot .badge{max-width:calc(100% - 156px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
   .shotwrap.playing .shot .badge,.shotwrap.playing .shot .open{opacity:0}
   .scene-chip{position:absolute;right:12px;top:12px;z-index:3;font:600 11.5px var(--mono);color:#eafff3;background:rgba(4,9,10,.78);border:1px solid rgba(62,232,154,.35);padding:5px 10px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);display:none}
   .shotwrap.playing .scene-chip{display:inline-block}
@@ -2185,7 +2186,7 @@ var P=[
   badge:['CBS + ARAMA KURTARMA','GIS + SEARCH & RESCUE'],
   tag:['Ormanda kaybolanlar için arama planlama','Search planning for people lost in forests'],
   desc:['Son görülme noktası ve kişinin profiliyle kişinin en olası nerede olduğunu hesaplar, alanı arama sektörlerine böler ve ekipler taradıkça önceliği Bayes kuralıyla günceller.',
-        'From the last known point and the person\'s profile it works out where they most likely are, splits the area into search sectors and re-ranks them with Bayes\' rule as teams report back.'],
+        'From the last known point and the person\'s profile it works out where they most likely are, splits the area into search sectors and re-ranks them with Bayes\' rule as teams report back. The interface is in Turkish.'],
   hl:[['Bayes güncellemesi PostGIS içinde, işlem güvenli bir PL/pgSQL fonksiyonuyla','Bayes update inside PostGIS, in a transaction-safe PL/pgSQL function'],
       ['Tobler yürüme süresi + ISRID halka modeli + yol, patika ve dere çekimi','Tobler walking time + ISRID ring model + pull of roads, trails and streams'],
       ['Dron tarama planı: KML/GPX rota, süre, batarya ve tahmini POD','Drone sweep plan: KML/GPX route, time, batteries and estimated POD']],
@@ -4268,7 +4269,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
 (function(){var tl=$('.tl');if(!tl)return;
   var shas=['e41b7a9','c09d3f2','7a2e5b1'];$$('.job',tl).forEach(function(j,i){var w=$('.when',j);if(w&&shas[i]){var s=document.createElement('span');s.className='sha';s.textContent=shas[i];w.insertBefore(s,w.firstChild);}});
   var h=document.createElement('div');h.className='headcommit mono';
-  h.innerHTML='<span class="ast">*</span><span class="sha">9f2c1e7</span><span class="refs">(<b>HEAD → main</b>, tag: <i>v1.0-mezun</i>)</span>'
+  h.innerHTML='<span class="ast">*</span><span class="sha">9f2c1e7</span><span class="refs">(<b>HEAD → main</b>, tag: <i>v1.0-<span lang="tr">mezun</span><span lang="en">graduate</span></i>)</span>'
     +'<span class="msg"><span lang="tr">merge: Sakarya Üniversitesi · B.Sc. Bilgisayar Mühendisliği, mezun oldum. Tam zamanlı role hazır.</span><span lang="en">merge: Sakarya University · B.Sc. Computer Engineering, graduated. Ready for a full-time role.</span></span>';
   tl.parentNode.insertBefore(h,tl);})();
 
@@ -4363,7 +4364,7 @@ function pgCard(T){var sv=pgSave(),dn=pgDay(),me='',stars=0,done=0,todo=true;
   var cont=sv&&sv.open>1;
   if(cont)me='<p class="pkc-me"><span>'+T('Kaldığın yer','Where you left off')+'</span><b>'+T('Bölüm ','Level ')+Math.min(40,sv.open)+'</b><i>★ '+stars+'/120</i><i>'+done+'/40 '+T('bölüm','levels')+'</i><i>Σ '+(sv.deaths||0)+' '+T('ölüm','deaths')+'</i></p>';
   return '<div class="pgame2">'
-   +'<a class="pkc-stage" href="/paket/" data-pg="sahne" aria-label="'+T('Paket\'i oyna','Play Paket')+'"><canvas class="pkc-cv" aria-hidden="true"></canvas><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/paket</span></a>'
+   +'<a class="pkc-stage" href="/paket/" data-pg="sahne" aria-label="'+L('Paket\'i oyna','Play Paket')+'"><canvas class="pkc-cv" aria-hidden="true"></canvas><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/paket</span></a>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('Tarayıcı oyunu · çevrimdışı çalışır','Browser game · works offline')+'</p>'
    +'<h4 class="pkc-h">Paket <span>'+T('güvenlik duvarından kaç','escape the firewall')+'</span></h4>'
    +'<p class="pkc-desc">'+T('Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla, çıkışa ulaş. Her bölüm bir çözücüyle geçilebilir olduğu kanıtlanarak oyuna girdi; zorluk ortadan başlayıp neredeyse imkânsıza çıkıyor.','You are a data packet. Grab every key without touching a red scanner and reach the exit. Every level was proven beatable by a solver before it shipped; difficulty climbs from tricky to nearly impossible.')+'</p>'
