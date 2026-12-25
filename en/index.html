@@ -1115,7 +1115,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .ngame .mgc-stage .pkc-play{color:#1a0f07;background:#ffd58a;box-shadow:0 0 0 8px rgba(255,213,138,.2),0 0 60px rgba(255,190,100,.5)}
   .ngame .mgc-stage:focus-visible{outline-color:#ffd58a}
   .ngame .pkc-new{background:#c4332d;color:#fff}
-  .ngame .pkc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.ngame .pkc-h img{border-radius:10px;width:42px;height:42px}
+  .ngame .pkc-h,.mgame .pkc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.ngame .pkc-h img,.mgame .pkc-h img{border-radius:10px;width:42px;height:42px}
   .ngame .ng-e{opacity:.32}
   .ngame .pkc-h>span{color:#e7b566}
   .ngame .btn.primary{background:#ffd58a;border-color:#ffd58a;color:#1a0f07}
@@ -4342,7 +4342,7 @@ function mgCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('mar
   return '<div class="mgame">'
    +'<a class="mgc-stage" href="/kod-adi-marti/" data-mg="sahne" aria-label="'+L('Kod Adı Martı\'yı oyna','Play Code Name Gull')+'"><img src="/assets/marti-demo.jpg" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/marti-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/kod-adi-marti</span></a>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('3B tarayıcı oyunu · kurulum yok','3D browser game · nothing to install')+'</p>'
-   +'<h4 class="pkc-h"><b class="mgc-t"><span class="mgc-k">'+T('Kod Adı','Code Name')+'</span> '+T('Martı','Gull')+'</b> <span>'+T('teşkilatın son ajanı, bir martı','the last agent of the Agency is a gull')+'</span></h4>'
+   +'<h4 class="pkc-h"><img src="/kod-adi-marti/simge-192.png?v=2" alt="" width="42" height="42" loading="lazy"><b class="mgc-t"><span class="mgc-k">'+T('Kod Adı','Code Name')+'</span> '+T('Martı','Gull')+'</b> <span>'+T('teşkilatın son ajanı, bir martı','the last agent of the Agency is a gull')+'</span></h4>'
    +'<p class="pkc-desc">'+T('İstanbul semalarında geçen bir ajan hikâyesi. Eminönü\'nde uçuyor, siper alıp çatışıyor, sana uçmayı öğretip sonra seni satan Jonathan\'ın peşine düşüyorsun.','A spy story set in the skies of Istanbul. Fly over Eminönü, take cover, shoot back, and hunt down Jonathan, the mentor who taught you to fly and then sold you out.')+'</p>'
    +'<ul class="pkc-chips mono"><li><b>3</b> '+T('bölüm','chapters')+'</li><li><b>8</b> '+T('görev','missions')+'</li><li><b>7</b> '+T('silah','weapons')+'</li><li><b>5</b> '+T('ara sahne','cutscenes')+'</li><li>Three.js</li><li>Blender</li><li>WebAudio</li></ul>'
    +me
