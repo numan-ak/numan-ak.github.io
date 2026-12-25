@@ -1,6 +1,6 @@
 /* Offline shell for numan-ak.github.io
    pages: network first, cache as fallback · same-origin files: cache, then refresh in the background */
-const CACHE = 'numanak-v47';
+const CACHE = 'numanak-v48';
 const SHELL = ['./', './index.html', './404.html', './assets/portrait.webp', './assets/icon-192.png', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   const model = url.pathname === '/gozcu/model.json'; // the lab's detector: cache it, refresh in the background
-  if (!model && (url.pathname.startsWith('/gozcu/') || url.pathname.startsWith('/kalkan/') || url.pathname.startsWith('/paket/') || url.pathname.startsWith('/kod-adi-marti/') || url.pathname.startsWith('/ufuk/'))) return; // other project sites (each has its own worker)
+  if (!model && (url.pathname.startsWith('/gozcu/') || url.pathname.startsWith('/kalkan/') || url.pathname.startsWith('/paket/') || url.pathname.startsWith('/nefs/') || url.pathname.startsWith('/kod-adi-marti/') || url.pathname.startsWith('/ufuk/'))) return; // other project sites (each has its own worker)
 
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req)
