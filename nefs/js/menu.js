@@ -1,5 +1,6 @@
 // Bölümler: su çekildikçe ortaya çıkan batık yamaç. Ulaşılmamış bölümler hâlâ su altındadır.
 import { rng, person, lantern, wreck, house, minaret, hoard, catfish, arches, crowd, frame, head, poplar, line, disc } from './art.js';
+import { dil, t } from './dil.js';
 const TAU = Math.PI * 2, HUE = [['#9db0ae', '#dfe9e4'], ['#8d9d9c', '#ffd29b'], ['#a89a78', '#ffe9a8'], ['#667b7f', '#a9c0c0'], ['#8890a8', '#e6ecff'], ['#83857f', '#ffb87a'], ['#6f7d6c', '#dfe8c4'], ['#ccd3d2', '#ffffff'], ['#6d5659', '#ffb79a'], ['#d8cfb8', '#fffaf0']];
 const ART = [
   (c, w, y) => { wreck(c, w * 0.62, y); poplar(c, w * 0.88, y, 96, rng(4), true); },
@@ -14,12 +15,12 @@ const ART = [
   (c, w, y) => { c.fillRect(w * 0.62, y - 136, 62, 140); c.beginPath(); c.moveTo(w * 0.62 - 6, y - 134); c.lineTo(w * 0.62 + 31, y - 172); c.lineTo(w * 0.62 + 68, y - 134); c.fill(); c.save(); c.globalCompositeOperation = 'destination-out'; disc(c, w * 0.62 + 31, y - 106, 19); c.restore(); line(c, 3, w * 0.62 + 31, y - 106, w * 0.62 + 31, y - 120); line(c, 3, w * 0.62 + 31, y - 106, w * 0.62 + 41, y - 101); },
 ];
 export function depths(root, o) {
-  const H = 172, el = (t, p = {}, ...k) => { const n = Object.assign(document.createElement(t), p); n.append(...k); return n; };
+  const H = 172, el = (tag, p = {}, ...k) => { const n = Object.assign(document.createElement(tag), p); if (p.textContent) n.textContent = t(p.textContent); n.append(...k); return n; };
   const open = o.cps.map((cp) => o.done || cp <= o.best), reach = Math.max(1, open.filter(Boolean).length), box = el('div', { className: 'depth' });
-  root.append(el('h2', { textContent: 'Su çekildikçe' }), el('p', { className: 'lead', textContent: `${o.mem.size} / 5 anı bulundu.` }), box);
+  root.append(el('h2', { textContent: 'Su çekildikçe' }), el('p', { className: 'lead', textContent: dil.ad === 'en' ? `${o.mem.size} / 5 memories found.` : `${o.mem.size} / 5 anı bulundu.` }), box);
   o.names.forEach((name, i) => {
     const cv = el('canvas'), b = el('button', { className: 'floor' + (open[i] ? '' : ' under') + (i === o.now ? ' here' : ''), disabled: !open[i], onclick: () => o.go(o.cps[i]) }, cv, el('span', { className: 'nm' }, el('b', { textContent: open[i] ? name : 'Su altında' }), el('small', { textContent: open[i] ? o.asks[i] : '' }), el('small', { className: 'cv', textContent: open[i] ? o.conf[i] : '' })));
-    b.style.setProperty('--h', `${H}px`); b.setAttribute('aria-label', open[i] ? `${i + 1}. bölüm, ${name}` : `${i + 1}. bölüm henüz su altında`); box.append(b);
+    b.style.setProperty('--h', `${H}px`); b.setAttribute('aria-label', dil.ad === 'en' ? open[i] ? `Chapter ${i + 1}, ${t(name)}` : `Chapter ${i + 1} is still under water` : open[i] ? `${i + 1}. bölüm, ${name}` : `${i + 1}. bölüm henüz su altında`); box.append(b);
     requestAnimationFrame(() => paint(cv, i));
   });
   const wave = 'M0 9' + Array.from({ length: 24 }, (_, i) => `q12.5 ${i % 2 ? 9 : -9} 25 0`).join('') + 'V20H0z';

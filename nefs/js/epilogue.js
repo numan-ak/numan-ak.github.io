@@ -1,6 +1,7 @@
 // Son sahne: göl, kayık, yaşlı kadın ve suya bırakılan fenerler.
 import { rng, lantern, minaret, line, disc } from './art.js';
 import { keepsake } from './render.js';
+import { t as cev } from './dil.js';
 export const WORDS = ['Eve', 'Anneme', 'Dedeme', 'Toprağa', 'Kaybolana', 'Yarına'];
 const lerp = (a, b, t) => a + (b - a) * t, cl = (v) => Math.max(0, Math.min(1, v)), TAU = Math.PI * 2;
 
@@ -28,7 +29,7 @@ export class Epilogue {
     c.lineWidth = 0.8; for (let i = 0; i < 46; i++) { const k = (i / 46) ** 1.8, y = y0 + 2 + k * (v.h - y0), x = (((i * 137.5 + Math.sin(T * 0.3 + i) * 12) % v.w) + v.w) % v.w, l = 14 + k * 90; c.strokeStyle = `rgba(255,240,214,${0.1 + 0.12 * Math.sin(T * 0.9 + i * 1.7)})`; c.beginPath(); c.moveTo(x - l, y); c.lineTo(x + l, y); c.stroke(); }
     // başkalarının fenerleri
     const on = this.placed ? t - this.placed : 0; c.textAlign = 'center';
-    for (const o of this.others) { const a = cl((on - 1.5 - o.d * 0.6) / 3); if (a <= 0) continue; const y = y0 + 5 + o.z * (v.h - y0) * 0.62 + Math.sin(T + o.s), x = ((o.x + T * 0.0016 * (1 + o.z)) % 1.3) * v.w - v.w * 0.1, k = 0.35 + o.z; c.globalAlpha = a; c.globalAlpha = a * 0.6; lantern(c, x, y, 21 * k, '255,190,104'); c.globalAlpha = a; c.fillStyle = '#ffe9bd'; c.fillRect(x - 1.8 * k, y - 4 * k, 3.6 * k, 5 * k); if (o.z > 0.6) { c.fillStyle = 'rgba(255,246,226,.85)'; c.font = `400 ${7 + o.z * 3}px "Alumni Sans",sans-serif`; c.fillText(WORDS[o.w] || '', x, y + 13 * k); } c.globalAlpha = 1; }
+    for (const o of this.others) { const a = cl((on - 1.5 - o.d * 0.6) / 3); if (a <= 0) continue; const y = y0 + 5 + o.z * (v.h - y0) * 0.62 + Math.sin(T + o.s), x = ((o.x + T * 0.0016 * (1 + o.z)) % 1.3) * v.w - v.w * 0.1, k = 0.35 + o.z; c.globalAlpha = a; c.globalAlpha = a * 0.6; lantern(c, x, y, 21 * k, '255,190,104'); c.globalAlpha = a; c.fillStyle = '#ffe9bd'; c.fillRect(x - 1.8 * k, y - 4 * k, 3.6 * k, 5 * k); if (o.z > 0.6) { c.fillStyle = 'rgba(255,246,226,.85)'; c.font = `400 ${7 + o.z * 3}px "Alumni Sans",sans-serif`; c.fillText(cev(WORDS[o.w] || ''), x, y + 13 * k); } c.globalAlpha = 1; }
     // kayık
     const bx = v.w * 0.5, by = y0 + (v.h - y0) * 0.36 + Math.sin(T * 0.8) * 1.6; c.save(); c.translate(bx, by); c.rotate(Math.sin(T * 0.7) * 0.014); c.scale(1.15, 1.15); const ink = '#0c1215'; c.fillStyle = c.strokeStyle = ink; c.lineCap = c.lineJoin = 'round';
     const out = cl(on / 2.2), ha = lerp(0, 1, out);

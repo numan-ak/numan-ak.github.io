@@ -7,6 +7,7 @@ import { Input } from './input.js';
 import { Epilogue, WORDS } from './epilogue.js';
 import { net } from './net.js';
 import { depths } from './menu.js';
+import { dil, t, sayi, ilkDil, dilSec, topla } from './dil.js';
 
 const $ = (q) => document.querySelector(q), // her bölüm bir soruyla açılır, sonuncusu ilkini de cevaplar
   ASK = ['Neredeyim?', 'Kim kaldı?', 'Kaç tane yeter?', 'Ne zamandır buradayım?', 'Ardımda ne bıraktım?', 'Nereye yetişiyorum?', 'Bu ses kimin?', 'Başka türlü olabilir miydi?', 'Kimden üstünüm?', 'Kim çağırıyor?'], CH = ['Boşluk', 'Batanlar', 'Yük', 'Uyku', 'Yankı', 'Çark', 'Fısıltı', 'Keşke', 'Gölge', 'Çağrı'], ITIRAF = ['Nefesimi hâlâ tutuyorum.', 'Geçmeyen bir şey arıyordum.', 'Büyüdüm. Çok çalıştım.', 'Bir gün, buldum sandım.', 'Sonra bir ses duydum.', 'Soranlara, duymadım dedim.', 'Yine buldum sandım.', 'Duymuştum.', 'Bulmaktan değil, bulunmaktan korkuyormuşum.', 'Sonra sesi kesildi.'], SAY = ['Bir.', 'İki.', 'Üç.', 'Dört.', 'Beş.', 'Altı.', 'Yedi.', 'Sekiz.', 'Dokuz.', 'On.'];
@@ -17,6 +18,7 @@ const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sv = { cp: -1, best: -1, mem: [], cared: [], called: [], ses: true, intro: false, done: false, code: null, vol: 0.9, long: false, toggle: false, calm: rm, told: false, flow: 1, wait: true, btn: false, tam: true, ...old, ...store.get() };
 const keep = () => store.set(sv);
 
+dilSec(ilkDil(sv.dil));
 const L = buildLevel(), maxCp = L.checkpoints.length - 1;
 const okCp = (v) => (Number.isInteger(v) ? Math.max(-1, Math.min(maxCp, v)) : -1);
 { // eski kayıtlar: odalar değişti, bölümün başından sürer
@@ -29,14 +31,14 @@ const R = new Renderer($('#c'), sim), au = new Audio(), inp = new Input($('#ui')
 au.vol = sv.vol; au.mute = !sv.ses; inp.toggle = sv.toggle; R.calm = sv.calm ? 0 : 1; R.updateT = 0; R.onBreath = (inn, e) => au.breath(inn, e * 0.8); R.freed = !!sv.freed; R.onHit = (k) => au.strike(k); R.girl.onReach = (k) => au.reach(k); R.onBird = (b) => au.flutter((b.x - sim.p.x) / 300);
 
 // ── Yardımcılar
-let toastT; const toast = (m, ms = 4600) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); };
-const say = (m) => { const l = $('#line'); if (m) l.textContent = m; l.classList.toggle('show', !!m); };
+let toastT; const toast = (m, ms = 4600) => { const q = $('#toast'); q.textContent = t(m); q.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => q.classList.remove('show'), ms); };
+const say = (m) => { const l = $('#line'); if (m) l.textContent = t(m); l.classList.toggle('show', !!m); };
 // İç ses sıraya girer ve okunacak kadar kalır. Saat yalnız oyun sürerken işler; fısıltı varken iç ses susar.
-const read = (m) => Math.max(3.4, 2 + m.length * 0.08); let clk = 0, cur = null, gap = 0, hear = 0, focus = 1; const queue = [];
+const read = (m) => Math.max(3.4, 2 + t(m).length * 0.08); let clk = 0, cur = null, gap = 0, hear = 0, focus = 1; const queue = [];
 const think = (m, ms = 0, now = false) => { if (now) { queue.length = 0; if (cur) cur.end = Math.min(cur.end, Math.max(clk, cur.at + 2.8)); } if (queue.length > 2) { const k = queue.findIndex((q) => !q.fn); if (k >= 0) queue.splice(k, 1); } queue.push({ m, d: Math.max(ms / 1000, read(m)) }); };
-const hiss = (m) => { const l = au.speak(m), d = Math.max(read(m) + 0.6, l + 0.8); if (!l) au.lie(Math.min(16, 4 + m.length / 3 | 0)); R.whisper(m, d); hear = clk + d; if (cur) { if (clk - cur.at < cur.d * 0.7) queue.unshift({ m: cur.m, d: cur.d }); cur = null; say(''); } };
-// Dedenin sözü: ses kapalıysa ekranda okunur, hiçbir cümle kaybolmaz
-let dedeT; const dede = (m, o = {}) => { if (au.speak(m, o)) return; setTimeout(() => { if (cur || mode !== 'play') return; say(m); clearTimeout(dedeT); dedeT = setTimeout(() => { if (!cur) say(''); }, Math.max(1100, 500 + m.length * 75)); }, (o.at || 0) * 1000); };
+const hiss = (m) => { const l = au.speak(m), d = Math.max(read(m) + 0.6, l + 0.8); if (!l) au.lie(Math.min(16, 4 + m.length / 3 | 0)); R.whisper(t(m), d); hear = clk + d; if (cur) { if (clk - cur.at < cur.d * 0.7) queue.unshift({ m: cur.m, d: cur.d }); cur = null; say(''); } };
+// Seslenenin sözü: ses kapalıysa ya da yazı Türkçe değilse ekranda da okunur, hiçbir cümle kaybolmaz
+let dedeT; const dede = (m, o = {}) => { if (au.speak(m, o) && dil.ad === 'tr') return; setTimeout(() => { if (cur || mode !== 'play') return; say(m); clearTimeout(dedeT); dedeT = setTimeout(() => { if (!cur) say(''); }, Math.max(1100, 500 + t(m).length * 75)); }, (o.at || 0) * 1000); };
 const mute = () => { queue.length = 0; cur = null; gap = hear = 0; say(null); };
 function voice(dt) {
   clk += dt; if (cur) { if (clk >= cur.end) { cur = null; gap = clk + 0.8; say(''); } return; }
@@ -53,19 +55,19 @@ const setTouch = () => { if (inp.isTouch) return; inp.isTouch = true; if (mode =
 // Düğmesiz oyun varsayılandır; isteyen ayarlardan düğmeleri açar
 function pads() { const on = inp.isTouch && mode === 'play'; $('#touch').hidden = !on; $('#pad').hidden = !on || sv.btn; $('#touch').classList.toggle('free', !sv.btn); }
 addEventListener('pointerdown', (e) => e.pointerType === 'touch' && setTouch(), true); if (matchMedia('(pointer: coarse)').matches) inp.isTouch = true;
-function hints() { $('#keys').textContent = inp.isTouch ? sv.btn ? 'Solda yürü ve tırman, sağda zıpla, tut ve nefesini tut. Kulaklık önerilir.' : 'Solda sürükle, yürü, aşağı çek, eğil. Sağda yukarı kaydır, zıpla. Dokun, al. Basılı tut, nefesini tut. Kulaklık önerilir.' : 'Yürü ve tırman: ok tuşları ya da W A S D. Zıpla: boşluk. Nefesini tut: Shift. Eğil: aşağı. Al, bırak, çek: E. Kulaklık önerilir.'; }
+function hints() { $('#keys').textContent = t(inp.isTouch ? sv.btn ? 'Solda yürü ve tırman, sağda zıpla, tut ve nefesini tut. Kulaklık önerilir.' : 'Solda sürükle, yürü, aşağı çek, eğil. Sağda yukarı kaydır, zıpla. Dokun, al. Basılı tut, nefesini tut. Kulaklık önerilir.' : 'Yürü ve tırman: ok tuşları ya da W A S D. Zıpla: boşluk. Nefesini tut: Shift. Eğil: aşağı. Al, bırak, çek: E. Kulaklık önerilir.'); }
 hints();
-const count = () => { $('#count').textContent = net.world.lights > 0 ? `Suda ${net.world.lights.toLocaleString('tr-TR')} fener yanıyor.` : ''; };
+const count = () => { $('#count').textContent = net.world.lights > 0 ? dil.ad === 'en' ? `${sayi(net.world.lights)} lanterns are burning on the water.` : `Suda ${sayi(net.world.lights)} fener yanıyor.` : ''; };
 
-const el = (tag, o = {}, ...kids) => { const n = Object.assign(document.createElement(tag), o); n.append(...kids); return n; };
+const el = (tag, o = {}, ...kids) => { const n = Object.assign(document.createElement(tag), o); for (const k of ['textContent', 'placeholder']) if (o[k]) n[k] = t(o[k]); n.append(...kids.map((k) => (typeof k === 'string' ? t(k) : k))); return n; };
 // ── Menü: nefes düğmesi ve tele asılı fenerler
 let mh = { on: false, auto: false, k: 0 }; const hintAt = {};
 const LAMP = '<svg viewBox="0 0 40 74" aria-hidden="true"><path d="M20 0v13"/><path d="M12 20c0-9 16-9 16 0"/><path class="glass" d="M10 22h20l3 31H7z"/><path d="M8 22h24M5 54h30M14 61h12"/><path class="flame" d="M20 29c6 8 6 11 6 13a6 6 0 0 1-12 0c0-2 0-5 6-13z"/></svg>';
 function lamps(list) { const w = $('#wire'); w.replaceChildren(...list.map(([act, label], i) => { const q = el('button', { className: 'lamp', innerHTML: LAMP }); q.dataset.a = act; q.style.setProperty('--i', i); q.append(el('span', { textContent: label })); return q; })); }
 function menu() {
   const paused = mode === 'pause'; $('#menu').hidden = false; $('#menu').classList.remove('going'); $('#sub').hidden = true; $('#touch').hidden = $('#pad').hidden = $('#b-pause').hidden = true; mh = { on: false, auto: false, k: 0 }; $('#breath').style.setProperty('--k', 0); $('#ui').classList.add('hush');
-  $('#breath-l').textContent = paused ? 'Oyuna dön' : sv.cp >= 0 ? 'Devam et' : 'Başla'; $('#breath-s').textContent = paused ? CH[chIndex()] : 'basılı tut'; $('#word').hidden = !sv.told; count(); hints();
-  lamps(paused ? [['hint', 'İşaret'], ['again', 'Baştan dene'], ['chapters', 'Bölümler'], ['settings', 'Ayarlar'], ['title', 'Kıyıya dön']] : [['chapters', 'Bölümler'], ...(net.online ? [['device', 'Başka cihaz']] : []), ['settings', 'Ayarlar']]);
+  $('#breath-l').textContent = t(paused ? 'Oyuna dön' : sv.cp >= 0 ? 'Devam et' : 'Başla'); $('#breath-s').textContent = t(paused ? CH[chIndex()] : 'basılı tut'); $('#word').hidden = !sv.told; count(); hints();
+  lamps(paused ? [['hint', 'İşaret'], ['again', 'Baştan dene'], ['chapters', 'Bölümler'], ['settings', 'Ayarlar'], ['title', 'Kıyıya dön']] : [['chapters', 'Bölümler'], ...(net.online ? [['device', 'Başka cihaz']] : []), ['settings', 'Ayarlar'], ['dil', dil.ad === 'en' ? 'Türkçe' : 'English']]);
 }
 const chIndex = () => Math.max(0, L.chapters.filter((c) => c.x <= sim.p.x).length - 1);
 function play() {
@@ -74,8 +76,8 @@ function play() {
   sor(false); if (sv.tam) tamEkran.iste(true);
 }
 // Girişte bir kez sorar: ana ekrana ekleyeyim mi
-function sor(on) { const k = $('#kur'); if (!on) { k.classList.remove('show'); return; } if (mode !== 'title' || !kur.sorulur()) return; $('#kur-m').textContent = kur.mobil ? 'Nefes’i ana ekranına ekleyeyim mi?' : 'Nefes’i bilgisayarına yükleyeyim mi?'; $('#kur-a').textContent = 'Simgesinden tam ekran açılır, bağlantı olmadan da oynanır.'; $('#kur-e').hidden = false; $('#kur-s').textContent = 'Şimdi değil'; k.classList.add('show'); }
-async function ekle() { if (kur.ios) { $('#kur-m').innerHTML = '<svg class="pay" viewBox="0 0 24 24" role="img" aria-label="Paylaş"><path d="M12 15V3M8 6.5 12 2.6l4 3.9M8 10H5.5v11h13V10H16"/></svg> simgesine dokun'; $('#kur-a').innerHTML = 'Aşağı kaydır, <b class="ek">Ana Ekrana Ekle</b> satırını seç. Apple bunu yalnız senin yapmana izin veriyor.'; $('#kur-e').hidden = true; $('#kur-s').textContent = 'Tamam'; $('#kur').classList.add('show'); return; } sor(false); await kur.ekle(); }
+function sor(on) { const k = $('#kur'); if (!on) { k.classList.remove('show'); return; } if (mode !== 'title' || !kur.sorulur()) return; $('#kur-m').textContent = t(kur.mobil ? 'Nefes’i ana ekranına ekleyeyim mi?' : 'Nefes’i bilgisayarına yükleyeyim mi?'); $('#kur-a').textContent = t('Simgesinden tam ekran açılır, bağlantı olmadan da oynanır.'); $('#kur-e').hidden = false; $('#kur-s').textContent = t('Şimdi değil'); k.classList.add('show'); }
+async function ekle() { if (kur.ios) { const pay = `<svg class="pay" viewBox="0 0 24 24" role="img" aria-label="${t('Paylaş')}"><path d="M12 15V3M8 6.5 12 2.6l4 3.9M8 10H5.5v11h13V10H16"/></svg>`; $('#kur-m').innerHTML = dil.ad === 'en' ? `Tap ${pay}` : `${pay} simgesine dokun`; $('#kur-a').innerHTML = t('Aşağı kaydır, <b class="ek">Ana Ekrana Ekle</b> satırını seç. Apple bunu yalnız senin yapmana izin veriyor.'); $('#kur-e').hidden = true; $('#kur-s').textContent = t('Tamam'); $('#kur').classList.add('show'); return; } sor(false); await kur.ekle(); }
 $('#kur-e').addEventListener('click', ekle); $('#kur-s').addEventListener('click', () => { kur.ertele(); sor(false); }); kur.onHazir = () => setTimeout(() => sor(true), 1600); if (kur.ios) kur.onHazir();
 function prime(cp) { seen.clear(); mute(); const at = cp >= 0 ? L.checkpoints[cp].x : -1e9; L.thoughts.forEach((q, i) => q.x < at - 5 && seen.add('t' + i)); }
 // Giriş: karanlıkta yaşlı bir soluk, bir cümle. Sonra ilk sahne: saklambaç
@@ -85,7 +87,7 @@ function prologue() {
   at(500, () => au.old(true)); at(2600, () => au.old(false)); at(5200, () => { say('Nefesimi hâlâ tutuyorum.'); au.speak('Nefesimi hâlâ tutuyorum.'); }); at(9000, () => say('')); at(8800, () => au.old(true, 0.8)); at(11200, done); at(900, () => { addEventListener('pointerdown', done); addEventListener('keydown', done); });
 }
 // Ad: nefes belirir, ortadaki e söner, geriye nefs kalır. En sonda e yeniden yanar
-function title() { titleT = T + 7.4; const d = $('#drop'); $('#drop-how').textContent = ''; d.classList.remove('small'); d.classList.add('show', 'full'); setTimeout(() => d.classList.remove('full'), 2600); setTimeout(() => { R.fadeT = 1; }, 4300); setTimeout(() => d.classList.remove('show'), 6600); }
+function title() { titleT = T + 7.4; const d = $('#drop'), h = $('#drop-how'), en = dil.ad === 'en'; h.textContent = ''; d.classList.remove('small'); d.classList.add('show', 'full'); setTimeout(() => { if (en) h.textContent = 'nefes, breath. nefs, the self.'; d.classList.remove('full'); }, 2600); setTimeout(() => { R.fadeT = 1; }, 4300); setTimeout(() => d.classList.remove('show'), 6600); }
 // Oyun nefes tutarak başlar: menüde de dünya geçmişe döner
 function breathTick(dt) {
   if (mode !== 'title' || $('#menu').hidden) return; const on = mh.on || mh.auto;
@@ -111,7 +113,8 @@ function sub(kind) {
     b.append(el('h2', { textContent: 'Ayarlar' }));
     const vol = el('input', { type: 'range', id: 's-vol', min: 0, max: 1, step: 0.05, value: sv.vol, oninput: () => { sv.vol = +vol.value; au.setVol(sv.vol); keep(); } }); b.append(el('label', { className: 'row' }, 'Ses', vol));
     const fl = el('input', { type: 'range', id: 's-flow', min: 0.7, max: 1.3, step: 0.05, value: sv.flow, oninput: () => { sv.flow = +fl.value; keep(); } }); b.append(el('label', { className: 'row' }, el('span', {}, 'Oyun hızı', el('small', { textContent: 'Sola çektikçe her şey ağırlaşır.' })), fl));
-    const chk = (k, t, d, f) => { const c = el('input', { type: 'checkbox', id: 's-' + k, checked: sv[k], onchange: () => { sv[k] = c.checked; f(c.checked); keep(); } }); b.append(el('label', { className: 'row' }, el('span', {}, t, el('small', { textContent: d })), c)); };
+    b.append(el('div', { className: 'row' }, el('span', {}, 'Yazı dili', el('small', { textContent: 'Ses Türkçe kalır.' })), el('button', { className: 'solid', id: 's-dil', textContent: dil.ad === 'en' ? 'Türkçe' : 'English', onclick: () => { cevir(); sub('settings'); $('#s-dil').focus(); } })));
+    const chk = (k, ad, d, f) => { const c = el('input', { type: 'checkbox', id: 's-' + k, checked: sv[k], onchange: () => { sv[k] = c.checked; f(c.checked); keep(); } }); b.append(el('label', { className: 'row' }, el('span', {}, ad, el('small', { textContent: d })), c)); };
     if (kur.var()) b.append(el('div', { className: 'row' }, el('span', {}, kur.mobil ? 'Ana ekrana ekle' : 'Bilgisayara yükle', el('small', { textContent: 'Simgesinden açılır, bağlantı olmadan da oynanır.' })), el('button', { className: 'solid', textContent: 'Ekle', onclick: () => ekle() })));
     if (tamEkran.destek && !kurulu) chk('tam', 'Tam ekran', 'Oynarken bütün ekranı kaplar.', (v) => { if (!v) tamEkran.iste(false); });
     if (inp.isTouch) chk('btn', 'Düğmeler', 'Kapalıyken: solda sürükle, sağda yukarı kaydır zıpla, dokun al, basılı tut nefesini tut.', () => {});
@@ -125,12 +128,14 @@ function sub(kind) {
     if (!net.online) { b.append(el('p', { textContent: 'Bunun için oyunun sunucusuna bağlı olman gerekiyor. İlerlemen yine de bu cihazda saklanıyor.' })); return; }
     const out = el('p', { className: 'code', textContent: sv.code || '' }), mk = el('button', { className: 'solid', textContent: sv.code ? 'Kodu güncelle' : 'Kod al', onclick: async () => { try { const r = await sync(true); out.textContent = r.code; toast('İlerlemen bu koda kaydedildi.'); } catch { toast('Sunucuya ulaşılamadı. Biraz sonra yeniden dene.'); } } });
     b.append(el('p', { textContent: 'Bu kodu telefonunda ya da bilgisayarında gir, kaldığın yerden devam et.' }), out, el('div', {}, mk));
-    const inpt = el('input', { type: 'text', id: 'code', maxLength: 6, autocomplete: 'off', placeholder: 'KOD' }); inpt.setAttribute('aria-label', 'Devam kodu');
+    const inpt = el('input', { type: 'text', id: 'code', maxLength: 6, autocomplete: 'off', placeholder: 'KOD' }); inpt.setAttribute('aria-label', t('Devam kodu'));
     b.append(el('form', { className: 'row', style: 'justify-content:flex-start;flex-wrap:wrap', onsubmit: async (e) => { e.preventDefault(); const code = inpt.value.trim().replace(/[iı]/g, 'I').toUpperCase(); if (code.length !== 6) return toast('Kod altı karakter olmalı.'); try { const r = await net.load(code); Object.assign(sv, { cp: okCp(r.cp), best: okCp(r.best), mem: r.mem, cared: r.cared || [], called: r.called || [], done: r.done, code: r.code, told: true }); keep(); toast('İlerlemen alındı.'); begin(sv.cp); } catch (x) { toast(x.status === 404 ? 'Bu kodla bir kayıt bulunamadı.' : 'Sunucuya ulaşılamadı. Biraz sonra yeniden dene.'); } } }, inpt, el('button', { className: 'solid', textContent: 'Devam et' })));
   }
 }
 async function sync(force) { if (!net.online || (!sv.code && !force)) return null; const r = await net.save({ cp: sv.cp, best: sv.best, mem: sv.mem, cared: sv.cared, called: sv.called, done: sv.done }, sv.code || undefined); sv.code = r.code; keep(); return r; }
-$('#ui').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'back') menu(); else if (a === 'again') { restart(); play(); } else if (a === 'title') { $('#fin').hidden = $('#ayet').hidden = true; au.sonBit(); mode = 'title'; if (epi) sv.cp = -1; epi = null; mute(); keep(); newSim(sv.cp); R.setSim(sim); R.cam.init = false; R.fade = 0; menu(); } else sub(a); });
+$('#ui').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'back') menu(); else if (a === 'dil') { cevir(); menu(); $('#wire [data-a=dil]').focus(); } else if (a === 'again') { restart(); play(); } else if (a === 'title') { $('#fin').hidden = $('#ayet').hidden = true; au.sonBit(); mode = 'title'; if (epi) sv.cp = -1; epi = null; mute(); keep(); newSim(sv.cp); R.setSim(sim); R.cam.init = false; R.fade = 0; menu(); } else sub(a); });
+// Yazı dili: hazır yazılar yerinde değişir, menü yeniden kurulur
+function cevir() { sv.dil = dil.ad === 'en' ? 'tr' : 'en'; keep(); try { const u = new URL(location); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); } } catch { /* adres değişmedi */ } dilSec(sv.dil); $('#kur').classList.remove('show'); hints(); count(); act(); }
 function restart() { if (sim.finale || sim.belly || sim.pro) return; sim.spawn(); R.setSim(sim); R.cam.init = false; R.fade = 0; R.fadeT = 1; }
 $('#b-pause').addEventListener('click', pause);
 addEventListener('keydown', (e) => { if (e.code === 'Escape' || e.code === 'KeyP') { if (e.target.matches?.('input')) return; if (mode === 'play') pause(); else if (!$('#sub').hidden) menu(); else if (mode === 'pause') play(); }  if (e.code === 'KeyR' && mode === 'play' && !sim.dead) restart();
@@ -161,7 +166,7 @@ function onEvent(e) {
     case 'prel': au.release(0.6); break;
     case 'cagir': { const n2 = sim.pro.n === 2, pan = Math.max(-0.8, Math.min(0.8, (sim.pro.dx - p.x) / 260)); dede(e.k === 1 ? (n2 ? 'Nefes! Ses ver kızım!' : 'Nefes! Neredesin?') : 'Nefes!', { pan, far: e.k === 2 ? 0.05 : 0.45 }); if (e.k === 1) { const l = sim.pro.loops; setTimeout(() => sim.pro && hiss('Sus. Kazanacaksın.'), 3800); if (n2 && l > 1) think(l > 2 ? 'Cevap versene.' : 'Onu duyuyorsun.'); } break; }
     case 'pst': if (e.st === 'bul') { drop(null); if (e.n === 1) setTimeout(() => dede('Buldum seni.'), 900); } else if (e.st === 'son') { think('Buradayım.', 3000, true); setTimeout(() => { dede('Buldum seni.'); au.child(0.6); }, 4400); setTimeout(() => { R.fadeT = 0; hideFade = 1; }, 7200); } else if (e.st === 'su') { drop(null); au.flood(); R.shake = 4; for (let i = 1; i < 8; i++) setTimeout(() => { if (sim.pro?.st === 'su') R.shake = 3 + i; }, i * 550); setTimeout(() => { hideFade = 1; }, e.n === 1 ? 3000 : 4900); } break;
-    case 'basla': hideFade = 0; R.fade = 0; hold1 = 1; wake(); R.fadeT = 0; title(); setTimeout(() => { au.gasp(); }, 4300); setTimeout(() => { au.speak('Bir.', { far: 0.9, pan: 0.2 }); card(CH[0], (sv.ses ? '' : 'Bir. ') + ASK[0]); hold1 = 0; }, 7600); break;
+    case 'basla': hideFade = 0; R.fade = 0; hold1 = 1; wake(); R.fadeT = 0; title(); setTimeout(() => { au.gasp(); }, 4300); setTimeout(() => { au.speak('Bir.', { far: 0.9, pan: 0.2 }); card(CH[0], (sv.ses && dil.ad === 'tr' ? '' : t('Bir.') + ' ') + t(ASK[0])); hold1 = 0; }, 7600); break;
     // eğilme, vesvese, gaflet, arzu, kürsü, çağrı
     case 'egil': au.smp('kumas', 0.1); break;
     case 'bound': au.whisper(); au.lie(9); R.shake = 4; buzz([40, 30, 40]); setTimeout(() => { if (sim.p.bound) once('bound' + sim.cp, 'Dursan?'); }, 5200); break;
@@ -219,7 +224,7 @@ function onEvent(e) {
     case 'death': { const c = e.cause; if (!['shade', 'drown', 'vex'].includes(c)) R.girl.ragdoll(sim, c === 'ball' ? p.vx * 0.25 : 0, c === 'ball' ? -120 : c === 'fish' ? -160 : c === 'crush' || c === 'press' ? 320 : 0); if (c === 'ball') { R.burst('dust', e.x, p.y - 18, 14, { v: 120, r: 2.4, spread: 5 }); } if (c === 'crush' || c === 'press') { R.burst('dust', e.x, p.y, 26, { v: 130, w: 50, r: 3.4, spread: 3 }); R.burst('chip', e.x, p.y - 4, 8, { v: 100, w: 40 }); } au.death(c); buzz(120); R.shake = e.cause === 'drown' ? 0 : 7; if (e.cause === 'drown' || e.cause === 'fish') R.burst('bubble', p.x, p.y - 26, 14, { v: 30, life: 1.8, w: 14 }); R.mine = { x: Math.round(e.x), t: T }; net.trace(e.x, e.y); break; }
     case 'spawn': hideFade = 0; R.fadeT = 1; R.fade = 0; R.cam.init = false; R.girl.scarf.init = R.girl.braid.init = false; break;
     case 'memory': au.memory(); sv.mem = [...sim.memories]; keep(); toast(`${sim.memories.size} / 5`, 2600); think(['Suya koyunca yan yattı.', 'Boncuğu yakama o takmıştı.', 'Samanlığın anahtarı. En iyi yer orasıydı.', 'Fotoğrafta ben yokum. Dolabın içindeydim.', 'Keçi beni hep ele verirdi. Çıngırağını söküp cebime koymuştum.'][e.id], 0, true); if (e.id === 1) queue.push({ fn: () => dede('Nefesini tutarsan seni bulamam.', { far: 0.35 }), d: 3 }); break;
-    case 'checkpoint': { const old = sv.cp < 0 ? 0 : L.checkpoints[sv.cp].ch, ch = L.checkpoints[e.i].ch; sv.cp = e.i; sv.best = Math.max(sv.best, e.i); keep(); sync().catch(() => {}); if (ch > old && ch === 6) au.siren(); if (ch > old && ch > 1) { au.song(false, ch - 1); mute(); R.pass(ch - 1); queue.push({ fn: () => { card(CH[ch - 1], (sv.ses ? '' : SAY[ch - 1] + ' ') + ASK[ch - 1]); au.speak(SAY[ch - 1], { far: 0.85, pan: ch % 2 ? 0.3 : -0.3 }); }, d: 5.2 }); think(ITIRAF[ch - 1], 4200); } break; }
+    case 'checkpoint': { const old = sv.cp < 0 ? 0 : L.checkpoints[sv.cp].ch, ch = L.checkpoints[e.i].ch; sv.cp = e.i; sv.best = Math.max(sv.best, e.i); keep(); sync().catch(() => {}); if (ch > old && ch === 6) au.siren(); if (ch > old && ch > 1) { au.song(false, ch - 1); mute(); R.pass(ch - 1); queue.push({ fn: () => { card(CH[ch - 1], (sv.ses && dil.ad === 'tr' ? '' : t(SAY[ch - 1]) + ' ') + t(ASK[ch - 1])); au.speak(SAY[ch - 1], { far: 0.85, pan: ch % 2 ? 0.3 : -0.3 }); }, d: 5.2 }); think(ITIRAF[ch - 1], 4200); } break; }
     case 'finale': au.bigBell(); break;
     case 'sky': if (e.to >= 0 && e.to < 3) au.light(e.to); if (e.from >= 0 && e.from < 3) { au.set(e.from);  } if (e.to === 3) { au.song(false); think('Batanları sevemedim.', 4000, true); } break;
     case 'belly': au.death('fish'); R.flash = 0; R.fade = 0; buzz(200); seen.delete('b1'); seen.delete('b2'); seen.delete('b3'); setTimeout(() => sim.belly && hiss('Çırpın! Daha hızlı!'), 3600); break;
@@ -243,7 +248,7 @@ function onEvent(e) {
   }
 }
 // Sahte jenerik: gerçeğiyle aynı yazı, aynı yer. Oyun durunca o da durur
-let sahteT = 0; function sahte(e) { const d = $('#cred'); if (!e) { sahteT = 0; d.classList.remove('show'); return; } d.hidden = false; d.style.pointerEvents = 'none'; d.style.background = 'none'; d.children[0].textContent = e.a; d.children[1].textContent = e.b; void d.offsetWidth; d.classList.add('show'); sahteT = e.d; }
+let sahteT = 0; function sahte(e) { const d = $('#cred'); if (!e) { sahteT = 0; d.classList.remove('show'); return; } d.hidden = false; d.style.pointerEvents = 'none'; d.style.background = 'none'; d.children[0].textContent = t(e.a); d.children[1].textContent = t(e.b); void d.offsetWidth; d.classList.add('show'); sahteT = e.d; }
 const EP = 1.12;
 function finish() {
   mode = 'end'; hideFade = 0; $('#touch').hidden = $('#pad').hidden = $('#b-pause').hidden = true; drop(null); R.fade = 0; R.fadeT = 0; sv.done = true; sv.intro = false; sv.best = maxCp; keep(); sync().catch(() => {}); mute();
@@ -263,8 +268,8 @@ function bow() {
 // Jenerik: kayık uzaklaşırken yazılar bir bir gelir, sonunda ad bütün harfleriyle döner. Dokununca atlanır
 function jenerik(word) {
   const mine = epi, d = $('#cred'), id = [], at = (t, f) => id.push(setTimeout(() => epi === mine && f(), t * 1000));
-  const end = () => { id.forEach(clearTimeout); au.sonBit(); d.classList.remove('show'); removeEventListener('keydown', skip); setTimeout(() => { d.hidden = true; if (epi !== mine) return; $('#fin').hidden = false; $('#fin-stats').textContent = `${sim.memories.size} / 5 anı. ` + (net.world.lights > 1 ? `Suda seninle birlikte ${net.world.lights.toLocaleString('tr-TR')} fener var.` : 'Suda ilk fener senin.'); }, 1400); };
-  const skip = (e) => { if (!e.repeat) end(); }, page = (t, small, big, dur) => { at(t, () => { d.children[0].textContent = small; d.children[1].textContent = big; d.classList.add('show'); }); at(t + dur, () => d.classList.remove('show')); };
+  const end = () => { id.forEach(clearTimeout); au.sonBit(); d.classList.remove('show'); removeEventListener('keydown', skip); setTimeout(() => { d.hidden = true; if (epi !== mine) return; $('#fin').hidden = false; $('#fin-stats').textContent = `${sim.memories.size} / 5 ${dil.ad === 'en' ? 'memories' : 'anı'}. ` + (net.world.lights > 1 ? dil.ad === 'en' ? `With yours, ${sayi(net.world.lights)} lanterns are on the water.` : `Suda seninle birlikte ${sayi(net.world.lights)} fener var.` : t('Suda ilk fener senin.')); }, 1400); };
+  const skip = (e) => { if (!e.repeat) end(); }, page = (s0, small, big, dur) => { at(s0, () => { d.children[0].textContent = t(small); d.children[1].textContent = t(big); d.classList.add('show'); }); at(s0 + dur, () => d.classList.remove('show')); };
   d.hidden = false; d.style.pointerEvents = d.style.background = '';  page(0.6, '', 'Bir Numan AK oyunu', 5); at(1.8, () => au.speak('Bir Numan Ak oyunu.', { gain: 0.95, far: 0.1 }));
   page(7.6, 'Sesler ve müzik', 'ElevenLabs ile üretildi', 4); page(13.4, 'Doğa sesleri', 'Kenney ve OpenGameArt gönüllüleri', 4); page(19.2, 'Bu fener', word, 4.2); page(25.2, '', 'Artık nefesini bırakabilirsin.', 5); at(32.4, () => { R.fadeT = 0; au.sonBit(); }); page(35, '', 'Sıra sende.', 3.4); at(39.6, () => au.speak('Saklan bakalım. Ona kadar sayıyorum.', { far: 0.05, gain: 1 })); at(43.6, () => au.speak('Bir.', { far: 0.05, gain: 1 })); at(46, end);
   d.onclick = end; addEventListener('keydown', skip, { once: true });
@@ -274,18 +279,20 @@ WORDS.forEach((w, i) => $('#words').append(el('button', { textContent: w, onclic
   setTimeout(() => epi && jenerik(w), 6000 * EP);
 } })));
 
+topla($('#ui')); dilSec(dil.ad);
+
 // ── Dünyaya yazılan tek öğretici: başlığın kendisi
 let shown = null;
 function drop(kind) {
   if (kind === shown) return; shown = kind; const d = $('#drop'); d.classList.toggle('show', !!kind); $('#b-hold').classList.toggle('call', kind === 'hold' || kind === 'swim' || kind === 'finale');
   if (!kind) return; d.classList.add('small');
-  const key = inp.isTouch ? (sv.btn ? 'Nefes düğmesini' : 'Ekranın sağ yarısını') : 'Shift tuşunu';
-  $('#drop-how').textContent = kind === 'hold' ? `${key} basılı tut` : kind === 'swim' ? 'Nefesini tut, su gelsin. Yüz.' : kind === 'finale' ? 'Nefesini tut' : kind === 'grab' ? (inp.isTouch ? (sv.btn ? 'El düğmesiyle al, bırak ya da tutup çek.' : 'Sağa dokun: al, bırak. Kulba yakınken basılı tutup sürükle: çek.') : 'E ile al, bırak ya da basılı tutup çek.') : kind === 'climb' ? (inp.isTouch ? (sv.btn ? 'Zıpla ve tutun. Sol kolu yukarı it, tırman.' : 'Yukarı kaydırıp tutun. Solda yukarı sürükle, tırman.') : 'Zıpla ve tutun. Yukarı tuşuyla tırman, boşlukla atla.') : kind === 'bow' ? (inp.isTouch ? 'Dokun ve basılı tut, eğil.' : 'Aşağı tuşunu basılı tut, eğil.') : kind === 'egil' ? (inp.isTouch ? 'Solda aşağı sürükle, eğil.' : 'Aşağı tuşunu basılı tut, eğil.') : kind === 'hide' ? `${key} basılı tut` : kind === 'walk' ? (inp.isTouch ? 'Solda sağa sürükle. Saman arabasına saklan.' : 'Ok tuşlarıyla yürü. Saman arabasına saklan.') : 'Yürü';
+  const key = inp.isTouch ? (sv.btn ? 'Nefes düğmesini' : 'Ekranın sağ yarısını') : 'Shift tuşunu', how =
+    kind === 'hold' ? `${key} basılı tut` : kind === 'swim' ? 'Nefesini tut, su gelsin. Yüz.' : kind === 'finale' ? 'Nefesini tut' : kind === 'grab' ? (inp.isTouch ? (sv.btn ? 'El düğmesiyle al, bırak ya da tutup çek.' : 'Sağa dokun: al, bırak. Kulba yakınken basılı tutup sürükle: çek.') : 'E ile al, bırak ya da basılı tutup çek.') : kind === 'climb' ? (inp.isTouch ? (sv.btn ? 'Zıpla ve tutun. Sol kolu yukarı it, tırman.' : 'Yukarı kaydırıp tutun. Solda yukarı sürükle, tırman.') : 'Zıpla ve tutun. Yukarı tuşuyla tırman, boşlukla atla.') : kind === 'bow' ? (inp.isTouch ? 'Dokun ve basılı tut, eğil.' : 'Aşağı tuşunu basılı tut, eğil.') : kind === 'egil' ? (inp.isTouch ? 'Solda aşağı sürükle, eğil.' : 'Aşağı tuşunu basılı tut, eğil.') : kind === 'hide' ? `${key} basılı tut` : kind === 'walk' ? (inp.isTouch ? 'Solda sağa sürükle. Saman arabasına saklan.' : 'Ok tuşlarıyla yürü. Saman arabasına saklan.') : 'Yürü'; $('#drop-how').textContent = t(how);
 }
 let cardT; function card(a, b) { const c = $('#card'); c.replaceChildren(el('b', { textContent: a }), el('span', { textContent: b })); c.classList.add('show'); clearTimeout(cardT); cardT = setTimeout(() => c.classList.remove('show'), 6000); }
 let slideT = 0, hold0 = 0, near = null;
 const NEAR = { al: 'Al', birak: 'Bırak', kol: 'Çek', tut: 'Tut', fener: 'Bırak', coz: 'Çöz' };
-function act() { const n = sim.near; if (n === near) return; near = n; inp.near = n; const b = $('#b-act'); b.classList.toggle('off', !n); b.querySelector('span').textContent = NEAR[n] || 'El'; }
+function act() { const n = sim.near; if (n === near) return; near = n; inp.near = n; const b = $('#b-act'); b.classList.toggle('off', !n); b.querySelector('span').textContent = t(NEAR[n] || 'El'); }
 function guide(dt) {
   if (T < titleT) return;
   if (sim.pro) { const q = sim.pro, near2 = sim.L.pro.hide - q.dx < 330; act(); return drop(q.st === 'say' && q.t > 1.5 && Math.abs(sim.p.vx) < 10 && !sim.p.hide ? 'walk' : sim.p.hide && !sim.past && q.st === 'ara' && near2 && q.dx < sim.L.pro.hide && q.n === 1 ? 'hide' : null); }
@@ -320,7 +327,7 @@ function frame(now) {
   // yavaş cihazlarda çözünürlüğü kendiliğinden düşür
   if (raw < 0.2) { slow += raw; if (++frames === 90) { if (slow / 90 > 0.0235 && R.q > 0.5) { R.q *= 0.84; R.resize(); } frames = 0; slow = 0; } }
 }
-net.onLive = (m) => { if (m.k === 'trace') { if (Math.abs(m.x - (R.mine?.x ?? 1e9)) < 3 && T - R.mine.t < 6) return; R.traces.push([m.x, m.y]); if (R.traces.length > 700) R.traces.shift(); } if (m.k === 'light') { net.world.lights = m.n; net.world.recent.push(m.w); if (epi) epi.add(m.w); else { count(); if (mode === 'play' && !sim.dead) toast(`Biri suya bir fener bıraktı: ${WORDS[m.w]}`); } } };
+net.onLive = (m) => { if (m.k === 'trace') { if (Math.abs(m.x - (R.mine?.x ?? 1e9)) < 3 && T - R.mine.t < 6) return; R.traces.push([m.x, m.y]); if (R.traces.length > 700) R.traces.shift(); } if (m.k === 'light') { net.world.lights = m.n; net.world.recent.push(m.w); if (epi) epi.add(m.w); else { count(); if (mode === 'play' && !sim.dead) toast(dil.ad === 'en' ? `Someone set a lantern on the water: ${t(WORDS[m.w])}` : `Biri suya bir fener bıraktı: ${WORDS[m.w]}`); } } };
 net.init().then(() => { R.traces = net.world.traces; count(); if (mode === 'title' && $('#sub').hidden && !$('#menu').hidden && !mh.on) menu(); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 5000);
 document.fonts?.load?.('600 19px "Alumni Sans"', 'Aağşıİ'); document.fonts?.load?.('400 19px "Alumni Sans"', 'Aağşıİ');

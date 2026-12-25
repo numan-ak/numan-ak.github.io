@@ -10,7 +10,7 @@ export const K = {
 export const DUR = { fish: 2.7, beast: 2.7, spike: 2.1, drown: 2.9, ball: 2, press: 2.1, crush: 2.2, shade: 2.4, vex: 2.8, maw: 2.1, fall: 2, uyku: 4.4, buried: 2, trap: 2.2 };
 export const SKY = [[0, 0.8, 3.4], [1, 4.4, 8.2], [2, 9.2, 15]], SKY_END = 17;
 // Sahte sonların yazıları: [an, süre, küçük, büyük]
-const SAN = [
+export const SAN = [
   [[5, 4, '', 'Bir Numan AK oyunu'], [10.4, 3.4, 'Arayan', 'Nefes'], [15.2, 3.4, 'Bulan', 'Nefes'], [20, 5, '', 'Son']],
   [[4.2, 2.3, 'Çalışan', 'Nefes'], [7.4, 2.2, 'Kazanan', 'Nefes'], [10.4, 2.1, 'Alkışlanan', 'Nefes'], [13.2, 2.2, 'Alkışlayan', 'Nefes']],
   [[8, 5.5, '', 'Son']],
