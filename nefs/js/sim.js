@@ -1,5 +1,6 @@
 // Oyunun saf benzetimi: ekran, ses ve ağdan habersizdir; Node içinde de çalışır.
 import { groundY } from './level.js';
+import { canliBas, canliAdim, canliEl, agacVar } from './canli.js';
 
 export const K = {
   DT: 1 / 120, RUN: 140, WALK: 86, PACE: 0.68, ACC: 560, DEC: 860, AIR: 700, G: 980, JUMP: 304, HW: 6, H: 34, LOW: 17, CROUCH: 46,
@@ -69,7 +70,7 @@ export class Sim {
     this.scales = this.L.scales.map((q) => { const m = (s) => ({ x: s.x, w: s.w, y: q.y, h: 10, dy: 0, look: 'pan', plat: true }); return { ...q, d: 0, A: m(q.a), B: m(q.b) }; });
     this.slabs = this.L.slabs.map((s) => ({ ...s, look: 'slab', t: undefined, age: 0, gone: 0 })); this.dooms = this.L.dooms.map((d) => ({ ...d, on: 0, cy: d.y - 420 })); this.vex = 0; this.said = new Set(); this.lamp = 0; this.lampT = 0; this.well = { st: 0, t: 0, x: this.L.well.x - 640, on: false };
     this.rec = null; this.echo = null; this.driven = false; this.trail = null; this.shade = null; this.nefs = null; this.whole = this.L.stalks.some((q) => q.son && this.p.x > q.c);
-    this.ropes = this.L.ropes.map((r) => ({ ...r, th: 0, om: 0 }));
+    canliBas(this); this.ropes = this.L.ropes.map((r) => ({ ...r, th: 0, om: 0 }));
     this.finale = 0; this.finaleHeld = 0;
     this.san = null; this.sur = null; this.nur = 0; this.sabah = cp >= 0 && at.x > this.L.gece.son; this.skyT = 0; this.belly = null; this.loops = 0; this.loopOpen = cp >= 0 && at.x > this.L.loop.x0 + this.L.loop.len; this.far = -1e9;
   }
@@ -83,7 +84,7 @@ export class Sim {
     for (const [i, a, b] of SKY) if (t > a && t < b) return { i, k: (t - a) / (b - a) };
     return t > SKY_END ? { i: 3, k: 1 } : { i: -1, k: 0 };
   }
-  active(o) { if (o.nur) return this.nur > 0.3; if (o.light !== undefined) return this.skyPhase().i === o.light; return !o.t || (o.t === 'past') === this.past; }
+  active(o) { if (o.agac !== undefined) return agacVar(this, o); if (o.nur) return this.nur > 0.3; if (o.light !== undefined) return this.skyPhase().i === o.light; return !o.t || (o.t === 'past') === this.past; }
   waterAt(x, y) {
     for (const w of this.L.waters) if (x > w.x0 && x < w.x1 && w.cur < w.floor - 0.5 && y > w.cur && y <= w.floor + 2) return w;
     return null;
@@ -152,10 +153,11 @@ export class Sim {
     this.moveCrates(dt);
     this.moveStones(dt);
     this.shadows(); this.stalk(dt); if (this.dead) return; this.sanma(dt); if (this.dead || this.san) return;
-    this.trials(dt); this.swingRopes(dt); p.offT = 0; p.regrab = Math.max(0, (p.regrab || 0) - dt); if (!this.load) p.full = false;
+    canliAdim(this, inp, dt); if (this.dead) return; this.trials(dt); this.swingRopes(dt); p.offT = 0; p.regrab = Math.max(0, (p.regrab || 0) - dt); if (!this.load) p.full = false;
     if (p.state === 'mantle') this.mantle(dt);
     else if (p.state === 'hang') this.hang(dt);
     else if (p.state === 'cling') this.cling(inp, dt);
+    else if (p.state === 'deve') { /* deve taşır */ }
     else if (p.state === 'climb') this.climb(inp, dt);
     else this.move(inp, dt);
     if (!this.dead) this.world(dt);
@@ -335,6 +337,7 @@ export class Sim {
     }
     if (this.lamp === 1) { this.near = 'fener'; if (e) { this.lamp = 2; this.emit('lampoff', { x: p.x }); return; } }
     if (!p.ground && !p.swim) { p.pull = null; return; }
+    if (this.tohum.length && canliEl(this, e)) { p.pull = null; return; }
     const st = this.stones.filter((q) => !q.held && Math.abs(q.x - p.x) < 21 && Math.abs(q.y - p.y) < 15).sort((u, v) => Math.abs(u.x - p.x) - Math.abs(v.x - p.x))[0], lv = this.levers.find((q) => Math.abs(q.x - p.x) < 20 && Math.abs(q.y - p.y) < 8);
     if (st) { this.near = 'al'; if (e) { st.held = true; this.load = 1; this.emit('pick', { x: st.x }); return; } } else if (lv) { this.near = 'kol'; if (e) { lv.on = !lv.on; this.act = lv.id; p.face = Math.sign(lv.x - p.x) || 1; p.lev = 0.5; this.emit('lever', { x: lv.x, on: lv.on }); return; } }
     const hu = this.hunter; if (hu && hu.st === 'kapan' && hu.t > 3 && Math.abs(hu.x - p.x) < 44 && Math.abs(p.y - hu.y) < 10 && !st) { this.near = 'coz'; if (e) { hu.st = 'ozgur'; hu.t = 0; p.lev = 0.5; this.emit('freed', { x: hu.x }); return; } }

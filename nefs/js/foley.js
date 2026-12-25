@@ -9,3 +9,6 @@ export const EK = {"canavar":[[0.1,3.38]],"sel":[[3.58,8.0]],"ver":[[11.68,4.1]]
 // Müzik parçaları m0..m3 (m0 çocukluk) ve ms (final): uzunlukları ve hangi bölümde hangisi
 export const MUZ = [40.0,45.0,42.47,44.96,80.0], PARCA = [1, 1, 2, 3, 1, 2, 3, 3, 2, 1];
 export const BED = 26, GER = 13, PAD = 0.08;
+
+// can.mp3: canlıların sesi
+export const CAN = {};

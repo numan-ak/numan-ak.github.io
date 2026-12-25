@@ -1,6 +1,6 @@
 // Ses üç katmandır: dünyanın kendisi (snd/foley.mp3), bölümün havası (b0..b9 ve gerilimi g0..g9) ve ney (snd/ney.mp3).
 // Ney her bölümde ezginin bir parçasını daha hatırlar, bütünü yalnız sonda duyulur. Kızın bütün solukları tek sestir.
-import { ONE, LOOP, NEY, BED, AIR, GEC, EK, MUZ, PARCA, GER, PAD } from './foley.js';
+import { ONE, LOOP, NEY, BED, AIR, GEC, EK, MUZ, PARCA, GER, PAD, CAN } from './foley.js';
 import { SOZ } from './soz.js';
 const rand = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const SURF = { log: 'tahta', bridge: 'tas', pole: 'tahta', plank: 'tahta', crate: 'tahta', roof: 'tas', pier: 'tas', ledge: 'tas', ledge2: 'tas', slate: 'tas', slab: 'tas', pan: 'demir', block: 'tas', quay: 'tas', beam: 'tahta', light: 'cam' };
@@ -29,7 +29,7 @@ export class Audio {
     const v = c.createConvolver(), g = this.G(0), t = c.currentTime; v.buffer = b; this.send.connect(v); v.connect(g); g.connect(this.wet); g.gain.setTargetAtTime(1, t, 0.8); const o = this.vb; this.vb = { v, g }; if (o) { o.g.gain.setTargetAtTime(0, t, 0.8); setTimeout(() => { try { this.send.disconnect(o.v); } catch { /* kapandı */ } o.v.disconnect(); o.g.disconnect(); }, 5000); }
   }
   get(name) { let q = this.buf.get(name); if (!q) { q = fetch(`snd/${name}.mp3`).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => new Promise((ok, no) => this.c.decodeAudioData(b, ok, no))); q.catch(() => this.buf.delete(name)); this.buf.set(name, q); } return q; }
-  async load() { try { this.foley = await this.get('foley'); this.bW = this.bed('ruzgar', this.now, 3000); this.bS = this.bed('su', this.air, 3000); this.bC = this.bed('cagil', this.air, 1400); const g = await this.get('gecmis'); this.spin(g, GEC, this.past, 0.9, 0.1); this.neyB = await this.get('ney'); this.sozB = await this.get('soz'); this.ekB = await this.get('ek'); } catch { /* ses inmezse oyun sessiz sürer */ } }
+  async load() { try { this.foley = await this.get('foley'); this.bW = this.bed('ruzgar', this.now, 3000); this.bS = this.bed('su', this.air, 3000); this.bC = this.bed('cagil', this.air, 1400); const g = await this.get('gecmis'); this.spin(g, GEC, this.past, 0.9, 0.1); this.neyB = await this.get('ney'); this.sozB = await this.get('soz'); this.ekB = await this.get('ek'); this.canB = await this.get('can'); } catch { /* ses inmezse oyun sessiz sürer */ } }
   setVol(v) { this.vol = v; if (this.on) this.master.gain.setTargetAtTime(v, this.c.currentTime, 0.05); }
   bed(name, bus, f) { const [st, du] = LOOP[name], s = this.c.createBufferSource(), b = this.F('lowpass', f), g = this.G(0); s.buffer = this.foley; s.loop = true; s.loopStart = st; s.loopEnd = st + du; s.connect(b); b.connect(g); g.connect(bus.in); s.start(0, st + Math.random() * du); return { g: g.gain, f: b.frequency }; }
   spin(buffer, len, bus, gain, fade) { const c = this.c, s = c.createBufferSource(), g = this.G(0); s.buffer = buffer; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + len; s.connect(g); g.connect(bus.in || bus); s.start(0, PAD + (fade > 1 ? 0 : Math.random() * len)); g.gain.setTargetAtTime(gain, c.currentTime, fade); return { s, g: g.gain, stop: (t) => { g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0, c.currentTime, t / 3); s.stop(c.currentTime + t * 1.6); } }; }
@@ -51,6 +51,22 @@ export class Audio {
   bowl(semi, v, o = {}) { this.smp('kase', v, { ...o, tune: true, rate: 2 ** ((semi + KEY[this.ch] - (KEY[this.ch] > 4 ? 12 : 0)) / 12) }); }
   // Ayrı kaydedilmiş büyük sesler: canavar, sel, yaşlı soluk
   ek(name, gain, o = {}) { const L = EK[name]; if (!this.on || !this.ekB || !L) return 0; const c = this.c, [st, du] = L[(o.i || 0) % L.length], t = c.currentTime + (o.at || 0), b = c.createBufferSource(), f = this.F('lowpass', o.lp || 14000), g = this.G(gain), w = this.G(o.send ?? 0.2); b.buffer = this.ekB; b.playbackRate.value = o.rate || 1; b.connect(f); f.connect(g); g.connect(this.master); g.connect(w); w.connect(this.send); b.start(t, st, du); return du / (o.rate || 1); }
+  // Canlıların sesi: sinek, karınca, deve, ağaç, aslan. Kayıt inmediyse false döner, çağıran eski sesi çalar
+  can(name, gain, o = {}) { const L = CAN[name]; if (!this.on || !this.canB || !L) return false; const c = this.c, [st, du] = L[o.i ?? (Math.random() * L.length | 0)], t = c.currentTime + (o.at || 0), b = c.createBufferSource(), f = this.F('lowpass', o.lp || 15000), g = this.G(gain); b.buffer = this.canB; b.playbackRate.value = o.rate || 1; b.connect(f); f.connect(g); let e = g; if (o.pan && c.createStereoPanner) { e = c.createStereoPanner(); e.pan.value = clamp(o.pan, -1, 1); g.connect(e); } e.connect((o.bus || this.fx).in); b.start(t, st, du); return true; }
+  // Süren sesler yakınlığa göre açılıp kısılır
+  dongu(name, gain, pan = 0, rate = 1) {
+    const L = CAN[name]; if (!this.canB || !L) return; const c = this.c, D = (this.dg ||= {}), t = c.currentTime; let q = D[name]; if (!q) { if (gain < 0.004) return; const [st, du] = L[0], b = c.createBufferSource(), g = this.G(0), pn = c.createStereoPanner ? c.createStereoPanner() : null; b.buffer = this.canB; b.loop = true; b.loopStart = st + 0.05; b.loopEnd = st + du - 0.05; b.connect(g); if (pn) { g.connect(pn); pn.connect(this.fx.in); } else g.connect(this.fx.in); b.start(t, st + 0.05); q = D[name] = { b, g, pn }; }
+    q.g.gain.setTargetAtTime(gain, t, 0.12); q.pn?.pan.setTargetAtTime(clamp(pan, -1, 1), t, 0.08); q.b.playbackRate.setTargetAtTime(rate, t, 0.05); if (gain < 0.004) { if ((q.sus = (q.sus || 0) + 1) > 240) { q.b.stop(); delete D[name]; } } else q.sus = 0;
+  }
+  canlilar(s) {
+    const p = s.p, L = s.L, bak = s.past ? 0.25 : 1, yak = (x, r) => Math.max(0, 1 - Math.abs(x - p.x) / r) ** 1.6, yan = (x) => (x - p.x) / 320, f = s.sinek, d = s.deve;
+    if (f) { const u = f.st === 'uzak' || (f.st === 'gider' && f.t > 4) ? 0 : yak(f.x, 420); this.dongu('sinek', 0.34 * u * bak, yan(f.x), f.st === 'ag' ? 1.22 : 0.96 + Math.min(0.2, Math.hypot(f.vx, f.vy) / 1600)); this.dongu('cark', f.muhur.st === 0 ? 0.5 * yak(L.sinek.hx, 900) * bak : 0, yan(L.sinek.hx)); }
+    if (s.karinca) { const K = L.karinca, x = clamp(p.x, K.x0, K.x1); this.dongu('karinca', 0.3 * s.karinca.gor * yak(x, 260) * bak); }
+    if (d) this.dongu('firtina', 0.85 * (d.fir || 0) * (s.past ? 0.35 : 1));
+    if (s.kum > 0.35) { if (!this.kms) { this.kms = 1; this.can('kum', 0.8); } } else if (!s.kum) this.kms = 0;
+    for (const q of L.uzakAslan) if (!q.ses && !s.past && Math.abs(q.x - p.x) < 260) { q.ses = 1; this.can('aslan', 0.42, { pan: -0.5, lp: 2600 }); }
+    if (p.swim && p.x > L.marks.swim1 && (this.bal = (this.bal ?? 3) - 1 / 60) < 0) { this.bal = 13; this.can('balik', 0.55, { rate: 0.85, lp: 1400, bus: this.air }); }
+  }
   // Müzik sürekli çalmaz: bölüme girince bir kez gelir, sonra uzun bir sessizlik bırakır
   async score(s, ch, t) {
     const n = PARCA[ch], u = this.mu; if (u && u.n !== n && t < u.end && u.n !== 4 && !(u.n === 0 && s.pro)) { u.g.cancelScheduledValues(t); u.g.setTargetAtTime(0, t, 1.6); u.s.stop(t + 8); this.mu = null; this.mT = t + 9; }
@@ -141,9 +157,9 @@ export class Audio {
   update(s, dt, th, paused) {
     if (!this.on) return; const t = this.c.currentTime, p = s.p, past = s.past, set = (a, v, k = 0.12) => a.setTargetAtTime(v, t, k), low = 1 - s.breath / s.maxBreath, ch = Math.max(0, s.L.chapters.findIndex((q) => q.th === th)); this.ch = ch; this.world(ch, 2.2);
     const T = (v, k = 0.8) => { this.ten += (v - this.ten) * Math.min(1, dt / (v > this.ten ? k : 2.4)); if (this.cur) set(this.cur.t.g, this.ten ** 1.4 * 1.05, 0.15); };
-    if (paused) { if (t > (this.dk || 0)) set(this.now.g, 0.55, 0.4); set(this.now.f, 5200, 0.5); set(this.past.g, 0); if (this.bW) { set(this.bW.g, WIND[ch] * 0.5, 0.6); set(this.bC.g, 0); } T(0); return; }
+    if (paused) { for (const n in this.dg || {}) this.dg[n].g.gain.setTargetAtTime(0, t, 0.1); if (t > (this.dk || 0)) set(this.now.g, 0.55, 0.4); set(this.now.f, 5200, 0.5); set(this.past.g, 0); if (this.bW) { set(this.bW.g, WIND[ch] * 0.5, 0.6); set(this.bC.g, 0); } T(0); return; }
     if (s.belly) { const k = Math.min(1, s.belly.still / 5); set(this.now.f, 260); set(this.now.g, 0.8 * (1 - k)); set(this.past.g, 0); if (this.bC) { set(this.bC.g, 0.24 * (1 - k)); set(this.bC.f, 420); } T(0.75 * (1 - k)); if ((this.nextBeat -= dt) < 0) { this.beat(0.95 - k * 0.5); this.nextBeat = 0.6 + k * 0.75; } if ((this.nextNote = (this.nextNote || 0) - dt) < 0) { this.inhale = !this.inhale; this.smp(this.inhale ? 'alis' : 'veris', 0.08 + 0.2 * k); this.nextNote = 1.9; } return; }
-    this.score(s, ch, t);
+    this.score(s, ch, t); this.canlilar(s);
     set(this.now.f, past ? 240 : 16000 * (1 - 0.95 * Math.min(1, s.drow || 0)), past ? 0.07 : 0.25); if (t > (this.dk || 0)) set(this.now.g, past ? 0.5 : 1, 0.25);
     set(this.past.g, past ? 0.95 : 0, past ? 0.22 : 0.06); set(this.past.f, past ? 7000 - low * 6100 : 400, 0.2);
     this.dry = ch === 3 || ch === 5 || ch === 8 || ch === 9; this.heavy = !!s.load; this.lastLook = p.look; this.gT = Math.abs(p.vx) > 40 && p.ground ? this.gT + dt : Math.max(-0.5, this.gT - dt * 2);

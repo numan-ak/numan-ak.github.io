@@ -2,6 +2,7 @@ import { VIEW } from './ekran.js';
 import { groundY, kaziklar } from './level.js';
 import { Hayvan, hayvanCiz } from './hayvan.js';
 import { evArka, yerSofrasi, fener } from './ev.js';
+import { agaclar, makine, sinekCiz, karincalar, deveCiz, uzakAslan, evAgi } from './canliciz.js';
 import { rng, person, lantern, goat, house, minaret, poplar, crane, pylon, excavator, cart, wreck, catfish, line, disc, hoard, crowd, arches, frame, head } from './art.js';
 import { Girl } from './girl.js';
 import { Post } from './post.js';
@@ -220,8 +221,8 @@ export class Renderer {
   depth(c, x0, x1, t, pal, v) {
     const s = this.s, past = t === 'past', [, fog, ink, sun] = pal, vx = this.vx + v.w / 2, vy = this.vy + v.h * 0.4, K = 0.075, X = (x) => x + (vx - x) * K, Y = (y) => y + (vy - y) * K;
     const top = css(mix(mix(fog, ink, 0.66), sun, 0.06)), side = css(mix(fog, ink, 0.8)), low = css(mix(fog, ink, 0.9)), quad = (ax, ay, bx, by) => { c.moveTo(ax, ay); c.lineTo(bx, by); c.lineTo(X(bx), Y(by)); c.lineTo(X(ax), Y(ay)); c.closePath(); };
-    const T = [], S = []; for (let k = Math.floor((x0 - 60) / this.CW); k <= Math.floor((x1 + 60) / this.CW); k++) for (const g of this.tch.get(k) || []) { const m = (g[0] + g[2]) / 2, f = t !== 'past' && this.L.fakes.find((q) => m >= q.x0 - 0.5 && m <= q.x1 + 0.5); if (!f) (g[0] === g[2] ? S : T).push(g); } // yalancı uçurum ve yalancı zemin derinlikte de yalan söyler
-    if (t !== 'past') for (const f of this.L.fakes) if (f.x1 > x0 && f.x0 < x1) { if (f.kind === 'floor') T.push([f.x0, f.y, f.x1, f.y]); else S.push([f.x0, f.y, f.x0, f.y + 120], [f.x1, f.y, f.x1, f.y + 120]); }
+    const T = [], S = []; for (let k = Math.floor((x0 - 60) / this.CW); k <= Math.floor((x1 + 60) / this.CW); k++) for (const g of this.tch.get(k) || []) { const m = (g[0] + g[2]) / 2, f = this.L.fakes.find((q) => this.ortu(q, t) && m >= q.x0 - 0.5 && m <= q.x1 + 0.5); if (!f) (g[0] === g[2] ? S : T).push(g); } // yalancı uçurum ve yalancı zemin derinlikte de yalan söyler
+    for (const f of this.L.fakes) if (this.ortu(f, t) && f.x1 > x0 && f.x0 < x1) { if (f.kind === 'floor') T.push([f.x0, f.y, f.x1, f.y]); else S.push([f.x0, f.y, f.x0, f.y + 120], [f.x1, f.y, f.x1, f.y + 120]); }
     c.fillStyle = side; c.beginPath(); for (const g of S) { const a = Math.min(g[1], g[3]), b = Math.max(g[1], g[3]); quad(g[0], a, g[0], b); } c.fill();
     c.fillStyle = top; c.beginPath(); for (const g of T) quad(g[0] - 0.3, g[1], g[2] + 0.3, g[3]); c.fill();
     c.strokeStyle = css(ink, 0.35); c.lineWidth = 0.6; c.beginPath(); for (const g of T) { const m = ((g[0] % 960) + 960) % 960; if ((m * 7 | 0) % 3) { const x = lerp(g[0], g[2], 0.3 + (m % 5) * 0.1), y = lerp(g[1], g[3], 0.3 + (m % 5) * 0.1); c.moveTo(x, y); c.lineTo(X(x), Y(y)); } } c.stroke();
@@ -237,6 +238,7 @@ export class Renderer {
       const on = !r.t || (r.t === 'past') === (t === 'past'); if (r.x < x0 - 240 || r.x > x1 + 240) continue; if (!on) continue;
       const mine = p.rope === r && p.state === 'climb'; c.strokeStyle = c.fillStyle = inkS; c.lineCap = 'round';
       if (r.rail) { c.save(); c.translate(r.x, r.y0 - 5); c.rotate(r.x * 0.12); c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 8, 0, TAU); c.stroke(); for (let i = 0; i < 4; i++) line(c, 1.3, 0, 0, Math.cos(i * TAU / 4) * 8, Math.sin(i * TAU / 4) * 8); c.restore(); }
+      if (r.agac !== undefined) continue;
       if (r.kind === 'ladder') { const a = r.x - 6.5, b = r.x + 6.5, y1 = r.y0 + r.len + 14; for (const x of [a, b]) { line(c, 2.4, x, r.y0 - 4, x, y1); c.strokeStyle = hi; line(c, 0.5, x - 0.9, r.y0 - 3, x - 0.9, y1); c.strokeStyle = inkS; } for (let y = Math.ceil(r.y0 / 11) * 11; y < y1; y += 11) { const k = Math.sin(y * 3.7) * 0.9; line(c, 2, a - 1.6, y + k, b + 1.6, y - k); c.strokeStyle = hi; line(c, 0.5, a, y + k - 0.9, b, y - k - 0.9); c.strokeStyle = inkS; } for (const x of [a, b]) { c.beginPath(); c.moveTo(x - 1.4, y1 - 1); c.lineTo(x, y1 + 5); c.lineTo(x + 1.4, y1 - 1); c.fill(); } continue; }
       if (r.kind === 'root') { const q = rng(r.x | 0); for (let i = 0; i < 5; i++) { const o = (i - 2) * 2.6, end = r.y0 + r.len * (i === 2 ? 1 : 0.35 + q() * 0.55), f = q() * 6; c.lineWidth = i === 2 ? 3.4 : 1.2 + q(); c.beginPath(); c.moveTo(r.x + 14 + o, r.y0 - 3); c.quadraticCurveTo(r.x + 3 + o, r.y0 - 6, r.x + o * 0.6, r.y0 + 12); for (let y = r.y0 + 12; y < end; y += 9) c.lineTo(r.x + o * 0.8 + Math.sin(y * 0.09 + f) * 2 + (y - r.y0) / r.len * Math.sin(T * 1.1 + i) * 1.4, y); c.stroke(); } c.strokeStyle = hi; c.lineWidth = 0.6; c.beginPath(); for (let y = r.y0 + 12; y < r.y0 + r.len; y += 9) c.lineTo(r.x - 1.6 + Math.sin(y * 0.09) * 2, y); c.stroke(); for (let y = r.y0 + 22; y < r.y0 + r.len; y += 27) { const d = (y / 27 | 0) % 2 ? 1 : -1; c.save(); c.translate(r.x + d * 4, y); c.rotate(d * 0.7 + Math.sin(T * 1.6 + y) * 0.12); c.beginPath(); c.ellipse(0, 0, 3.6, 1.5, 0, 0, TAU); c.fill(); c.restore(); } continue; }
       // ip: tutulan yere kadar gergin, aşağısı geriden gelir
@@ -300,7 +302,9 @@ export class Renderer {
       const a = Math.max(x0, w.x0 - 1), e = Math.min(x1, w.x1 + 1); g = c.createLinearGradient(0, w.cur, 0, w.cur + 230); g.addColorStop(0, css(mix(wat, fog, 0.3), 0.5)); g.addColorStop(1, css(mix(wat, ink, 0.55), 0.95)); c.fillStyle = g; c.fillRect(a, w.cur, e - a, w.floor - w.cur + 4);
     }
     // çalışan balık ve pusudaki balık
+    this.calmFish(c, css(mix(ink, wat, 0.28)), T);
     if (!past) this.fishBack(c, css(mix(ink, wat, 0.28)), T);
+    uzakAslan(this, c, x0, x1, pal, T, clamp(T - (this.uaT ?? T), 0, 0.05)); this.uaT = T;
     this.depth(c, x0, x1, t, pal, v);
     // katı nesneler
     c.fillStyle = c.strokeStyle = inkS;
@@ -309,9 +313,11 @@ export class Renderer {
     for (const q of s.crates) if (q.x < x1 && q.x + q.w > x0) this.crate(c, q, inkS, css(fog, 0.16), t);
     // zemin
     for (let k = Math.floor(x0 / this.CW); k <= Math.floor(x1 / this.CW); k++) { const o = this.terrainPath(k, t); c.fillStyle = inkS; c.fill(o.g); c.strokeStyle = css(sun, past ? 0.2 : 0.12); c.lineWidth = 0.9; c.stroke(o.top); }
+    if (this.dev > 0.9 && Math.abs(this.L.sanma[0].x - s.p.x) < 700) evAgi(c, this.L.sanma[0].x - 107, this.L.sanma[0].y - 134, 74, T, sun);
     this.sicakEv(c, x0, x1, inkS, T); this.wellBack(c, x0, x1, t, inkS, pal, T); this.lampBeasts(c, x0, x1, inkS, pal, T);
     this.belts(c, x0, x1, t, inkS, pal, T); this.trials(c, x0, x1, inkS, pal, T, t); this.drawLife(c, x0, x1, inkS, sun, T, ch === 4 && !past);
-    for (const d of this.L.sofralar) if (d.x > x0 - 60 && d.x < x1 + 60) yerSofrasi(c, d.x, d.y, T, past, Math.abs(d.x - s.p.x));
+    agaclar(this, c, x0, x1, inkS, pal, T); makine(this, c, x0, x1, inkS, pal, T); karincalar(this, c, x0, x1, inkS, pal, T); deveCiz(this, c, x0, x1, inkS, pal, T); c.fillStyle = c.strokeStyle = inkS;
+    for (const d of this.L.sofralar) if (d.x > x0 - 60 && d.x < x1 + 60) { yerSofrasi(c, d.x, d.y, T, past, Math.abs(d.x - s.p.x)); if (d.x > this.L.marks.ladderR) { c.fillStyle = 'rgb(74,40,70)'; for (const k of [0, 1, 2]) { c.beginPath(); c.arc(d.x - 13 + k * 3.6, d.y - 7.4 - (k % 2) * 1.6, 2, 0, 7); c.fill(); c.fillRect(d.x - 13.4 + k * 3.6, d.y - 11 - (k % 2) * 1.6, 0.8, 2); } c.fillStyle = 'rgb(92,104,52)'; for (let k = 0; k < 6; k++) { c.beginPath(); c.ellipse(d.x + 9 + (k % 3) * 2.6, d.y - 7 - (k > 2 ? 1.7 : 0), 1.3, 1, 0.5, 0, 7); c.fill(); } } }
     if (!past && ch === 4) this.cracks(c, x0, x1, css(sun, 0.2));
     c.fillStyle = c.strokeStyle = inkS;
     this.machines(c, x0, x1, t, inkS, pal, T);
@@ -336,8 +342,10 @@ export class Renderer {
     this.hiss(c, s, T, sun);
     if (s.driven) this.strings(c, s, T, sun);
     // kız
-    { const f = this.toLight(sx, sy, v), al = ch === 4 && !past ? 0.55 : 1; const k = 0.24; this.footShade(c, s, f, ink); this.girl.draw(c, s, s.pro ? '#0b0705' : inkS, RED[t], { d: f, c: css(mix(sun, [255, 255, 255], 0.25), al), skin: s.pro ? '#5a3320' : css(mix(ink, sun, k)), cloth: s.pro ? '#23130d' : css(mix(ink, fog, 0.17)), far: s.pro ? '#2a1810' : css(mix(ink, fog, 0.2)), carry: s.load ? (k) => { const n = this.girl.toWorld(s.p, 8.2, -17.4 + (this.girl.q.h1[1] + 14)); this.rock(k, n[0], n[1], 0.2 * Math.sign(this.girl.face), T); } : null }); }
-    this.front(c, t, inkS, pal, T);
+    if (s.kum > 0.05) { c.save(); c.beginPath(); c.rect(s.p.x - 90, s.p.y - 120, 180, 121); c.clip(); c.translate(0, Math.min(30, s.kum * 7)); }
+    { const f = this.toLight(sx, sy, v), al = ch === 4 && !past ? 0.55 : 1; const k = 0.24; this.footShade(c, s, f, ink); this.girl.draw(c, s, s.pro ? '#0b0705' : inkS, RED[t], { d: f, c: css(mix(sun, [255, 255, 255], 0.25), al), skin: s.pro ? '#5a3320' : css(mix(ink, sun, k)), cloth: s.pro ? '#23130d' : css(mix(ink, fog, 0.17)), far: s.pro ? '#2a1810' : css(mix(ink, fog, 0.2)), carry: s.load ? (k) => { const n = this.girl.toWorld(s.p, 8.2, -17.4 + (this.girl.q.h1[1] + 14)); if (s.stones.some((q) => q.held && q.ek)) this.ekmek(k, n[0], n[1] - 2, T); else this.rock(k, n[0], n[1], 0.2 * Math.sign(this.girl.face), T); } : null }); }
+    if (s.kum > 0.05) c.restore();
+    this.front(c, t, inkS, pal, T); sinekCiz(this, c, inkS, pal, T); deveCiz(this, c, x0, x1, inkS, pal, T, true);
     // suyun önü
     for (const w of this.L.waters) if (w.x1 > x0 && w.x0 < x1 && w.cur < w.floor - 1) this.waterFront(c, cv, w, x0, x1, t, pal, v, T);
     if (!past) this.fishFront(c, inkS, T, sun);
@@ -396,7 +404,7 @@ export class Renderer {
   // Kuşağına asılı fener: sönük durur, kendi ışığı bölümünde eline alır
   front(c, t, ink, pal, T) {
     const s = this.s, G = this.girl, q = s.pro; if (!G.q || s.belly) return; if (q ? !q.fener : s.lamp || s.p.x > this.L.lamp.x || s.p.swim) return; const h = s.dead && G.rd ? [G.rd[2].x, G.rd[2].y - 2] : G.toWorld(s.p, q ? G.q.h2[0] + 1 : -2.6, q ? G.q.h2[1] + 1 : G.q.hip + 1); if (s.p.state === 'hang' || (s.dead && !G.rd)) return;
-    if (q) return fener(c, h[0], h[1], T, 54); c.save(); c.translate(h[0], h[1]); c.scale(0.62, 0.62); c.fillStyle = c.strokeStyle = ink; c.lineWidth = 1; c.fillRect(-3.8, 0, 7.6, 1.6); c.fillStyle = 'rgba(255,214,140,0.6)'; c.fillRect(-2.8, 1.6, 5.6, 7); c.strokeRect(-3, 1.4, 6, 7.4); c.fillStyle = ink; c.fillRect(-4, 8.6, 8, 1.8); c.restore();
+    if (q) return fener(c, h[0], h[1], T, 54); c.save(); c.translate(h[0], h[1]); c.scale(0.46, 0.46); c.fillStyle = c.strokeStyle = ink; c.lineWidth = 1; c.fillRect(-3.8, 0, 7.6, 1.6); c.fillStyle = 'rgba(255,204,130,0.34)'; c.fillRect(-2.8, 1.6, 5.6, 7); c.strokeRect(-3, 1.4, 6, 7.4); c.fillStyle = ink; c.fillRect(-4, 8.6, 8, 1.8); c.restore();
   }
   seeker(c, v, Y, hor, ink, T) {
     const s = this.s; if (s.p.x < 900 || s.pro) return; const near = clamp((s.finaleHeld || 0) / 6, 0, 1), k = near * near;
@@ -496,10 +504,12 @@ export class Renderer {
     }
     c.fillStyle = c.strokeStyle = ink;
   }
+  // Yalancı zemin nefes tutunca kalkar, karınca yolundaki kabuk ise ancak basınca çöker
+  ortu(f, t) { const p = this.s.p; return (t !== 'past' || f.her) && !(f.kind === 'floor' && p.x > f.x0 - 5 && p.x < f.x1 + 5 && p.y > f.y + 2.5 && p.y < f.y + 260); }
   // Olmayan uçurum, olmayan zemin, çatlayan taş ve üstüne inen kaya
   trials(c, x0, x1, ink, pal, T, t) {
     const s = this.s, [, fog, inkc, sun] = pal, see = (a, b) => a < x1 + 40 && b > x0 - 40;
-    if (t !== 'past') for (const f of this.L.fakes) if (see(f.x0, f.x1)) { // nefesini tutan, zemini olduğu gibi görür
+    for (const f of this.L.fakes) if (this.ortu(f, t) && see(f.x0, f.x1)) { // nefesini tutan, zemini olduğu gibi görür
       if (f.kind === 'floor') { c.fillStyle = ink; c.fillRect(f.x0 - 3, f.y, f.x1 - f.x0 + 6, 900); c.strokeStyle = css(sun, 0.12); c.lineWidth = 0.9; c.beginPath(); c.moveTo(f.x0, f.y); c.lineTo(f.x1, f.y); c.stroke(); } else {
         const g = c.createLinearGradient(0, f.y, 0, f.y + 240); g.addColorStop(0, css(mix(fog, inkc, 0.1))); g.addColorStop(1, css(mix(fog, inkc, 0.62))); c.fillStyle = g; c.fillRect(f.x0, f.y - 1, f.x1 - f.x0, 900); const r = rng(f.x0 | 0); c.fillStyle = ink; for (let y = f.y + 4; y < f.y + 260; y += 9 + r() * 9) { c.fillRect(f.x0, y, 1 + r() * 4, 7); c.fillRect(f.x1 - 1 - r() * 4, y, 5, 7); } c.beginPath(); for (let x = f.x0 + 5; x < f.x1; x += 10 + r() * 6) { c.moveTo(x - 2.4, f.y + 262); c.lineTo(x, f.y + 226 - r() * 18); c.lineTo(x + 2.4, f.y + 262); } c.fill(); c.fillRect(f.x0, f.y + 258, f.x1 - f.x0, 700);
       }
@@ -600,6 +610,9 @@ export class Renderer {
       const sx = Math.sign(b.f) || 1; if (k < 1) { const u = 1.5 + b.n * 0.55 + kork * 0.9, w = Math.sin(T * 7 + b.k) * 0.03; c.save(); c.translate(b.x, m.y + 2); c.transform(1, 0, (w - sx * 0.16) * -1, 1, 0, 0); c.scale(sx * u * lerp(1, 0.67, k), u * 1.42 * lerp(1, 0.5, k)); c.globalAlpha = 1 - k; b.hv[0].ciz(c, '#010101', '#010101', null); c.restore(); }
       if (k > 0) { c.save(); c.globalAlpha = k; hayvanCiz(c, b.hv[0], b.x, m.y, sx, { ink, uzak: css(mix(pal[2], pal[1], 0.12)), isik: css(mix(pal[2], pal[3], 0.4)), yon: 1 }); if (b.k === 2) { b.hv[1].adim(0, 1, { v: 0, dt, bas: 1 }); hayvanCiz(c, b.hv[1], b.x + 52, m.y, -sx, { ink, uzak: css(mix(pal[2], pal[1], 0.12)), isik: css(mix(pal[2], pal[3], 0.4)), yon: 1, olcek: 0.72 }); } c.restore(); }
     }
+    if (k > 0) { // kuyuya kadar kovalayan aslan da oradadır, yatar
+      const ax = m.x1 - 60, hv = (this.yatan ||= new Hayvan('aslan')); if (ax > x0 - 200 && ax < x1 + 200) { hv.adim(0, 1, { v: 0, dt, yat: 1, bas: -0.5 + Math.sin(T * 0.4) * 0.12, cene: Math.max(0, Math.sin(T * 0.31) - 0.9) * 6 }); c.save(); c.globalAlpha = k; c.beginPath(); c.rect(ax - 200, m.y - 200, 400, 201); c.clip(); hayvanCiz(c, hv, ax, m.y + 1, -1, { ink, uzak: css(mix(pal[2], pal[1], 0.12)), isik: css(mix(pal[2], pal[3], 0.4)), yon: 1, olcek: 0.92, goz: null }); c.restore(); }
+    }
     if (!s.lamp && m.x > x0) { lantern(c, m.x, m.y - 9, 40, '255,206,120'); c.fillStyle = '#ffe3a0'; c.fillRect(m.x - 3, m.y - 11, 6, 9); }
   }
   lampFront(c, x0, x1, ink, pal, T) { const s = this.s; if (s.lamp !== 1 || !this.girl.q || s.dead) return; const h = this.girl.toWorld(s.p, this.girl.q.h2[0] + 3, this.girl.q.h2[1] + 6); lantern(c, h[0], h[1], 34 + Math.sin(T * 9) * 2, '255,206,120'); c.fillStyle = '#ffe9b0'; c.fillRect(h[0] - 2.4, h[1] - 3, 4.8, 7); }
@@ -681,13 +694,14 @@ export class Renderer {
   }
   gems(c, x0, x1, ink, T) {
     const s = this.s;
-    for (const q of s.stones) if (!q.held && q.x > x0 && q.x < x1) this.rock(c, q.x, q.y - 5.4, (q.rot || 0) + (q.x % 3) * 0.12, T);
+    for (const q of s.stones) if (!q.held && q.x > x0 && q.x < x1) q.ek ? this.ekmek(c, q.x, q.y - 5, T) : this.rock(c, q.x, q.y - 5.4, (q.rot || 0) + (q.x % 3) * 0.12, T);
     c.fillStyle = c.strokeStyle = ink;
   }
   gem(c, x, y, sd, T, k = 1) {
     lantern(c, x, y, (15 + Math.sin(T * 2.3 + sd) * 3) * k, '255,206,110'); const g = c.createLinearGradient(x - 5, y - 6, x + 5, y + 6); g.addColorStop(0, '#ffe9a8'); g.addColorStop(0.5, '#c8923a'); g.addColorStop(1, '#5a3a12'); c.fillStyle = g; c.beginPath(); for (let i = 0; i < 7; i++) { const a = (i / 7) * TAU + sd, r = (4.6 + ((i * 37 + (sd | 0)) % 5) * 0.4) * k; i ? c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r) : c.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.fill();
   }
   // Taş: ağır, köşeli, içinden ışık sızan bir kaya parçası
+  ekmek(c, x, y, T) { c.fillStyle = '#c98d4a'; c.beginPath(); c.ellipse(x, y + 4.6, 11, 9, 0, Math.PI, 0); c.fill(); c.strokeStyle = 'rgba(80,40,16,.8)'; c.lineWidth = 0.9; for (const q of [-5, 0, 5]) { c.beginPath(); c.moveTo(x + q - 1.4, y - 3); c.lineTo(x + q + 1.6, y + 1.6); c.stroke(); } c.strokeStyle = 'rgba(255,232,198,.3)'; for (let i = 0; i < 2; i++) { const u = (T * 0.4 + i / 2) % 1; c.globalAlpha = Math.sin(u * Math.PI); c.beginPath(); c.moveTo(x - 3 + i * 6, y - 6 - u * 14); c.quadraticCurveTo(x + i * 6, y - 10 - u * 14, x - 4 + i * 6, y - 14 - u * 14); c.stroke(); } c.globalAlpha = 1; }
   rock(c, x, y, rot, T) {
     const f = 0.5 + 0.5 * Math.sin(T * 1.7 + x * 0.01); lantern(c, x, y, 21 + f * 3, '255,196,96'); c.save(); c.translate(x, y); c.rotate(rot);
     const P = [[-6.6, 1.6], [-5.4, -3.4], [-1.8, -5.6], [2.6, -5.1], [6.2, -2], [6.6, 2.4], [3, 5.4], [-2.6, 5.6]], path = () => { c.beginPath(); P.forEach(([a, b], k) => (k ? c.lineTo(a, b) : c.moveTo(a, b))); c.closePath(); };
@@ -736,6 +750,13 @@ export class Renderer {
   }
   cracks(c, x0, x1, col) { c.strokeStyle = col; c.lineWidth = 0.8; c.beginPath(); for (let k = Math.floor(x0 / 24); k < x1 / 24; k++) { const r = rng(((k % 40) + 40) % 40), x = k * 24 + r() * 10, y = groundY(this.L.pts, x) + 3; c.moveTo(x, y); c.lineTo(x + (r() - 0.5) * 9, y + 6 + r() * 9); c.lineTo(x + (r() - 0.5) * 16, y + 16 + r() * 12); } c.stroke(); }
 
+  calmFish(c, col, T) {
+    c.fillStyle = c.strokeStyle = col;
+    // Kovalayan balık: son sularda artık peşinde değil, altında yüzer
+    { const s = this.s, p = s.p, w = s.past && p.x > this.L.marks.swim1 - 80 && this.L.waters.find((q) => q.inv && q.x0 >= this.L.marks.swim1 - 5 && p.x > q.x0 - 40 && p.x < q.x1 + 40), d = clamp(T - (this.sT ?? T), 0, 0.05); this.sT = T; this.sak = clamp((this.sak || 0) + (w ? d * 0.8 : -d * 2), 0, 1);
+      if (w) { if (this.sw !== w) { this.sw = w; this.skx = p.x - 240; this.sky = p.y + 120; } const v = p.x + 26 * Math.sin(T * 0.35) - this.skx; this.skx += v * d * 0.9; this.sky += (Math.min(p.y + 96 + 10 * Math.sin(T * 0.6), groundY(this.L.pts, this.skx) - 34) - this.sky) * d * 1.2; if (Math.abs(v) > 6) this.skd = Math.sign(v); }
+      if (this.sak > 0.01 && this.sw) { const w = this.sw; c.save(); c.beginPath(); c.rect(w.x0, w.cur, w.x1 - w.x0, 900); c.clip(); c.globalAlpha = 0.8 * this.sak; catfish(c, this.skx, this.sky, T * 0.55, { scale: 0.8, dir: this.skd || 1 }); c.restore(); } }
+  }
   fishBack(c, col, T) {
     const s = this.s, k = this.L.lurker; c.fillStyle = c.strokeStyle = col;
     if (s.p.x > k.x0 - 700 && s.p.x < k.x1 + 500 && !(this.ks && s.cause === 'fish')) {
