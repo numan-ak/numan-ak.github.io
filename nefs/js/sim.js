@@ -62,7 +62,7 @@ export class Sim {
     this.levers = this.L.levers.map((q) => ({ ...q, on: !!q.on })); this.lifts = this.L.lifts.map((q) => ({ x: q.x, w: q.w, y: this.levers.find((l) => l.id === q.id).on ? q.y1 : q.y0, y0: q.y0, y1: q.y1, id: q.id, h: 10, dy: 0, look: 'pan', plat: true })); this.hunters = this.L.hunters.map((h) => ({ ...h, home: h.x, st: 'uyku', t: 0, v: 0, f: -1 })); this.cares = this.L.cares.map((q, i) => ({ ...q, i, k: 0 })); this.act = null; this.drow = 0; this.sleep = 0; this.greed = {}; this.kur = this.L.kursu ? { ...this.L.kursu, y0: this.L.kursu.y, h: 10, dy: 0, look: 'pan', plat: true } : null; this.near = null; this.signals = {}; this.gates = this.L.gates.map((g) => ({ ...g, k: 0, full: g.h, h: g.h }));
     this.scales = this.L.scales.map((q) => { const m = (s) => ({ x: s.x, w: s.w, y: q.y, h: 10, dy: 0, look: 'pan', plat: true }); return { ...q, d: 0, A: m(q.a), B: m(q.b) }; });
     this.slabs = this.L.slabs.map((s) => ({ ...s, look: 'slab', t: undefined, age: 0, gone: 0 })); this.dooms = this.L.dooms.map((d) => ({ ...d, on: 0, cy: d.y - 420 })); this.vex = 0; this.said = new Set(); this.lamp = 0; this.lampT = 0; this.well = { st: 0, t: 0, x: this.L.well.x - 640, on: false };
-    this.rec = null; this.echo = null; this.driven = false; this.trail = null; this.shade = null;
+    this.rec = null; this.echo = null; this.driven = false; this.trail = null; this.shade = null; this.nefs = null; this.whole = this.L.stalks.some((q) => q.son && this.p.x > q.c);
     this.ropes = this.L.ropes.map((r) => ({ ...r, th: 0, om: 0 }));
     this.finale = 0; this.finaleHeld = 0;
     this.skyT = 0; this.belly = null; this.loops = 0; this.loopOpen = cp >= 0 && at.x > this.L.loop.x0 + this.L.loop.len; this.far = -1e9;
@@ -144,7 +144,7 @@ export class Sim {
     this.machines(dt);
     this.moveCrates(dt);
     this.moveStones(dt);
-    this.shadows();
+    this.shadows(); this.stalk(dt); if (this.dead) return;
     this.trials(dt); this.swingRopes(dt); p.offT = 0; p.regrab = Math.max(0, (p.regrab || 0) - dt); if (!this.load) p.full = false;
     if (p.state === 'mantle') this.mantle(dt);
     else if (p.state === 'hang') this.hang(dt);
@@ -246,6 +246,7 @@ export class Sim {
     for (const s of this.stones) if (!s.held && this.over(o, s.x, s.y, tol + 2)) n += 1;
     if (this.echo && live) { const e = this.echoAt(); if (this.over(o, e.x, e.y, o.plat ? 110 : tol + 2)) n += 1 + e.n; }
     if (this.shade && this.over(o, this.shade.x, this.shade.y, o.plat ? 110 : tol + 2)) n += 1 + this.shade.n;
+    if (this.nefs && this.over(o, this.nefs.x, this.nefs.y, tol)) n += 1;
     return n;
   }
   echoAt() { const e = this.echo, n = e.rec.length, r = e.rec[Math.min(e.i, n - 1)]; if (e.i < n) return r; let y = r.y; for (const q of this.scales) for (const s of [q.A, q.B]) if (r.x > s.x && r.x < s.x + s.w && Math.abs(s.y - y) < 130) y = s.y; return { ...r, y, vx: 0, vy: 0, g: true, s: 'free' }; }
@@ -383,6 +384,20 @@ export class Sim {
     if (this.trail.length > n + 10) this.trail.shift();
   }
 
+  // Gölge: bakmadığın sürece gelir ve büyür. Bakınca durur, üstüne yürüyünce geriler ve küçülür
+  stalk(dt) {
+    const p = this.p, L = this.L, z = L.stalks.find((q) => p.x > q.x0 + (this.nefs?.z === q ? q.lim ?? -40 : 0) && p.x < q.x1); if (!z || (z.son && this.whole)) { this.nefs = null; return; }
+    let n = this.nefs; if (n?.z !== z) { n = this.nefs = { z, x: z.son ? 2 * z.c - p.x : z.x0 + z.from, y: groundY(L.pts, z.x0), f: 1, vx: 0, vy: 0, big: 1, seen: false, low: false, kn: 0 }; this.emit('nefs', { son: !!z.son }); }
+    if (z.son) { // karşısında: ayna gibi
+      n.x = 2 * z.c - p.x; n.y = p.y; n.vx = -p.vx; n.vy = p.vy; n.f = -p.face; n.low = p.low; n.kn = p.kn; n.big = 1 + 0.28 * (p.low ? 0 : 1); n.g = p.ground;
+      if (Math.abs(n.x - p.x) < 15) { if (p.low) { this.whole = true; this.nefs = null; this.emit('butun', { x: p.x, y: p.y }); } else this.die('shade'); } return;
+    }
+    const d = n.x - p.x, look = Math.sign(d) === p.face && Math.abs(d) < 480; if (look !== n.seen) { n.seen = look; this.emit('nefsbak', { look, x: n.x }); }
+    if (look) { const to = p.vx * p.face > 20 ? Math.abs(p.vx) * 1.18 : 0; n.vx = toward(n.vx, Math.sign(d) * to, 900 * dt); n.big = Math.max(1, n.big - (to ? 0.3 : 0.05) * dt); n.f = -Math.sign(d); } else { n.big = Math.min(1.75, n.big + 0.09 * dt); n.vx = toward(n.vx, -Math.sign(d) * 118 * (0.9 + 0.1 * n.big), 420 * dt); n.f = -Math.sign(d); }
+    let x = n.x + n.vx * dt; x = Math.max(z.x0 + z.lim, x); const gy = groundY(L.pts, x); if (Math.abs(gy - n.y) > 6) x = n.x; n.x = x; n.g = true;
+    if (Math.abs(n.x - p.x) < 9 + 5 * n.big && Math.abs(n.y - p.y) < 30) this.die('shade');
+  }
+
   moveCrates(dt) {
     const p = this.p;
     for (const c of this.crates) {
@@ -516,7 +531,7 @@ export class Sim {
     // Önce yürür, yön basılı kaldıkça koşuya geçer
     if (p.ground) p.hr = ax && ax * (p.hd || ax) > 0 ? Math.min(2, (p.hr || 0) + dt) : 0; if (ax) p.hd = Math.sign(ax); const gait = clamp(((p.hr || 0) - 0.32) / 0.6, 0, 1), pace = (K.WALK + (K.RUN - K.WALK) * gait * gait * (3 - 2 * gait)) / K.RUN;
     // yatay hız
-    let max = p.swim ? K.SWIM : p.low ? K.CROUCH : K.RUN * (1 - 0.5 * this.drow) * (this.driven || this.shade ? 1 : pace) * (depth > 8 ? clamp(1 - depth / 60, 0.45, 1) : 1) * K.LOADV[this.load] * (p.stun > 0 ? 0.3 : 1) * (p.limp > 0 ? 0.84 : 1); p.limp = Math.max(0, (p.limp || 0) - dt); p.stun = Math.max(0, (p.stun || 0) - dt);
+    let max = p.swim ? K.SWIM : p.low ? K.CROUCH : K.RUN * (1 - 0.5 * this.drow) * (this.driven || this.shade || this.nefs ? 1 : pace) * (depth > 8 ? clamp(1 - depth / 60, 0.45, 1) : 1) * K.LOADV[this.load] * (p.stun > 0 ? 0.3 : 1) * (p.limp > 0 ? 0.84 : 1); p.limp = Math.max(0, (p.limp || 0) - dt); p.stun = Math.max(0, (p.stun || 0) - dt);
     const acc = p.swim ? 520 : p.ground ? (ax * p.vx > 0 ? K.ACC * (this.load ? 0.8 : 1) : K.DEC) : K.AIR;
     // ipten kopan kız hızını havada korur
     if (!p.ground && !p.swim && ax * p.vx > max) p.vx = toward(p.vx, ax * max, 130 * dt); else if (p.slide) { const tgt = dn * (ax ? 92 : 66) * (1 + 0.42 * Math.min(1.4, Math.abs(sl))), a = K.G * (Math.sin(th) - (ax ? 0.34 : 0.5) * Math.cos(th)) * Math.cos(th); p.vx = a > 0 ? toward(p.vx, tgt, (Math.abs(p.vx) > Math.abs(tgt) ? 420 : a * 1.15) * dt) : toward(p.vx, 0, -a * dt); p.hr = 1; } else if (p.ground && Math.abs(p.vx) > max && ax * p.vx > 0) p.vx = toward(p.vx, ax * max, 330 * dt); else p.vx = toward(p.vx, ax * max, acc * dt);

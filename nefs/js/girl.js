@@ -92,7 +92,7 @@ export class Girl {
     if (v > 10) {
       const [f1, f2] = [this.foot(ph, run), this.foot(ph + 0.5, run)], sw = Math.sin((ph + 0.12) * TAU), load = p.load || s.load ? 1 : 0;
       const arm = (k, kk) => { const th = k * (0.55 + run * 0.55), el = 0.5 + run * 0.95; return [Math.sin(th) * 6.6 + Math.sin(th + el) * 6.4 * kk, -24.5 + Math.cos(th) * 6.6 + Math.cos(th + el) * 6.4]; };
-      const r = { ...o, lean: 0.05 + 0.15 * run + acc - load * 0.17, hip: -15.6 + (0.5 + 0.5 * Math.cos((ph * 2 + 0.3) * TAU)) * (0.8 + 1.1 * run) + load * 1.1, f1, f2, h1: arm(-sw, 1), h2: arm(sw, 1), head: 0.04 + 0.05 * Math.sin((ph * 2) * TAU) + load * 0.12, k: 34 };
+      const r = { ...o, lean: 0.05 + 0.22 * run + acc - load * 0.17, hip: -15.6 + (0.5 + 0.5 * Math.cos((ph * 2 + 0.3) * TAU)) * (0.8 + 1.1 * run) + load * 1.1, f1, f2, h1: arm(-sw, 1), h2: arm(sw, 1), head: 0.04 + 0.05 * Math.sin((ph * 2) * TAU) + load * 0.12, k: 34 };
       if ((this.slope || 0) < -0.55) { const u = Math.min(1, (-this.slope - 0.55) / 0.5), s2 = Math.sin(ph * TAU); r.lean += 0.52 * u; r.hip += 2.2 * u; r.h1 = [lerp(r.h1[0], 11 + s2 * 3, u), lerp(r.h1[1], -9 - Math.max(0, s2) * 6, u)]; r.h2 = [lerp(r.h2[0], 9 - s2 * 3, u), lerp(r.h2[1], -7 - Math.max(0, -s2) * 6, u)]; r.head -= 0.35 * u; } else if ((this.slope || 0) > 0.2) { r.lean -= 0.16 * Math.min(1, this.slope); r.hip += 1.1 * Math.min(1, this.slope); } // yokuşta ellerinden destek alır, inişte geriye yaslanır
       if (p.limp > 0) { const w = Math.min(1, p.limp / 1.2), c = Math.max(0, Math.cos(ph * TAU)); r.hip += c * 2.1 * w; r.lean += 0.1 * w + c * 0.07 * w; r.f1 = [r.f1[0] * (1 - 0.3 * w), r.f1[1] * (1 - 0.45 * w)]; r.h2 = [lerp(r.h2[0], 2.6, w), lerp(r.h2[1], -12, w)]; r.head += 0.08 * w; } // sert düşüşün ardından topallar
       if (this.land > 0) { const w = this.land / 0.2; r.hip += 3.6 * w; r.lean += 0.2 * w; r.head += 0.12 * w; }
@@ -168,7 +168,7 @@ export class Girl {
   update(s, dt, t) {
     const p = s.p; this.low = s.breath === undefined ? 0 : 1 - s.breath / s.maxBreath; this.sg = p.face; this.breathe(s, dt, t);
     { let tx = null, ty = 0, fear = 0; const see = (x, y, r, f) => { const d = Math.hypot(x - p.x, y - p.y); if (d < r) { tx = x; ty = y; fear = Math.max(fear, f * (1 - d / r)); } };
-      if (s.L) { if (s.pro && s.pro.st !== 'say') see(s.pro.dx, p.y - 34, 500, 0); for (const q of s.L.lures) see(q.x, q.y, 260, 0); if (s.past) for (const q of s.L.dede) see(q.x, q.y - 34, 420, 0); if (s.shade) see(s.shade.x, s.shade.y - 20, 300, 1); if (s.hunters) for (const h of s.hunters) if (h.st !== 'uyku' && h.st !== 'ozgur') see(h.x, h.y - 40, 420, 1); if (s.well?.on && !s.well.st) see(s.well.x, p.y - 30, 420, 1); if (s.fish?.on) see(s.fish.x, p.y, 420, 1); }
+      if (s.L) { if (s.pro && s.pro.st !== 'say') see(s.pro.dx, p.y - 34, 500, 0); for (const q of s.L.lures) see(q.x, q.y, 260, 0); if (s.past) for (const q of s.L.dede) see(q.x, q.y - 34, 420, 0); if (s.shade) see(s.shade.x, s.shade.y - 20, 300, 1); if (s.nefs) see(s.nefs.x, s.nefs.y - 22, 460, 1); if (s.hunters) for (const h of s.hunters) if (h.st !== 'uyku' && h.st !== 'ozgur') see(h.x, h.y - 40, 420, 1); if (s.well?.on && !s.well.st) see(s.well.x, p.y - 30, 420, 1); if (s.fish?.on) see(s.fish.x, p.y, 420, 1); }
       const dx = tx === null ? 0 : tx - p.x, front = dx * p.face > 0, up = tx === null ? 0 : clamp(Math.atan2(ty - (p.y - 28), Math.abs(dx) + 6), -0.6, 0.5); this.lk = lerp(this.lk || 0, front ? up * 0.8 : tx !== null ? -0.16 : 0, 1 - Math.exp(-dt * 5)); this.fear = lerp(this.fear || 0, fear, 1 - Math.exp(-dt * 4)); this.blink = (t % 4.3 < 0.13 || (t % 9.7 > 9.5)) && this.fear < 0.5; }
     this.nose = [5 + Math.sin(this.q ? this.q.lean : 0) * 13, -29.2 + (this.q ? (1 - Math.cos(this.q.lean)) * 12 + (this.q.hip + 15.5) : 0)];
     this.dt = dt; if (p.state === 'climb' && p.rope) this.dangle(p, dt); else this.hr = null;
@@ -180,19 +180,29 @@ export class Girl {
     if (Math.floor(old * 2) !== Math.floor(this.ph * 2) && p.ground && p.state === 'free') this.steps++;
     const g = this.pose(s, t); g.z1 ??= 3; g.z2 ??= -3; g.fz ??= 1.5; g.roll ??= 0; g.ox ??= 0; if (p.ground && p.state === 'free' && !g.flat && Math.abs(this.slope || 0) > 0.03) for (const f of ['f1', 'f2', 'h1', 'h2']) if (g[f][1] > -11) g[f] = [g[f][0], g[f][1] + g[f][0] * this.slope]; if (p.state !== 'climb') this.gr = null;
     // gövde yarım turu omuzdan döner: önden geçerek
-    const skid = p.ground && p.state === 'free' && !p.swim && !p.pull && p.vx * p.face < -25; const ty = g.yaw ?? (skid ? (p.vx > 0 ? REST : Math.PI - REST) : p.face > 0 ? REST : Math.PI - REST); this.yaw += (ty - this.yaw) * (1 - Math.exp(-dt * (g.yaw === undefined ? 11 : 9))); this.face = Math.cos(this.yaw);
+    const skid = p.ground && p.state === 'free' && !p.swim && !p.pull && p.vx * p.face < -25; const tw = p.ground && p.state === 'free' && !p.pull && !p.push && !p.low ? Math.sin(this.ph * TAU) * 0.2 * rn : 0; const ty = (g.yaw === undefined ? tw : 0) + (g.yaw ?? (skid ? (p.vx > 0 ? REST : Math.PI - REST) : p.face > 0 ? REST : Math.PI - REST)); this.yaw += (ty - this.yaw) * (1 - Math.exp(-dt * (g.yaw === undefined ? 11 : 9))); this.face = Math.cos(this.yaw);
     this.skv += ((-Math.abs(p.vx) * 0.026 - this.sk) * 90 - this.skv * 9 - (this.ac || 0) * 0.05) * dt; this.sk = clamp(this.sk + this.skv * dt, -6, 5);
-    if (!this.q) this.q = structuredClone(g);
-    const a = 1 - Math.exp(-dt * g.k), q = this.q;
+    if (!this.q || !this.qb) { this.qb = structuredClone(g); this.so = this.sv = this.tl = this.tv = 0; }
+    const a = 1 - Math.exp(-dt * g.k), q = this.qb;
     for (const k of ['lean', 'hip', 'head', 'rot', 'z1', 'z2', 'fz', 'roll', 'ox']) q[k] = lerp(q[k], g[k], a);
     for (const k of ['f1', 'f2', 'h1', 'h2']) { q[k][0] = lerp(q[k][0], g[k][0], a); q[k][1] = lerp(q[k][1], g[k][1], a); }
+    this.weight(p, g, dt, rn, q);
     // boyun noktasını dünya uzayında bul
-    const n = this.toWorld(p, Math.sin(q.lean) * 11, q.hip - Math.cos(q.lean) * 10.5);
-    const h = this.toWorld(p, Math.sin(q.lean) * 13 - 3.8, q.hip - Math.cos(q.lean) * 15.5 + this.bz.dy);
+    const n = this.toWorld(p, Math.sin(this.q.lean) * 11, this.q.hip - Math.cos(this.q.lean) * 10.5);
+    const h = this.toWorld(p, Math.sin(this.q.lean) * 13 - 3.8, this.q.hip - Math.cos(this.q.lean) * 15.5 + this.bz.dy);
     const still = p.swim ? 0.25 : 1, wd = (-p.vx * 1.6 - 40 * this.face) * still;
     if (s.dead && this.rd) { this.stepRag(s, dt); n[0] = this.rd[1].x; n[1] = this.rd[1].y; h[0] = this.rd[0].x; h[1] = this.rd[0].y; } else if (!s.dead) { this.rd = null; this.rside = undefined; this.pin = null; this.nofloor = false; }
     this.scarf.step(n[0], n[1], wd, p.swim ? -10 : 95, Math.min(dt, 0.03), t, s.dead && this.rd && !this.nofloor ? s.floorUnder(n[0], n[1] - 5) - 1 : p.ground ? p.y - 1.4 : 1e9);
     this.braid.step(h[0], h[1], wd * 0.5, p.swim ? 5 : 260, Math.min(dt, 0.03), t + 4, s.dead && this.rd && !this.nofloor ? s.floorUnder(h[0], h[1] - 5) - 1 : 1e9);
+  }
+  // Ağırlık: gövde pozun peşinden yay gibi gelir. Yere basınca çöker, hızlanınca geride kalır, durunca öne taşar
+  weight(p, g, dt, rn, q) {
+    const free = p.state === 'free' && !p.swim && !g.flat && !p.pull; if (!p.ground) this.lvy = p.vy; else if (this.air) this.sv += clamp((this.lvy || 0) * 0.34, 0, 150); if (this.air === false && !p.ground && p.vy < -100) this.sv -= 46; this.air = !p.ground;
+    if (this.steps !== this.st0) { if (this.steps) this.sv += 9 + 17 * rn + (p.load ? 14 : 0); this.st0 = this.steps; }
+    const lag = free && p.ground ? clamp(-(this.ac || 0) * 0.00046, -0.3, 0.3) : 0, n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
+    for (let i = 0; i < n; i++) { this.sv += (-this.so * 300 - this.sv * 19) * h; this.so += this.sv * h; this.tv += ((lag - this.tl) * 150 - this.tv * 13) * h; this.tl += this.tv * h; }
+    this.so = clamp(this.so, -1.6, 6.5); const k = (this.fk = lerp(this.fk ?? 1, free ? 1 : 0, 1 - Math.exp(-dt * 16))), y = this.so * k, l = this.tl * k;
+    this.q = { ...q, hip: Math.min(-5, q.hip + y), lean: q.lean + l + y * 0.028, head: q.head - l * 0.75 + y * 0.03, f1: q.f1, f2: q.f2, h1: [q.h1[0] + l * 9, q.h1[1] + y * 0.8], h2: [q.h2[0] + l * 9, q.h2[1] + y * 0.8] };
   }
   gust(d, k) { for (const ch of [this.scarf, this.braid]) ch.p.forEach((q, i) => { q.px -= d * k * i * 0.9; q.py += k * i * 0.25; }); }
   // Asılı beden ellerinden sarkar: ipin peşinden gecikerek gelir, varınca biraz geçer

@@ -48,11 +48,11 @@ export class Renderer {
     this.cache = new Map(); this.q = 1; this.calm = 1; this.shake = 0; this.flash = 0; this.fade = 0; this.fadeT = 1;
     this.trans = { t: 9, to: false }; this.crack = 0; this.traces = []; this.zoom = 1; this.off = 0; this.dk = 0; this.sh2 = 0; this.lights = [];
     const r = rng(77); for (let i = 0; i < 70; i++) this.motes.push({ x: r(), y: r(), z: 0.3 + r() * 1.1, s: r() * TAU, r: 0.5 + r() * 1.2 });
-    this.echoG = new Girl(); this.shadeG = new Girl(); this.springs = new Map(); this.birds = []; this.setSim(sim); this.resize();
+    this.echoG = new Girl(); this.shadeG = new Girl(); this.nefsG = new Girl(); this.izG = new Girl(); this.springs = new Map(); this.birds = []; this.setSim(sim); this.resize();
   }
   // Dönen yolda dünya geri sararken görüntü kesintisiz kalsın
   shift(dx) { this.cam.x += dx; this.off -= dx; for (const ch of [this.girl.scarf, this.girl.braid]) for (const q of ch.p) { q.x += dx; q.px += dx; } for (const q of this.parts) q.x += dx; }
-  setSim(sim) { this.off = 0; this.dk = 0; this.sh2 = 0; this.springs.clear(); this.echoG.q = this.shadeG.q = null; this.hs = null; this.swarm = 0; this.ld2 = 0; this.flock(sim); this.s = sim; this.L = sim.L; this.buildTerrain(); }
+  setSim(sim) { this.off = 0; this.dk = 0; this.sh2 = 0; this.springs.clear(); this.echoG.q = this.shadeG.q = this.nefsG.q = this.izG.q = null; this.izk = 0; this.hs = null; this.swarm = 0; this.ld2 = 0; this.flock(sim); this.s = sim; this.L = sim.L; this.buildTerrain(); }
   resize() {
     const w = VIEW.w, h = VIEW.h, d = Math.min(devicePixelRatio || 1, 2);
     const px = Math.min(1, Math.sqrt((1500 * 850) / (w * h * d * d))) * this.q;
@@ -153,8 +153,13 @@ export class Renderer {
     if (G0.puff) { const e = G0.puff, f = Math.sign(G0.face || 1), h = G0.q ? G0.toWorld(p, 6.5, G0.q.hip - 13.5) : [p.x, p.y - 28]; G0.puff = 0; if (!p.swim && !s.dead) for (let i = 0; i < 3 + e * 8; i++) this.parts.push({ kind: 'breath', x: h[0] + f * i * 0.7, y: h[1] + (Math.random() - 0.5), vx: f * (16 + e * 44) * (0.6 + Math.random() * 0.6) + p.vx * 0.7, vy: 3 + Math.random() * 7 * e, r: 0.5 + e * 0.6 * Math.random(), rot: Math.random() * TAU, spin: Math.random() - 0.5, life: -i * 0.02, max: 0.9 + e * 0.8 }); this.onBreath?.(false, e); }
     if (G0.inh) { this.onBreath?.(true, G0.inh); G0.inh = 0; }
     const hz = s.dead ? 1.13 : s.past ? 1.035 + 0.05 * ease3((G0.low || 0)) : 1; this.hzoom = lerp(this.hzoom || 1, hz, 1 - Math.exp(-dt * (s.past ? 1.4 : 4)));
-    const fake = (G, e, a) => { if (!e) { G.q = null; G.scarf.init = G.braid.init = false; return; } G.update({ p: { x: e.x, y: e.y, vx: e.vx, vy: e.vy, face: e.f, ground: e.g, state: ['mantle', 'hang', 'climb'].includes(e.s) ? 'free' : e.s, swim: false, push: false }, past: false, dead: 0, cause: '', load: e.n }, dt, T + a); };
+    const fake = (G, e, a) => { if (!e) { G.q = null; G.scarf.init = G.braid.init = false; return; } G.update({ p: { x: e.x, y: e.y, vx: e.vx, vy: e.vy, face: e.f, ground: e.g, state: ['mantle', 'hang', 'climb'].includes(e.s) ? 'free' : e.s, swim: false, push: false, low: e.low, kn: e.kn }, past: false, dead: 0, cause: '', load: e.n }, dt, T + a); };
     fake(this.echoG, s.echo && s.echoAt(), 3); fake(this.shadeG, s.shade, 7);
+    fake(this.nefsG, s.nefs && { ...s.nefs, s: 'free' }, 11); if (s.nefs && Math.random() < dt * 16 * s.nefs.big) this.burst('smoke', s.nefs.x, s.nefs.y - 14 * s.nefs.big, 1, { v: 12, r: 3 * s.nefs.big, life: 1.2, w: 12 * s.nefs.big });
+    { // uzakta duran gölge: yaklaşınca dağılır, geri dönülse de bir daha görünmez
+      const q = !s.pro && !s.belly && this.L.izler.find((o) => Math.abs(o.x - p.x) < 620); if (q !== this.iz) { this.iz = q; this.izk = 0; this.izG.q = null; }
+      if (q) { q.gone ||= Math.abs(q.x - p.x) < q.near; const o = this.izk; this.izk = lerp(this.izk, q.gone || s.past ? 0 : 1, 1 - Math.exp(-dt * (q.gone ? 5 : 1.4))); if (q.gone && o > 0.3 && Math.random() < dt * 60) this.burst('smoke', q.x, q.y - 16, 2, { v: 26, r: 3, life: 1.2, w: 12 }); fake(this.izG, { x: q.x, y: q.y, vx: 0, vy: 0, f: Math.sign(p.x - q.x) || 1, g: true, s: 'free', low: p.low, kn: p.kn }, 5); }
+    }
     if (s.shade && Math.random() < dt * 26) this.burst('smoke', s.shade.x, s.shade.y - 16, 1, { v: 12, r: 3.4, life: 1.1, w: 12 });
     this.deathScene(dt, T); this.life(dt, T); this.updateCam(dt);
     const sk = this.L.sky, ph = s.skyPhase().i; this.skyOn = p.x > sk.x0 - 20 && p.x < sk.x1 + 60;
@@ -255,7 +260,7 @@ export class Renderer {
   }
   // Işığın kızdan bakınca geldiği yön
   toLight(sx, sy, v) { const x = sx - (this.s.p.x - this.vx), y = sy - (this.s.p.y - 20 - this.vy), d = Math.hypot(x, y * 1.4) || 1; return [x / d, Math.min(-0.35, (y * 1.4) / d)]; }
-  footShade(c, s, f, ink) { const p = s.p; if (s.dead || p.swim) return; const g = s.floorUnder ? s.floorUnder(p.x, p.y) : p.y, h = g - p.y; if (h > 90) return; const k = 1 - h / 90; c.save(); c.translate(p.x - f[0] * 5, g - 0.6 - f[0] * 5 * (p.ground ? p.sl || 0 : 0)); c.rotate(Math.atan(p.ground ? p.sl || 0 : 0)); c.scale(1, 0.13); const q = c.createRadialGradient(0, 0, 0, 0, 0, 17); q.addColorStop(0, css(ink, 0.6 * k)); q.addColorStop(1, css(ink, 0)); c.fillStyle = q; c.fillRect(-17, -17, 34, 34); c.restore(); }
+  footShade(c, s, f, ink) { const p = s.p; if (s.dead || p.swim) return; const g = s.floorUnder ? s.floorUnder(p.x, p.y) : p.y, h = g - p.y; if (h > 90) return; if (s.whole && !s.past) { c.save(); c.translate(p.x - Math.sign(f[0] || 1) * 3, g - 0.4); c.scale(1, 0.13); const L2 = 74, dx = -Math.sign(f[0] || 1), w = c.createLinearGradient(0, 0, dx * L2, 0); w.addColorStop(0, css(ink, 0.7 * (1 - h / 90))); w.addColorStop(1, css(ink, 0)); c.fillStyle = w; c.beginPath(); c.ellipse(dx * L2 * 0.5, 0, L2 * 0.5, 26, 0, 0, TAU); c.fill(); c.restore(); } const k = 1 - h / 90; c.save(); c.translate(p.x - f[0] * 5, g - 0.6 - f[0] * 5 * (p.ground ? p.sl || 0 : 0)); c.rotate(Math.atan(p.ground ? p.sl || 0 : 0)); c.scale(1, 0.13); const q = c.createRadialGradient(0, 0, 0, 0, 0, 17); q.addColorStop(0, css(ink, 0.6 * k)); q.addColorStop(1, css(ink, 0)); c.fillStyle = q; c.fillRect(-17, -17, 34, 34); c.restore(); }
   switchTime(to) { this.trans = { t: 0, to }; }
 
   // ── Bir zamanın bütün sahnesi
@@ -324,6 +329,8 @@ export class Renderer {
     // yankı ışıktan, peşten gelen dumandandır
     if (s.echo && this.echoG.q && !past) { const e = s.echoAt(), k = 1; c.save(); c.globalAlpha = 0.34 * k; lantern(c, e.x, e.y - 18, 40, '214,226,255'); c.restore(); c.save(); c.globalAlpha = 0.85 * k; this.echoG.draw(c, { p: { x: e.x, y: e.y }, dead: 0 }, css(mix(sun, [255, 255, 255], 0.4)), css(sun)); c.restore(); }
     if (s.shade && this.shadeG.q) { c.save(); c.globalAlpha = 0.9; this.shadeG.draw(c, { p: { x: s.shade.x, y: s.shade.y }, dead: 0 }, '#000', '#1a0405'); c.restore(); }
+    if (this.iz && this.izG.q && this.izk > 0.02 && !past) { c.save(); c.globalAlpha = 0.88 * this.izk; this.izG.draw(c, { p: { x: this.iz.x, y: this.iz.y, low: s.p.low }, dead: 0 }, '#000', '#150305'); c.restore(); }
+    if (s.nefs && this.nefsG.q) { const n = s.nefs, k = n.big; c.save(); c.globalAlpha = 0.94; c.translate(n.x, n.y); c.scale(k, k); c.translate(-n.x, -n.y); this.nefsG.draw(c, { p: { x: n.x, y: n.y, low: n.low }, dead: 0 }, '#000', '#150305'); c.restore(); }
     this.meanings(c, x0, x1, t, inkS, pal, T); for (const h of s.hunters) this.hunterDraw(c, x0, x1, inkS, pal, T, h); this.wellFront(c, x0, x1, t, inkS, pal, T); this.lampFront(c, x0, x1, inkS, pal, T);
     if (s.vex > 0.01 || this.swarm) this.moths(c, s, T);
     this.hiss(c, s, T, sun);

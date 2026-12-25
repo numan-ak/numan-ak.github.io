@@ -14,7 +14,7 @@ export function buildLevel() {
     spikes: [], checkpoints: [], chase: null, lurker: null, memories: [], decor: [],
     chapters: [], bells: [], hints: [], start: { x: -60, y: 0 }, finale: null, marks: {}, thoughts: [], sky: null, loop: null,
     plates: [], gates: [], stones: [], scales: [], belts: [], drives: [], echoes: [], shades: [], rooms: [],
-    well: null, lamp: null, ropes: [], levers: [], views: [], lifts: [], hunters: [], cares: [], quiet: [], lures: [], drowse: [], calls: [], pro: null, kursu: null, whispers: [], fakes: [], vexes: [], slabs: [], dooms: [],
+    well: null, lamp: null, ropes: [], levers: [], views: [], lifts: [], hunters: [], cares: [], quiet: [], lures: [], drowse: [], calls: [], pro: null, kursu: null, whispers: [], fakes: [], stalks: [], izler: [], vexes: [], slabs: [], dooms: [],
   };
   // İlk ve son sahnenin yeri: köy, ağaç ve saman arabası
   const b = new Builder(-5600, 0); b.flat(1500).step(-420).flat(3200);
@@ -197,7 +197,10 @@ export function buildLevel() {
   cp(-110);
   room('swing1', 'Salıncak', '', ['Ellerin doluysa tutunamazsın.', 'İp kendi kendine sallanmaz. Gittiği yöne doğru yaslan.', 'İpin gidişine uyarak sağa sola bas, en hızlı anda sağa doğru atla.']);
   e = b.x; solid(e + 20, b.y - 262, 130, 14, { look: 'beam' }); rope(e + 80, b.y - 248, 214); L.spikes.push({ x0: e, x1: e + 290, y: b.y + 250 }); b.step(250).flat(290).step(-250); L.marks.swing1R = b.x;
-  b.flat(240);
+  b.flat(560); cp(-230);
+  // Gölge: arkanı dönünce gelir ve büyür. Yüzüne bakınca durur, üstüne yürüyünce geriler
+  room('golge1', 'Arkandaki', '', ['Sırtın dönükken yaklaşıyor. Dönüp bakınca ne yapıyor?', 'Durdurmak yetmez. Üstüne yürüdüğünde geri çekilen odur.', 'Önce geri dön ve onu iyice uzağa sür. Sonra sandığı duvara it ve tırman.']);
+  e = b.x; crate(e + 290, b.y); L.marks.golge1C = L.crates.length - 1; b.flat(600).step(-116); L.marks.golge1R = b.x; L.stalks.push({ x0: e, x1: b.x + 8, from: -190, lim: -480 }); b.flat(220).slope(240, 116).flat(160);
 
   // ───────── IV. GÖL ─────────
   b.flat(260); cp(-120);
@@ -267,10 +270,6 @@ export function buildLevel() {
   room('asans', 'Beni kaldıran', '', ['Asansör yukarıda. Aşağı çağıran kol, onu yukarı da gönderir. Ama sen üstündeyken kolu kim çekecek?', 'Silüetin yalnız durmaz. Nefes tutarken çektiğin kolu, o da aynı anda çeker.', 'Nefesini tut, kola ağır ağır yürü, çek, sonra levhaya geçip bırak. O senin adımlarını yinelerken koş, asansöre bin. Kolu geç çekersen yetişirsin.']);
 
   e = b.x; plate(e + 30, 54, 'asans'); L.levers.push({ x: e + 116, y: b.y, id: 'asans', on: true }); b.flat(448).step(14); L.lifts.push({ x: e + 450, w: 90, y0: b.y - 14, y1: b.y - 164, id: 'asans' }); b.flat(94).step(-14).step(-150); L.marks.asansR = b.x; b.flat(150); door(b.x, ['asans']); b.flat(140).slope(230, 150).flat(60);
-  // Bölümün sınavı: taş, kol, asansör ve silüet bir arada
-  b.flat(220); cp(-150);
-  room('sinav', 'Bir ben yetmem', '', ['Yukarıdaki levha iki ağırlık istiyor. Biri taş, öteki kim?', 'Taşla tırmanılmaz. Asansöre taşla binmen gerek, kolu yine o çekecek.', 'Taşı önce asansörün yanına koy. Nefesini tutup kolu geç çek, bırak, koş, taşı al ve bin. Yukarıda taşı levhaya bırak, aynı levhada yeniden silüet bırak, sağa in.']);
-  e = b.x; stone(e + 60); L.levers.push({ x: e + 150, y: b.y, id: 'sinav', on: true }); b.flat(428).step(14); L.lifts.push({ x: e + 430, w: 90, y0: b.y - 14, y1: b.y - 164, id: 'sinav' }); b.flat(94).step(-14).step(-150); plate(b.x + 60, 60, 'sinav', { need: 2 }); b.flat(190); rope(b.x + 7, b.y + 2, 146, { kind: 'ladder', wall: -1, top: b.y }); b.step(150); b.flat(240); door(b.x, ['sinav']); L.marks.sinavR = b.x + 50; b.flat(120);
   L.echoes.push({ x0: ez, x1: b.x + 40 });
   b.flat(200);
 
@@ -325,18 +324,11 @@ export function buildLevel() {
   // Makara: ip kolun gösterdiği yöne gider. Makine yalnız bugün çalışır, geçmişte zaman onun için durur
   room('winch', 'Makara', '', ['Kol iki yöne de çalışıyor. İpi önce kendi yanına çağır.', 'Kolu öteki yöne çevirince ip hemen yola çıkıyor. Bu makine geçmişte var mıydı?', 'Kolu sağa çevir, hemen nefesini tut. Makara durur. Kenara koş, nefesini bırak ve ipe atla.']);
   e = b.x; L.levers.push({ x: e + 50, y: b.y, id: 'winch', on: true }); const gx = e + 330; solid(gx + 20, b.y - 262, 560, 14, { look: 'beam' }); L.ropes.push({ x: gx + 520, y0: b.y - 246, len: 206, kind: 'rope', t: 'now', rail: 'winch', a: gx + 72, b: gx + 520, sp: 58 }); L.spikes.push({ x0: gx, x1: gx + 600, y: b.y + 250 }); b.flat(330).step(250).flat(600).step(-250); L.marks.winchR = b.x; b.flat(260); cp(-120);
-  // Asansör: kendini çıkarmak kolay, lazım olanı çıkarmak başka
-  room('lift', 'Yukarıda lazım olan', '', ['Yukarı çıkmanın yolu var. Yukarıda işine ne yarayacak?', 'Asansör seni beklemez ama yükünü taşır.', 'Kulplu sandığı asansöre it, kolu çek. Sen merdivenden tırman, sandığı yukarıda duvara sürükle.']);
-  e = b.x; L.levers.push({ x: e + 50, y: b.y, id: 'lift' }); crate(e + 150, b.y); L.crates.at(-1).grip = true; L.marks.liftC = L.crates.length - 1; b.flat(258).step(14); L.lifts.push({ x: e + 260, w: 90, y0: b.y - 14, y1: b.y - 14 - 232, id: 'lift' }); b.flat(94).step(-14);
-  solid(e + 170, b.y - 232, 88, 14, { look: 'beam' }); rope(e + 163, b.y - 230, 206, { kind: 'ladder', wall: 1, top: b.y - 232 }); b.step(-232).flat(230).step(-124); L.marks.liftR = b.x; b.flat(140).slope(440, 356).flat(220); cp(-130);
-  // Alışkanlık: yön artık oyuncuda değildir
-  room('habit1', 'Alışkanlık', '', ['Bugün hep ileri yürüyorsun. Geçmişte hep geri.', 'Sandık levhanın üstüne gelince onu itmeyi bırakmalısın.', 'Sandık levhadayken nefesini tut, geri çekil, bırak ve sandığın üstünden atla.']);
-  e = b.x; crate(e + 130, b.y); L.marks.habit1C = L.crates.length - 1; plate(e + 270, 52, 'habit1'); decor('crowd', e + 60, b.y); b.flat(500); door(b.x, ['habit1']); L.drives.push({ x0: e - 60, on: e, x1: b.x + 60 });
-  b.flat(260); cp(-130);
-
-  room('habit2', 'Geri dönebilmek', '', ['Levha arkanda kaldı. Geriye gitmenin tek yolu geçmiş.', 'Önce sandığın öteki yanına geç.', 'Sandığın üstünden atla, nefesini tut, onu geriye doğru levhaya it, tam üstünde bırak.']);
-  e = b.x; plate(e + 170, 52, 'habit2'); crate(e + 300, b.y); L.marks.habit2C = L.crates.length - 1; decor('crowd', e + 420, b.y); b.flat(620); door(b.x, ['habit2']); L.drives.push({ x0: e - 60, on: e, x1: b.x + 60 });
-  b.flat(260);
+  // Gölgenin de ağırlığı vardır
+  b.flat(300); cp(-60);
+  room('golge2', 'Onun ağırlığı', '', ['Bu kapı çok ağır açılıyor ve yavaş kapanıyor. Levhada uzun durmak gerek.', 'Seninle gelen birinin de ağırlığı var. Onu nasıl durduruyordun?', 'Levhayı geç, bekle. O levhaya basınca dönüp yüzüne bak. Kapı tamamen açılınca koş.']);
+  e = b.x; plate(e + 150, 60, 'golge2'); b.flat(560); door(b.x, ['golge2'], { rise: 2.5, slow: 4 }); L.marks.golge2R = b.x + 60; L.stalks.push({ x0: e, x1: b.x + 50, from: -190, lim: -400 });
+  b.flat(320);
 
   // ───────── VII. FISILTI ─────────
   // Baştan beri konuşan ses. İlgi gördükçe büyür, yürünüp geçilince söner. Ve hep yalan söyler.
@@ -349,12 +341,12 @@ export function buildLevel() {
   b.flat(240); cp(-150);
   // Nimet: el uzatmadan geçebilmek
   room('gift', 'Hepsi senin', '', ['Karşıda bir levha görüyorsun ve bir taş arıyorsun. Sana taşı kim düşündürdü?', 'Köprü seni taşır. Elindekini taşımaz.', 'Taşlara dokunma. Köprüde durma. Karşıdaki levhaya kendin bas ve kapı inmeden geç.']);
-  e = b.x; for (const x of [90, 180, 270]) stone(e + x); whisper(-20, 'Al. Karşıda lazım olacak.'); decor('hoard', e + 180, b.y); b.flat(400);
+  e = b.x; for (const x of [90, 180, 270]) stone(e + x); decor('hoard', e + 180, b.y); b.flat(400);
   for (let i = 0; i < 6; i++) L.slabs.push({ x: b.x + i * 62, y: b.y, w: 60, h: 12, hold: 0.62 }); L.spikes.push({ x0: b.x, x1: b.x + 372, y: b.y + 250 }); b.step(250).flat(372).step(-250); L.marks.giftB = b.x; plate(b.x + 110, 46, 'gift'); b.flat(196); door(b.x, ['gift']); L.marks.giftR = b.x + 40;
   b.flat(260); cp(-150);
   // Musibet: altından kayan zemin
   room('mercy', 'Çöken zemin', '', ['İlerideki taş temiz değil. Üstüne bir şey inmiş, defalarca.', 'Kaçmanı isteyen kim?', 'Zemin çatlayınca kaçma. Bırak seni aşağı indirsin.']);
-  e = b.x; whisper(-10, 'Çöküyor! İleri kaç!', 190);
+  e = b.x; 
   L.slabs.push({ x: e, y: b.y, w: 150, h: 16, hold: 1.6 }); solid(e + 150, b.y, 330, 18, { look: 'slate' }); L.dooms.push({ x0: e + 150, x1: e + 480, y: b.y });
   b.step(126).flat(560); think(-250, 'Düştüm sandım.'); b.slope(230, -126); L.marks.mercyR = b.x;
   b.flat(280); cp(-170);
@@ -388,9 +380,6 @@ export function buildLevel() {
   room('wish2', 'İki yerde birden', '', ['Bir sandık, iki zaman, iki levha.', 'Geçmişi değiştirmek bugünkü yerini siler. Tersi olmaz.', 'Önce geçmişte sağdaki levhaya it. Sonra bugün, dokunmadan geçmişe, soldaki levhaya geri it.']);
   e = b.x; L.marks.wish2C = mem(e + 60); plate(e + 180, 54, 'wish2a', { t: 'now' }); plate(e + 330, 54, 'wish2b', { t: 'past' }); b.flat(480); door(b.x, ['wish2a', 'wish2b']);
   b.flat(260); cp(-160);
-  room('wish4', 'O günün basamağı', '', ['Sandık hem basamak hem ağırlık olmalı. Aynı anda.', 'Aynı anda ama aynı zamanda değil.', 'Geçmişte duvara yaklaştır ama yapıştırma, sana bir adımlık yer kalsın. Bugün oradan geriye, levhaya it. Sonra nefesini tut, geçmişteki sandıktan duvara tırman, yukarıda bırak.']);
-  e = b.x; L.marks.wish4C = mem(e + 220); plate(e + 130, 54, 'wish4', { t: 'now' }); b.flat(400).step(-122); L.marks.wish4R = b.x; b.flat(130); door(b.x, ['wish4']);
-  b.flat(260); cp(-160);
   room('wish3', 'Üçüncü el', '', ['Sandık iki levhaya yetiyor. Üçüncüsüne kim basacak?', 'Burada da silüetin kalıyor. Ama nefes tutarken sandığa sakın dokunma.', 'Önce iki sandık yerini kur. Sonra en soldaki levhada nefesini tutup bırak ve kapıya geç.']);
   e = b.x; plate(e + 30, 54, 'wish3c'); L.marks.wish3C = mem(e + 130); plate(e + 230, 54, 'wish3a', { t: 'now' }); plate(e + 370, 54, 'wish3b', { t: 'past' }); b.flat(500); door(b.x, ['wish3a', 'wish3b', 'wish3c']);
   L.echoes.push({ x0: e - 160, x1: b.x + 40 });
@@ -407,10 +396,6 @@ export function buildLevel() {
   e = b.x; plate(e + 190, 60, 'self0a'); plate(e + 430, 56, 'self0b'); b.flat(540); door(b.x, ['self0a', 'self0b']); L.shades.push({ x0: e, x1: b.x + 120, delay: D });
   b.flat(330); cp(-170);
 
-  room('self2', 'Dönüş yolu', '', ['Zincir yukarıda, yol tek.', 'Geri dönerken onunla karşılaşacaksın.', 'Zinciri çek, geri koş ve yaklaşınca üstünden atla.']);
-  e = b.x; solid(e + 96, b.y - 330, 24, 190, { look: 'block' }); solid(e + 96, b.y - 150, 348, 14, { look: 'ledge2' }); solid(e + 470, b.y - 75, 60, 76, { look: 'block' });
-  L.chains.push({ x: e + 140, y0: b.y - 290, y1: b.y - 150 - 62, act: 'self2', look: 'chain2' }); b.flat(660); door(b.x, ['self2']); L.shades.push({ x0: e, x1: b.x + 120, delay: D });
-  b.flat(330); cp(-190);
   // Yem: avcı bir silüetin peşine takılır. Onu nerede bekleteceğin senin elinde
   room('yem', 'Yem', '', ['O senin kokuna geliyor. Bıraktığın silüet de sen kokuyor.', 'Yerdeki silüeti kapar. Yetişemeyeceği yerdekinin altında bekler.', 'Kalasın sağ ucunda bir silüet bırak, o orada beklerken taşı boşluktan aşağıdaki levhaya indir. Sonra yukarı çık, bu kez silüetini solda bırak. O sola gelince kalastan geç, kapıya koş.']);
 
@@ -430,7 +415,11 @@ export function buildLevel() {
   room('lamp', 'Kendi ışığım', '', ['Fener yalnız kendi çevreni gösteriyor. Gösterdiği şey ne kadar doğru?', 'Elinde olanı bırakabilirsin. Taşı bıraktığın gibi.', 'Feneri yere bırak. Bekle.']);
   e = b.x; L.lamp = { x: e + 60, x1: e + 1080, y: b.y, beasts: [{ x: e + 330, k: 0 }, { x: e + 560, k: 1 }, { x: e + 800, k: 2 }] };
   quiet(80, 960, 'Bu ışık kimin?'); b.flat(1080); L.marks.lampR = b.x;
- b.flat(300); cp(-160);
+  b.flat(300); cp(-160);
+  // Yüzleşme: ne yaparsan onu yapar. Dik giden çarpışır, alçalan birleşir
+  room('golge3', 'Karşı karşıya', '', ['Artık arkanda değil. Sen ne yapıyorsan onu yapıyor.', 'İkiniz de dik durdukça bu yol geçilmez.', 'Eğil ve eğilmeyi bırakmadan ona doğru yürü.']);
+  e = b.x; b.flat(720); L.marks.golge3R = b.x; L.stalks.push({ x0: e, x1: b.x, son: true, c: e + 330 });
+  b.flat(260); cp(-120);
   mark('stairs');
   for (let i = 0; i < 4; i++) b.flat(120).step(-62);
   b.flat(200);
@@ -508,9 +497,11 @@ export function buildLevel() {
     ['loop', 'Dönen yol', 'Kaç kere aynı ağacın yanından geçtin?', 'Aradığın ileride değilse nerede olabilir?'], ['tower', 'Saat kulesi', 'Raflar soldan sağa, sağdan sola. Her rafta soluklan.'],
   ]) L.rooms.push({ x0: L.marks[id] - 200, id, name, h });
   // Bulmacanın bütün parçaları aynı karede görünsün diye kameranın geri çekildiği yerler
-  const M = L.marks; L.views.push({ x0: M.sinav - 20, x1: M.sinavR, z: 0.72, dy: -36 }, { x0: M.kursu + 120, x1: M.kursuR, z: 0.66, dy: -30 }, { x0: M.arzu + 100, x1: M.arzuR, z: 0.9, dy: 0 }, { x0: -5600, x1: -4000, z: 0.92, dy: 0 }, { x0: M.asans - 40, x1: M.asansR + 160, z: 0.74, dy: -36 }, { x0: M.yem - 20, x1: M.yemR, z: 0.76, dy: 0 }, { x0: M.winch - 60, x1: M.winchR + 40, z: 0.74, dy: -10 }, { x0: M.lift - 40, x1: M.liftR + 40, z: 0.72, dy: -58 }, { x0: M.kapan - 20, x1: M.kapanR, z: 0.84, dy: 0 }, { x0: M.ladder - 20, x1: M.ladderR + 40, z: 0.76, dy: -60 }, { x0: M.climb1 + 20, x1: M.climb1R + 40, z: 0.86, dy: -34 }, { x0: M.swing1 - 60, x1: M.swing1R + 30, z: 0.84, dy: -6 }, { x0: M.swing2 - 60, x1: M.swing2R + 30, z: 0.78, dy: -6 }, { x0: M.esik - 40, x1: M.esikR + 20, z: 0.86, dy: 0 }, { x0: M.late - 40, x1: M.lateR + 10, z: 0.8, dy: 0 }, { x0: M.load2 + 120, x1: M.load2R + 20, z: 0.9, dy: 0 });
+  const M = L.marks; L.views.push({ x0: M.kursu + 120, x1: M.kursuR, z: 0.66, dy: -30 }, { x0: M.arzu + 100, x1: M.arzuR, z: 0.9, dy: 0 }, { x0: -5600, x1: -4000, z: 0.92, dy: 0 }, { x0: M.asans - 40, x1: M.asansR + 160, z: 0.74, dy: -36 }, { x0: M.yem - 20, x1: M.yemR, z: 0.76, dy: 0 }, { x0: M.winch - 60, x1: M.winchR + 40, z: 0.74, dy: -10 }, { x0: M.golge1 - 420, x1: M.golge1R + 20, z: 0.8, dy: -14 }, { x0: M.golge2 - 100, x1: M.golge2R, z: 0.74, dy: 0 }, { x0: M.golge3 - 60, x1: M.golge3R, z: 0.86, dy: 0 }, { x0: M.kapan - 20, x1: M.kapanR, z: 0.84, dy: 0 }, { x0: M.ladder - 20, x1: M.ladderR + 40, z: 0.76, dy: -60 }, { x0: M.climb1 + 20, x1: M.climb1R + 40, z: 0.86, dy: -34 }, { x0: M.swing1 - 60, x1: M.swing1R + 30, z: 0.84, dy: -6 }, { x0: M.swing2 - 60, x1: M.swing2R + 30, z: 0.78, dy: -6 }, { x0: M.esik - 40, x1: M.esikR + 20, z: 0.86, dy: 0 }, { x0: M.late - 40, x1: M.lateR + 10, z: 0.8, dy: 0 }, { x0: M.load2 + 120, x1: M.load2R + 20, z: 0.9, dy: 0 });
   // Fenerli adam: geçmişin her yerinde birini arar, yaklaşınca kaybolur
   L.dede = [[M.isle + 520, 'Dede?'], [M.bridge2 + 800, 0], [M.ball2 + 1060, 0], [M.lure + 1300, 0], [M.echo1 + 250, 0], [M.echo2 + 330, 0], [M.swing2R + 70, 0], [M.wish1 + 60, 0], [M.ladderR + 170, 'Seslendim, duymadı.'], [M.wish2 + 420, 0], [M.swim1R + 90, 0], [M.deepR + 210, 'Adımı söylüyor.']].map(([x, text]) => ({ x, y: groundY(b.pts, x), text }));
+  // Gölgenin uzaktan göründüğü yerler. Her bölümde biraz daha geç kaybolur
+  L.izler = [[M.pool2 + 760, 260], [M.bridge2 + 900, 230], [M.load1 - 130, 200], [M.gaflet - 170, 170], [M.echo5 - 150, 140], [M.doubt1 - 150, 110], [M.ladderR + 100, 85], [M.self1 - 130, 60]].map(([x, near]) => ({ x, y: groundY(b.pts, x), near }));
   L.rooms.sort((a, c) => a.x0 - c.x0);
   L.bells.sort((a, c) => a.x - c.x);
   L.checkpoints.sort((a, c) => a.x - c.x || c.y - a.y);

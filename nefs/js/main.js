@@ -19,6 +19,8 @@ const keep = () => store.set(sv);
 
 const L = buildLevel(), maxCp = L.checkpoints.length - 1;
 const okCp = (v) => (Number.isInteger(v) ? Math.max(-1, Math.min(maxCp, v)) : -1);
+{ // eski kayıtlar: odalar değişti, bölümün başından sürer
+  const E = '1112222222222233333344444555555566666666666666777777888889999999991010101010101010101010'; if (sv.v !== 2) { const at = (i) => { if (!(i >= 0)) return i; const s = i < 65 ? +E[i] : 10, c = L.checkpoints.findIndex((q) => q.ch === s); return c; }; sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 2; } }
 sv.cp = okCp(sv.cp); sv.best = Math.max(sv.cp, okCp(sv.best));
 let titleT = 0, stT = 0, hideFade = 0, hold1 = 0, sim, mode = 'title', acc = 0, last = 0, T = 0, epi = null, visit = 0, slow = 0, frames = 0;
 const newSim = (cp) => { sim = new Sim(buildLevel(), { cp, memories: sv.mem.filter((m) => m >= 0 && m < 5), longBreath: sv.long, cared: sv.cared, called: sv.called }); return sim; };
@@ -73,7 +75,7 @@ function play() {
 }
 // Girişte bir kez sorar: ana ekrana ekleyeyim mi
 function sor(on) { const k = $('#kur'); if (!on) { k.classList.remove('show'); return; } if (mode !== 'title' || !kur.sorulur()) return; $('#kur-m').textContent = kur.mobil ? 'Nefes’i ana ekranına ekleyeyim mi?' : 'Nefes’i bilgisayarına yükleyeyim mi?'; $('#kur-a').textContent = 'Simgesinden tam ekran açılır, bağlantı olmadan da oynanır.'; $('#kur-e').hidden = false; $('#kur-s').textContent = 'Şimdi değil'; k.classList.add('show'); }
-async function ekle() { if (kur.ios) { $('#kur-m').textContent = 'Paylaş simgesine dokun'; $('#kur-a').textContent = 'Sonra listeden Ana Ekrana Ekle’yi seç.'; $('#kur-e').hidden = true; $('#kur-s').textContent = 'Tamam'; $('#kur').classList.add('show'); return; } sor(false); await kur.ekle(); }
+async function ekle() { if (kur.ios) { $('#kur-m').innerHTML = '<svg class="pay" viewBox="0 0 24 24" role="img" aria-label="Paylaş"><path d="M12 15V3M8 6.5 12 2.6l4 3.9M8 10H5.5v11h13V10H16"/></svg> simgesine dokun'; $('#kur-a').innerHTML = 'Aşağı kaydır, <b class="ek">Ana Ekrana Ekle</b> satırını seç. Apple bunu yalnız senin yapmana izin veriyor.'; $('#kur-e').hidden = true; $('#kur-s').textContent = 'Tamam'; $('#kur').classList.add('show'); return; } sor(false); await kur.ekle(); }
 $('#kur-e').addEventListener('click', ekle); $('#kur-s').addEventListener('click', () => { kur.ertele(); sor(false); }); kur.onHazir = () => setTimeout(() => sor(true), 1600); if (kur.ios) kur.onHazir();
 function prime(cp) { seen.clear(); mute(); const at = cp >= 0 ? L.checkpoints[cp].x : -1e9; L.thoughts.forEach((q, i) => q.x < at - 5 && seen.add('t' + i)); }
 // Giriş: karanlıkta yaşlı bir soluk, bir cümle. Sonra ilk sahne: saklambaç
@@ -207,6 +209,9 @@ function onEvent(e) {
     case 'whoosh': au.hit('bandpass', 420, 0.8, 0.4 * e.k, 0.1, 0.3, { to: 170, pan: e.d * 0.5 }); R.girl.gust(e.d, e.k); break;
     case 'regret': au.regret(); break;
     case 'shade': au.whisper(); break;
+    case 'nefs': au.whisper(); au.duck(0.35, 1.6); au.smp('derinvur', 0.4, { rate: 0.55 }); break;
+    case 'nefsbak': if (e.look) { au.smp('derinvur', 0.26, { rate: 0.8 }); au.duck(0.55, 0.4); } else au.smp('fis', 0.2, { rate: 0.7, pan: Math.sign(e.x - p.x) * 0.7 }); break;
+    case 'butun': R.flash = 0.3; au.duck(0.1, 2.6); au.bowl(0, 0.24); au.bowl(7, 0.16, { at: 0.5 }); au.bowl(12, 0.12, { at: 1 }); for (let i = 0; i < 22; i++) R.burst('smoke', e.x, e.y - 4 - (i % 9) * 3, 1, { v: 20, r: 2.6, life: 1.6, w: 16, spread: 5 }); buzz(60); break;
     case 'drive': if (e.on) au.whisper(); break;
     case 'chain': if (e.act === 'lure') { au.bigBell(); R.shake = 2; } else { au.smp('zincir', 0.34, { rate: 0.75 }); au.thud(0.7); au.hit('lowpass', 300, 0.6, 0.6, 1, 2.4, { to: 900 }); R.shake = 5; } buzz(40); break;
     case 'fish': au.roar(0.6); au.splash(1.3); R.shake = 7; R.burst('drop', e.x, L.chase.y, 40, { v: 260, w: 90, r: 3 }); break;

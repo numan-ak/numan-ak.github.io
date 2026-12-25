@@ -97,3 +97,4 @@ html.yan #sub{touch-action:pan-x pan-y}
 #kur.show{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}#kur img{border-radius:13px}#kur b{display:block;font-weight:600;font-size:25px;line-height:1.12}#kur small{display:block;font-size:19px;line-height:1.2;opacity:.82;margin-top:3px}
 #kur p{grid-column:1/-1;display:flex;justify-content:flex-end;flex-direction:row-reverse;gap:22px;margin-top:8px}#kur p button{min-height:46px;font-size:22px}#ui.hush #kur{visibility:inherit}
 html.kisa #kur img{width:46px;height:46px}
+#kur .pay{width:30px;height:30px;vertical-align:-6px;stroke:#ffd58a;animation:pay 1.8s ease-in-out infinite}#kur small b.ek{display:inline;font-size:inherit;color:#ffd58a}@keyframes pay{50%{transform:translateY(-4px)}}
