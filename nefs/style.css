@@ -55,11 +55,11 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 html.kisa nav button{min-height:40px;font-size:24px}html.kisa h1{font-size:74px}html.kisa #keys{margin-top:6px;font-size:17px}html.kisa #count{font-size:17px}html.kisa #drop{padding-top:calc(4*var(--vh))}
 html.dik #line{bottom:calc(27*var(--vh))}html.dik #menu{background:linear-gradient(0deg,rgba(4,8,10,.86),rgba(4,8,10,.3) 60%,transparent)}
 @media(prefers-reduced-motion:reduce){#b-hold.call{animation:none;box-shadow:0 0 0 8px rgba(238,240,232,.2)}nav button{transition:none}}
-.e,.p{font-style:normal;display:inline-block;max-width:.6em;overflow:visible;transition:opacity 1.3s,filter 1.3s,max-width 1.4s}.e{opacity:.42}.p{opacity:.8}
-#drop.full .e{opacity:1;transition:none}#drop.full .p{opacity:0;max-width:0;filter:blur(8px);transition:none}#drop p:empty{display:none}#drop.full p{opacity:0;transition:opacity .4s}
+.e{font-style:normal;opacity:.24;transition:opacity 1.9s}
+#drop.full .e{opacity:1;transition:none}#drop p:empty{display:none}#drop.full p{opacity:0;transition:opacity .4s}
 #cred{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 20px calc(26*var(--vh));text-align:center;pointer-events:auto;opacity:0;transition:opacity 1.3s;background:radial-gradient(60% 40% at 50% 40%,rgba(5,10,13,.62),transparent)}#cred.show{opacity:1}#cred small{font-size:20px;letter-spacing:.06em;opacity:.78}#cred b{font-weight:400;font-size:clamp(38px,8vmin,76px);line-height:1.12;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.6)}#cred small:empty{display:none}
-#fin h1 .e{animation:don 5s 1.8s both}#fin h1 .p{animation:git 4s 1.8s both}@keyframes don{0%{opacity:.42}100%{opacity:1;color:#ffe2a8;text-shadow:0 0 34px rgba(255,200,110,.55)}}@keyframes git{0%{opacity:.8;max-width:.6em}55%{opacity:0;max-width:.6em;filter:blur(8px)}100%{opacity:0;max-width:0}}
-@media(prefers-reduced-motion:reduce){#fin h1 .e{animation:none;opacity:1;color:#ffe2a8}#fin h1 .p{animation:none;display:none}}
+#fin h1 .e{animation:don 5s 1.8s both}@keyframes don{0%{opacity:.24}100%{opacity:1;color:#ffe2a8;text-shadow:0 0 34px rgba(255,200,110,.55)}}
+@media(prefers-reduced-motion:reduce){#fin h1 .e{animation:none;opacity:1;color:#ffe2a8}}
 #breath{position:relative;width:168px;height:168px;display:grid;place-content:center;text-align:center;border-radius:50%;touch-action:none;margin-left:-6px;transform:scale(calc(1 + var(--k,0)*.1));background:radial-gradient(circle,rgba(238,240,232,calc(.05 + var(--k,0)*.3)),transparent 70%)}
 #breath svg{position:absolute;inset:0;transform:rotate(-90deg)}#breath circle{stroke-width:1;opacity:.45;transform-origin:60px 60px;animation:halka 5.5s ease-in-out infinite}#breath .fill{stroke-width:3.4;opacity:1;animation:none;stroke:#ffe2a8;stroke-dasharray:calc(var(--k,0)*100) 200}
 @keyframes halka{50%{transform:scale(.88);opacity:.8}}#breath b{font-size:37px;line-height:1;font-weight:400}#breath small{font-size:18px;opacity:.8;margin-top:3px}

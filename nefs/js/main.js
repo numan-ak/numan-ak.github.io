@@ -72,7 +72,7 @@ function play() {
   sor(false); if (sv.tam) tamEkran.iste(true);
 }
 // Girişte bir kez sorar: ana ekrana ekleyeyim mi
-function sor(on) { const k = $('#kur'); if (!on) { k.classList.remove('show'); return; } if (mode !== 'title' || !kur.sorulur()) return; $('#kur-m').textContent = kur.mobil ? 'nef(e)s’i ana ekranına ekleyeyim mi?' : 'nef(e)s’i bilgisayarına yükleyeyim mi?'; $('#kur-a').textContent = 'Simgesinden tam ekran açılır, bağlantı olmadan da oynanır.'; $('#kur-e').hidden = false; $('#kur-s').textContent = 'Şimdi değil'; k.classList.add('show'); }
+function sor(on) { const k = $('#kur'); if (!on) { k.classList.remove('show'); return; } if (mode !== 'title' || !kur.sorulur()) return; $('#kur-m').textContent = kur.mobil ? 'Nefes’i ana ekranına ekleyeyim mi?' : 'Nefes’i bilgisayarına yükleyeyim mi?'; $('#kur-a').textContent = 'Simgesinden tam ekran açılır, bağlantı olmadan da oynanır.'; $('#kur-e').hidden = false; $('#kur-s').textContent = 'Şimdi değil'; k.classList.add('show'); }
 async function ekle() { if (kur.ios) { $('#kur-m').textContent = 'Paylaş simgesine dokun'; $('#kur-a').textContent = 'Sonra listeden Ana Ekrana Ekle’yi seç.'; $('#kur-e').hidden = true; $('#kur-s').textContent = 'Tamam'; $('#kur').classList.add('show'); return; } sor(false); await kur.ekle(); }
 $('#kur-e').addEventListener('click', ekle); $('#kur-s').addEventListener('click', () => { kur.ertele(); sor(false); }); kur.onHazir = () => setTimeout(() => sor(true), 1600); if (kur.ios) kur.onHazir();
 function prime(cp) { seen.clear(); mute(); const at = cp >= 0 ? L.checkpoints[cp].x : -1e9; L.thoughts.forEach((q, i) => q.x < at - 5 && seen.add('t' + i)); }
@@ -82,7 +82,7 @@ function prologue() {
   const done = () => { if (mode !== 'intro') return; id.forEach(clearTimeout); removeEventListener('pointerdown', done); removeEventListener('keydown', done); say(''); newSim(-1); R.setSim(sim); prime(-1); sim.startPro(1); play(); au.child(); };
   at(500, () => au.old(true)); at(2600, () => au.old(false)); at(5200, () => { say('Nefesimi hâlâ tutuyorum.'); au.speak('Nefesimi hâlâ tutuyorum.'); }); at(9000, () => say('')); at(8800, () => au.old(true, 0.8)); at(11200, done); at(900, () => { addEventListener('pointerdown', done); addEventListener('keydown', done); });
 }
-// Ad: nefes belirir, e parantezin içine çekilir. En sonda parantez açılır
+// Ad: nefes belirir, ortadaki e söner, geriye nefs kalır. En sonda e yeniden yanar
 function title() { titleT = T + 7.4; const d = $('#drop'); $('#drop-how').textContent = ''; d.classList.remove('small'); d.classList.add('show', 'full'); setTimeout(() => d.classList.remove('full'), 2600); setTimeout(() => { R.fadeT = 1; }, 4300); setTimeout(() => d.classList.remove('show'), 6600); }
 // Oyun nefes tutarak başlar: menüde de dünya geçmişe döner
 function breathTick(dt) {

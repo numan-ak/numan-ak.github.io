@@ -1116,6 +1116,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .ngame .mgc-stage:focus-visible{outline-color:#ffd58a}
   .ngame .pkc-new{background:#c4332d;color:#fff}
   .ngame .pkc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.ngame .pkc-h img{border-radius:10px;width:42px;height:42px}
+  .ngame .ng-e{opacity:.32}
   .ngame .pkc-h>span{color:#e7b566}
   .ngame .btn.primary{background:#ffd58a;border-color:#ffd58a;color:#1a0f07}
   .ngame .btn.primary:hover{background:#ffe2aa;border-color:#ffe2aa;color:#1a0f07}
@@ -4195,7 +4196,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
     I.push({g:L('Öne çıkan','Featured'),i:'act',t:L('⚡ Hızlı bakış: 30 saniyelik özet','⚡ Quick view: 30-second summary'),k:'hizli bakis quick view ozet summary recruiter ik ise alim cv',hot:1,run:function(){window.__quick&&__quick('palet');}});
     I.push({g:L('Öne çıkan','Featured'),i:'act',t:L('Keşif defteri: gizli komutlar','Discovery notebook: secret commands'),k:'defter notebook gizli secret komut easter egg',run:function(){window.__notebook&&__notebook();}});
     I.push({g:L('Eylemler','Actions'),i:'act',t:L('Terminali aç','Open terminal'),d:'`',k:'terminal shell konsol cli',run:function(){termOpen();}});
-    I.push({g:L('Eylemler','Actions'),i:'act',t:L('Oyun: nef(e)s','Game: nef(e)s'),d:L('10 bölüm','10 chapters'),k:'oyun game nefs nefes limbo siluet silhouette bulmaca puzzle play oyna',run:function(){openNefs();}});
+    I.push({g:L('Eylemler','Actions'),i:'act',t:L('Oyun: Nefes','Game: Nefes'),d:L('10 bölüm','10 chapters'),k:'oyun game nefs nefes limbo siluet silhouette bulmaca puzzle play oyna',run:function(){openNefs();}});
     I.push({g:L('Eylemler','Actions'),i:'act',t:L('Oyun: Kod Adı Martı','Game: Code Name Gull'),d:'8 '+L('görev','missions'),k:'oyun game marti martı gull kod adi istanbul 3d play oyna',run:function(){openMarti();}});
     I.push({g:L('Eylemler','Actions'),i:'act',t:L('Oyun: Paket','Game: Paket'),d:'40 '+L('bölüm','levels'),k:'oyun game paket play oyna',run:function(){openPaket();}});
     I.push({g:L('Bağlantılar','Links'),i:'link',t:'GitHub',d:'github.com/numan-ak',k:'github kod source',run:function(){open('https://github.com/'+USER,'_blank','noopener');}});
@@ -4319,9 +4320,9 @@ function ngCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('nef
   var cont=sv&&sv.cp>=0,done=sv&&sv.done;
   if(cont||done)me='<p class="pkc-me"><span>'+(done?T('Bitirdin','You finished it'):T('Yolculuğun sürüyor','Your journey continues'))+'</span><b>'+((sv.mem||[]).length)+'/5 '+T('anı','memories')+'</b></p>';
   return '<div class="ngame">'
-   +'<a class="mgc-stage" href="/nefs/" data-ng="sahne" aria-label="'+L('nef(e)s oyna','Play nef(e)s')+'"><img src="/assets/nefs-demo.jpg" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/nefs-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/nefs</span></a>'
+   +'<a class="mgc-stage" href="/nefs/" data-ng="sahne" aria-label="'+L('Nefes oyna','Play Nefes')+'"><img src="/assets/nefs-demo.jpg" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/nefs-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/nefs</span></a>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('siluet bulmaca oyunu · kurulum yok','silhouette puzzle game · nothing to install')+'</p>'
-   +'<h4 class="pkc-h"><img src="/nefs/icons/192.png" alt="" width="42" height="42" loading="lazy"><b class="mgc-t">nef(e)s</b> <span>'+T('dedesi ona kadar sayar, kız saklanır','her grandfather counts to ten, she hides')+'</span></h4>'
+   +'<h4 class="pkc-h"><img src="/nefs/icons/192.png" alt="" width="42" height="42" loading="lazy"><b class="mgc-t" aria-label="Nefes">Nef<span class="ng-e">e</span>s</b> <span>'+T('dedesi ona kadar sayar, kız saklanır','her grandfather counts to ten, she hides')+'</span></h4>'
    +'<p class="pkc-desc">'+T('Nefesini tutunca geçmiş görünür: yıkılan köprü yerindedir, kuruyan su geri gelir. Bıraktığında orada bir sen kalır. Hikâyesi başında gizli, sonunda anlaşılan zor bir oyun.','Hold your breath and the past appears: the fallen bridge stands, the dry lake fills. Let go and a version of you stays behind. A hard game whose ending explains its beginning. The text and voices are in Turkish.')+'</p>'
    +'<ul class="pkc-chips mono"><li><b>10</b> '+T('bölüm','chapters')+'</li><li><b>42</b> '+T('bulmaca odası','puzzle rooms')+'</li><li>JavaScript</li><li>Canvas</li><li>WebAudio</li><li>PWA</li></ul>'
    +me
