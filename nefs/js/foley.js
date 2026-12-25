@@ -7,8 +7,8 @@ export const NEY = {"0":[0.1,5.733],"1":[16.158,8.243],"2":[5.933,10.125],"3":[2
 export const AIR = [12.8,12.8,12.8,12.8,12.8,12.8,12.8,12.8,12.8,12.8], GEC = 18.8;
 export const EK = {"canavar":[[0.1,3.38]],"sel":[[3.58,8.0]],"ver":[[11.68,4.1]]};
 // Müzik parçaları m0..m3 (m0 çocukluk) ve ms (final): uzunlukları ve hangi bölümde hangisi
-export const MUZ = [40.0,45.0,42.47,44.96,80.0], PARCA = [1, 1, 2, 3, 1, 2, 3, 3, 2, 1];
+export const MUZ = [42.02, 60.02, 60.02, 60.02, 80.04], PARCA = [1, 1, 2, 3, 1, 2, 3, 3, 2, 1];
 export const BED = 26, GER = 13, PAD = 0.08;
 
 // can.mp3: canlıların sesi
-export const CAN = {};
+export const CAN = {"sinek":[[0.1,6.0]],"deve":[[6.2,2.281],[8.5805,2.554]],"firtina":[[11.2341,10.0]],"agac":[[21.3341,3.4]],"dur":[[24.8342,5.237]],"cark":[[30.1711,8.0]],"karinca":[[38.2711,6.0]],"ag":[[44.3711,0.54]],"kum":[[45.0109,3.035]],"aslan":[[48.1464,3.514]],"cok":[[51.7605,1.594]],"balik":[[53.4546,3.212]],"kapi":[[56.7671,2.281]],"kase":[[59.1477,0.256]]};

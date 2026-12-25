@@ -50,6 +50,7 @@ const flow = (dt) => { focus += ((sv.wait && (cur || hear > clk + 0.4) ? 0.68 : 
 // Vuruş anında zaman kısa süre ağırlaşır
 const hush = () => (sim.dead ? (sim.dead < 0.3 ? 0.42 : 0.92) : 1);
 const seen = new Set(), once = (k, m, ms) => { if (!seen.has(k)) { seen.add(k); think(m, ms); } };
+setTimeout(() => fetch('snd/soz.mp3?v=20').catch(() => {}), 600); // ilk cümle hazır olsun
 const buzz = (p) => { if (inp.isTouch && !sv.calm) navigator.vibrate?.(p); };
 addEventListener('pointerdown', () => { if (epi) epi.press = true; }); addEventListener('pointerup', () => { if (epi) epi.press = false; });
 const setTouch = () => { if (inp.isTouch) return; inp.isTouch = true; if (mode === 'play') pads(); hints(); };
@@ -85,7 +86,8 @@ function prime(cp) { seen.clear(); mute(); const at = cp >= 0 ? L.checkpoints[cp
 function prologue() {
   mode = 'intro'; $('#menu').hidden = true; $('#ui').classList.remove('hush'); R.fade = 0; R.fadeT = 0; const id = [], at = (t, f) => id.push(setTimeout(f, t));
   const done = () => { if (mode !== 'intro') return; id.forEach(clearTimeout); removeEventListener('pointerdown', done); removeEventListener('keydown', done); say(''); newSim(-1); R.setSim(sim); prime(-1); sim.startPro(1); play(); };
-at(700, () => au.breath(true, 0.4)); at(1500, () => { say('Uyandığımda bir evdeydim.'); au.speak('Uyandığımda bir evdeydim.'); }); at(5300, () => say('')); at(6000, () => { say('Kimin evi olduğunu bilmiyordum.'); au.speak('Kimin evi olduğunu bilmiyordum.'); }); at(9800, () => say('')); at(10300, done); at(900, () => { addEventListener('pointerdown', done); addEventListener('keydown', done); });
+  at(900, () => { addEventListener('pointerdown', done); addEventListener('keydown', done); });
+  au.bekle(5000).then(() => { if (mode !== 'intro') return; at(700, () => au.breath(true, 0.4)); at(1500, () => { say('Uyandığımda bir evdeydim.'); au.speak('Uyandığımda bir evdeydim.'); }); at(5300, () => say('')); at(6000, () => { say('Kimin evi olduğunu bilmiyordum.'); au.speak('Kimin evi olduğunu bilmiyordum.'); }); at(9800, () => say('')); at(10300, done); });
 }
 // Ad: nefes belirir, ortadaki e söner, geriye nefs kalır. En sonda e yeniden yanar
 function title() { titleT = T + 7.4; const d = $('#drop'), h = $('#drop-how'), en = dil.ad === 'en'; h.textContent = ''; d.classList.remove('small'); d.classList.add('show', 'full'); setTimeout(() => { if (en) h.textContent = 'nefes, breath. nefs, the self.'; d.classList.remove('full'); }, 2600); setTimeout(() => { R.fadeT = 1; }, 4300); setTimeout(() => d.classList.remove('show'), 6600); }
