@@ -466,6 +466,7 @@ export function buildLevel() {
   water(e, b.x, ey + 5, { inv: true });
   L.marks.wall2 = wx; L.marks.wall2y = ey;
   b.flat(260); cp(-150);
+  think(-60, 'Doğru yoldaysam neden hiç bitmiyor?');
  quiet(420, 1000, 'Arkana baktın mı?');
   // Dönen yol: ileri giden başladığı yere varır, geri dönen yolu bulur
   mark('loop');

@@ -18,7 +18,7 @@ export function depths(root, o) {
   const open = o.cps.map((cp) => o.done || cp <= o.best), reach = Math.max(1, open.filter(Boolean).length), box = el('div', { className: 'depth' });
   root.append(el('h2', { textContent: 'Su çekildikçe' }), el('p', { className: 'lead', textContent: `${o.mem.size} / 5 anı bulundu.` }), box);
   o.names.forEach((name, i) => {
-    const cv = el('canvas'), b = el('button', { className: 'floor' + (open[i] ? '' : ' under') + (i === o.now ? ' here' : ''), disabled: !open[i], onclick: () => o.go(o.cps[i]) }, cv, el('span', { className: 'nm' }, el('b', { textContent: open[i] ? name : 'Su altında' }), el('small', { textContent: open[i] ? o.asks[i] : '' })));
+    const cv = el('canvas'), b = el('button', { className: 'floor' + (open[i] ? '' : ' under') + (i === o.now ? ' here' : ''), disabled: !open[i], onclick: () => o.go(o.cps[i]) }, cv, el('span', { className: 'nm' }, el('b', { textContent: open[i] ? name : 'Su altında' }), el('small', { textContent: open[i] ? o.asks[i] : '' }), el('small', { className: 'cv', textContent: open[i] ? o.conf[i] : '' })));
     b.style.setProperty('--h', `${H}px`); b.setAttribute('aria-label', open[i] ? `${i + 1}. bölüm, ${name}` : `${i + 1}. bölüm henüz su altında`); box.append(b);
     requestAnimationFrame(() => paint(cv, i));
   });

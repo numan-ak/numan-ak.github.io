@@ -8,7 +8,8 @@ import { Epilogue, WORDS } from './epilogue.js';
 import { net } from './net.js';
 import { depths } from './menu.js';
 
-const $ = (q) => document.querySelector(q), CH = ['Boşluk', 'Batanlar', 'Yük', 'Uyku', 'Yankı', 'Çark', 'Fısıltı', 'Keşke', 'Gölge', 'Çağrı'], ITIRAF = ['Nefesimi hâlâ tutuyorum.', 'Dedemle saklambaç oynardık.', 'Beni kimse bulamazdı.', 'Göç günü de saklandım.', 'Sonra bir ses duydum.', 'Büyüdüm. Çok çalıştım.', 'Soranlara, duymadım dedim.', 'Duymuştum.', 'Kazanmak istemiştim.', 'Sonra sesi kesildi.'], SAY = ['Bir.', 'İki.', 'Üç.', 'Dört.', 'Beş.', 'Altı.', 'Yedi.', 'Sekiz.', 'Dokuz.', 'On.'];
+const $ = (q) => document.querySelector(q), // her bölüm bir soruyla açılır, sonuncusu ilkini de cevaplar
+  ASK = ['Neredeyim?', 'Kim kaldı?', 'Kaç tane yeter?', 'Ne zamandır buradayım?', 'Ardımda ne bıraktım?', 'Nereye yetişiyorum?', 'Bu ses kimin?', 'Başka türlü olabilir miydi?', 'Kimden üstünüm?', 'Kim çağırıyor?'], CH = ['Boşluk', 'Batanlar', 'Yük', 'Uyku', 'Yankı', 'Çark', 'Fısıltı', 'Keşke', 'Gölge', 'Çağrı'], ITIRAF = ['Nefesimi hâlâ tutuyorum.', 'Dedemle saklambaç oynardık.', 'Beni kimse bulamazdı.', 'Göç günü de saklandım.', 'Sonra bir ses duydum.', 'Büyüdüm. Çok çalıştım.', 'Soranlara, duymadım dedim.', 'Duymuştum.', 'Kazanmak istemiştim.', 'Sonra sesi kesildi.'], SAY = ['Bir.', 'İki.', 'Üç.', 'Dört.', 'Beş.', 'Altı.', 'Yedi.', 'Sekiz.', 'Dokuz.', 'On.'];
 const store = { get() { try { return JSON.parse(localStorage.getItem('nefs4') || '{}'); } catch { return {}; } }, set(v) { try { localStorage.setItem('nefs4', JSON.stringify(v)); } catch { /* özel pencere */ } } };
 // Eski sürümden yalnız ayarları taşı; bölümler değiştiği için ilerleme yeniden başlar
 const old = (() => { try { const o = JSON.parse(localStorage.getItem('nefes3') || '{}'); return { vol: o.vol ?? 0.9, long: !!o.long, toggle: !!o.toggle }; } catch { return {}; } })();
@@ -99,7 +100,7 @@ function pause() { if (mode !== 'play' || sim.ended) return; mode = 'pause'; men
 function sub(kind) {
   const b = $('#sub-body'); b.replaceChildren(); $('#menu').hidden = true; $('#sub').hidden = false; $('#sub').className = 'panel ' + kind; $('#sub').scrollTop = 0;
   if (kind === 'chapters') {
-    depths(b, { names: CH, asks: ITIRAF, cps: CH.map((_, i) => (i ? L.checkpoints.findIndex((c) => c.ch >= i + 1) : -1)), best: sv.best, done: sv.done, now: sim ? chIndex() : 0, mem: sim.memories, calm: sv.calm, go: (cp) => { sv.cp = cp; keep(); au.start(); au.hold(); begin(cp); } });
+    depths(b, { names: CH, asks: ASK, conf: ITIRAF, cps: CH.map((_, i) => (i ? L.checkpoints.findIndex((c) => c.ch >= i + 1) : -1)), best: sv.best, done: sv.done, now: sim ? chIndex() : 0, mem: sim.memories, calm: sv.calm, go: (cp) => { sv.cp = cp; keep(); au.start(); au.hold(); begin(cp); } });
   } else if (kind === 'hint') {
     const rm2 = [...L.rooms].reverse().find((q) => q.x0 <= sim.p.x), n = Math.min(rm2 ? rm2.h.length : 0, (hintAt[rm2?.id] ||= 1));
     b.append(el('h2', { textContent: rm2 ? rm2.name : 'Yol' }), ...(rm2 ? rm2.h.slice(0, n) : ['Burada bir işaret yok. Yürümen gerekiyor.']).map((t) => el('p', { className: 'sign', textContent: t })));
@@ -158,7 +159,7 @@ function onEvent(e) {
     case 'prel': au.release(0.6); break;
     case 'cagir': { const n2 = sim.pro.n === 2, pan = Math.max(-0.8, Math.min(0.8, (sim.pro.dx - p.x) / 260)); dede(e.k === 1 ? (n2 ? 'Nefes! Ses ver kızım!' : 'Nefes! Neredesin?') : 'Nefes!', { pan, far: e.k === 2 ? 0.05 : 0.45 }); if (e.k === 1) { const l = sim.pro.loops; setTimeout(() => sim.pro && hiss('Sus. Kazanacaksın.'), 3800); if (n2 && l > 1) think(l > 2 ? 'Cevap versene.' : 'Onu duyuyorsun.'); } break; }
     case 'pst': if (e.st === 'bul') { drop(null); if (e.n === 1) setTimeout(() => dede('Buldum seni.'), 900); } else if (e.st === 'son') { think('Buradayım.', 3000, true); setTimeout(() => { dede('Buldum seni.'); au.child(0.6); }, 4400); setTimeout(() => { R.fadeT = 0; hideFade = 1; }, 7200); } else if (e.st === 'su') { drop(null); au.flood(); R.shake = 4; for (let i = 1; i < 8; i++) setTimeout(() => { if (sim.pro?.st === 'su') R.shake = 3 + i; }, i * 550); setTimeout(() => { hideFade = 1; }, e.n === 1 ? 3000 : 4900); } break;
-    case 'basla': hideFade = 0; R.fade = 0; hold1 = 1; wake(); R.fadeT = 0; title(); setTimeout(() => { au.gasp(); }, 4300); setTimeout(() => { au.speak('Bir.', { far: 0.9, pan: 0.2 }); card(CH[0], sv.ses ? '' : 'Bir'); hold1 = 0; }, 7600); break;
+    case 'basla': hideFade = 0; R.fade = 0; hold1 = 1; wake(); R.fadeT = 0; title(); setTimeout(() => { au.gasp(); }, 4300); setTimeout(() => { au.speak('Bir.', { far: 0.9, pan: 0.2 }); card(CH[0], (sv.ses ? '' : 'Bir. ') + ASK[0]); hold1 = 0; }, 7600); break;
     // eğilme, vesvese, gaflet, arzu, kürsü, çağrı
     case 'egil': au.smp('kumas', 0.1); break;
     case 'bound': au.whisper(); au.lie(9); R.shake = 4; buzz([40, 30, 40]); setTimeout(() => { if (sim.p.bound) once('bound' + sim.cp, 'Dursan?'); }, 5200); break;
@@ -213,11 +214,11 @@ function onEvent(e) {
     case 'death': { const c = e.cause; if (!['shade', 'drown', 'vex'].includes(c)) R.girl.ragdoll(sim, c === 'ball' ? p.vx * 0.25 : 0, c === 'ball' ? -120 : c === 'fish' ? -160 : c === 'crush' || c === 'press' ? 320 : 0); if (c === 'ball') { R.burst('dust', e.x, p.y - 18, 14, { v: 120, r: 2.4, spread: 5 }); } if (c === 'crush' || c === 'press') { R.burst('dust', e.x, p.y, 26, { v: 130, w: 50, r: 3.4, spread: 3 }); R.burst('chip', e.x, p.y - 4, 8, { v: 100, w: 40 }); } au.death(c); buzz(120); R.shake = e.cause === 'drown' ? 0 : 7; if (e.cause === 'drown' || e.cause === 'fish') R.burst('bubble', p.x, p.y - 26, 14, { v: 30, life: 1.8, w: 14 }); R.mine = { x: Math.round(e.x), t: T }; net.trace(e.x, e.y); break; }
     case 'spawn': hideFade = 0; R.fadeT = 1; R.fade = 0; R.cam.init = false; R.girl.scarf.init = R.girl.braid.init = false; break;
     case 'memory': au.memory(); sv.mem = [...sim.memories]; keep(); toast(`${sim.memories.size} / 5`, 2600); think(['Kayığı dedem yontmuştu. Suya koyunca yan yattı.', 'Boncuğu yakama o takmıştı.', 'Samanlığın anahtarı. En iyi yer orasıydı.', 'Fotoğrafta ben yokum. Dolabın içindeydim.', 'Keçi beni hep ele verirdi. Çıngırağını söküp cebime koymuştum.'][e.id], 0, true); if (e.id === 1) queue.push({ fn: () => dede('Nefesini tutarsan seni bulamam.', { far: 0.35 }), d: 3 }); break;
-    case 'checkpoint': { const old = sv.cp < 0 ? 0 : L.checkpoints[sv.cp].ch, ch = L.checkpoints[e.i].ch; sv.cp = e.i; sv.best = Math.max(sv.best, e.i); keep(); sync().catch(() => {}); if (ch > old && ch === 6) au.siren(); if (ch > old && ch > 1) { au.song(false, ch - 1); mute(); R.pass(ch - 1); queue.push({ fn: () => { card(CH[ch - 1], sv.ses ? '' : SAY[ch - 1].slice(0, -1)); au.speak(SAY[ch - 1], { far: 0.85, pan: ch % 2 ? 0.3 : -0.3 }); }, d: 5.2 }); think(ITIRAF[ch - 1], 4200); } break; }
+    case 'checkpoint': { const old = sv.cp < 0 ? 0 : L.checkpoints[sv.cp].ch, ch = L.checkpoints[e.i].ch; sv.cp = e.i; sv.best = Math.max(sv.best, e.i); keep(); sync().catch(() => {}); if (ch > old && ch === 6) au.siren(); if (ch > old && ch > 1) { au.song(false, ch - 1); mute(); R.pass(ch - 1); queue.push({ fn: () => { card(CH[ch - 1], (sv.ses ? '' : SAY[ch - 1] + ' ') + ASK[ch - 1]); au.speak(SAY[ch - 1], { far: 0.85, pan: ch % 2 ? 0.3 : -0.3 }); }, d: 5.2 }); think(ITIRAF[ch - 1], 4200); } break; }
     case 'finale': au.bigBell(); break;
-    case 'sky': if (e.to >= 0 && e.to < 3) au.light(e.to); if (e.from >= 0 && e.from < 3) { au.set(e.from);  } if (e.to === 3) { au.song(false); } break;
+    case 'sky': if (e.to >= 0 && e.to < 3) au.light(e.to); if (e.from >= 0 && e.from < 3) { au.set(e.from);  } if (e.to === 3) { au.song(false); think('Batanları sevemedim.', 4000, true); } break;
     case 'belly': au.death('fish'); R.flash = 0; R.fade = 0; buzz(200); seen.delete('b1'); seen.delete('b2'); seen.delete('b3'); setTimeout(() => sim.belly && hiss('Çırpın! Daha hızlı!'), 3600); break;
-    case 'bellyout': R.flash = 1; R.cam.init = false; R.girl.scarf.init = R.girl.braid.init = false; au.release(1); au.song(false); break;
+    case 'bellyout': R.flash = 1; R.cam.init = false; R.girl.scarf.init = R.girl.braid.init = false; au.release(1); au.song(false); setTimeout(() => think('Kimse yoktu. Yine de biri beni duydu.', 5000, true), 1200); break;
     case 'loop': R.shift(e.dx); if (e.n === 1) think('Yürüdüm, aynı yere vardım.', 4000, true); break;
     case 'loopopen': au.goatBell(60, -0.5, true); au.memory(); break;
     case 'end': finish(); break;

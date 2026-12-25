@@ -1,5 +1,5 @@
 // Önce ağ, olmazsa önbellek: güncel sürüm hemen gelir, bağlantı kopunca oyun sürer.
-const C = 'nefs-12';
+const C = 'nefs-13';
 const FILES = ['./', 'style.css', 'manifest.webmanifest', 'icons/192.png', 'snd/foley.mp3', 'snd/ney.mp3', 'snd/gecmis.mp3', 'snd/soz.mp3', 'snd/ek.mp3', 'snd/ms.mp3', ...[0, 1, 2, 3].map((k) => `snd/m${k}.mp3`), ...[...Array(10).keys()].flatMap((k) => [`snd/b${k}.mp3`, `snd/g${k}.mp3`, `snd/a${k}.mp3`]), ...['main', 'foley', 'soz', 'ekran', 'level', 'sim', 'render', 'post', 'art', 'girl', 'audio', 'input', 'net', 'epilogue', 'menu'].map((f) => `js/${f}.js`), ...['alumni-sans-latin-400', 'alumni-sans-latin-ext-400', 'alumni-sans-latin-600', 'alumni-sans-latin-ext-600', 'alumni-sans-pinstripe-latin-400', 'alumni-sans-pinstripe-latin-ext-400'].map((f) => `fonts/${f}-normal.woff2`)];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(C).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('nefs-') && n !== C).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
