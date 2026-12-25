@@ -4315,26 +4315,28 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
       +'<span class="pr-go" aria-hidden="true">›</span></button>'
       +(du?'<a class="pr-demo" href="'+du+'" target="_blank" rel="noopener" data-demo="'+id+'" aria-label="'+esc(p.name)+' · '+L('canlı demoyu aç','open live demo')+'"><i></i>'+demoLbl(p)+' <span class="ar" aria-hidden="true">↗</span></a>':'<span class="pr-demo off"></span>');}
 /* Nefs: the silhouette puzzle game is served from /nefs/ on this site; the card only plays a short silent clip while on screen */
-function openNefs(){try{gcEvent('oyun/nefs');}catch(e){}location.href='/nefs/';}
+function openNefs(){try{gcEvent('oyun/nefs');}catch(e){}location.href=L('/nefs/','/nefs/?lang=en');}
 window.openNefs=openNefs;
 function ngCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('nefs4'));}catch(e){}
   var cont=sv&&sv.cp>=0,done=sv&&sv.done;
   if(cont||done)me='<p class="pkc-me"><span>'+(done?T('Bitirdin','You finished it'):T('Yolculuğun sürüyor','Your journey continues'))+'</span><b>'+((sv.mem||[]).length)+'/5 '+T('anı','memories')+'</b></p>';
   return '<div class="ngame">'
-   +'<a class="mgc-stage" href="/nefs/" data-ng="sahne" aria-label="'+L('Nefes oyna','Play Nefes')+'"><img src="/assets/nefs-demo.jpg" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/nefs-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/nefs</span></a>'
+   +'<a class="mgc-stage" href="'+L('/nefs/','/nefs/?lang=en')+'" data-ng="sahne" aria-label="'+L('Nefes oyna','Play Nefes')+'"><img src="'+L('/assets/nefs-demo.jpg','/assets/nefs-demo-en.jpg')+'" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/nefs-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/nefs</span></a>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('siluet bulmaca oyunu · kurulum yok','silhouette puzzle game · nothing to install')+'</p>'
    +'<h4 class="pkc-h"><img src="/nefs/icons/192.png" alt="" width="42" height="42" loading="lazy"><b class="mgc-t" aria-label="Nefes">Nef<span class="ng-e">e</span>s</b> <span>'+T('biri ona kadar sayar, kız saklanır','someone counts to ten, a girl hides')+'</span></h4>'
-   +'<p class="pkc-desc">'+T('Nefesini tutunca geçmiş görünür: yıkılan köprü yerindedir, kuruyan su geri gelir. Bıraktığında orada bir sen kalır. Arkanı döndüğünde de gölgen yaklaşır, kaçtıkça büyür. Bulduğunu sandığın yerler olacak. Bir anlam arayışı üzerine zor bir oyun.','Hold your breath and the past appears: the fallen bridge stands, the dry lake fills. Let go and a version of you stays behind. Turn your back and your shadow closes in, growing as you run. There will be moments you think you have found it. A hard game about searching for meaning. The text and voices are in Turkish.')+'</p>'
+   +'<p class="pkc-desc">'+T('Nefesini tutunca geçmiş görünür: yıkılan köprü yerindedir, kuruyan su geri gelir. Bıraktığında orada bir sen kalır. Arkanı döndüğünde de gölgen yaklaşır, kaçtıkça büyür. Bulduğunu sandığın yerler olacak. Bir anlam arayışı üzerine zor bir oyun.','Hold your breath and the past appears: the fallen bridge stands, the dry lake fills. Let go and a version of you stays behind. Turn your back and your shadow closes in, growing as you run. There will be moments you think you have found it. A hard game about searching for meaning. Voices in Turkish, subtitles in English.')+'</p>'
    +'<ul class="pkc-chips mono"><li><b>10</b> '+T('bölüm','chapters')+'</li><li><b>46</b> '+T('bulmaca odası','puzzle rooms')+'</li><li>JavaScript</li><li>Canvas</li><li>WebAudio</li><li>PWA</li></ul>'
    +me
-   +'<div class="pkc-acts"><a class="btn primary" href="/nefs/" data-ng="oyna"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+(cont?T('Devam et','Continue'):T('Oyna','Play'))+'</a></div>'
+   +'<div class="pkc-acts"><a class="btn primary" href="'+L('/nefs/','/nefs/?lang=en')+'" data-ng="oyna"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+(cont?T('Devam et','Continue'):T('Oyna','Play'))+'</a></div>'
    +'<p class="mgc-note">'+T('Telefonda ve bilgisayarda yatay, tam ekran oynanır. Kulaklık önerilir. Sesler ve müzik ElevenLabs ile üretildi.','Plays full screen in landscape on phones and computers. Headphones recommended. Voices and music made with ElevenLabs.')+'</p></div></div>';}
 function ngInit(root){var a=$('.ngame',root);if(!a)return;
   a.addEventListener('click',function(e){var l=e.target.closest('[data-ng]');if(l&&typeof gcEvent==='function')gcEvent('oyun/nefs/'+l.dataset.ng,'nefs '+l.dataset.ng);},true);
   var v=$('video',a),net=navigator.connection||{};
   if(reduce||net.saveData||!('IntersectionObserver' in window))return;
-  v.addEventListener('playing',function(){v.hidden=false;});
-  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var p=v.play();p&&p.catch(function(){});}else v.pause();});},{threshold:.25}).observe($('.mgc-stage',a));}
+  /* the cover with the title stays for a while, then the clip runs once and the cover returns */
+  var on=false,tm=0;function later(){clearTimeout(tm);tm=setTimeout(function(){if(!on)return;if(!v.src)v.src=v.dataset.src;var p=v.play();p&&p.catch(function(){});},4000);}
+  v.loop=false;v.addEventListener('playing',function(){v.hidden=false;});v.addEventListener('ended',function(){v.hidden=true;later();});
+  new IntersectionObserver(function(es){es.forEach(function(e){on=e.isIntersecting;if(on){if(v.hidden)later();else{var p=v.play();p&&p.catch(function(){});}}else{clearTimeout(tm);v.pause();}});},{threshold:.25}).observe($('.mgc-stage',a));}
 function mgCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('marti.v1'));}catch(e){}
   var cont=sv&&sv.m>0;
   if(cont)me='<p class="pkc-me"><span>'+T('Kaldığın yer','Where you left off')+'</span><b>'+T('Görev ','Mission ')+Math.min(8,sv.m+1)+'/8</b><i>'+((sv.own||[]).length)+'/7 '+T('silah','weapons')+'</i></p>';
