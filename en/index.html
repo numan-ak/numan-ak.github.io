@@ -1115,7 +1115,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .ngame .mgc-stage .pkc-play{color:#1a0f07;background:#ffd58a;box-shadow:0 0 0 8px rgba(255,213,138,.2),0 0 60px rgba(255,190,100,.5)}
   .ngame .mgc-stage:focus-visible{outline-color:#ffd58a}
   .ngame .pkc-new{background:#c4332d;color:#fff}
-  .ngame .pkc-h,.mgame .pkc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.ngame .pkc-h img,.mgame .pkc-h img{border-radius:10px;width:42px;height:42px}
+  .ngame .pkc-h,.mgame .pkc-h,.pgame2 .pkc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.ngame .pkc-h img,.mgame .pkc-h img,.pgame2 .pkc-h img{border-radius:10px;width:42px;height:42px}
   .ngame .ng-e{opacity:.32}
   .ngame .pkc-h>span{color:#e7b566}
   .ngame .btn.primary{background:#ffd58a;border-color:#ffd58a;color:#1a0f07}
@@ -4367,7 +4367,7 @@ function pgCard(T){var sv=pgSave(),dn=pgDay(),me='',stars=0,done=0,todo=true;
   return '<div class="pgame2">'
    +'<a class="pkc-stage" href="/paket/" data-pg="sahne" aria-label="'+T('Paket\'i oyna','Play Paket')+'"><canvas class="pkc-cv" aria-hidden="true"></canvas><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/paket</span></a>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('Tarayıcı oyunu · çevrimdışı çalışır','Browser game · works offline')+'</p>'
-   +'<h4 class="pkc-h">Paket <span>'+T('güvenlik duvarından kaç','escape the firewall')+'</span></h4>'
+   +'<h4 class="pkc-h"><img src="/paket/icon-192.png?v=2" alt="" width="42" height="42" loading="lazy"><b>Paket</b> <span>'+T('güvenlik duvarından kaç','escape the firewall')+'</span></h4>'
    +'<p class="pkc-desc">'+T('Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla, çıkışa ulaş. Her bölüm bir çözücüyle geçilebilir olduğu kanıtlanarak oyuna girdi; zorluk ortadan başlayıp neredeyse imkânsıza çıkıyor.','You are a data packet. Grab every key without touching a red scanner and reach the exit. Every level was proven beatable by a solver before it shipped; difficulty climbs from tricky to nearly impossible.')+'</p>'
    +'<ul class="pkc-chips mono"><li><b>40</b> '+T('bölüm','levels')+'</li><li><b>8</b> '+T('perde','acts')+'</li><li><b>12</b> '+T('rozet','badges')+'</li><li>'+T('bölüm atölyesi','level editor')+'</li><li>'+T('telefona kurulur','installs as an app')+'</li></ul>'
    +me
