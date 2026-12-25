@@ -28,7 +28,7 @@ export class Audio {
     if (this.rk === k) return; this.rk = k; const c = this.c, [sec, damp] = ROOM[k], n = (c.sampleRate * sec) | 0, b = c.createBuffer(2, n, c.sampleRate); for (let h = 0; h < 2; h++) { const d = b.getChannelData(h); let l = 0, m = 0; for (let i = 0; i < n; i++) { const u = i / n, a = Math.min(0.9, (damp / 9000) * (1 - u * 0.75) + 0.02); l += a * (Math.random() * 2 - 1 - l); m += 0.004 * (l - m); d[i] = (l - m) * Math.exp(-6.2 * u) * Math.min(1, i / 300) / Math.sqrt(a); } for (let q = 0; q < 7; q++) { const i = (c.sampleRate * (0.011 + q * 0.009 * (1 + Math.random()))) | 0; d[i] += (0.5 - q * 0.06) * (q % 2 ? -1 : 1); } }
     const v = c.createConvolver(), g = this.G(0), t = c.currentTime; v.buffer = b; this.send.connect(v); v.connect(g); g.connect(this.wet); g.gain.setTargetAtTime(1, t, 0.8); const o = this.vb; this.vb = { v, g }; if (o) { o.g.gain.setTargetAtTime(0, t, 0.8); setTimeout(() => { try { this.send.disconnect(o.v); } catch { /* kapandı */ } o.v.disconnect(); o.g.disconnect(); }, 5000); }
   }
-  get(name) { let q = this.buf.get(name); if (!q) { q = fetch(`snd/${name}.mp3?v=22`).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => new Promise((ok, no) => this.c.decodeAudioData(b, ok, no))); q.catch(() => this.buf.delete(name)); this.buf.set(name, q); } return q; }
+  get(name) { let q = this.buf.get(name); if (!q) { q = fetch(`snd/${name}.mp3?v=23`).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => new Promise((ok, no) => this.c.decodeAudioData(b, ok, no))); q.catch(() => this.buf.delete(name)); this.buf.set(name, q); } return q; }
   // Konuşmalar önce iner: ilk cümle sessiz kalmasın. ms kadar bekler, sonra yine de sürer
   bekle(ms) { return this.sozB || !this.on ? Promise.resolve() : Promise.race([this.sozP, new Promise((r) => setTimeout(r, ms))]); }
   async load() { this.sozP = this.get('soz').then((b) => { this.sozB = b; }).catch(() => {}); try { this.foley = await this.get('foley'); this.bW = this.bed('ruzgar', this.now, 3000); this.bS = this.bed('su', this.air, 3000); this.bC = this.bed('cagil', this.air, 1400); const g = await this.get('gecmis'); this.spin(g, GEC, this.past, 0.9, 0.1); this.neyB = await this.get('ney'); this.ekB = await this.get('ek'); this.canB = await this.get('can'); } catch { /* ses inmezse oyun sessiz sürer */ } }
@@ -57,7 +57,7 @@ export class Audio {
   can(name, gain, o = {}) { const L = CAN[name]; if (!this.on || !this.canB || !L) return false; const c = this.c, [st, du] = L[o.i ?? (Math.random() * L.length | 0)], t = c.currentTime + (o.at || 0), b = c.createBufferSource(), f = this.F('lowpass', o.lp || 15000), g = this.G(gain); b.buffer = this.canB; b.playbackRate.value = o.rate || 1; b.connect(f); f.connect(g); let e = g; if (o.pan && c.createStereoPanner) { e = c.createStereoPanner(); e.pan.value = clamp(o.pan, -1, 1); g.connect(e); } e.connect((o.bus || this.fx).in); b.start(t, st, du); return true; }
   // Süren sesler yakınlığa göre açılıp kısılır
   dongu(name, gain, pan = 0, rate = 1) {
-    const L = CAN[name]; if (!this.canB || !L) return; const c = this.c, D = (this.dg ||= {}), t = c.currentTime; let q = D[name]; if (!q) { if (gain < 0.004) return; const [st, du] = L[0], b = c.createBufferSource(), g = this.G(0), pn = c.createStereoPanner ? c.createStereoPanner() : null; b.buffer = this.canB; b.loop = true; b.loopStart = st + 0.05; b.loopEnd = st + du - 0.05; b.connect(g); if (pn) { g.connect(pn); pn.connect(this.fx.in); } else g.connect(this.fx.in); b.start(t, st + 0.05); q = D[name] = { b, g, pn }; }
+    const L = CAN[name]; if (!this.canB || !L) return; const c = this.c, D = (this.dg ||= {}), t = c.currentTime; let q = D[name]; if (!q) { if (gain < 0.004) return; const [st, du] = L[0], b = c.createBufferSource(), g = this.G(0), pn = c.createStereoPanner ? c.createStereoPanner() : null; b.buffer = this.canB; b.loop = true; b.loopStart = st; b.loopEnd = st + du; b.connect(g); if (pn) { g.connect(pn); pn.connect(this.fx.in); } else g.connect(this.fx.in); b.start(t, st); q = D[name] = { b, g, pn }; }
     q.g.gain.setTargetAtTime(gain, t, 0.12); q.pn?.pan.setTargetAtTime(clamp(pan, -1, 1), t, 0.08); q.b.playbackRate.setTargetAtTime(rate, t, 0.05); if (gain < 0.004) { if ((q.sus = (q.sus || 0) + 1) > 240) { q.b.stop(); delete D[name]; } } else q.sus = 0;
   }
   canlilar(s) {
@@ -65,6 +65,13 @@ export class Audio {
     if (f) { const u = f.st === 'uzak' || (f.st === 'gider' && f.t > 4) ? 0 : yak(f.x, 420); this.dongu('sinek', 0.34 * u * bak, yan(f.x), f.st === 'ag' ? 1.22 : 0.96 + Math.min(0.2, Math.hypot(f.vx, f.vy) / 1600)); this.dongu('cark', f.muhur.st === 0 ? 0.5 * yak(L.sinek.hx, 900) * bak : 0, yan(L.sinek.hx)); }
     if (s.karinca) { const K = L.karinca, x = clamp(p.x, K.x0, K.x1); this.dongu('karinca', 0.3 * s.karinca.gor * yak(x, 260) * bak); }
     if (d) this.dongu('firtina', 0.85 * (d.fir || 0) * (s.past ? 0.35 : 1));
+    // düzenekler: kapı, asansör, terazi, bant ve sürüklenen sandık, hareket ettikleri sürece duyulur
+    { let hz = 0, gx = p.x; for (const g of s.gates) { const v = Math.abs(g.k - (g.sk ?? g.k)); if (Math.abs(g.x - p.x) < 640) { if (v > 1e-5 && v < 0.2) { const y = Math.max(0.15, 1 - Math.abs(g.x - p.x) / 700); if (y > hz) { hz = y; gx = g.x; } } if (g.k === 1 && g.sk < 1) this.can('kilit', 0.75 * Math.max(0.2, 1 - Math.abs(g.x - p.x) / 700), { pan: yan(g.x) }); } g.sk = g.k; }
+      this.kh = hz > 0 ? 0.16 : Math.max(0, (this.kh || 0) - 1 / 60); this.dongu('kaldir', this.kh > 0 ? 0.62 * Math.max(hz, 0.3) : 0, yan(gx));
+      let as = 0, ax = p.x; for (const q of [...s.lifts, ...(s.kur ? [s.kur] : []), ...s.ropes.filter((r) => r.rail)]) if (q.mv) { const y = yak(q.x, 760); if (y > as) { as = y; ax = q.x; } } this.dongu('asansor', 0.6 * as, yan(ax));
+      for (const q of s.scales) { const m = Math.abs(q.d - (q.sd ?? q.d)) > 1e-4; if (m && !q.sm && !(q.st > s.time) && Math.abs(q.A.x - p.x) < 600) { q.st = s.time + 1.6; this.can('terazi', 0.7, { pan: yan(q.A.x) }); } q.sm = m; q.sd = q.d; }
+      let bt = 0, bx = p.x; for (const q of L.belts) if (s.active(q)) { const x = clamp(p.x, q.x, q.x + q.w), y = yak(x, 520); if (y > bt) { bt = y; bx = x; } } this.dongu('bant', 0.4 * bt, yan(bx));
+      this.dongu('surt', (p.pull || p.push) && Math.abs(p.vx) > 6 ? 0.55 : 0, 0, 0.85 + Math.min(0.3, Math.abs(p.vx) / 260)); }
     { const G = L.gulle, g = s.gul; if (Math.abs(p.x - G.x) < 560) { const q = Math.abs(g.a) < 0.14 && Math.abs(g.w) > 0.3; if (q && !this.gq) { const k = Math.min(1, Math.abs(g.w) / 1.4), pan = (G.x - p.x) / 320; this.can('gecis', 0.7 * k, { pan }) || this.hit('lowpass', 260, 1, 0.5 * k, 0.14, 0.3, { to: 120, pan }); } this.gq = q; } }
     if (s.kum > 0.35) { if (!this.kms) { this.kms = 1; this.can('kum', 0.8); } } else if (!s.kum) this.kms = 0;
     for (const q of L.uzakAslan) if (!q.ses && !s.past && Math.abs(q.x - p.x) < 260) { q.ses = 1; this.can('aslan', 0.42, { pan: -0.5, lp: 2600 }); }
@@ -103,10 +110,10 @@ export class Audio {
   reach(kind) { this.rope(kind, rand(0.4, 0.65)); if (Math.random() < 0.3) this.smp('caba', 0.06); }
   mantle() { this.rope('off', 1); this.smp('cakil', 0.12); this.smp('caba', 0.22, { at: 0.18 }); this.smp('kumas', 0.12, { at: 0.42 }); }
   strain(v) { this.smp('gicirti', 0.04 + 0.13 * v, { rate: rand(0.55, 0.8), lp: 2600 }); }
-  put(v = 1) { this.smp('maden', 0.3 * v, { rate: 0.8, lp: 2600 }); this.smp('derinvur', 0.16 * v); }
-  lever() { this.smp('gicirti', 0.3, { rate: 0.8 }); this.smp('demir', 0.2, { at: 0.24, lp: 3000 }); this.smp('derinvur', 0.2, { at: 0.24 }); }
-  winch() { this.smp('zincir', 0.18); this.strain(0.6); }
-  drag() { this.smp('cakil', 0.1, { rate: rand(0.5, 0.65), lp: 1500 }); if (Math.random() < 0.3) this.smp('gicirti', 0.06, { rate: 0.6, lp: 1800 }); }
+  put(v = 1) { if (this.can('tasko', 0.35 + 0.55 * v)) { this.smp('derinvur', 0.16 * v); return; } this.smp('maden', 0.3 * v, { rate: 0.8, lp: 2600 }); this.smp('derinvur', 0.16 * v); }
+  lever() { if (this.can('kol', 0.85)) return; this.smp('gicirti', 0.3, { rate: 0.8 }); this.smp('demir', 0.2, { at: 0.24, lp: 3000 }); this.smp('derinvur', 0.2, { at: 0.24 }); }
+  winch() { if (this.canB && CAN.asansor) { this.can('kilit', 0.25, { rate: 0.85 }); return; } this.smp('zincir', 0.18); this.strain(0.6); }
+  drag() { if (this.canB && CAN.surt) return; this.smp('cakil', 0.1, { rate: rand(0.5, 0.65), lp: 1500 }); if (Math.random() < 0.3) this.smp('gicirti', 0.06, { rate: 0.6, lp: 1800 }); }
   goatBell(dist, pan, past) { const v = Math.max(0.004, 0.06 * Math.exp(-dist / 620)) * (past ? 1.4 : 0.7), n = 2 + (Math.random() * 3 | 0); let at = 0; for (let i = 0; i < n; i++) { const f = rand(1180, 1230); [1, 2.71, 4.3].forEach((h, j) => this.tone(f * h, v / (1 + j * 1.6), 0.002, 0.5 / (1 + j), { pan, at })); at += rand(0.15, 0.29); } }
   bigBell() { this.duck(0.3, 2.4); this.smp('can', 0.62, { rate: 0.5, tune: true }); this.smp('can', 0.24, { rate: 0.752, tune: true, at: 0.02 }); this.smp('derinvur', 0.3); }
   roar(k) { if (!this.ek('canavar', 0.8 * k, { rate: 0.9 + 0.1 * Math.random() })) this.smp('gicirti', 0.6 * k, { rate: 0.2, lp: 900 }); this.smp('derinvur', 0.4 * k, { rate: 0.7 }); }
@@ -124,9 +131,9 @@ export class Audio {
   set(i) { this.bowl([7, 0, -5][i], 0.26); this.smp('derinvur', 0.3, { rate: 0.7, at: 0.1 }); }
   creak() { this.smp('gicirti', 0.44, { rate: 0.8 }); this.smp('gicirti', 0.3, { rate: 0.66, at: 0.2 }); }
   snap() { this.smp('kalas', 0.38, { rate: 1.3 }); this.smp('kayis', 0.26); }
-  pick() { this.smp('maden', 0.17, { rate: 0.9, lp: 2600 }); this.smp('kumas', 0.14); this.smp('caba', 0.24); this.bowl(12, 0.05); }
-  plate(on) { this.smp('tas', 0.36, { rate: on ? 0.62 : 0.8, lp: 2400 }); this.smp('maden', 0.12, { rate: 0.7, lp: 900 }); this.bowl(on ? 0 : -5, on ? 0.08 : 0.05); }
-  gate(open) { this.smp('zincir', 0.22, { rate: 0.8 }); this.smp('gicirti', 0.2, { rate: 0.6, at: 0.05 }); this.smp('demir', open ? 0.13 : 0.28, { at: open ? 0.45 : 0.8, rate: 0.7, lp: 2200 }); this.smp('derinvur', 0.22, { at: open ? 0.45 : 0.8 }); if (open) { this.bowl(7, 0.09, { at: 0.2 }); this.ten *= 0.3; } }
+  pick() { if (this.can('tasal', 0.6)) { this.smp('caba', 0.24); this.smp('kumas', 0.1); return; } this.smp('maden', 0.17, { rate: 0.9, lp: 2600 }); this.smp('kumas', 0.14); this.smp('caba', 0.24); this.bowl(12, 0.05); }
+  plate(on) { if (this.can(on ? 'bas' : 'kalk', on ? 0.85 : 0.6)) { if (on) { this.smp('derinvur', 0.22, { at: 0.1 }); this.bowl(0, 0.06, { at: 0.25 }); } return; } this.smp('tas', 0.36, { rate: on ? 0.62 : 0.8, lp: 2400 }); this.smp('maden', 0.12, { rate: 0.7, lp: 900 }); this.bowl(on ? 0 : -5, on ? 0.08 : 0.05); }
+  gate(open) { if (this.canB && CAN.kaldir) { if (open) { this.can('kilit', 0.3, { rate: 1.25 }); this.bowl(7, 0.07, { at: 0.2 }); this.ten *= 0.3; } else { this.can('carp', 0.9); this.duck(0.6, 0.4); } return; } this.smp('zincir', 0.22, { rate: 0.8 }); this.smp('gicirti', 0.2, { rate: 0.6, at: 0.05 }); this.smp('demir', open ? 0.13 : 0.28, { at: open ? 0.45 : 0.8, rate: 0.7, lp: 2200 }); this.smp('derinvur', 0.22, { at: open ? 0.45 : 0.8 }); if (open) { this.bowl(7, 0.09, { at: 0.2 }); this.ten *= 0.3; } }
   echo() { [0, 0.24, 0.5, 0.78].forEach((at, i) => this.bowl(12, 0.13 * 0.55 ** i, { at, pan: i % 2 ? 0.5 : -0.5, lp: 5000 - i * 1100 })); }
   regret() { this.bowl(3, 0.14); this.bowl(2, 0.12, { at: 0.16 }); }
   flutter(pan) { for (let i = 0; i < 9; i++) this.smp('kumas', 0.09 * (1 - i / 11), { rate: rand(1.6, 2.1), at: i * 0.055 + Math.random() * 0.012, pan, len: 0.12 }); }
@@ -182,6 +189,6 @@ export class Audio {
     if ((this.nB -= dt) < 0) { this.nB = rand(9, 22); if (!past) this.smp(ch < 2 ? 'kus' : ch === 5 ? 'zincir' : ch === 7 ? 'can' : 'gicirti', ch < 2 ? 0.02 : 0.035, { bus: this.now, pan: rand(-0.9, 0.9), rate: ch < 2 ? 0.9 : rand(0.5, 0.8), lp: ch < 2 ? 2400 : 1500 }); }
     // gülle ve şahmerdan vuruşları konumlarından duyulur
     for (const b of s.L.balls) if (Math.abs(b.x - p.x) < 640) { const v = Math.cos((s.time * 2 * Math.PI) / b.period + b.phase), k = (1 - Math.abs(b.x - p.x) / 640) * (past ? 1 : 0.4), pan = (b.x - p.x) / 400; if (Math.sign(v) !== b.sg) { b.sg = Math.sign(v); this.smp('gicirti', 0.3 * k, { rate: 0.42, pan, lp: 1700 }); } const q = Math.abs(s.ballPos(b).a) < 0.12; if (q && !b.wh) { this.hit('lowpass', 260, 1, 0.5 * k, 0.14, 0.3, { to: 120 }); this.smp('zincir', 0.14 * k, { rate: 0.6, pan }); } b.wh = q; }
-    for (const h of s.L.hammers) if (Math.abs(h.x - p.x) < 560) { const q = s.hammerY(h).k > 0.98; if (q && !h.wh) { const k = (1 - Math.abs(h.x - p.x) / 560) * (past ? 1 : 0.35), pan = (h.x - p.x) / 420; this.smp('demir', 0.34 * k, { rate: 0.55, lp: 2600, pan }); this.smp('derinvur', 0.5 * k); } h.wh = q; }
+    for (const h of s.L.hammers) if (Math.abs(h.x - p.x) < 560) { const q = s.hammerY(h).k > 0.98; if (q && !h.wh) { const k = (1 - Math.abs(h.x - p.x) / 560) * (past ? 1 : 0.35), pan = (h.x - p.x) / 420; this.can('tokmak', 0.8 * k, { pan, lp: past ? 15000 : 900 }) || this.smp('demir', 0.34 * k, { rate: 0.55, lp: 2600, pan }); this.smp('derinvur', 0.5 * k); } h.wh = q; }
   }
 }

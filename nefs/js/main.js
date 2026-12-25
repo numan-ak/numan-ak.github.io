@@ -51,7 +51,9 @@ const flow = (dt) => { focus += ((sv.wait && (cur || hear > clk + 0.4) ? 0.68 : 
 // Vuruş anında zaman kısa süre ağırlaşır
 const hush = () => (sim.dead ? (sim.dead < 0.3 ? 0.42 : 0.92) : 1);
 const seen = new Set(), once = (k, m, ms) => { if (!seen.has(k)) { seen.add(k); think(m, ms); } };
-setTimeout(() => fetch('snd/soz.mp3?v=22').catch(() => {}), 600); // ilk cümle hazır olsun
+setTimeout(() => fetch('snd/soz.mp3?v=23').catch(() => {}), 600); // ilk cümle hazır olsun
+// Nefes tutulunca su çekilir, bırakılınca geri dolar; içinde yüzülen sularda tersi olur
+const suSesi = (tut) => { const w = L.waters.find((q) => sim.p.x > q.x0 - 260 && sim.p.x < q.x1 + 260 && Math.abs((q.top ?? 0) - sim.p.y) < 420); if (w) au.can(tut !== !!w.inv ? 'cekil' : 'dolar', 0.55, { at: 0.1, bus: au.air }); };
 const buzz = (p) => { if (inp.isTouch && !sv.calm) navigator.vibrate?.(p); };
 addEventListener('pointerdown', () => { if (epi) epi.press = true; }); addEventListener('pointerup', () => { if (epi) epi.press = false; });
 const setTouch = () => { if (inp.isTouch) return; inp.isTouch = true; if (mode === 'play') pads(); hints(); };
@@ -152,15 +154,15 @@ addEventListener('resize', () => { olc(); R.resize(); }); tamEkran.onCikis = () 
 function onEvent(e) {
   const p = sim.p;
   switch (e.type) {
-    case 'hold': R.switchTime(true); au.hold(); buzz(12); break;
-    case 'release': R.switchTime(false); au.release(e.left); break;
+    case 'hold': R.switchTime(true); au.hold(); suSesi(true); buzz(12); break;
+    case 'release': R.switchTime(false); au.release(e.left); suSesi(false); break;
     case 'gasp': au.gasp(); buzz([30, 40, 30]); break;
     case 'jump': au.jump(); break;
     case 'land': if (e.v > 60) { if (e.wet > 4) au.step(e.look, e.wet); else au.landing(e.v, e.look); if (e.v > 200) { R.girl.land = 0.2; if (e.wet < 3) R.burst('dust', p.x, p.y, 6, { v: 34, spread: 2.8, r: 2.4 }); } } break;
     case 'hard': au.thud(0.55); buzz(30); R.shake = 2.5; R.burst('dust', p.x, p.y, 12, { v: 60, spread: 3, r: 2.8 }); break;
     case 'mantle': au.mantle(); break;
     case 'splash': au.splash(0.7); R.poke(p.x, 130, 3); R.burst('drop', p.x, p.y - 30, 14, { v: 130 }); break;
-    case 'thud': au.thud(Math.min(0.9, e.v / 520)); R.shake = Math.min(5, e.v / 110); R.burst('dust', e.x, p.y, 10, { v: 60, w: 50, r: 3, spread: 3 }); R.burst('chip', e.x, p.y - 3, 5, { v: 90, w: 30, r: 1.2, life: 1.2 }); break;
+    case 'thud': au.can('sandko', Math.min(1, e.v / 420)); au.thud(Math.min(0.9, e.v / 520)); R.shake = Math.min(5, e.v / 110); R.burst('dust', e.x, p.y, 10, { v: 60, w: 50, r: 3, spread: 3 }); R.burst('chip', e.x, p.y - 3, 5, { v: 90, w: 30, r: 1.2, life: 1.2 }); break;
     case 'whisper': hiss(e.text); break;
     // ilk ve son sahne
     case 'pro': hideFade = 0; mute(); R.cam.init = false; R.fade = 0; R.fadeT = 1; R.girl.scarf.init = R.girl.braid.init = false; R.girl.q = null; drop(null); break;
@@ -228,7 +230,7 @@ function onEvent(e) {
     case 'stonehit': au.put?.(Math.min(1, e.v / 260)); R.burst('dust', e.x, p.y, 4, { v: 30, r: 2, spread: 3 }); break;
     case 'grip': au.rope?.('wood', 0.7); buzz(10); break;
     case 'slide': au.smp('cakil', 0.26, { rate: 0.7 }); break;
-    case 'snared': au.strike('bite'); au.roar(1); R.shake = 9; buzz(90); R.burst('dust', e.x, sim.hunter.y, 24, { v: 110, w: 60, r: 3, spread: 3 }); break;
+    case 'snared': au.can('kapan', 1) || au.strike('bite'); au.roar(1); R.shake = 9; buzz(90); R.burst('dust', e.x, sim.hunter.y, 24, { v: 110, w: 60, r: 3, spread: 3 }); break;
     case 'tired': think('Nefes alıyor. Benim gibi.', 0, true); break;
     case 'freed': au.gate(true); au.song(false); sv.freed = R.freed = true; keep(); break;
     case 'liftstop': au.thud(0.35); break;

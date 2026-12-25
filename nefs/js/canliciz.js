@@ -120,3 +120,29 @@ export function kuleBalik(R, c, col, T) {
   const s = R.s, q = s.tb; if (q.k < 0.01 || !s.past) return; const D = s.L.kule, x = lerp((D.x0 + D.x1) / 2, s.p.x, q.tas ? 0.9 : 0.4); R.kbx = lerp(R.kbx ?? x, x, 0.08);
   c.save(); c.fillStyle = c.strokeStyle = col; c.beginPath(); c.rect(D.x0 - 1, D.ust, D.x1 - D.x0 + 2, 1000); c.clip(); c.globalAlpha = 0.9 * q.k; catfish(c, R.kbx, q.y + 34, T * (q.tas ? 1.5 : 0.7), { scale: 0.86, dir: 1, rot: -Math.PI / 2 + Math.sin(T * 0.8) * 0.05 }); c.restore();
 }
+
+// ── Levha, kapı, kol: yük binince çöken, ağırlığıyla kalkan, inince sarsılan düzenek. Benzetimi değiştirmez, yalnız görünüşü yaylandırır
+export function mekanik(R, dt) {
+  const s = R.s, p = s.p; R.nabiz = (R.nabiz || []).filter((q) => (q.t += dt) < 1);
+  for (const o of s.L.plates) {
+    if (Math.abs(o.x - p.x) > 900) { o.bs = undefined; continue; } const on = s.signals[o.id], yuk = Math.min(1, (s.wt?.[o.id] || 0) / (o.need || 1)), h = on ? 1 : yuk * 0.42;
+    if (o.bs === undefined) { o.bs = h; o.bv = 0; o.on0 = on; o.isi = on ? 1 : 0; } o.bv += ((h - o.bs) * 520 - o.bv * 21) * dt; o.bs += o.bv * dt; o.isi += ((on ? 1 : 0) - o.isi) * Math.min(1, dt * (on ? 9 : 4));
+    if (on && !o.on0) { for (const g of s.gates) if (g.ids.includes(o.id)) R.nabiz.push({ a: o.x + o.w / 2, b: g.x + g.w / 2, t: 0 }); R.burst('dust', o.x + 4, o.y, 4, { v: 26, r: 1.7, w: 8, spread: 3 }); R.burst('dust', o.x + o.w - 4, o.y, 4, { v: 26, r: 1.7, w: 8, spread: 3 }); } o.on0 = on;
+  }
+  for (const g of s.gates) {
+    if (Math.abs(g.x - p.x) > 900) { g.vk = undefined; continue; } if (g.vk === undefined) { g.vk = g.k; g.vv = 0; g.hz = 0; g.k0 = g.k; }
+    const d = g.k - g.k0; g.hz += (Math.abs(d) / dt - g.hz) * Math.min(1, dt * 14); if (Math.abs(d) < 1e-5 && g.hz < 0.02) g.hz = 0;
+    // kapının kütlesi vardır: geç kalkar, üstte vurup oturur, inince zeminden bir kez seker
+    g.vv += ((g.k - g.vk) * 420 - g.vv * 25) * dt; g.vk += g.vv * dt; if (g.vk < 0) { g.vk = 0; if (g.vv < -0.35) { g.vv *= -0.22; g.sars = 1; R.burst('dust', g.x + g.w / 2, g.y + g.full, 14, { v: 70, w: 34, r: 2.6, spread: 3 }); } else g.vv = 0; } if (g.vk > 1.02) { g.vk = 1.02; g.vv *= -0.25; g.sars = 0.6; }
+    if (g.hz > 0.2 && Math.random() < dt * 9) R.burst('dust', g.x + Math.random() * g.w, g.y - 2, 1, { v: 10, r: 1.3, w: 6, life: 1.1 }); g.sars = Math.max(0, (g.sars || 0) - dt * 3.4); g.k0 = g.k;
+  }
+  for (const l of s.levers) { const h = l.on ? 0.62 : -0.55; if (l.a === undefined) { l.a = h; l.av = 0; } l.av += ((h - l.a) * 260 - l.av * 17) * dt; l.a += l.av * dt; }
+}
+export function kapiYeri(g, T) { const k = g.vk ?? g.k, dis = g.hz > 0.15 ? Math.sin((k * g.full) / 5 * Math.PI) * 0.8 : 0, tit = (g.sars || 0) * Math.sin(T * 70) * 1.5; return { y: g.y - g.full * k + dis, dx: tit + (g.hz > 0.15 ? Math.sin(T * 46) * 0.5 : 0) }; }
+// Kapının üstündeki çark ve zincirler: kapı kalktıkça döner
+export function carkCiz(c, g, ink, sun, y) {
+  const k = g.vk ?? g.k, x = g.x + g.w / 2, cy = g.y - 52, a = k * 9; c.save(); c.strokeStyle = rgb(sun, 0.3 + 0.35 * Math.min(1, g.hz || 0)); c.lineWidth = 1.5; c.beginPath(); c.arc(x, cy, 9, 0, TAU); for (let i = 0; i < 8; i++) { const b = a + i * TAU / 8; c.moveTo(x + Math.cos(b) * 9, cy + Math.sin(b) * 9); c.lineTo(x + Math.cos(b) * 12, cy + Math.sin(b) * 12); } for (let i = 0; i < 3; i++) { const b = a + i * TAU / 3; c.moveTo(x, cy); c.lineTo(x + Math.cos(b) * 8, cy + Math.sin(b) * 8); } c.stroke();
+  c.lineWidth = 1; for (const q of [-9, 9]) { const n = 7, f = ((k * g.full) % 6) / 6; c.beginPath(); for (let i = 0; i < n; i++) { const yy = cy + 6 + (i + (q < 0 ? 1 - f : f)) * 6; if (yy < g.y - 6) { c.moveTo(x + q + 1.3, yy); c.ellipse(x + q, yy, 1.3, 2.6, 0, 0, TAU); } } c.stroke(); } c.restore();
+}
+// Levhadan kapıya giden iz: basınca toprağın altından bir ışık koşar
+export function nabizCiz(R, c) { for (const q of R.nabiz || []) { const u = ez(Math.min(1, q.t / 0.55)), x = lerp(q.a, q.b, u), s = Math.sign(q.b - q.a) || 1, a = q.t < 0.55 ? 1 : 1 - (q.t - 0.55) / 0.45; c.save(); c.lineCap = 'round'; c.globalAlpha = a; lantern(c, x, groundY(R.L.pts, x) - 2, 15, '255,214,132'); c.globalAlpha = 1; for (let i = 0; i < 9; i++) { const xx = x - s * i * 7; if ((xx - q.a) * s < 0) break; const y = groundY(R.L.pts, xx) - 1.2; c.strokeStyle = `rgba(255,214,132,${a * 0.75 * (1 - i / 9)})`; c.lineWidth = 2.6 - i * 0.2; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx - s * 5, groundY(R.L.pts, xx - s * 5) - 1.2); c.stroke(); } c.restore(); } }

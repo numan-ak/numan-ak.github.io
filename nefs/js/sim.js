@@ -295,7 +295,7 @@ export class Sim {
     for (const g of this.gates) {
       const open = g.ids.every((i) => this.signals[i] || this.flags[i]), under = p.x + K.HW + 2 > g.x && p.x - K.HW - 2 < g.x + g.w;
       let prop = 0; if (!open) { for (const c of this.crates) if (c.x + c.w > g.x && c.x < g.x + g.w && Math.abs(c.y + c.h - g.y - g.full) < 8) prop = Math.max(prop, (c.h + 1) / g.full); for (const q of this.stones) if (!q.held && q.x > g.x - 5 && q.x < g.x + g.w + 5 && Math.abs(q.y - g.y - g.full) < 8) prop = Math.max(prop, 13 / g.full); } // altına konan şey kapıyı tutar
-      const k0 = g.k; g.k = open ? Math.min(1, g.k + dt / (g.rise || 0.5)) : under ? g.k : Math.max(Math.min(prop, g.k), g.k - dt / (g.slow || 0.9));
+      const k0 = g.k; g.k = open ? Math.min(1, g.k + dt / (g.rise || 0.75)) : under ? g.k : Math.max(Math.min(prop, g.k), g.k - dt / (g.slow || 0.9));
       if ((k0 === 0) !== (g.k === 0) && Math.abs(p.x - g.x) < 700) this.emit('gate', { open: g.k > 0, x: g.x });
       g.h = g.full * (1 - g.k);
     }
