@@ -60,7 +60,7 @@ export class Girl {
     if (p.low && p.ground) {
       if (p.hide) return { ...o, hip: -5.4 + br * 0.1, lean: 0.5, f1: [7.4, 0], f2: [-6.5, 0], h1: past ? [6.6, -14.4] : [7.5, -6], h2: [4.5, -8], z1: 0.5, head: 0.2 + Math.sin(t * 0.7) * 0.06, k: 8 };
       if (v > 6) return { ...o, hip: -8.8 + Math.sin(ph * 2 * TAU) * 0.4, lean: 1.02, f1: this.foot(ph, 0).map((q, i) => (i ? q * 0.7 : q + 1)), f2: this.foot(ph + 0.5, 0).map((q, i) => (i ? q * 0.7 : q + 1)), h1: [11 - Math.sin(ph * TAU) * 2.4, -4.5], h2: [9 + Math.sin(ph * TAU) * 2.4, -4], head: -0.1, k: 16 };
-      const w = ease(clamp(((p.kn || 0) - 0.5) / 1.1, 0, 1)); return { ...o, hip: lerp(-7.2, -6.6, w), lean: lerp(0.35, 1.5, w), f1: [lerp(6.5, -11.5, w), 0], f2: [lerp(-8, -13, w), 0], h1: [lerp(5, 13.5, w), lerp(-7, -0.6, w)], h2: [lerp(4, 13, w), lerp(-7, -0.6, w)], z1: 3, z2: -3, head: lerp(0.35, 1.55, w), k: 7 }; // diz çöker, alnını yere yaklaştırır
+      const w = ease(clamp(((p.kn || 0) - 0.08) / 0.5, 0, 1)); return { ...o, hip: lerp(-7.2, -6.6, w), lean: lerp(0.35, 1.5, w), f1: [lerp(6.5, -11.5, w), 0], f2: [lerp(-8, -13, w), 0], h1: [lerp(5, 13.5, w), lerp(-7, -0.6, w)], h2: [lerp(4, 13, w), lerp(-7, -0.6, w)], z1: 3, z2: -3, head: lerp(0.35, 1.55, w), k: 13 }; // diz çöker, alnını yere yaklaştırır
     }
     if (p.lured) return { ...o, lean: -0.1 + run * 0.1, hip: -15.4, f1: this.foot(ph, run), f2: this.foot(ph + 0.5, run), h1: [9, -21 + Math.sin(t * 3) * 0.6], h2: [6, -19], head: -0.2, k: 16 }; // eli ışığa uzanır
     if (s.belly) { const k = Math.min(1, s.belly.still / 3), w = 1 - k; return { ...o, rot: 0.25 * w + Math.sin(t * 0.8) * 0.08, hip: -14, lean: 0.5 * k, h1: [5 + w * Math.sin(t * 7) * 5, -18 - w * 9], h2: [4 - w * 9, -17 - w * Math.cos(t * 6) * 7], f1: [4 + w * Math.sin(t * 8) * 4, -5], f2: [1 - w * 5, -5], head: 0.4 * k, k: 7 }; }
@@ -72,6 +72,7 @@ export class Girl {
       const kx = Math.sin(t * 9), m = Math.min(1, v / 60);
       return { ...o, rot: 0.25 + m * 0.75, h1: [6 + 3 * Math.cos(t * 4.5), -27 + 6 * Math.sin(t * 4.5)], h2: [4 - 3 * Math.cos(t * 4.5), -18 - 5 * Math.sin(t * 4.5)], f1: [2 + kx * 3.5, 0], f2: [-2 - kx * 3.5, 1], head: -0.35 * m, k: 10 };
     }
+    if (!p.ground && s.doom) { const u = t * 11; return { ...o, rot: 1.42, lean: 0.12, hip: -15, h1: [9 + Math.cos(u) * 6, -27 + Math.sin(u) * 6], h2: [-4 + Math.cos(u + 2.2) * 6, -27 + Math.sin(u + 2.2) * 7], f1: [6 + Math.sin(u * 0.8) * 5, -4], f2: [-6 - Math.sin(u * 0.8) * 5, -2], head: -0.45, k: 7.5 }; } // kurtuluşu olmayan düşüş: çırpınır, yüzükoyun döner
     if (!p.ground) {
       const up = p.vy < 0, w = clamp((p.vy + 60) / 300, 0, 1); if (s.load) return { ...o, lean: 0.05, hip: -15, f1: [5, -4], f2: [-3, -1], h1: [8.4, -14], h2: [7.6, -12.6], z1: 1.6, z2: -1.6, k: 18 };
       return { ...o, lean: 0.12 * run, hip: -16, f1: up ? [lerp(2, 6.5, clamp(1 + p.vy / 300, 0, 1)), lerp(-1, -8, clamp(1 + p.vy / 300, 0, 1))] : [lerp(6.5, 5, w), lerp(-8, 0.6, w)], f2: up ? [-7, 1.5] : [lerp(-7, -1.5, w), lerp(1.5, -1.6, w)], h1: up ? [6, -20] : [lerp(6, 9.5, w), lerp(-20, -30, w)], h2: up ? [-6, -17] : [lerp(-6, -9, w), lerp(-17, -28, w)], head: lerp(-0.18, 0.3, w), k: 16 };
@@ -165,10 +166,15 @@ export class Girl {
     }
     this.was = held; this.wl = low; const a = 1 - Math.exp(-dt * 24); b.ch = lerp(b.ch, ch, a); b.sh = lerp(b.sh, sh, a); b.hd = lerp(b.hd, hd, a); b.lean = lerp(b.lean, lean, a); b.cheek = lerp(b.cheek, ck, a); b.dy = lerp(b.dy, dy, a);
   }
-  update(s, dt, t) {
+  // Zincire asılan da ipte sallanan gibi sarkar: aynı beden, aynı fizik
+  asili(s) {
+    const p = s.p; if (p.state !== 'hang' || !p.chain) return s; const c = p.chain, L = c.y1 - c.y0, r = (c.vr ||= { kind: 'rope', x: c.x, y0: c.y0, len: L + 8 }); r.th = c.th; r.om = c.om;
+    return Object.create(s, { p: { value: { ...p, state: 'climb', rope: r, rr: L + 2 + (c.yk || 0), rlen: 36, cl: 0, px: 0, vx: 0 } } });
+  }
+  update(s, dt, t) { s = this.asili(s);
     const p = s.p; this.low = s.breath === undefined ? 0 : 1 - s.breath / s.maxBreath; this.sg = p.face; this.breathe(s, dt, t);
     { let tx = null, ty = 0, fear = 0; const see = (x, y, r, f) => { const d = Math.hypot(x - p.x, y - p.y); if (d < r) { tx = x; ty = y; fear = Math.max(fear, f * (1 - d / r)); } };
-      if (s.L) { if (s.pro && s.pro.st !== 'say') see(s.pro.dx, p.y - 34, 500, 0); for (const q of s.L.lures) see(q.x, q.y, 260, 0); if (s.past) for (const q of s.L.dede) see(q.x, q.y - 34, 420, 0); if (s.shade) see(s.shade.x, s.shade.y - 20, 300, 1); if (s.nefs) see(s.nefs.x, s.nefs.y - 22, 460, 1); if (s.hunters) for (const h of s.hunters) if (h.st !== 'uyku' && h.st !== 'ozgur') see(h.x, h.y - 40, 420, 1); if (s.well?.on && !s.well.st) see(s.well.x, p.y - 30, 420, 1); if (s.fish?.on) see(s.fish.x, p.y, 420, 1); if (s.sur && t % 2.6 < 0.7) see(s.sur.x, p.y - 34, 460, 1); if (s.san?.bak) see(p.x + (Math.sin(t * 2.2) > 0 ? 90 : -90), p.y - 30, 300, 1); if (s.san?.k === 0) see(p.x + 60, p.y - 20, 300, 0); if (s.L.gece && !s.sabah) for (const q of s.L.gece.sonen) if (!s.said.has('s' + q.k)) see(q.x, q.y, 330, 0); }
+      if (s.L) { if (s.pro) see(s.L.pro.masa, p.y - 40, 150, 0); for (const q of s.L.lures) see(q.x, q.y, 260, 0); for (const q of s.L.sofralar) see(q.x, q.y - 4, 160, 0); if (s.shade) see(s.shade.x, s.shade.y - 20, 300, 1); if (s.nefs) see(s.nefs.x, s.nefs.y - 22, 460, 1); if (s.hunters) for (const h of s.hunters) if (h.st !== 'uyku' && h.st !== 'ozgur') see(h.x, h.y - 40, 420, 1); if (s.well?.on && !s.well.st) see(s.well.x, p.y - 30, 420, 1); if (s.fish?.on) see(s.fish.x, p.y, 420, 1); if (s.sur && t % 2.6 < 0.7) see(s.sur.x, p.y - 34, 460, 1); if (s.san?.bak) see(p.x + (Math.sin(t * 2.2) > 0 ? 90 : -90), p.y - 30, 300, 1); if (s.san?.k === 0) see(p.x + 60, p.y - 20, 300, 0); if (s.L.gece && !s.sabah) for (const q of s.L.gece.sonen) if (!s.said.has('s' + q.k)) see(q.x, q.y, 330, 0); }
       const dx = tx === null ? 0 : tx - p.x, front = dx * p.face > 0, up = tx === null ? 0 : clamp(Math.atan2(ty - (p.y - 28), Math.abs(dx) + 6), -0.6, 0.5); this.lk = lerp(this.lk || 0, front ? up * 0.8 : tx !== null ? -0.16 : 0, 1 - Math.exp(-dt * 5)); this.fear = lerp(this.fear || 0, fear, 1 - Math.exp(-dt * 4)); this.blink = (t % 4.3 < 0.13 || (t % 9.7 > 9.5)) && this.fear < 0.5; }
     this.nose = [5 + Math.sin(this.q ? this.q.lean : 0) * 13, -29.2 + (this.q ? (1 - Math.cos(this.q.lean)) * 12 + (this.q.hip + 15.5) : 0)];
     this.dt = dt; if (p.state === 'climb' && p.rope) this.dangle(p, dt); else this.hr = null;
@@ -218,17 +224,27 @@ export class Girl {
     const p = s.p, q = this.q, L = Math.sin(q.lean), C = Math.cos(q.lean), W = (x, y) => { const [X, Y] = this.toWorld(p, x, y); return X && { x: X, y: Y }; };
     const hip = [0, q.hip], neck = [L * 10.5, q.hip - C * 10.5], mid = (a, b2, k) => [(a[0] + b2[0]) / 2 + k, (a[1] + b2[1]) / 2];
     const pts = [[neck[0] + L * 4, neck[1] - 6.6], neck, hip, mid(neck, q.h1, -1), q.h1, mid(neck, q.h2, -1), q.h2, mid(hip, q.f1, 2), q.f1, mid(hip, q.f2, 2), q.f2].map(([x, y]) => W(x, y));
-    this.rd = pts.map((o, i) => { const j = (Math.random() - 0.5) * 30; return { ...o, px: o.x - (p.vx * 0.7 + kx * (1 - i * 0.04) + j) * 0.0166, py: o.y - (Math.min(200, p.vy) * 0.6 + ky) * 0.0166 }; });
-    this.bones = [[0, 1, 6.6], [1, 2, 10.5], [1, 3, 6.6], [3, 4, 6.6], [1, 5, 6.6], [5, 6, 6.6], [2, 7, 7.2], [7, 8, 7.2], [2, 9, 7.2], [9, 10, 7.2], [0, 2, 15.5, 0.25]];
+    const H = 1 / 120; this.rd = pts.map((o, i) => { const j = (Math.random() - 0.5) * 16, v = p.vx + kx * (i < 7 ? 1 : 0.45) + j, w = clamp(p.vy, -300, 520) + ky; return { ...o, px: o.x - v * H, py: o.y - w * H }; });
+    this.bones = [[0, 1, 6.6], [1, 2, 10.5], [1, 3, 6.6], [3, 4, 6.6], [1, 5, 6.6], [5, 6, 6.6], [2, 7, 7.2], [7, 8, 7.2], [2, 9, 7.2], [9, 10, 7.2]]; this.rside = Math.sign(this.face) || 1; this.rt0 = 0; this.ra = 0;
+    // kas belleği: ilk anda beden duruşunu korumaya çalışır, sonra bırakır
+    const n = this.rd[1], h = this.rd[2], ax = (h.x - n.x) / 10.5, ay = (h.y - n.y) / 10.5; this.shape = this.rd.map((o) => [(o.x - n.x) * ax + (o.y - n.y) * ay, (o.y - n.y) * ax - (o.x - n.x) * ay]);
   }
-  stepRag(s, dt, slow) {
-    const P = this.rd; dt = Math.min(dt, 0.022); const wat = s.waterAt;
-    for (const o of P) { const w = wat ? s.waterAt(o.x, o.y) : null, d = w ? 0.94 : 0.992, vx = (o.x - o.px) * d, vy = (o.y - o.py) * d; o.px = o.x; o.py = o.y; o.x += vx; o.y += vy + (w ? 40 : 780) * dt * dt; }
-    for (let k = 0; k < 7; k++) {
-      for (const [a, b, l, f = 1] of this.bones) { const A = P[a], B = P[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 0.01, c = ((d - l) / d) * 0.5 * f; A.x += dx * c; A.y += dy * c; B.x -= dx * c; B.y -= dy * c; }
-      this.pin?.(P);
-      for (const o of P) { const g = s.floorUnder(o.x, o.y - 5) - (o === P[0] ? 4.6 : o === P[2] || o === P[1] ? 2.6 : 1.4); if (this.nofloor) break; if (o.y - g > 30) o.x = o.px; else if (o.y > g) { o.y = g; o.px = o.x - (o.x - o.px) * 0.55; } }
+  stepRag(s, dt) { this.ra += Math.min(dt, 0.05); const H = 1 / 120; while (this.ra >= H) { this.ra -= H; this.rt0 += H; this.ragH(s, H); } }
+  ragH(s, H) {
+    const P = this.rd, sd = this.rside, wat = s.waterAt, tone = Math.max(0, 1 - this.rt0 / 0.45) ** 2 * 0.09;
+    for (const o of P) { const w = wat ? s.waterAt(o.x, o.y) : null, d = w ? 0.965 : 0.9965, vx = clamp((o.x - o.px) * d, -7, 7), vy = clamp((o.y - o.py) * d, -7, 7); o.px = o.x; o.py = o.y; o.x += vx; o.y += vy + (w ? 40 : 860) * H * H; }
+    // eklem sürtünmesi: komşu parçalar birbirinin hızına yaklaşır
+    for (const [a, b] of this.bones) { const A = P[a], B = P[b], dx = (B.x - B.px - A.x + A.px) * 0.025, dy = (B.y - B.py - A.y + A.py) * 0.025; A.px -= dx; A.py -= dy; B.px += dx; B.py += dy; }
+    if (tone > 0.001) { const n = P[1], h = P[2], l = Math.hypot(h.x - n.x, h.y - n.y) || 1, ax = (h.x - n.x) / l, ay = (h.y - n.y) / l; P.forEach((o, i) => { if (i === 1 || i === 2) return; const [u, v] = this.shape[i]; o.x += (n.x + u * ax - v * ay - o.x) * tone; o.y += (n.y + u * ay + v * ax - o.y) * tone; }); }
+    const far = (a, b, m) => { const A = P[a], B = P[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 0.01; if (d >= m) return; const c = ((d - m) / d) * 0.35; A.x += dx * c; A.y += dy * c; B.x -= dx * c; B.y -= dy * c; };
+    const hinge = (a, b, c, g) => { const A = P[a], B = P[b], C = P[c], ux = B.x - A.x, uy = B.y - A.y, l = Math.hypot(ux, uy) || 1, nx = -uy / l, ny = ux / l, off = (C.x - B.x) * nx + (C.y - B.y) * ny; if (off * g < 0) { C.x -= nx * off * 0.5; C.y -= ny * off * 0.5; B.x += nx * off * 0.25; B.y += ny * off * 0.25; } }; // diz ve dirsek ters bükülmez
+    for (let k = 0; k < 8; k++) {
+      for (const [a, b, l] of this.bones) { const A = P[a], B = P[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 0.01, c = ((d - l) / d) * 0.5; A.x += dx * c; A.y += dy * c; B.x -= dx * c; B.y -= dy * c; }
+      far(0, 2, 14.6); far(1, 7, 10); far(1, 9, 10); far(2, 8, 7.5); far(2, 10, 7.5); far(1, 4, 5.5); far(1, 6, 5.5); hinge(2, 7, 8, sd); hinge(2, 9, 10, sd); hinge(1, 3, 4, -sd); hinge(1, 5, 6, -sd);
+      this.pin?.(P, H, k);
+      if (this.nofloor) continue; for (let i = 0; i < 11; i++) { const o = P[i], g = s.floorUnder(o.x, o.y - 5) - (i === 0 ? 4.6 : i < 3 ? 2.8 : 1.5); if (o.y - g > 30) o.x = o.px; else if (o.y > g) { o.y = g; o.hit = 1; } }
     }
+    for (const o of P) if (o.hit) { o.hit = 0; o.px = o.x - (o.x - o.px) * 0.86; o.py = Math.max(o.py, o.y - 0.4); }
   }
   drawRag(ctx, ink, red, fade = 1, light = null) {
     const P = this.rd, st = (w, ...i) => { ctx.lineWidth = w; ctx.beginPath(); i.forEach((k, n) => (n ? ctx.lineTo(P[k].x, P[k].y) : ctx.moveTo(P[k].x, P[k].y))); ctx.stroke(); };
@@ -267,7 +283,7 @@ export class Girl {
       ctx.save(); ctx.globalAlpha *= al * k; ctx.drawImage(this.B, cx - 58, cy - 58, 116, 116); ctx.restore();
     }
   }
-  draw(ctx, s, ink, red, light) {
+  draw(ctx, s, ink, red, light) { s = this.asili(s);
     const p = s.p, q = this.q; if (!q) return;
     if (s.dead && s.cause === 'shade') ctx.globalAlpha *= 1 - ease(clamp((s.dead - 0.25) / 1.2, 0, 1));
     if (s.dead && this.rd) { this.tail(ctx, red, ink); this.lit(ctx, this.rd[1].x, this.rd[1].y, light, 0.8, (c) => this.drawRag(c, ink, red, s.cause === 'shade' ? Math.max(0, 1 - s.dead * 1.1) : 1, light)); return; }
