@@ -94,7 +94,8 @@ export function buildLevel() {
   mark('bridge1');
   e = b.x;
   solid(e, b.y, 48, 12, { look: 'stub', dir: 1 });
-  solid(e + 48, b.y, 372, 12, { t: 'past', look: 'bridge' });
+  for (let i = 0; i < 12; i++) solid(e + 48 + i * 31, b.y, 31, 12, { t: 'past', look: 'tas', sira: i }); // taşlar adım attıkça yerine konur
+  L.kopru = { x0: e, x1: e + 466, y: b.y, n: 12 };
   solid(e + 420, b.y, 46, 12, { look: 'stub', dir: -1 });
   L.spikes.push({ x0: e, x1: e + 466, y: b.y + 250 });
   b.step(250).flat(466).step(-250);
@@ -158,10 +159,10 @@ export function buildLevel() {
   mark('ball2');
   e = b.x;
   b.slope(90, 122).flat(385).slope(40, -40).step(-78); L.marks.mound = b.x + 36;
-  b.flat(72).step(78).slope(40, 40).flat(405).slope(50, -40).step(-82);
-  water(e, b.x, b.y + 9);
+  water(e, b.x, b.y + 9); b.flat(72); cp(-36); b.step(78).slope(40, 40).flat(405).slope(50, -40).step(-82);
   L.balls.push({ x: e + 272, y: b.y + 122 - 238, len: 200, r: 22, amp: 1.05, period: 3.8, phase: 0 });
-  L.balls.push({ x: e + 817, y: b.y + 122 - 238, len: 200, r: 22, amp: 1.05, period: 3.8, phase: Math.PI });
+  // Serbest gülle: itildikçe büyür, çıkışı kapatan duvarı yalnız o yıkar
+  solid(e + 989, b.y - 74, 28, 196, { look: 'orme', duvar: true }); L.gulle = { x: e + 817, y: b.y + 122 - 238, len: 200, r: 22, duvar: e + 989, zemin: b.y + 122 }; L.marks.gulle = e + 566; L.marks.gulleR = b.x;
   goat(b.x + 220, b.y);
 
   // Batan ışıklar: yıldız, ay ve güneş köprü kurar, sonra batar
@@ -504,9 +505,7 @@ export function buildLevel() {
   solid(e, ey - 960, 22, 890, { look: 'tower' });
   solid(e + 192, ey - 960, 22, 960, { look: 'tower' });
   solid(e + 128, ey - 270, 64, 12, { look: 'ledge' });
-  solid(e + 22, ey - 530, 64, 12, { look: 'ledge' });
-  solid(e + 128, ey - 790, 64, 12, { look: 'ledge' });
-  L.checkpoints.push({ x: e + 70, y: ey }, { x: e + 164, y: ey - 270, r: 30 }, { x: e + 54, y: ey - 530, r: 30 }, { x: e + 164, y: ey - 790, r: 30 });
+  L.checkpoints.push({ x: e + 70, y: ey }, { x: e + 164, y: ey - 270, r: 30 }, { x: e + 164, y: ey - 270, r: 30 }, { x: e + 164, y: ey - 270, r: 30 }); L.kule = { x0: e + 22, x1: e + 192, alt: ey - 292, ust: ey - 966 };
   water(e - 260, e + 760, ey - 966, { inv: true, tower: true });
   b.flat(214).step(-960).flat(520);
   L.finale = { x: e + 430, y: ey - 960 };
@@ -521,20 +520,20 @@ export function buildLevel() {
   // Eski odaların ipuçları
   for (const [id, name, ...h] of [
     ['pool1', 'İlk su', 'Yüzmeyi bilmiyorsun. Suyu değil, nefesini tut.'], ['pool2', 'Ada', 'Karşıya tek nefeste varamazsan ortada soluklan.'],
-    ['bridge1', 'Köprü', 'Köprü artık yok. Ama bir zamanlar vardı.'], ['bridge2', 'Yarım köprü', 'Yarısı dünde, yarısı bugünde.', 'Ortadaki ayağın üstünde nefesini bırak.'],
+    ['bridge1', 'Köprü', 'Köprü artık yok. Ama bir zamanlar vardı.', 'Taşlar bir bir yerine konuyor. Koşana yetişemezler.'], ['bridge2', 'Yarım köprü', 'Yarısı dünde, yarısı bugünde.', 'Ortadaki ayağın üstünde nefesini bırak.'],
     ['yard', 'Avlu', 'Su bir duvar olduğu kadar bir merdivendir.', 'Sandığı kuru avluda sağ duvara it, üstüne çık, sonra nefesini bırak.'],
-    ['ball', 'Gülle', 'Ritmi nefesini tutmadan da duyabilirsin.', 'Gülle sana doğru yükselirken altından geç.'], ['ball2', 'İki gülle', 'Aradaki tümsekte soluklan.'],
+    ['ball', 'Gülle', 'Ritmi nefesini tutmadan da duyabilirsin.', 'Gülle sana doğru yükselirken altından geç.'], ['ball2', 'Duvar', 'Gülleden hep kaçtın. Bir kere de sen itsen?', 'İt, dönerken eğil, üstünden geçince arkasından yine it. Her itişte daha uzağa varır.'],
     ['sky', 'Işıklar', 'Işığın üstünde yürüyen, ışıkla birlikte batar.', 'Acele etme. Hepsi batana kadar bekle.'],
     ['chase', 'Göl', 'Durma. Uzun boşlukta eskiden bir kalas vardı.', 'Sonunda kaçacak yer kalmayacak. Belki de kaçmak gerekmiyordur.'], ['lure', 'Çan', 'Sudaki, sese gider.', 'Çanı çal, tümseğe kadar tek nefeste koş, soluklan, devam et.'],
     ['lock', 'Savak', 'Su iki seviyede durabilir.', 'Sandığı kuru dipte sağ duvara it, üstüne çık, bırak, yükselince zincire zıpla.'], ['press', 'Tokmaklar', 'Bugün çamur var, geçmişte tokmak. Aradaki boşluklar güvenli.'],
     ['swim1', 'Kuru göl', 'Artık su geçmişte. Nefesini tutunca yüzersin.'], ['swim2', 'Derin yamaç', 'Tek nefes yetmez. Duvardaki rafta soluklan.'],
-    ['loop', 'Dönen yol', 'Kaç kere aynı ağacın yanından geçtin?', 'Aradığın ileride değilse nerede olabilir?'], ['gece', 'Gece', 'Gördüğün her ışık, sen varınca sönüyor.', 'Karanlıkta koşma. Dur, eğil, bekle. Sonra gördüğünü unutmadan yürü.', 'Son boşlukta ayağa kalkarsan yol da söner.'], ['tower', 'Saat kulesi', 'Raflar soldan sağa, sağdan sola. Her rafta soluklan.'],
+    ['loop', 'Dönen yol', 'Kaç kere aynı ağacın yanından geçtin?', 'Aradığın ileride değilse nerede olabilir?'], ['gece', 'Gece', 'Gördüğün her ışık, sen varınca sönüyor.', 'Karanlıkta koşma. Dur, eğil, bekle. Sonra gördüğünü unutmadan yürü.', 'Son boşlukta ayağa kalkarsan yol da söner.'], ['tower', 'Saat kulesi', 'Buradan yukarısı tek nefese sığmıyor. Suda yalnız değilsin.', 'Çırpınırsan uzaklaşır. Raftan suya gir, bütün tuşları bırak, yalnız nefesini tut.'],
     ['ev', 'Sıcak ev', 'Burada çözülecek bir şey yok.', 'Işık gerçekten içeriden mi geliyor?'], ['alkis', 'Alkış', 'Durduklarında arkana bakma.', 'Koş. Boşlukların kenarında yavaşlama.'],
   ]) L.rooms.push({ x0: L.marks[id] - 200, id, name, h });
   // Bulmacanın bütün parçaları aynı karede görünsün diye kameranın geri çekildiği yerler
   const M = L.marks; L.views.push({ x0: M.sinek + 60, x1: M.sinekR - 40, z: 0.7, dy: -34 }, { x0: M.tohum + 40, x1: M.tohumU + 40, z: 0.82, dy: -40 }, { x0: M.deve + 220, x1: M.deveR - 60, z: 0.86, dy: -16 }, { x0: M.kursu + 120, x1: M.kursuR, z: 0.66, dy: -30 }, { x0: M.arzu + 100, x1: M.arzuR, z: 0.9, dy: 0 }, { x0: -5600, x1: -4000, z: 0.98, dy: 8 }, { x0: M.asans - 40, x1: M.asansR + 160, z: 0.74, dy: -36 }, { x0: M.yem - 20, x1: M.yemR, z: 0.76, dy: 0 }, { x0: M.winch - 60, x1: M.winchR + 40, z: 0.74, dy: -10 }, { x0: M.golge1 - 420, x1: M.golge1R + 20, z: 0.8, dy: -14 }, { x0: M.golge2 - 100, x1: M.golge2R, z: 0.74, dy: 0 }, { x0: M.golge3 - 60, x1: M.golge3R, z: 0.86, dy: 0 }, { x0: M.kapan - 20, x1: M.kapanR, z: 0.84, dy: 0 }, { x0: M.ladder - 20, x1: M.ladderR + 40, z: 0.76, dy: -60 }, { x0: M.climb1 + 20, x1: M.climb1R + 40, z: 0.86, dy: -34 }, { x0: M.swing1 - 60, x1: M.swing1R + 30, z: 0.84, dy: -6 }, { x0: M.swing2 - 60, x1: M.swing2R + 30, z: 0.78, dy: -6 }, { x0: M.esik - 40, x1: M.esikR + 20, z: 0.86, dy: 0 }, { x0: M.late - 40, x1: M.lateR + 10, z: 0.8, dy: 0 }, { x0: M.load2 + 120, x1: M.load2R + 20, z: 0.9, dy: 0 });
   // Yol boyunca kurulmuş sofralar: nereye varsa biri ondan önce hazırlamıştır
-  L.sofralar = [[M.isle + 520, 'Burada da ekmek sıcak.'], [M.bridge2 + 800, 0], [M.ball2 + 1060, 0], [M.lure + 1300, 'Yine benden önce kurulmuş.'], [M.echo1 + 250, 0], [M.echo2 + 330, 0], [M.swing2R + 70, 0], [M.wish1 + 60, 0], [M.ladderR + 170, 'Aç kaldığım hiçbir yer olmamış.'], [M.wish2 + 420, 0], [M.swim1R + 90, 0], [M.deepR + 210, 'Beni bekliyormuş.']].map(([x, text]) => ({ x, y: groundY(b.pts, x), text }));
+  L.sofralar = [[M.isle + 520, 'Burada da ekmek sıcak.'], [M.bridge2 + 800, 0], [M.gulleR + 105, 0], [M.lure + 1300, 'Yine benden önce kurulmuş.'], [M.echo1 + 250, 0], [M.echo2 + 330, 0], [M.swing2R + 70, 0], [M.wish1 + 60, 0], [M.ladderR + 170, 'Aç kaldığım hiçbir yer olmamış.'], [M.wish2 + 420, 0], [M.swim1R + 90, 0], [M.deepR + 210, 'Beni bekliyormuş.']].map(([x, text]) => ({ x, y: groundY(b.pts, x), text }));
   // Aslan: kuyuya gelmeden çok önce uzakta görünür, sen durunca o da durur
   L.uzakAslan = [M.bridge2 + 760, M.load2 - 200, M.golge1 - 230, M.gaflet + 60].map((x) => ({ x, y: groundY(b.pts, x) }));
   // Gölgenin uzaktan göründüğü yerler. Her bölümde biraz daha geç kaybolur

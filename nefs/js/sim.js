@@ -84,12 +84,12 @@ export class Sim {
     for (const [i, a, b] of SKY) if (t > a && t < b) return { i, k: (t - a) / (b - a) };
     return t > SKY_END ? { i: 3, k: 1 } : { i: -1, k: 0 };
   }
-  active(o) { if (o.agac !== undefined) return agacVar(this, o); if (o.nur) return this.nur > 0.3; if (o.light !== undefined) return this.skyPhase().i === o.light; return !o.t || (o.t === 'past') === this.past; }
+  active(o) { if (o.sira !== undefined) return this.past && this.kpr > o.sira; if (o.duvar) return !this.flags.duvar; if (o.agac !== undefined) return agacVar(this, o); if (o.nur) return this.nur > 0.3; if (o.light !== undefined) return this.skyPhase().i === o.light; return !o.t || (o.t === 'past') === this.past; }
   waterAt(x, y) {
     for (const w of this.L.waters) if (x > w.x0 && x < w.x1 && w.cur < w.floor - 0.5 && y > w.cur && y <= w.floor + 2) return w;
     return null;
   }
-  ballPos(b) {
+  ballPos(b) { if (b.duvar) { const a = this.gul.a; return { x: b.x + Math.sin(a) * b.len, y: b.y + Math.cos(a) * b.len, a }; }
     const a = Math.sin((this.time * 2 * Math.PI) / b.period + b.phase) * b.amp;
     return { x: b.x + Math.sin(a) * b.len, y: b.y + Math.cos(a) * b.len, a };
   }

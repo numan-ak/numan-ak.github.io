@@ -3,5 +3,5 @@ Kenney (https://kenney.nl): Impact Sounds ve RPG Audio paketleri.
 OpenGameArt (https://opengameart.org) yazarları: rüzgâr, su, zincir, böcek, kuş, kalp.
 Derleme: game-sound-effects 0.2.5 npm paketi (https://github.com/ChrisWu132/game-sfx). Kesildi, filtrelendi, tek dosyada birleştirildi.
 Kızın nefesi, bölüm tınıları (b0..b9), gerilim katmanları (g0..g9) ve sineğin vızıltısı bu oyun için kodla üretildi.
-ElevenLabs (https://elevenlabs.io), ücretli plan: soz.mp3 içindeki anlatan ve jenerik sesi, m0..m3, ms ve son (müzik), can.mp3 (deve, fırtına, ağaç, çark, karınca, ağ, kum, aslan, balık, kapı, kâse).
+ElevenLabs (https://elevenlabs.io), ücretli plan: soz.mp3 içindeki anlatan ve jenerik sesi, m0..m3, ms ve son (müzik), can.mp3 (deve, fırtına, ağaç, çark, karınca, ağ, kum, aslan, balık, kapı, kâse, taş, yıkım, gülle).
 ElevenLabs, ücretsiz plan: soz.mp3 içindeki fısıltı ve vicdan sesi, a0..a9 (ortamlar), gecmis.mp3, ek.mp3 (canavar, sel, soluk), ney.mp3. Ticari kullanımdan önce şartlara bakın: https://elevenlabs.io/terms-of-use

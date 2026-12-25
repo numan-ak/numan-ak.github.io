@@ -8,6 +8,7 @@ export function canliBas(s) {
   s.sinek = L.sinek ? { x: L.sinek.hx, y: L.sinek.hy - 40, vx: 0, vy: 0, st: 'uzak', t: 0, muhur: { x: L.sinek.hx, y: L.sinek.hy, st: 0, vy: 0 }, ag: 1 } : null;
   s.karinca = L.karinca ? { sak: 0, gor: 0 } : null;
   s.deve = L.deve ? { x: L.deve.x0 + 90, y: L.deve.y, k: 0, st: 'bekler', t: 0, i: 0, v: 0, yol: 0, fir: 0, ik: 0, bin: 0 } : null; s.kum = 0;
+  s.kpr = s.kprT = 0; s.gul = { a: 0, w: 0, it: 0, n: 0 }; s.tb = { y: 0, k: 0, d: 0, tas: false, var: false };
 }
 // Ağaca bağlı dal ve gövde yalnız ağaç büyümüşse, yalnız bugün vardır
 export const agacVar = (s, o) => { const q = s.tohum[o.agac]; return q.st === 2 && q.yer === o.yer && q.k >= 1 && !s.past; };
@@ -26,7 +27,38 @@ export function canliEl(s, e) { // el: tohumu alır, diker, söker
 export function canliAdim(s, inp, dt) {
   const L = s.L, p = s.p;
   for (const q of s.tohum) { if (q.st === 1) { q.x = p.x + p.face * 6; q.y = p.y - 14; } else if (q.st === 2 && !s.past && q.k < 1) { if (!q.k) s.emit('buyur', { x: q.x, soy: q.soy }); q.k = Math.min(1, q.k + dt / 1.7); } }
+  kopru(s, dt); gulle(s, inp, dt); kule(s, inp, dt);
   if (s.sinek) sinek(s, dt); if (s.karinca) karinca(s, dt); if (s.deve) deve(s, inp, dt);
+}
+// Köprü: her taş, geleceği adımdan az önce yerine konur. Koşan boşluğa basar
+function kopru(s, dt) {
+  const D = s.L.kopru, p = s.p; if (!s.past || p.x < D.x0 - 90 || p.x > D.x1 + 40) { s.kpr = s.kprT = 0; return; }
+  s.kprT += dt; const k = Math.min(D.n, Math.max(0, (s.kprT - 0.25) * 3.1)); if ((k | 0) > (s.kpr | 0)) s.emit('taskondu', { i: k | 0, x: D.x0 + 48 + (k | 0) * 31 - 15 }); s.kpr = k;
+}
+// Serbest gülle: giderken itilir, gelirken ezer, eğilenin üstünden geçer. Yeterince büyüyünce duvarı yıkar
+function gulle(s, inp, dt) {
+  const G = s.L.gulle, g = s.gul, p = s.p; if (Math.abs(p.x - G.x) > 700) return;
+  g.w += -2.73 * Math.sin(g.a) * dt; g.w *= 1 - 0.018 * dt; g.a += g.w * dt; g.it = Math.max(0, g.it - dt); g.gec = Math.max(0, (g.gec || 0) - dt);
+  const x = G.x + Math.sin(g.a) * G.len, y = G.y + Math.cos(g.a) * G.len, v = g.w * G.len * Math.cos(g.a);
+  if (!s.flags.duvar && x + G.r > G.duvar && g.w > 0) { if (g.w * G.len > 45) { s.flags.duvar = true; g.w *= 0.35; s.emit('yikildi', { x: G.duvar + 14, y, z: G.zemin }); } else { g.w *= -0.4; g.c = (g.c || 0) + 1; s.emit('degdi', { x: G.duvar, y }); } }
+  if (p.state !== 'free' || s.dead || p.y < G.zemin - 60) return;
+  if (g.it > 0.62 && !p.low && Math.abs(p.x - x) < 70) p.push = true;
+  const h = s.h, cx = clamp(x, p.x - 6, p.x + 6), cy = clamp(y, p.y - h, p.y), d = Math.hypot(cx - x, cy - y) - G.r, dir = Math.sign(x - p.x) || 1, uz = v * dir; // uz > 0: kızdan uzaklaşıyor
+  if (p.low || !p.ground) { if (d < -2 && Math.abs(v) > 150) vur(); return; }
+  const bas = (inp.x || 0) * dir > 0.2;
+  if (bas && uz > -40 && d < (uz > 40 ? 32 : 5) && y + G.r > p.y - 34) { p.push = true; if (g.it <= 0) { g.w += dir * 0.54; g.it = 1.1; g.n++; s.emit('itti', { x: x - dir * G.r, n: g.n }); } }
+  if (d < -1) { if (uz < -150) vur(); else if (uz < -45 && g.gec <= 0) { g.gec = 1; p.stun = 0.8; p.vx = Math.sign(v) * 150; g.w *= 0.75; s.breath = Math.max(0.3, s.breath - 1); s.emit('graze', { x: cx, y: cy, d: Math.sign(v) }); } else { p.x -= dir * Math.min(60 * dt, -d); if (p.vx * dir > 0) p.vx *= 0.5; } }
+  else if (d < 26 && Math.abs(v) > 90 && !(g.yel > s.time)) { g.yel = s.time + 1; s.emit('whoosh', { x, d: Math.sign(v), k: 1 - d / 30 }); }
+  function vur() { p.vx = clamp(v * 0.9, -240, 240); p.vy = -70 - Math.abs(v) * 0.25; s.hitAt = { x: cx, y: cy }; s.die('ball'); }
+}
+// Kulede balık: çırpınandan uzak durur, kendini bırakanı yukarı taşır
+function kule(s, inp, dt) {
+  const D = s.L.kule, q = s.tb, p = s.p, ic = s.past && p.swim && p.x > D.x0 - 4 && p.x < D.x1 + 4 && p.y < D.alt && p.y > D.ust + 34;
+  if (!ic) { q.k = Math.max(0, q.k - dt * 1.4); q.d = 0; q.tas = false; if (q.k > 0) q.y += 60 * dt; return; }
+  if (q.k <= 0) { q.y = p.y + 260; s.emit('balikgel', {}); } q.k = Math.min(1, q.k + dt * 1.6);
+  const cirp = Math.abs(inp.x || 0) > 0.2 || inp.jump; q.d = cirp ? 0 : q.d + dt; if (cirp && q.tas) s.emit('balikkac', {});
+  const hedef = q.d > 0.3 ? p.y + 30 : p.y + 170; q.y += clamp(hedef - q.y, -330 * dt, 210 * dt); q.tas = q.d > 0.3 && q.y - p.y < 38;
+  if (q.tas) { if (!q.var) { q.var = true; s.emit('baliktasi', {}); } p.vy = -205; p.vx += (clamp((D.x0 + D.x1) / 2 - p.x, -40, 40) * 2 - p.vx) * Math.min(1, dt * 4); }
 }
 // Sinek: yaklaşandan kaçar, ekmeğe konar. Ağa takılınca kaptığını düşürür
 function sinek(s, dt) {

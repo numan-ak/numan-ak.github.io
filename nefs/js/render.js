@@ -2,7 +2,7 @@ import { VIEW } from './ekran.js';
 import { groundY, kaziklar } from './level.js';
 import { Hayvan, hayvanCiz } from './hayvan.js';
 import { evArka, yerSofrasi, fener } from './ev.js';
-import { agaclar, makine, sinekCiz, karincalar, deveCiz, uzakAslan, evAgi } from './canliciz.js';
+import { agaclar, makine, sinekCiz, karincalar, deveCiz, uzakAslan, evAgi, tasCiz, duvarCiz, moloz, gulleCiz, kuleBalik } from './canliciz.js';
 import { rng, person, lantern, goat, house, minaret, poplar, crane, pylon, excavator, cart, wreck, catfish, line, disc, hoard, crowd, arches, frame, head } from './art.js';
 import { Girl } from './girl.js';
 import { Post } from './post.js';
@@ -465,6 +465,8 @@ export class Renderer {
       const g = c.createLinearGradient(0, y - 3, 0, y + hh * 5); g.addColorStop(0, css(col, 0.55 * a)); g.addColorStop(1, css(col, 0)); c.save(); c.globalCompositeOperation = 'lighter'; if (i < 3) { c.fillStyle = g; c.fillRect(x, y, w, hh * 5); } c.fillStyle = css(col, a); c.fillRect(x, y, w, i === 3 ? 1.5 : 2.2); c.restore(); c.fillStyle = c.strokeStyle = inkS; return;
     }
     if (o.look === 'lintel') { c.fillRect(x, y, w, h); c.fillRect(x - 9, y + h - 12, w + 18, 12); c.fillRect(x - 6, y, w + 12, 10); for (let q = y + 26; q < y + h - 20; q += 31) { c.fillStyle = css(pal[1], 0.07); c.fillRect(x + 2, q, w - 4, 1.4); c.fillStyle = inkS; } return; }
+    if (o.look === 'tas') { tasCiz(this, c, o, inkS, pal, this.T); return; }
+    if (o.look === 'orme') { duvarCiz(this, c, o, inkS, pal); return; }
     if (o.look === 'slate') { c.fillRect(x, y, w, h); return; }
     if (o.look === 'beam') { c.fillRect(x, y, w, h); for (const q of [x + 6, x + w - 14]) c.fillRect(q, y - 70, 8, 72); c.beginPath(); for (let q = x; q < x + w; q += 40) { c.moveTo(q, y); c.lineTo(q + 20, y - 24); c.lineTo(q + 40, y); } c.lineWidth = 2; c.stroke(); return; }
     if (o.look === 'block') { c.fillRect(x, y, w, h); c.fillRect(x - 3, y, w + 6, 6); return; }
@@ -726,6 +728,7 @@ export class Renderer {
     c.fillStyle = ink; c.fillRect(-q.w / 2, -q.h / 2, q.w, q.h + 1); c.strokeStyle = hi; c.lineWidth = 1.2; c.strokeRect(-q.w / 2 + 3, -q.h / 2 + 3, q.w - 6, q.h - 6); line(c, 1.2, -q.w / 2 + 3, -q.h / 2 + 3, q.w / 2 - 3, q.h / 2 - 3); c.restore();
   }
   machines(c, x0, x1, t, ink, pal, T) {
+    { const G = this.L.gulle; if (G.x > x0 - 400 && G.x < x1 + 300 && (t === 'past') === this.s.past) { gulleCiz(this, c, ink, pal, T); c.fillStyle = ink; moloz(this, c, ink, pal, T); } }
     if (t === 'past') {
       for (const b of this.L.balls) if (b.x > x0 - 240 && b.x < x1 + 240) {
         const q = this.s.ballPos(b); c.strokeStyle = c.fillStyle = ink; line(c, 2, b.x, b.y, q.x, q.y); disc(c, q.x, q.y, b.r); disc(c, q.x - Math.sin(q.a) * b.r, q.y - Math.cos(q.a) * b.r, 5);
@@ -751,9 +754,10 @@ export class Renderer {
   cracks(c, x0, x1, col) { c.strokeStyle = col; c.lineWidth = 0.8; c.beginPath(); for (let k = Math.floor(x0 / 24); k < x1 / 24; k++) { const r = rng(((k % 40) + 40) % 40), x = k * 24 + r() * 10, y = groundY(this.L.pts, x) + 3; c.moveTo(x, y); c.lineTo(x + (r() - 0.5) * 9, y + 6 + r() * 9); c.lineTo(x + (r() - 0.5) * 16, y + 16 + r() * 12); } c.stroke(); }
 
   calmFish(c, col, T) {
+    kuleBalik(this, c, col, T);
     c.fillStyle = c.strokeStyle = col;
     // Kovalayan balık: son sularda artık peşinde değil, altında yüzer
-    { const s = this.s, p = s.p, w = s.past && p.x > this.L.marks.swim1 - 80 && this.L.waters.find((q) => q.inv && q.x0 >= this.L.marks.swim1 - 5 && p.x > q.x0 - 40 && p.x < q.x1 + 40), d = clamp(T - (this.sT ?? T), 0, 0.05); this.sT = T; this.sak = clamp((this.sak || 0) + (w ? d * 0.8 : -d * 2), 0, 1);
+    { const s = this.s, p = s.p, w = s.past && p.x > this.L.marks.swim1 - 80 && this.L.waters.find((q) => q.inv && !q.tower && q.x0 >= this.L.marks.swim1 - 5 && p.x > q.x0 - 40 && p.x < q.x1 + 40), d = clamp(T - (this.sT ?? T), 0, 0.05); this.sT = T; this.sak = clamp((this.sak || 0) + (w ? d * 0.8 : -d * 2), 0, 1);
       if (w) { if (this.sw !== w) { this.sw = w; this.skx = p.x - 240; this.sky = p.y + 120; } const v = p.x + 26 * Math.sin(T * 0.35) - this.skx; this.skx += v * d * 0.9; this.sky += (Math.min(p.y + 96 + 10 * Math.sin(T * 0.6), groundY(this.L.pts, this.skx) - 34) - this.sky) * d * 1.2; if (Math.abs(v) > 6) this.skd = Math.sign(v); }
       if (this.sak > 0.01 && this.sw) { const w = this.sw; c.save(); c.beginPath(); c.rect(w.x0, w.cur, w.x1 - w.x0, 900); c.clip(); c.globalAlpha = 0.8 * this.sak; catfish(c, this.skx, this.sky, T * 0.55, { scale: 0.8, dir: this.skd || 1 }); c.restore(); } }
   }

@@ -95,4 +95,7 @@ export const SOZ = {
   "Bakmazlar mı deveye, nasıl yaratılmış?": [220.556, 3.017, "can"],
   "Andolsun incire ve zeytine.": [223.673, 2.49, "can"],
   "Bir Numan Ak oyunu.": [226.263, 1.56, "can"],
+  "Bastığım her yere bir taş konmuş.": [227.923, 2.957, "ic"],
+  "Beni ezen, yolumu açtı.": [230.98, 2.53, "ic"],
+  "Çırpınınca kaçtı. Durunca taşıdı.": [233.61, 3.32, "ic"],
 };

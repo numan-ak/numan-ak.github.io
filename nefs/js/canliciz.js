@@ -1,5 +1,6 @@
 // Canlıların çizimi: ağaçlar, koca makine, sinek, ağ, karınca kervanı, deve ve kum
-import { lantern, line, disc, rng } from './art.js';
+import { groundY } from './level.js';
+import { lantern, line, disc, rng, catfish } from './art.js';
 import { Hayvan, hayvanCiz } from './hayvan.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, t) => a + (b - a) * t, ez = (k) => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); };
 const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`, mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
@@ -87,4 +88,35 @@ export function uzakAslan(R, c, x0, x1, pal, T, dt) {
 }
 export function evAgi(c, x, y, r, T, sun) { // yıkılan evin çatısında: evlerin en çürüğü
   c.save(); c.strokeStyle = rgb(sun, 0.4); c.lineWidth = 0.7; const n = 9; for (let i = 0; i < n; i++) { const a = (i / (n - 1)) * Math.PI / 2 + Math.sin(T + i) * 0.006; line(c, 0.7, x, y, x + Math.cos(a) * r, y + Math.sin(a) * r); if (i) for (let k = 1; k < 9; k++) { const b = ((i - 1) / (n - 1)) * Math.PI / 2, q = (k / 9) * r; c.beginPath(); c.moveTo(x + Math.cos(b) * q, y + Math.sin(b) * q); c.quadraticCurveTo(x + Math.cos((a + b) / 2) * q * 0.9, y + Math.sin((a + b) / 2) * q * 0.9, x + Math.cos(a) * q, y + Math.sin(a) * q); c.stroke(); } } c.restore();
+}
+
+// ── Güçlenen odalar: yerine konan taşlar, itilen gülle, taşıyan balık
+const yaz = (k) => 1 - (1 - k) ** 3;
+export function tasCiz(R, c, o, ink, pal, T) { // taş uçurumdan dönerek yükselir, yerine oturunca durur
+  const s = R.s, k = s.kpr - o.sira + 1.15; if (k <= 0) { if (s.past) { const y = o.y + 214 + Math.sin(T * 0.9 + o.sira * 2.1) * 5; c.save(); c.globalAlpha *= 0.35; c.translate(o.x + 16, y); c.rotate(Math.sin(T * 0.5 + o.sira) * 0.35 + o.sira); c.fillRect(-15, -8, 30, 16); c.restore(); } return; }
+  const e = yaz(clamp(k / 1.15, 0, 1)), y = lerp(o.y + 214, o.y, e), a = (1 - e) * (o.sira % 2 ? 2.4 : -2.1), son = clamp((k - 1.15) * 3, 0, 1), vur = Math.sin(son * Math.PI) * 1.6;
+  c.save(); c.translate(o.x + 15.5, y + 8 + vur); c.rotate(a); c.beginPath(); c.moveTo(-15.8, -8); c.lineTo(15.8, -8); c.lineTo(13.2 - (o.sira % 3), 9 + (o.sira % 2) * 4); c.lineTo(-12.6 + (o.sira % 2) * 2, 11 - (o.sira % 3) * 2); c.closePath(); c.fill();
+  c.strokeStyle = rgb(pal[3], 0.35 + 0.4 * (1 - son)); c.lineWidth = 1; c.beginPath(); c.moveTo(-15, -7.6); c.lineTo(15, -7.6); c.stroke(); c.restore();
+}
+export function duvarCiz(R, c, o, ink, pal) { // örme duvar ve yıkıldıktan sonra kalan taşlar
+  const s = R.s, G = s.L.gulle; if (!s.flags.duvar) {
+    c.fillRect(o.x, o.y, o.w, o.h); c.fillRect(o.x - 4, o.y - 5, o.w + 8, 7); c.strokeStyle = rgb(pal[3], 0.16); c.lineWidth = 1; c.beginPath(); for (let i = 0, y = o.y + 13; y < o.y + o.h; y += 14, i++) { c.moveTo(o.x + 1, y); c.lineTo(o.x + o.w - 1, y); const m = o.x + (i % 2 ? 9 : 19); c.moveTo(m, y); c.lineTo(m, y - 14); } c.stroke();
+    const n = Math.min(3, s.gul.c || 0); if (n) { c.strokeStyle = rgb(pal[3], 0.5); c.lineWidth = 1.2; c.beginPath(); const y = G.y + 126; for (let i = 0; i < n * 3; i++) { const a = i * 2.2; c.moveTo(o.x + 3, y); c.lineTo(o.x + 3 + (8 + (i % 3) * 5), y + Math.sin(a) * (14 + i * 4)); } c.stroke(); } }
+}
+export function moloz(R, c, ink, pal, T) { // düşen taşlar: kendi ağırlıklarıyla savrulur, yerde kalır
+  const s = R.s, G = s.L.gulle; if (!s.flags.duvar) { R.moloz = null; return; }
+  if (!R.moloz) { R.moloz = []; for (let i = 0; i < 26; i++) { const r = Math.random, y = G.zemin - 186 + (i / 26) * 180, d = 1 - Math.abs(y - G.y - 126) / 170; R.moloz.push({ x: G.duvar + 4 + r() * 20, y, vx: 60 + d * 190 * (0.5 + r()), vy: -40 - d * 130 * r(), a: r() * 6, w: (r() - 0.5) * 12, b: 7 + r() * 8, h: 6 + r() * 5, dur: false }); } }
+  const dt = clamp(T - (R.moT ?? T), 0, 0.05); R.moT = T;
+  for (const q of R.moloz) { if (!q.dur) { q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.a += q.w * dt; const g = groundY(s.L.pts, q.x) - q.h * 0.4; if (q.y > g && q.vy > 0) { q.y = g; if (q.vy < 70) { q.dur = true; } else { q.vy *= -0.28; q.vx *= 0.45; q.w *= 0.4; } } } c.save(); c.translate(q.x, q.y); c.rotate(q.a); c.fillRect(-q.b / 2, -q.h / 2, q.b, q.h); c.restore(); }
+  c.fillRect(G.duvar + 2, G.zemin - 12, 24, 14);
+}
+export function gulleCiz(R, c, ink, pal, T) {
+  const s = R.s, G = s.L.gulle, g = s.gul, x = G.x + Math.sin(g.a) * G.len, y = G.y + Math.cos(g.a) * G.len; c.strokeStyle = c.fillStyle = ink;
+  c.lineWidth = 5; c.beginPath(); c.moveTo(G.x - 46, G.y - 6); c.lineTo(G.x + 46, G.y - 6); c.moveTo(G.x - 40, G.y - 6); c.lineTo(G.x - 64, G.y - 330); c.moveTo(G.x + 40, G.y - 6); c.lineTo(G.x + 64, G.y - 330); c.stroke();
+  const n = 15; c.lineWidth = 1.6; for (let i = 0; i < n; i++) { const k = (i + 0.5) / n; c.save(); c.translate(lerp(G.x, x, k * 0.89), lerp(G.y, y, k * 0.89)); c.rotate(-g.a); c.beginPath(); c.ellipse(0, 0, i % 2 ? 1.2 : 2.8, 6.6, 0, 0, 7); c.stroke(); c.restore(); }
+  c.beginPath(); c.arc(x, y, G.r, 0, 7); c.fill(); c.beginPath(); c.arc(x - Math.sin(g.a) * G.r, y - Math.cos(g.a) * G.r, 5, 0, 7); c.fill(); c.fillStyle = rgb(pal[3], 0.17); c.beginPath(); c.ellipse(x - G.r * 0.35, y - G.r * 0.4, G.r * 0.35, G.r * 0.25, -0.5, 0, 7); c.fill();
+}
+export function kuleBalik(R, c, col, T) {
+  const s = R.s, q = s.tb; if (q.k < 0.01 || !s.past) return; const D = s.L.kule, x = lerp((D.x0 + D.x1) / 2, s.p.x, q.tas ? 0.9 : 0.4); R.kbx = lerp(R.kbx ?? x, x, 0.08);
+  c.save(); c.fillStyle = c.strokeStyle = col; c.beginPath(); c.rect(D.x0 - 1, D.ust, D.x1 - D.x0 + 2, 1000); c.clip(); c.globalAlpha = 0.9 * q.k; catfish(c, R.kbx, q.y + 34, T * (q.tas ? 1.5 : 0.7), { scale: 0.86, dir: 1, rot: -Math.PI / 2 + Math.sin(T * 0.8) * 0.05 }); c.restore();
 }
