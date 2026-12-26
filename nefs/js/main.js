@@ -56,7 +56,7 @@ const flow = (dt) => { focus += ((sv.wait && (cur || hear > clk + 0.4) ? 0.68 : 
 // Vuruş anında zaman kısa süre ağırlaşır
 const hush = () => (sim.dead ? (sim.dead < 0.3 ? 0.42 : 0.92) : 1);
 const seen = new Set(), once = (k, m, ms) => { if (!seen.has(k)) { seen.add(k); think(m, ms); } };
-setTimeout(() => fetch('snd/soz.mp3?v=25').catch(() => {}), 600); // ilk cümle hazır olsun
+setTimeout(() => fetch('snd/soz.mp3?v=26').catch(() => {}), 600); // ilk cümle hazır olsun
 // Nefes tutulunca su çekilir, bırakılınca geri dolar; içinde yüzülen sularda tersi olur
 const suSesi = (tut) => { const w = L.waters.find((q) => !q.her && sim.p.x > q.x0 - 260 && sim.p.x < q.x1 + 260 && Math.abs((q.top ?? 0) - sim.p.y) < 420); if (w) au.can(tut !== !!w.inv ? 'cekil' : 'dolar', 0.55, { at: 0.1, bus: au.air }); };
 const buzz = (p) => { if (inp.isTouch && !sv.calm) navigator.vibrate?.(p); };
