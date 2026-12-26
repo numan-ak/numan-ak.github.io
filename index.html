@@ -1169,16 +1169,13 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .pkc-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
   .pkc-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45));pointer-events:none}
   .pkc-play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:grid;place-items:center;color:#03140c;background:#2ef59a;box-shadow:0 0 0 8px rgba(46,245,154,.16),0 10px 30px rgba(0,0,0,.45);opacity:0;transform:scale(.85);transition:.25s var(--ease);z-index:2}
-  .pkc-stage:hover .pkc-play,.pkc-hit:focus-visible .pkc-play{opacity:1;transform:none}
-  .pkc-hit{position:absolute;inset:0;z-index:2;display:block}
+  .pkc-stage:hover .pkc-play,.pkc-hit:focus-visible .pkc-play{transform:scale(1.06)}
+  .pkc-hit{position:absolute;inset:0;z-index:2;display:block;width:100%;border:0;padding:0;margin:0;background:transparent;cursor:pointer;color:inherit;font:inherit}
   .pkc-hit:focus-visible{outline:2px solid #2ef59a;outline-offset:-2px}
-  .pkc-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#03100a}
-  .pkc-hasvid .pkc-vid{display:block}.pkc-hasvid .pkc-cv{display:none}
-  .pkc-hasvid .pkc-play{opacity:.0}.pkc-hasvid .pkc-stage:hover .pkc-play{opacity:.92}
-  .pkc-snd{position:absolute;right:10px;top:10px;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(46,245,154,.45);background:rgba(3,16,10,.72);color:#cfffe9;cursor:pointer;backdrop-filter:blur(4px)}
-  .pkc-snd:hover{background:rgba(46,245,154,.18)}.pkc-snd:focus-visible{outline:2px solid #2ef59a;outline-offset:2px}
-  .pkc-snd .w{display:none}.pkc-snd[aria-pressed="true"] .w{display:inline}.pkc-snd[aria-pressed="true"] .x{display:none}
-  .pkc-snd[hidden]{display:none}.pkc-hasvid .pkc-tag{display:none}
+  .pkc-hit .pkc-play{opacity:1;transform:none}
+  .pkc-cap{position:absolute;left:50%;top:calc(50% + 44px);transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:.06em;color:#cfffe9;background:rgba(3,16,10,.72);border:1px solid rgba(46,245,154,.35);padding:4px 10px;border-radius:999px}
+  .pkc-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;background:#03100a;z-index:3}
+  .pkc-playing .pkc-vid{display:block}.pkc-playing .pkc-hit,.pkc-playing .pkc-tag{display:none}.pkc-playing .pkc-stage::after{display:none}
   .pkc-tag{position:absolute;left:12px;bottom:10px;z-index:2;font-size:11px;color:rgba(207,255,240,.6);letter-spacing:.04em}
   .pkc-body{padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
   .pkc-eye{display:flex;align-items:center;gap:10px;margin:0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -4453,9 +4450,9 @@ function pgCard(T){var sv=pgSave(),dn=pgDay(),me='',stars=0,done=0,todo=true;
   var cont=sv&&sv.open>1;
   if(cont)me='<p class="pkc-me"><span>'+T('Kaldığın yer','Where you left off')+'</span><b>'+T('Bölüm ','Level ')+Math.min(40,sv.open)+'</b><i>★ '+stars+'/120</i><i>'+done+'/40 '+T('bölüm','levels')+'</i><i>Σ '+(sv.deaths||0)+' '+T('ölüm','deaths')+'</i></p>';
   return '<div class="pgame2">'
-   +'<div class="pkc-stage"><canvas class="pkc-cv" aria-hidden="true"></canvas><video class="pkc-vid" muted loop playsinline preload="none" poster="/assets/paket-teaser.jpg" aria-hidden="true"><source src="/assets/paket-teaser-'+L('tr','en')+'.mp4" type="video/mp4"></video>'
-   +'<a class="pkc-hit" href="/paket/" data-pg="sahne" aria-label="'+L('Paket\'i oyna','Play Paket')+'"><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>'
-   +'<button class="pkc-snd" type="button" data-pg="ses" aria-pressed="false" aria-label="'+L('Tanıtımın sesini aç','Unmute the trailer')+'"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="pkc-tag mono">numan-ak.github.io/paket</span></div>'
+   +'<div class="pkc-stage"><canvas class="pkc-cv" aria-hidden="true"></canvas><video class="pkc-vid" playsinline preload="none" poster="/assets/paket-teaser.jpg"><source src="/assets/paket-teaser-'+L('tr','en')+'.mp4" type="video/mp4"></video>'
+   +'<button class="pkc-hit" type="button" data-pg="tanitim" aria-label="'+L('Tanıtım videosunu oynat','Play the trailer')+'"><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-cap mono">'+L('Tanıtımı izle','Watch the trailer')+' · 0:24</span></button>'
+   +'<span class="pkc-tag mono">numan-ak.github.io/paket</span></div>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('Tarayıcı oyunu · çevrimdışı çalışır','Browser game · works offline')+'</p>'
    +'<h4 class="pkc-h"><img src="/paket/icon-192.png?v=2" alt="" width="42" height="42" loading="lazy"><b>Paket</b> <span>'+T('güvenlik duvarından kaç','escape the firewall')+'</span></h4>'
    +'<p class="pkc-desc">'+T('Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla, çıkışa ulaş. Her bölüm bir çözücüyle geçilebilir olduğu kanıtlanarak oyuna girdi; zorluk ortadan başlayıp neredeyse imkânsıza çıkıyor.','You are a data packet. Grab every key without touching a red scanner and reach the exit. Every level was proven beatable by a solver before it shipped; difficulty climbs from tricky to nearly impossible.')+'</p>'
@@ -4467,15 +4464,12 @@ function pgCard(T){var sv=pgSave(),dn=pgDay(),me='',stars=0,done=0,todo=true;
    +'<a class="pkc-gh mono" href="https://github.com/numan-ak/paket" target="_blank" rel="noopener" data-pg="github">'+T('kaynak kod','source')+' ↗</a></div></div></div>';}
 function pgInit(root){var a=$('.pgame2',root);if(!a)return;
   a.addEventListener('click',function(e){var l=e.target.closest('[data-pg]');if(l&&typeof gcEvent==='function')gcEvent('oyun/siteden/'+l.dataset.pg,'paket '+l.dataset.pg);});
-  var vid=$('.pkc-vid',a),snd=$('.pkc-snd',a);
-  var LL=function(x,y){return (document.documentElement.lang||'').indexOf('tr')===0?x:y;};
-  if(vid&&!reduce&&vid.canPlayType('video/mp4')){a.classList.add('pkc-hasvid');
-    var vis=false,go=function(){if(vis&&!document.hidden){var p=vid.play();if(p&&p.catch)p.catch(function(){});}else vid.pause();};
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;go();});},{threshold:.35}).observe(vid);else{vis=true;go();}
-    document.addEventListener('visibilitychange',go);
-    snd.addEventListener('click',function(e){e.preventDefault();vid.muted=!vid.muted;snd.setAttribute('aria-pressed',vid.muted?'false':'true');snd.setAttribute('aria-label',vid.muted?LL('Tanıtımın sesini aç','Unmute the trailer'):LL('Tanıtımın sesini kapat','Mute the trailer'));if(!vid.muted){vis=true;go();}});
-    return;}
-  if(snd)snd.hidden=true;
+  /* the play button opens the trailer in the card, with sound; when it ends the drawn demo comes back. The game itself opens from "Play". */
+  var vid=$('.pkc-vid',a),hit=$('.pkc-hit',a);
+  if(vid&&hit){var stopV=function(){a.classList.remove('pkc-playing');vid.pause();vid.controls=false;};
+    hit.addEventListener('click',function(){a.classList.add('pkc-playing');vid.controls=true;vid.muted=false;try{vid.currentTime=0;}catch(e){}var p=vid.play();if(p&&p.catch)p.catch(function(){stopV();});});
+    vid.addEventListener('ended',stopV);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!vid.paused)vid.pause();});},{threshold:.2}).observe(vid);}
   var cv=$('.pkc-cv',a),c=cv.getContext('2d');if(!c)return;
   /* the little level: 16×9 cells, a packet threads two patrolling scanners and a turning pair, takes two keys, exits */
   var GW=16,GH=9,way=[[1.5,4.5],[4.5,4.5],[4.5,1.6],[8.5,1.6],[8.5,7.4],[12.5,7.4],[12.5,4.5],[14.6,4.5]],keys=[[8.5,1.6],[12.5,7.4]],SPD=3.2,seg=[],L=0;
