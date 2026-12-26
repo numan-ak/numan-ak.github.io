@@ -5,7 +5,7 @@ const INK = '#0b0705', H = 196;
 
 const buhar = (c, x, y, T, a = 1) => { c.save(); c.strokeStyle = 'rgba(255,232,198,1)'; c.lineCap = 'round'; for (let i = 0; i < 3; i++) { const u = (T * 0.33 + i / 3) % 1; c.globalAlpha = a * Math.sin(u * Math.PI) * 0.24; c.lineWidth = 1 + u * 2.2; c.beginPath(); const yy = y - u * 24, d = Math.sin(T * 1.3 + i * 2 + u * 5) * 3 * u; c.moveTo(x + (i - 1) * 3, yy); c.quadraticCurveTo(x + (i - 1) * 3 + d + 2, yy - 5, x + (i - 1) * 3 + d - 1, yy - 10); c.stroke(); } c.restore(); };
 
-function sofra(c, x, y, T, pk, w) { // geçmişe bakınca kap kacak kendiliğinden yerine iner
+export function sofra(c, x, y, T, pk, w) { // geçmişe bakınca kap kacak kendiliğinden yerine iner
   const el = (i) => { const k = ez(clamp((w - i * 0.22) / 1.1, 0, 1)); return pk > 0.01 ? (1 - k) * -46 * pk + Math.sin(T * 1.6 + i) * 1.4 * (1 - k) * pk : 0; };
   c.fillStyle = c.strokeStyle = INK; c.lineCap = 'round'; line(c, 4.4, x - 40, y, x - 37, y - 31); line(c, 4.4, x + 40, y, x + 37, y - 31); c.fillRect(x - 47, y - 36, 94, 5.4);
   c.fillStyle = '#5a2320'; c.beginPath(); c.moveTo(x - 45, y - 36.6); c.lineTo(x + 45, y - 36.6); c.lineTo(x + 47, y - 24); for (let i = 0; i < 9; i++) c.quadraticCurveTo(x + 42 - i * 10.4, y - 20, x + 37 - i * 10.4, y - 24.6); c.closePath(); c.fill(); c.strokeStyle = 'rgba(255,206,150,.4)'; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x - 45, y - 36.8); c.lineTo(x + 45, y - 36.8); c.stroke();

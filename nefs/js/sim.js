@@ -1,6 +1,9 @@
 // Oyunun saf benzetimi: ekran, ses ve ağdan habersizdir; Node içinde de çalışır.
 import { groundY } from './level.js';
 import { canliBas, canliAdim, canliEl, agacVar, gulle, gulleEl } from './canli.js';
+import { damlaBas, damlaAdim, damlaVar, damlaBolge } from './damla.js';
+import { yuvaBas, yuvaAdim } from './yuva.js';
+import { sahneBas, sahneAdim } from './sahne.js';
 import { avcilar, tikirti } from './avci.js';
 
 export const K = {
@@ -9,14 +12,8 @@ export const K = {
   LOADJ: [1, 0.72], LOADV: [1, 0.66], DRAG: 50, // taş taşırken zıplama ve hız; sandık çekme hızı
 };
 // Her ölümün kendi süresi vardır; bir saniyeden sonra zıplamak beklemeyi keser
-export const DUR = { fish: 2.7, beast: 3.5, spike: 2.6, drown: 2.9, ball: 2, press: 2.1, crush: 2.2, shade: 2.4, vex: 2.8, maw: 2.1, fall: 2, uyku: 4.4, buried: 2, trap: 2.2 };
-export const SKY = [7, 8, 13]; // yıldızın, ayın, güneşin gökte kalışı
-// Sahte sonların yazıları: [an, süre, küçük, büyük]
-export const SAN = [
-  [[5, 4, '', 'Bir Numan AK oyunu'], [10.4, 3.4, 'Arayan', 'Nefes'], [15.2, 3.4, 'Bulan', 'Nefes'], [20, 5, '', 'Son']],
-  [[4.2, 2.3, 'Çalışan', 'Nefes'], [7.4, 2.2, 'Kazanan', 'Nefes'], [10.4, 2.1, 'Alkışlanan', 'Nefes'], [13.2, 2.2, 'Alkışlayan', 'Nefes']],
-  [[8, 5.5, '', 'Son']],
-];
+export const DUR = { fish: 2.7, beast: 3.5, spike: 2.6, drown: 2.9, ball: 2, press: 2.1, crush: 2.2, shade: 3, vex: 2.8, maw: 2.1, fall: 2, uyku: 4.4, buried: 2, trap: 2.2 };
+export const SKY = [9, 10, 13]; // yıldızın, ayın, güneşin gökte kalışı
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const toward = (v, t, d) => (v < t ? Math.min(t, v + d) : Math.max(t, v - d));
 
@@ -71,7 +68,7 @@ export class Sim {
     this.scales = this.L.scales.map((q) => { const m = (s) => ({ x: s.x, w: s.w, y: q.y, h: 10, dy: 0, look: 'pan', plat: true }); return { ...q, d: 0, A: m(q.a), B: m(q.b) }; });
     this.slabs = this.L.slabs.map((s) => ({ ...s, look: 'slab', t: undefined, age: 0, gone: 0 })); this.dooms = this.L.dooms.map((d) => ({ ...d, on: 0, cy: d.y - 420 })); this.vex = 0; this.said = new Set(); this.lamp = 0; this.lampT = 0; this.well = { st: 0, t: 0, x: this.L.well.x - 640, on: false };
     this.rec = null; this.echo = null; this.driven = false; this.trail = null; this.shade = null; this.nefs = null; this.whole = this.L.stalks.some((q) => q.son && this.p.x > q.c);
-    canliBas(this); this.ropes = this.L.ropes.map((r) => ({ ...r, th: 0, om: 0 }));
+    canliBas(this); damlaBas(this); yuvaBas(this); sahneBas(this); this.ropes = this.L.ropes.map((r) => ({ ...r, th: 0, om: 0 }));
     this.finale = 0; this.finaleHeld = 0;
     this.san = null; this.sur = null; this.nur = 0; this.sabah = cp >= 0 && at.x > this.L.gece.son; this.gok = { st: 'bekle', t: 0, i: -1, k: 0 }; this.belly = null; this.loops = 0; this.loopOpen = cp >= 0 && at.x > this.L.loop.x0 + this.L.loop.len; this.far = -1e9;
   }
@@ -87,13 +84,14 @@ export class Sim {
   gokler(dt) {
     const p = this.p, S = this.L.sky, g = this.gok, A = S.ada; if (!(p.x > S.x0 && p.x < S.x1 + 40)) { if (p.x < S.x0 && g.st !== 'cizgi') this.gok = { st: 'bekle', t: 0, i: -1, k: 0 }; return; }
     g.t += dt; const yer = !p.ground || Math.abs(p.y - S.y) > 3 ? -1 : p.x < S.x0 + 66 ? 0 : p.x > A[0][0] - 6 && p.x < A[0][1] + 6 ? 1 : p.x > A[1][0] - 6 && p.x < A[1][1] + 6 ? 2 : -1;
-    if (g.st === 'bekle') { if (yer >= 0 && g.t > (g.i < 0 ? 0.9 : 3.4)) { g.st = 'dogdu'; g.i = yer; g.k = 0; this.emit('sky', { from: -1, to: yer }); } }
+    if (g.st === 'bekle') { if (yer >= 0 && g.t > (g.i < 0 ? 0.9 : 2.8)) { g.st = 'dogdu'; g.i = yer; g.k = 0; g.uz = 0; this.emit('sky', { from: -1, to: yer }); } }
     else if (g.st === 'dogdu') {
-      const vardi = g.i < 2 && yer === g.i + 1; g.k += (dt / SKY[g.i]) * (vardi ? 2 : 1); if (g.i === 2) g.k = Math.max(g.k, clamp((p.x - A[1][1]) / (S.x1 - A[1][1]), 0, 1) / 0.64);
+      const bas = g.i === 0 ? S.x0 + 60 : A[g.i - 1][1], son = g.i === 2 ? S.x1 : A[g.i][0], ilk = p.x - bas, yolu = clamp(ilk / (son - bas), 0, 1); g.k = Math.max(g.k + dt / SKY[g.i], g.i === 2 ? yolu / 0.5 : yolu * 0.93); g.uz = Math.max(g.uz || 0, ilk); if (yolu >= 1 && yer === g.i + 1) g.k += dt * 0.5; // her adımda biraz daha batar, vardığında söner
+      if (g.i < 2) { const o = this.L.solids.find((q) => q.light === g.i); o.x = bas + clamp(g.uz - 34, 0, son - bas - 40); o.w = son - o.x; } // yol, geçilen yerden silinir
       if (g.k >= 1) { const i = g.i; g.st = i === 2 ? 'gece' : 'bekle'; g.t = 0; this.emit('sky', { from: i, to: -1 }); }
     } else if (g.st === 'gece' && g.t > 6.5) { g.st = 'cizgi'; this.emit('sky', { from: -1, to: 3 }); }
   }
-  active(o) { if (o.sira !== undefined) return this.past && this.kpr > o.sira; if (o.duvar) return !this.flags.duvar; if (o.agac !== undefined) return agacVar(this, o); if (o.nur) return this.nur > 0.3; if (o.light !== undefined) return this.skyPhase().i === o.light; return !o.t || (o.t === 'past') === this.past; }
+  active(o) { if (o.damla !== undefined) return damlaVar(this, o); if (o.sira !== undefined) return this.past && this.kpr > o.sira; if (o.duvar) return !this.flags.duvar; if (o.agac !== undefined) return agacVar(this, o); if (o.nur) return this.nur > 0.3; if (o.light !== undefined) return this.skyPhase().i === o.light; return !o.t || (o.t === 'past') === this.past; }
   waterAt(x, y) {
     for (const w of this.L.waters) if (x > w.x0 && x < w.x1 && w.cur < w.floor - 0.5 && y > w.cur && y <= w.floor + 2) return w;
     return null;
@@ -154,6 +152,7 @@ export class Sim {
     if (p.bound) { // vesvese kilitler: ne yürünür ne nefes tutulur. Yalnız sığınılır
       p.bound += dt; inp = { x: 0, y: inp.y, hold: false }; if (p.kn > 0.3) { p.bound = 0; this.vex = 0; this.emit('sigin'); } else if (p.bound > 11) { this.die('vex'); return; }
     }
+    if (this.L.damla && (inp.y || 0) < -0.4 && !inp.x && inp.jump && damlaBolge(this)) inp = { ...inp, jump: false }; // burada yukarı bakılır
     this.holding(inp, dt);
     if (this.dead) return;
     this.hands(inp, dt);
@@ -169,7 +168,7 @@ export class Sim {
     else if (p.state === 'deve') { /* deve taşır */ }
     else if (p.state === 'climb') this.climb(inp, dt);
     else this.move(inp, dt);
-    if (!this.dead) gulle(this, inp, dt); if (!this.dead) this.world(dt);
+    if (!this.dead) gulle(this, inp, dt); if (!this.dead) this.world(dt, inp);
   }
 
   // ── Saklambaç: oyunun ilk ve son sahnesi aynı yerdir. n 1: başı, n 2: sonu
@@ -202,32 +201,23 @@ export class Sim {
   // ── Buldum sanmak: oyun üç kez bitmiş gibi yapar. k 0: rahatlık, 1: alkış, 2: vazgeçmek
   sanBas(k) { this.san = { k, t: 0, i: 0, fresh: false }; const p = this.p; if (this.past) this.setPast(false); p.vy = 0; p.face = 1; this.breath = this.maxBreath; this.emit('san', { k }); }
   sanStep(inp, dt) {
-    const q = this.san, p = this.p, t = (q.t += dt), S = SAN[q.k]; p.vx = toward(p.vx, 0, 300 * dt); p.x += p.vx * dt; p.jheld = !!inp.jump;
+    const q = this.san, p = this.p, t = (q.t += dt); p.vx = toward(p.vx, 0, 300 * dt); p.x += p.vx * dt; p.jheld = !!inp.jump;
     if (q.k === 2 && t > 1.2) { p.low = true; p.kn += dt; }
-    while (q.i < S.length && t >= S[q.i][0]) { this.emit('sanyaz', { k: q.k, d: S[q.i][1], a: S[q.i][2], b: S[q.i][3] }); q.i++; }
     const any = !!(inp.hold || inp.x || inp.jump || inp.act); if (!any) q.fresh = true; let end = false;
-    if (q.k === 0) { if (t > 19) this.breath = this.maxBreath * clamp(1 - (t - 19) / 8, 0, 1); end = t > 27 || (q.fresh && inp.hold && t > 3); }
-    else if (q.k === 1) { if (t < 15.6 && (q.a = (q.a || 0) - dt) < 0) { q.a = 0.05; this.emit('alkis', { v: clamp(t / 3, 0, 1) }); } if (t > 15.6 && !q.dur) { q.dur = t; this.emit('dondu'); } if (t > 17.8 && !q.bak) { q.bak = t; this.emit('baktilar'); } end = t > 19.6; }
-    else end = t > 30 || (t > 15 && q.fresh && any);
-    if (end) { this.san = null; this.sandi.add(q.k); p.low = false; p.kn = 0; if (q.k === 2) p.face = -1; if (q.k === 0) this.emit('gasp'); this.emit('sanbit', { k: q.k }); }
+    if (t > 3 && !q.ner) { q.ner = 1; this.emit('nefesin'); } end = t > 6.4 || (t > 3.6 && q.fresh && any); // vazgeçer; ama nefesi vazgeçmez
+    if (end) { this.san = null; this.sandi.add(q.k); p.low = false; p.kn = 0; if (q.k === 2) p.face = -1; this.emit('sanbit', { k: q.k }); }
   }
   // Alkışlayan kalabalık, alkış bitince peşine düşer
   sanma(dt) {
-    const p = this.p, [A, B] = this.L.sanma;
-    if (p.x > A.x - 34 && p.x < A.x + 90 && p.ground && !this.sandi.has(0)) return this.sanBas(0);
-    if (p.x > B.x && p.x < B.x1) {
-      if (!this.sandi.has(1)) { if (p.ground) this.sanBas(1); return; }
-      if (!this.kacti && !this.sur) { this.sur = { x: p.x - 250, t: 0 }; this.emit('kos'); }
-    }
-    const s = this.sur; if (s) { s.t += dt; s.x += Math.min(123, 40 + s.t * 90) * dt; s.x = Math.max(s.x, p.x - 150); if (s.x > p.x - 9) { this.die('shade'); return; } if (p.x > B.x1) { this.sur = null; this.kacti = true; this.emit('dagildi', { x: s.x }); } }
+    yuvaAdim(this, dt); if (!this.dead) sahneAdim(this, dt);
   }
   // Balığın karnı: çırpındıkça kararır, durunca açılır
   inBelly(inp, dt) {
     const b = this.belly, p = this.p; b.t += dt; b.dx = (b.dx || 0) * 0.985 + (inp.x || 0) * 0.4 * dt;
-    const busy = !!(inp.x || inp.jump || inp.hold);
-    b.still = busy ? Math.max(0, b.still - dt * 2.5) : b.still + dt; b.strug = busy ? b.strug + dt : b.strug;
+    const busy = !!(inp.x || inp.jump), o = b.still; // Yunus gibi: çırpınana karanlık, nefesini tutup teslim olana yol
+    b.still = busy ? Math.max(0, b.still - dt * 2.5) : b.still + dt * (inp.hold ? 1.5 : 1); if (o < 1.6 && b.still >= 1.6) this.emit('tasiniyor'); b.strug = busy ? b.strug + dt : b.strug;
     p.vx = p.vy = 0; p.ground = false; this.setPast(false); this.breath = this.maxBreath;
-    if (b.still > 5 && b.t > 6) { const o = this.L.chase.out; Object.assign(p, { x: o.x, y: o.y, fall: o.y, ground: true, state: 'free', face: 1, ride: null }); this.belly = null; this.emit('bellyout'); }
+    if (b.still > 5.4 && b.t > 6) { const o = this.L.chase.out; Object.assign(p, { x: o.x, y: o.y, fall: o.y, ground: true, state: 'free', face: 1, ride: null }); this.belly = null; this.emit('bellyout'); }
   }
 
   setPast(v) {
@@ -261,7 +251,7 @@ export class Sim {
   holding(inp, dt) {
     const p = this.p;
     if (this.finale) { // kulede su yükselir, sonra ilk sahneye dönülür
-      this.finale += dt; if (inp.hold !== undefined) this.setPast(!!inp.hold); this.breath = this.maxBreath; if (this.finale > 9) this.startPro(2); return;
+      this.finale += dt; if (inp.hold !== undefined) this.setPast(!!inp.hold); this.breath = this.maxBreath; { const f = this.finale; if (f - dt < 4.6 && f >= 4.6) this.emit('kandil'); } if (this.finale > 9.6) this.startPro(2); return;
     }
     if (!inp.hold) { if (this.breath > 0.8) this.spent = false; }
     const want = !!inp.hold && !this.spent && this.breath > 0;
@@ -334,9 +324,9 @@ export class Sim {
       const on = this.levers.find((l) => l.id === q.id).on, he = on ? q.y1 : q.y0; q.v = Math.min(q.v === undefined ? 0 : q.v + 90 * dt, 46, Math.sqrt(180 * Math.abs(he - q.y)) + 3); const y = toward(q.y, he, q.v * dt); if (y === q.y) { if (q.mv) this.emit('liftstop', { x: q.x }); q.mv = false; q.dy = 0; q.v = 0; continue; }
       if (y > q.y && p.x + K.HW > q.x && p.x - K.HW < q.x + q.w && p.y > q.y + 11 && p.y - K.H < y + 11) { q.dy = 0; continue; } if (!q.mv) this.emit('winch', { x: q.x }); q.mv = true; this.shiftPan(q, y);
     }
-    const ku = this.kur; if (ku && Math.abs(ku.x - p.x) < 900) { // kürsü: dik duranı yükseltir, eğileni indirir
-      const inn = p.x + K.HW > ku.x && p.x - K.HW < ku.x + ku.w, on = p.ground && inn && Math.abs(p.y - ku.y) < 3, under = !on && p.x > ku.x - 8 && p.y > ku.y0 + 12 && p.x < ku.x + ku.w + 300, tgt = on ? (p.low ? ku.y0 + ku.dn : ku.y0 - ku.up) : under ? ku.y0 + ku.dn : ku.y0, y = toward(ku.y, tgt, (on ? (p.low ? 58 : 66) : 280) * dt);
-      if (y !== ku.y && !(under && y < ku.y)) { if (!ku.mv) this.emit('winch', { x: ku.x }); ku.mv = true; this.shiftPan(ku, y); if (y === ku.y0 - ku.up) this.emit('yuksek', { x: ku.x }); } else { ku.mv = false; ku.dy = 0; }
+    const ku = this.kur; if (ku && Math.abs(ku.x - p.x) < 900) { // kürsü: baktırdıkça batırır, secde edeni yükseltir
+      const inn = p.x + K.HW > ku.x && p.x - K.HW < ku.x + ku.w, on = p.ground && inn && Math.abs(p.y - ku.y) < 3, under = !on && p.x > ku.x - 8 && p.y > ku.y0 + 12 && p.x < ku.x + ku.w + 300, ust = p.x > ku.x + ku.w && p.y < ku.y0 - 40, dur = (ku.dur = on && !p.low && Math.abs(p.vx) < 25 ? (ku.dur || 0) + dt : 0), tgt = on ? (!p.low && dur < (ku.y < ku.y0 - 30 ? 1.4 : 0.5) ? ku.y : p.low ? (p.kn > 0.45 ? ku.y0 - ku.up : ku.y) : ku.y0 + ku.dn) : ust ? ku.y0 - ku.up : ku.y0, y = toward(ku.y, tgt, (on ? (p.low ? 62 : ku.y < ku.y0 - 4 ? 34 : 24) : 120) * dt);
+      if (y !== ku.y && !(under && y < ku.y && p.y > ku.y + 4)) { if (!ku.mv) this.emit('winch', { x: ku.x }); ku.mv = true; this.shiftPan(ku, y); if (y === ku.y0 - ku.up && on) this.emit('yuksek', { x: ku.x }); if (y === ku.y0 + ku.dn && on) this.emit('dip', { x: ku.x }); } else { ku.mv = false; ku.dy = 0; }
     }
     for (const c of this.L.belts) if (this.active(c)) {
       for (const o of this.crates) if (this.over(c, o.x + o.w / 2, o.y + o.h)) this.pushCrate(o, c.v * dt);
@@ -419,15 +409,21 @@ export class Sim {
     if (this.lamp === 2) this.lampT = Math.min(1, this.lampT + dt / 2.4);
     if (this.lamp === 1) for (const q of lm.beasts) if (Math.abs(p.x - q.x) < 24 && p.y > lm.y - 66) this.die('beast');
     for (const s of this.slabs) {
-      if (s.gone) { s.gone += dt; continue; }
+      if (s.gone) { s.gone += dt; continue; } if (s.in) { this.indir(s, dt); continue; }
       if (p.ground && Math.abs(p.y - s.y) < 3 && p.x + K.HW > s.x && p.x - K.HW < s.x + s.w) { if (!s.age) this.emit('crack', { x: p.x, y: s.y }); s.age += dt * (this.load ? 30 : 1); }
       else if (s.age) s.age += dt;
-      if (s.age > s.hold) { s.gone = 0.001; this.emit('collapse', { x: s.x + s.w / 2, y: s.y, w: s.w }); }
+      if (s.age > s.hold && s.kok) { s.in = 0.001; s.y0 = s.y; this.emit('cozul', { x: s.x + s.w / 2, y: s.y, w: s.w }); } else if (s.age > s.hold) { s.gone = 0.001; this.emit('collapse', { x: s.x + s.w / 2, y: s.y, w: s.w }); }
     }
     for (const d of this.dooms) {
       if (!d.on && p.x > d.x0 + 26 && p.x < d.x1 && Math.abs(p.y - d.y) < 60 && p.y <= d.y + 2) { d.on = this.time; this.emit('doom', { x: p.x }); }
       if (d.on && this.time - d.on > 0.35) { const o = d.cy; d.v = (d.v || 1180) + K.G * dt; d.cy = Math.min(d.y, d.cy + d.v * dt); if (d.cy >= d.y && o < d.y) this.emit('doomhit', { x: (d.x0 + d.x1) / 2 }); if (d.cy > p.y - K.H && p.y <= d.y + 2 && p.x + K.HW > d.x0 && p.x - K.HW < d.x1) this.die('crush'); }
     }
+  }
+  // Çatlayan zemin düşmez: kökler tutar, ağır ağır indirir. O sırada yukarıdaki yola kaya iner
+  indir(s, dt) {
+    const p = this.p, on = p.state === 'free' && p.vy >= 0 && Math.abs(p.y - s.y) < 6 && p.x + K.HW > s.x && p.x - K.HW < s.x + s.w, o = s.in; if (o > 3.6) return; s.in += dt; const t = s.in, an = (u) => o < u && t >= u, D = s.kok, a = 0.3, u = Math.max(0, t - a), d0 = 490 * a * a;
+    s.y = s.y0 + (t < a ? 490 * t * t : D - (D - d0) * Math.exp(-u * 1.5) * (1 - 0.0 * u) + 9 * Math.exp(-u * 2.2) * Math.sin(u * 7)); if (t >= 3.6) s.y = s.y0 + D; if (on) { p.y = s.y; p.vy = 0; p.ground = true; p.fall = p.y; }
+    if (an(a)) this.emit('kokler', { x: s.x + s.w / 2, y: s.y }); if (an(0.95)) for (const d of this.dooms) if (!d.on && Math.abs(d.x0 - s.x - s.w) < 5) { d.on = this.time; this.emit('doom', { x: d.x0 }); } if (an(2.9)) this.emit('zeminindi', { x: s.x + s.w / 2, y: s.y0 + D, on });
   }
   // Yankı kaydı, yankı oynatma ve peşten gelen gölge
   shadows() {
@@ -691,7 +687,7 @@ export class Sim {
     return true;
   }
 
-  world(dt) {
+  world(dt, inp = {}) {
     const p = this.p, L = this.L;
     // boğulma
     const w = this.waterAt(p.x, p.y);
@@ -705,7 +701,7 @@ export class Sim {
     const dz = L.drives.find((z) => p.x > z.x0 && p.x < z.x1);
     if (dz && !this.driven && p.x > dz.on) { this.driven = true; this.emit('drive', { on: true }); } else if (!dz && this.driven) { this.driven = false; this.emit('drive', { on: false }); }
     // ışıklar
-    this.gokler(dt);
+    this.gokler(dt); damlaAdim(this, inp, dt);
     // dönen yol
     // gece: nefesini tutmadan eğilene dünya görünür, ayağa kalkınca yavaşça söner
     const G = L.gece; if (p.x > G.x0 && p.x < G.x1 + 60 || this.sabah) {
@@ -729,7 +725,7 @@ export class Sim {
     for (const q of this.cares) if (q.kind === 'cocuk' && !this.cared.has(q.i)) { q.k = this.past && Math.abs(p.x - q.x) < 46 && Math.abs(p.vx) < 8 && Math.abs(p.y - q.y) < 10 ? q.k + dt : Math.max(0, q.k - dt); if (q.k > 2.4) { this.cared.add(q.i); this.emit('cared', { kind: q.kind, x: q.x, i: q.i }); } }
     this.doom = !p.ground && p.state === 'free' && !p.swim && p.vy > 130 && (L.spikes.some((q) => p.x > q.x0 && p.x < q.x1 && p.y > q.y - 215 && p.y < q.y) || this.floorUnder(p.x, p.y) - p.y + (p.vy * p.vy) / (2 * K.G) > 185) && !this.waterAt?.(p.x, this.floorUnder(p.x, p.y) - 4);
     // dikenler
-    for (const s of L.spikes) if (p.x > s.x0 && p.x < s.x1 && p.y > s.y - 50) this.die('spike');
+    for (const s of L.spikes) if (p.x > s.x0 && p.x < s.x1 && p.y > s.y - 66 && !(p.state === 'climb')) this.die('spike');
     // gülleler
     if (this.past) {
       for (const b of L.balls) {

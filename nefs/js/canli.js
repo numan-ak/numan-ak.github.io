@@ -14,19 +14,20 @@ export function canliBas(s) {
 export const agacVar = (s, o) => { const q = s.tohum[o.agac]; return q.st === 2 && q.yer === o.yer && q.k >= 1 && !s.past; };
 
 export function canliEl(s, e) { // el: tohumu alır, diker, söker
-  const p = s.p; if (!p.ground || s.load) return false;
+  const p = s.p, d = s.deve; if (!p.ground || s.load) return false;
+  if (d && d.st === 'bekler' && d.k > 0.96 && Math.abs(p.x - d.x) < 58 && d.x < s.L.deve.x1 - 120) { s.near = 'bin'; if (e) { d.st = 'biner'; d.t = 0; d.ax = p.x; d.ay = p.y; p.state = 'deve'; p.low = false; p.vx = p.vy = 0; s.near = null; s.emit('bindi', { x: d.x }); } return true; }
   if (s.elde !== null) {
     const q = s.tohum[s.elde], t = s.L.toprak.findIndex((o) => Math.abs(o.x - p.x) < 26 && Math.abs(o.y - p.y) < 8), dolu = t >= 0 && s.tohum.some((o) => o.st === 2 && o.yer === t);
     if (t >= 0 && !dolu) { s.near = 'dik'; if (e) { p.eg = 0.5; s.elde = null; q.x = s.L.toprak[t].x; q.y = s.L.toprak[t].y; if (s.past) { q.st = 2; q.yer = t; q.k = 0; s.emit('dikti', { x: q.x, soy: q.soy }); } else { q.st = 0; s.emit('filiz', { x: q.x }); } } return true; }
     s.near = 'birak'; if (e) { s.elde = null; q.st = 0; q.x = p.x + p.face * 9; q.y = p.y; s.emit('put', { x: q.x }); } return true;
   }
   const i = s.tohum.findIndex((q) => (q.st === 0 || (q.st === 2 && s.past)) && Math.abs(q.x - p.x) < 20 && Math.abs(q.y - p.y) < 12); if (i < 0) return false;
-  s.near = 'al'; if (e) { const q = s.tohum[i]; if (q.st === 2) s.emit('soktu', { x: q.x }); q.st = 1; q.yer = -1; q.k = 0; s.elde = i; p.eg = 0.42; s.emit('pick', { x: q.x, kucuk: true }); } return true;
+  s.near = 'al'; if (e) { const q = s.tohum[i]; if (q.st === 2) s.emit('soktu', { x: q.x }); q.st = 1; q.yer = -1; q.k = 0; s.elde = i; p.eg = 0.42; s.emit('pick', { x: q.x, kucuk: true, soy: q.soy }); } return true;
 }
 
 export function canliAdim(s, inp, dt) {
   const L = s.L, p = s.p;
-  for (const q of s.tohum) { if (q.st === 1) { q.x = p.x + p.face * 6; q.y = p.y - 14; } else if (q.st === 2 && !s.past && q.k < 1) { if (!q.k) s.emit('buyur', { x: q.x, soy: q.soy }); q.k = Math.min(1, q.k + dt / 1.7); } }
+  for (const q of s.tohum) { if (q.st === 1) { q.x = p.x + p.face * 6; q.y = p.y - 14; } else if (q.st === 2 && !s.past && q.k < 1) { if (!q.k) s.emit('buyur', { x: q.x, soy: q.soy }); q.k = Math.min(1, q.k + dt / 3.4); } }
   kopru(s, dt); kule(s, inp, dt);
   if (s.sinek) sinek(s, dt); if (s.karinca) karinca(s, dt); if (s.deve) deve(s, inp, dt);
 }
@@ -82,8 +83,9 @@ function kule(s, inp, dt) {
   const D = s.L.kule, q = s.tb, p = s.p, ic = s.past && p.swim && p.x > D.x0 - 4 && p.x < D.x1 + 4 && p.y < D.alt && p.y > D.ust + 34;
   if (!ic) { q.k = Math.max(0, q.k - dt * 1.4); q.d = 0; q.tas = false; if (q.k > 0) q.y += 60 * dt; return; }
   if (q.k <= 0) { q.y = p.y + 260; s.emit('balikgel', {}); } q.k = Math.min(1, q.k + dt * 1.6);
-  const cirp = Math.abs(inp.x || 0) > 0.2 || inp.jump; q.d = cirp ? 0 : q.d + dt; if (cirp && q.tas) s.emit('balikkac', {});
-  const hedef = q.d > 0.3 ? p.y + 30 : p.y + 170; q.y += clamp(hedef - q.y, -330 * dt, 210 * dt); q.tas = q.d > 0.3 && q.y - p.y < 38;
+  const cirp = !!inp.jump; // yalnız çırpınan kaçırır; nefesini tutup kendini bırakanı balık taşır
+  q.d = cirp ? 0 : q.d + dt; if (cirp && q.tas) s.emit('balikkac', {});
+  const hedef = q.d > 0.2 ? p.y + 30 : p.y + 170; q.y += clamp(hedef - q.y, -430 * dt, 210 * dt); q.tas = q.d > 0.2 && q.y - p.y < 38;
   if (q.tas) { if (!q.var) { q.var = true; s.emit('baliktasi', {}); } p.vy = -205; p.vx += (clamp((D.x0 + D.x1) / 2 - p.x, -40, 40) * 2 - p.vx) * Math.min(1, dt * 4); }
 }
 // Sinek: yaklaşandan kaçar, ekmeğe konar. Ağa takılınca kaptığını düşürür
@@ -116,11 +118,10 @@ function deve(s, inp, dt) {
   const D = s.L.deve, d = s.deve, p = s.p; d.t += dt; if (p.x < D.x0 - 300 || p.x > D.x1 + 400) return;
   if (d.st === 'bekler') {
     const yakin = Math.abs(p.x - d.x) < 62 && p.ground; d.k = toward(d.k, yakin && p.low ? 1 : d.k > 0.98 && Math.abs(p.x - d.x) < 74 ? 1 : 0, dt * (yakin && p.low ? 1.5 : 0.7)); if (d.k > 0.05 && !d.ses) { d.ses = 1; s.emit('devecok', { x: d.x }); } if (d.k === 0) d.ses = 0;
-    if (d.k > 0.96 && yakin && !p.low && Math.abs(p.x - d.x) < 40 + (inp.x ? 14 : 0) && d.x < D.x1 - 120) { d.st = 'biner'; d.t = 0; d.ax = p.x; d.ay = p.y; p.state = 'deve'; p.vx = p.vy = 0; s.emit('bindi', { x: d.x }); }
   } else if (d.st === 'biner') { const u = clamp(d.t / 0.7, 0, 1), e = u * u * (3 - 2 * u); p.x = d.ax + (d.x - 4 - d.ax) * e; p.y = d.ay + (d.y - 26 - d.ay) * e - Math.sin(u * Math.PI) * 10; p.face = 1; if (u >= 1) { d.st = 'kalkar'; d.t = 0; } }
   else if (d.st === 'kalkar') { d.k = Math.max(0, 1 - d.t / 1.5); otur(); if (d.k <= 0) { d.st = 'yurur'; d.t = 0; } }
   else if (d.st === 'yurur') {
-    const son = d.x > D.x1 - 60; d.v = toward(d.v, son ? 0 : D.v, 60 * dt); d.x += d.v * dt; const e = D.olay[d.i];
+    const son = d.x > D.x1 - 60; d.v = toward(d.v, son ? 0 : D.v * (1 - 0.14 * d.fir), 60 * dt); d.x += d.v * dt; const e = D.olay[d.i];
     // olay başlamadan önce deve haber verir
     if (e && d.x > e.x - D.v * 1.7 && !d.haber) { d.haber = 1; s.emit('haber', { tur: e.tur, x: d.x }); }
     if (e && d.haber) { const f = e.tur !== 'alcak', a = e.tur !== 'firtina'; if (f) d.fir = toward(d.fir, d.x > e.x && d.x < e.x1 ? 1 : 0, dt * 1.6); d.kapa = toward(d.kapa || 0, f && d.x < e.x1 ? 1 : 0, dt * 3); d.ind = toward(d.ind || 0, a && d.x < e.x1 ? 1 : 0, dt * 2);

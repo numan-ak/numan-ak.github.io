@@ -105,4 +105,9 @@ export const SOZ = {
   "Bu hepsinden büyük. Bu batmaz.": [245.703, 3.2, "ic"],
   "Aradığım bunlar değilmiş.": [249.003, 2.11, "ic"],
   "Batmayan biri olmalı.": [251.213, 1.48, "ic"],
+  "Güneş bir damlaya sığmış.": [252.793, 2.33, "ic"],
+  "Kırılan damlaydı.": [255.223, 1.733, "ic"],
+  "Işık damlanın değilmiş.": [257.056, 2.37, "ic"],
+  "Hepsi aynı güneşi gösteriyor.": [259.526, 2.35, "ic"],
+  "Bendeki ışık da onunmuş.": [261.976, 2.109, "ic"],
 };

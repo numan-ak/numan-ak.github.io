@@ -125,7 +125,7 @@ export function catfish(c, x, y, t, o = {}) {
 // ── Yeni bölümlerin eşyaları
 export function hoard(c, x, y, r) { // yığılmış eşya: sandalye, bavul, saat, çerçeve
   c.save(); c.translate(x, y); c.lineCap = 'round';
-  for (let i = 0; i < 26; i++) { const k = i / 26, px = (r() - 0.5) * 190 * (1 - k * 0.75), py = -k * 128 - r() * 10; c.save(); c.translate(px, py); c.rotate((r() - 0.5) * 0.9); const q = r(); if (q < 0.3) c.fillRect(-15, -20, 30, 20); else if (q < 0.5) { line(c, 2.4, -8, 0, -8, -26); line(c, 2.4, -8, -11, 8, -11, 8, 0); } else if (q < 0.65) { c.lineWidth = 3; c.strokeRect(-11, -28, 22, 28); } else if (q < 0.8) disc(c, 0, -10, 11); else c.fillRect(-20, -9, 40, 9); c.restore(); }
+  for (let i = 0; i < 26; i++) { const k = i / 26, px = (r() - 0.5) * 190 * (1 - k * 0.75), py = Math.min(-2, -82 * Math.max(0, 1 - Math.abs(px) / 116) + 5 - r() * (i > 20 ? 9 : 2)); c.save(); c.translate(px, py); c.rotate((r() - 0.5) * 0.9); const q = r(); if (q < 0.3) c.fillRect(-15, -20, 30, 20); else if (q < 0.5) { line(c, 2.4, -8, 0, -8, -26); line(c, 2.4, -8, -11, 8, -11, 8, 0); } else if (q < 0.65) { c.lineWidth = 3; c.strokeRect(-11, -28, 22, 28); } else if (q < 0.8) disc(c, 0, -10, 11); else c.fillRect(-20, -9, 40, 9); c.restore(); }
   c.beginPath(); c.moveTo(-112, 1); c.quadraticCurveTo(-60, -46, 0, -76); c.quadraticCurveTo(60, -46, 112, 1); c.fill(); c.restore();
 }
 export function crowd(c, x, y, t, n = 9) { for (let i = 0; i < n; i++) { const px = x + ((i * 41 + t * 13) % (n * 41)) - 120; person(c, px, y, 40 + (i % 3) * 3, { hat: i % 2 === 0, skirt: i % 3 === 1, lean: 0.24, walk: t * 2.6 + i * 1.7, a1: [0.1, 0.95], a2: [-0.1, 0.95] }); } }
