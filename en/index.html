@@ -1113,6 +1113,15 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .ngame{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid rgba(255,206,130,.3);border-radius:var(--radius);overflow:hidden;background:linear-gradient(120deg,rgba(255,190,100,.09),transparent 55%),var(--card)}
   .ngame .mgc-stage{background-color:#0b0705}
   .ngame .mgc-stage .pkc-play{color:#1a0f07;background:#ffd58a;box-shadow:0 0 0 8px rgba(255,213,138,.2),0 0 60px rgba(255,190,100,.5)}
+  .ngame .mgc-stage .pkc-play{opacity:1;transform:none}.ngame .mgc-stage:hover .pkc-play{transform:scale(1.08)}
+  .ngame .mgc-stage .pkc-tag{left:auto;right:12px;top:12px;bottom:auto;padding:5px 9px;border-radius:4px;background:rgba(5,7,8,.66);color:#ffe2ad}
+  .ngv{width:min(1180px,calc(100vw - 24px),calc((100dvh - 110px)*16/9));max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:#eef0e8;overflow:visible}
+  .ngv::backdrop{background:rgba(3,5,6,.93)}
+  .ngv video{display:block;width:100%;aspect-ratio:16/9;background:#050708;border-radius:6px}
+  .ngv video:focus-visible,.ngv .btn:focus-visible{outline:2px solid #ffd58a;outline-offset:3px}
+  .ngv video::cue{background:rgba(5,7,8,.62);color:#eef0e8}
+  .ngv-b{display:flex;gap:12px;justify-content:center;margin-top:14px}
+  .ngv .btn.primary{background:#ffd58a;border-color:#ffd58a;color:#1a0f07}.ngv .btn:not(.primary){background:none;border-color:rgba(238,240,232,.45);color:#eef0e8}
   .ngame .mgc-stage:focus-visible{outline-color:#ffd58a}
   .ngame .pkc-new{background:#c4332d;color:#fff}
   .ngame .pkc-h,.mgame .pkc-h,.pgame2 .pkc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.ngame .pkc-h img,.mgame .pkc-h img,.pgame2 .pkc-h img{border-radius:10px;width:42px;height:42px}
@@ -4352,7 +4361,7 @@ function ngCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('nef
   var cont=sv&&sv.cp>=0,done=sv&&sv.done;
   if(cont||done)me='<p class="pkc-me"><span>'+(done?T('Bitirdin','You finished it'):T('Yolculuğun sürüyor','Your journey continues'))+'</span><b>'+((sv.mem||[]).length)+'/5 '+T('anı','memories')+'</b></p>';
   return '<div class="ngame">'
-   +'<a class="mgc-stage" href="'+L('/nefs/','/nefs/?lang=en')+'" data-ng="sahne" aria-label="'+L('Nefes oyna','Play Nefes')+'"><img src="'+L('/assets/nefs-demo.jpg','/assets/nefs-demo-en.jpg')+'" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/nefs-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/nefs</span></a>'
+   +'<a class="mgc-stage" href="'+L('/nefs/tanitim.mp4','/nefs/tanitim-en.mp4')+'" data-ng="tanitim" aria-haspopup="dialog" aria-label="'+L('Nefes tanıtım videosunu izle, 1 dakika 39 saniye','Watch the Nefes trailer, 1 minute 39 seconds')+'"><img src="'+L('/assets/nefs-demo.jpg','/assets/nefs-demo-en.jpg')+'" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/nefs-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">'+T('Tanıtım videosu · 1:39','Trailer · 1:39')+'</span></a>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('siluet bulmaca oyunu · kurulum yok','silhouette puzzle game · nothing to install')+'</p>'
    +'<h4 class="pkc-h"><img src="/nefs/icons/192.png" alt="" width="42" height="42" loading="lazy"><b class="mgc-t" aria-label="Nefes">Nef<span class="ng-e">e</span>s</b> <span>'+T('bu evin sahibi kim?','whose house is this?')+'</span></h4>'
    +'<p class="pkc-desc">'+T('Nefesini tutunca geçmiş görünür: yıkılan köprü yerindedir, kuruyan su geri gelir. Bıraktığında orada bir sen kalır. Arkanı döndüğünde de gölgen yaklaşır, kaçtıkça büyür. Sofrası kurulu bir evde uyanan kız, evin sahibini arar. Bulduğunu sandığın yerler olacak.','Hold your breath and the past appears: the fallen bridge stands, the dry lake fills. Let go and a version of you stays behind. Turn your back and your shadow closes in, growing as you run. A girl wakes in a house where the table is laid, and looks for its owner. There will be moments you think you have found the answer. Voices in Turkish, subtitles in English.')+'</p>'
@@ -4381,8 +4390,16 @@ function igCard(T){var a=0,b=0,k=[],me='';try{a=JSON.parse(localStorage.getItem(
    +me
    +'<div class="pkc-acts"><a class="btn primary" href="/iluh/" data-ig="oyna"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+(a?T('Devam et','Continue'):T('Oyna','Play'))+'</a></div>'
    +'<p class="mgc-note">'+T('Açılışta yaklaşık 14 MB iner. Bilgisayarda klavye ve fareyle, telefonda yatay ekranda oynanır. Kulaklık önerilir. Sesler ve müzik ElevenLabs ile üretildi.','Downloads about 14 MB on launch. Keyboard and mouse on a computer, landscape on a phone. Headphones recommended. Voices and music made with ElevenLabs.')+'</p></div></div>';}
+/* Nefes trailer: opens over the page with sound; the game itself starts from the button below */
+function ngVideo(from){var d=document.createElement('dialog'),src=L('/nefs/tanitim.mp4','/nefs/tanitim-en.mp4');d.className='ngv';d.setAttribute('aria-label',L('Nefes tanıtım videosu','Nefes trailer'));
+  d.innerHTML='<video controls autoplay playsinline preload="auto" src="'+src+'" poster="/nefs/tanitim.jpg"><track kind="captions" srclang="en" label="English" src="/nefs/tanitim-en.vtt"'+L('',' default')+'><track kind="captions" srclang="tr" label="Türkçe" src="/nefs/tanitim-tr.vtt"></video><div class="ngv-b"><a class="btn primary" href="'+L('/nefs/','/nefs/?lang=en')+'">'+L('Oyna','Play')+'</a><button type="button" class="btn">'+L('Kapat','Close')+'</button></div>';
+  var v=d.querySelector('video'),kapat=function(){d.close();};
+  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('button'))kapat();});
+  d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load();d.remove();from&&from.focus();});
+  document.body.appendChild(d);d.showModal();var p=v.play();p&&p.catch(function(){});}
 function ngInit(root,s){var a=$(s||'.ngame',root);if(!a)return;
   a.addEventListener('click',function(e){var l=e.target.closest('[data-ng],[data-ig]'),n=l&&(l.dataset.ig?'iluh':'nefs'),d=l&&(l.dataset.ig||l.dataset.ng);if(l&&typeof gcEvent==='function')gcEvent('oyun/'+n+'/'+d,n+' '+d);},true);
+  var tv=$('[data-ng="tanitim"]',a);if(tv&&window.HTMLDialogElement)tv.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();ngVideo(tv);});
   var v=$('video',a),net=navigator.connection||{};
   if(reduce||net.saveData||!('IntersectionObserver' in window))return;
   /* the cover with the title stays for a while, then the clip runs once and the cover returns */
