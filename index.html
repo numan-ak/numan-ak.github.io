@@ -1146,7 +1146,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .igame{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:1px solid rgba(243,216,166,.28);border-radius:var(--radius);overflow:hidden;background:linear-gradient(120deg,rgba(74,100,146,.22),transparent 58%),var(--card)}
   .igame .mgc-stage{background-color:#070b16}
   .igame .mgc-stage .pkc-play{color:#101a30;background:#f4deb6;box-shadow:0 0 0 8px rgba(244,222,182,.2),0 0 60px rgba(244,222,182,.45)}
-  .igame .mgc-stage .pkc-play{opacity:1;transform:none;top:68%;left:44%}.igame .mgc-stage:hover .pkc-play{transform:scale(1.08)}
+  .igame .mgc-stage .pkc-play{opacity:1;transform:none}.igame .mgc-stage:hover .pkc-play{transform:scale(1.08)}
   .igame .mgc-stage .pkc-tag{padding:5px 9px;border-radius:4px;background:rgba(7,11,22,.7);color:#f4deb6}
   .igv{width:min(1180px,calc(100vw - 24px),calc((100dvh - 110px)*16/9));max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:#f3ead4;overflow:visible}.igv::backdrop{background:rgba(4,7,14,.93)}
   .igv video{display:block;width:100%;aspect-ratio:16/9;background:#05080f;border-radius:6px}.igv video::cue{background:rgba(7,11,22,.65);color:#f3ead4}.igv video:focus-visible,.igv .btn:focus-visible{outline:2px solid #f4deb6;outline-offset:3px}
@@ -1162,7 +1162,8 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   html[data-theme="light"] .igame .pkc-h>span{color:#8a4b12}
   html[data-theme="light"] .igame .btn.primary{background:#1c2c4c;border-color:#1c2c4c;color:#f8ecd2}
   html[data-theme="light"] .igame .btn.primary:hover{background:#2a3f69;border-color:#2a3f69;color:#f8ecd2}
-  @media (max-width:860px){.igame{grid-template-columns:1fr}}
+  .igame .mgc-stage img{object-position:0 50%}
+  @media (max-width:1100px){.igame{grid-template-columns:1fr}.igame .mgc-stage{min-height:0;aspect-ratio:16/10}}
   /* Paket card */
   .pgame2{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;border:1px solid rgba(255,198,92,.32);border-radius:var(--radius);overflow:hidden;background:linear-gradient(120deg,rgba(255,198,92,.07),transparent 55%),var(--card)}
   .pkc-stage{position:relative;display:block;min-height:260px;background:#03100a;overflow:hidden;isolation:isolate}
@@ -4400,8 +4401,8 @@ function igCard(T){var a=0,b=0,k=[],me='';try{a=JSON.parse(localStorage.getItem(
    +'<a class="mgc-stage" href="/assets/iluh-tanitim.mp4" data-ig="tanitim" aria-haspopup="dialog" aria-label="'+L('İluh tanıtım videosunu izle, 46 saniye','Watch the İluh trailer, 46 seconds')+'"><img src="'+L('/assets/iluh-demo.jpg','/assets/iluh-demo-en.jpg')+'" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/iluh-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">'+T('Tanıtım videosu · 0:46','Trailer · 0:46')+'</span></a>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('3B keşif oyunu · kurulum yok','3D exploration game · nothing to install')+'</p>'
    +'<h4 class="pkc-h"><img src="/iluh/simge/192.png" alt="" width="42" height="42" loading="lazy"><b class="mgc-t">İluh</b> <span>'+T('Batman\'ın gecesinde bir yarasa','a bat in the night of Batman, Türkiye')+'</span></h4>'
-   +'<p class="pkc-desc">'+T('İluh, Batman\'ın eski adı ve oyundaki küçük yarasanın adı. Karanlıkta seslen: yankın taşlara çarpsın, baraj suyunun altında kalan eski Hasankeyf yeniden belirsin. Oynanan ilk bölüm Hasankeyf, sırada Malabadi var.','İluh is the old name of Batman, and of the small bat you play. Call out in the dark and your echo wakes old Hasankeyf, the ancient town now under a reservoir. Hasankeyf is the first playable chapter, Malabadi is next. Text and narration are in Turkish.')+'</p>'
-   +'<ul class="pkc-chips mono"><li><b>8</b> '+T('anı','memories')+'</li><li>'+T('Kürtçe ezgiler','Kurdish melodies')+'</li><li>Three.js</li><li>Blender</li></ul>'
+   +'<p class="pkc-desc">'+T('İluh, Batman\'ın eski adı ve oyundaki küçük yarasanın adı. Karanlıkta seslen: yankın taşlara çarpsın, baraj suyunun altında kalan eski Hasankeyf yeniden belirsin. İki bölüm oynanıyor: dolunayda Hasankeyf, fırtınadan gün doğumuna Malabadi Köprüsü.','İluh is the old name of Batman, and of the small bat you play. Call out in the dark and your echo wakes old Hasankeyf, the ancient town now under a reservoir. Two chapters are playable: Hasankeyf under a full moon, and Malabadi Bridge from storm to sunrise. Text and narration are in Turkish.')+'</p>'
+   +'<ul class="pkc-chips mono"><li><b>2</b> '+T('bölüm','chapters')+'</li><li><b>13</b> '+T('anı','memories')+'</li><li>'+T('Kürtçe ezgiler','Kurdish melodies')+'</li><li>Three.js</li><li>Blender</li></ul>'
    +me
    +'<div class="pkc-acts"><a class="btn primary" href="/iluh/" data-ig="oyna"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+(a?T('Devam et','Continue'):T('Oyna','Play'))+'</a>'
    +'<a class="pkc-gh mono" href="https://github.com/numan-ak/iluh" target="_blank" rel="noopener" data-ig="github">'+T('kaynak kod','source')+' ↗</a></div>'
