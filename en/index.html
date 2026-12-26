@@ -1128,6 +1128,11 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .igame{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:1px solid rgba(243,216,166,.28);border-radius:var(--radius);overflow:hidden;background:linear-gradient(120deg,rgba(74,100,146,.22),transparent 58%),var(--card)}
   .igame .mgc-stage{background-color:#070b16}
   .igame .mgc-stage .pkc-play{color:#101a30;background:#f4deb6;box-shadow:0 0 0 8px rgba(244,222,182,.2),0 0 60px rgba(244,222,182,.45)}
+  .igame .mgc-stage .pkc-play{opacity:1;transform:none;top:68%;left:44%}.igame .mgc-stage:hover .pkc-play{transform:scale(1.08)}
+  .igame .mgc-stage .pkc-tag{padding:5px 9px;border-radius:4px;background:rgba(7,11,22,.7);color:#f4deb6}
+  .igv{width:min(1180px,calc(100vw - 24px),calc((100dvh - 110px)*16/9));max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:#f3ead4;overflow:visible}.igv::backdrop{background:rgba(4,7,14,.93)}
+  .igv video{display:block;width:100%;aspect-ratio:16/9;background:#05080f;border-radius:6px}.igv video::cue{background:rgba(7,11,22,.65);color:#f3ead4}.igv video:focus-visible,.igv .btn:focus-visible{outline:2px solid #f4deb6;outline-offset:3px}
+  .igv-b{display:flex;gap:12px;justify-content:center;margin-top:14px}.igv .btn.primary{background:#f4deb6;border-color:#f4deb6;color:#101a30}.igv .btn:not(.primary){background:none;border-color:rgba(243,234,212,.45);color:#f3ead4}
   .igame .mgc-stage:focus-visible{outline-color:#f4deb6}
   .igame .pkc-new{background:#a32a1c;color:#fff}
   .igame .pkc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.igame .pkc-h img{border-radius:10px;width:42px;height:42px}
@@ -4358,10 +4363,17 @@ function ngCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('nef
 /* İluh: the 3D bat game set in Batman is served from /iluh/ on this site; the card only plays a short silent clip while on screen */
 function openIluh(){try{gcEvent('oyun/iluh');}catch(e){}location.href='/iluh/';}
 window.openIluh=openIluh;
+/* İluh trailer: opens over the page with sound and loads only when asked for */
+function iluhFilm(from){var d=document.createElement('dialog');d.className='igv';d.setAttribute('aria-label',L('İluh tanıtım videosu','İluh trailer'));
+  d.innerHTML='<video controls autoplay playsinline src="/assets/iluh-tanitim.mp4" poster="/assets/iluh-tanitim.jpg"><track kind="captions" srclang="en" label="English" src="/assets/iluh-tanitim-en.vtt"'+L('',' default')+'><track kind="captions" srclang="tr" label="Türkçe" src="/assets/iluh-tanitim-tr.vtt"></video><div class="igv-b"><a class="btn primary" href="/iluh/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+L('Oyunu aç','Open the game')+'</a><button type="button" class="btn">'+L('Kapat','Close')+'</button></div>';
+  var v=d.querySelector('video');d.addEventListener('click',function(e){if(e.target===d||e.target.closest('button'))d.close();});
+  d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load();d.remove();from&&from.focus();});
+  document.body.appendChild(d);d.showModal();var p=v.play();p&&p.catch(function(){});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ig="tanitim"]');if(!a||!window.HTMLDialogElement||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();iluhFilm(a);});
 function igCard(T){var a=0,b=0,k=[],me='';try{a=JSON.parse(localStorage.getItem('iluh.adim'))||0;b=JSON.parse(localStorage.getItem('iluh.bitti'))||0;k=JSON.parse(localStorage.getItem('iluh.kart'))||[];}catch(e){}
   if(a||b)me='<p class="pkc-me"><span>'+(b?T('Hasankeyf uyandı','Hasankeyf is awake'):T('Yolculuğun sürüyor','Your journey continues'))+'</span><b>'+k.length+' '+T('keşif','discoveries')+'</b></p>';
   return '<div class="igame">'
-   +'<a class="mgc-stage" href="/iluh/" data-ig="sahne" aria-label="'+L('İluh\'u oyna','Play İluh')+'"><img src="'+L('/assets/iluh-demo.jpg','/assets/iluh-demo-en.jpg')+'" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/iluh-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/iluh</span></a>'
+   +'<a class="mgc-stage" href="/assets/iluh-tanitim.mp4" data-ig="tanitim" aria-haspopup="dialog" aria-label="'+L('İluh tanıtım videosunu izle, 46 saniye','Watch the İluh trailer, 46 seconds')+'"><img src="'+L('/assets/iluh-demo.jpg','/assets/iluh-demo-en.jpg')+'" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/iluh-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">'+T('Tanıtım videosu · 0:46','Trailer · 0:46')+'</span></a>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('3B keşif oyunu · kurulum yok','3D exploration game · nothing to install')+'</p>'
    +'<h4 class="pkc-h"><img src="/iluh/simge/192.png" alt="" width="42" height="42" loading="lazy"><b class="mgc-t">İluh</b> <span>'+T('Batman\'ın gecesinde bir yarasa','a bat in the night of Batman, Türkiye')+'</span></h4>'
    +'<p class="pkc-desc">'+T('İluh, Batman\'ın eski adı ve oyundaki küçük yarasanın adı. Karanlıkta seslen: yankın taşlara çarpsın, baraj suyunun altında kalan eski Hasankeyf yeniden belirsin. Oynanan ilk bölüm Hasankeyf, sırada Malabadi var.','İluh is the old name of Batman, and of the small bat you play. Call out in the dark and your echo wakes old Hasankeyf, the ancient town now under a reservoir. Hasankeyf is the first playable chapter, Malabadi is next. Text and narration are in Turkish.')+'</p>'
