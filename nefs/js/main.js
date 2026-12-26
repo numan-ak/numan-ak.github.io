@@ -22,18 +22,21 @@ const keep = () => store.set(sv);
 dilSec(ilkDil(sv.dil));
 const L = buildLevel(), maxCp = L.checkpoints.length - 1;
 const okCp = (v) => (Number.isInteger(v) ? Math.max(-1, Math.min(maxCp, v)) : -1);
-{ // eski kayıtlar: odalar değişti, bölümün başından sürer
-  const E = '1112222222222233333344444555555566666666666666777777888889999999991010101010101010101010'; if (sv.v === 2) { const F = [1,1,1,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10], at = (i) => (i >= 0 ? L.checkpoints.findIndex((q) => q.ch === (F[i] || 10)) : i); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 3; } else if (sv.v !== 3 && sv.v !== 4 && sv.v !== 5 && sv.v !== 6 && sv.v !== 7) { const at = (i) => { if (!(i >= 0)) return i; const s = i < 65 ? +E[i] : 10, c = L.checkpoints.findIndex((q) => q.ch === s); return c; }; sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 3; }
+{ const C0 = L.checkpoints.filter((q) => !q.yeni); // eski kayıtlar: odalar değişti, bölümün başından sürer
+  const E = '1112222222222233333344444555555566666666666666777777888889999999991010101010101010101010'; if (sv.v === 2) { const F = [1,1,1,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10], at = (i) => (i >= 0 ? C0.findIndex((q) => q.ch === (F[i] || 10)) : i); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 3; } else if (sv.v !== 3 && sv.v !== 4 && sv.v !== 5 && sv.v !== 6 && sv.v !== 7 && sv.v !== 8) { const at = (i) => { if (!(i >= 0)) return i; const s = i < 65 ? +E[i] : 10, c = C0.findIndex((q) => q.ch === s); return c; }; sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 3; }
   // 25.12: dört yeni oda, dört yeni kayıt noktası
-  if (sv.v === 3) { const F = '111222222222223333333344444555555666666666666666777777888899999999000000000000000', at = (i) => (i >= 0 ? L.checkpoints.findIndex((q) => q.ch === (F[i] ? +F[i] || 10 : 10)) : i); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 4; }
-  if (sv.v === 4) { const i = L.checkpoints.findIndex((q) => q.x > L.marks.mound - 40 && q.x < L.marks.mound + 80), at = (n) => (n >= i ? n + 1 : n); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 5; }
-  if (sv.v === 5) { const i = L.checkpoints.findIndex((q) => Math.abs(q.x - L.marks.ada2) < 4), at = (n) => (n >= i ? n + 1 : n); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 6; }
-  if (sv.v === 6) { const i = L.checkpoints.findIndex((q) => Math.abs(q.x - L.marks.damlaCp) < 4), at = (n) => (n >= i ? n + 1 : n); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 7; } }
+  if (sv.v === 3) { const F = '111222222222223333333344444555555666666666666666777777888899999999000000000000000', at = (i) => (i >= 0 ? C0.findIndex((q) => q.ch === (F[i] ? +F[i] || 10 : 10)) : i); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 4; }
+  if (sv.v === 4) { const i = C0.findIndex((q) => q.x > L.marks.mound - 40 && q.x < L.marks.mound + 80), at = (n) => (n >= i ? n + 1 : n); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 5; }
+  if (sv.v === 5) { const i = C0.findIndex((q) => Math.abs(q.x - L.marks.ada2) < 4), at = (n) => (n >= i ? n + 1 : n); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 6; }
+  if (sv.v === 6) { const i = C0.findIndex((q) => Math.abs(q.x - L.marks.damlaCp) < 4), at = (n) => (n >= i ? n + 1 : n); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 7; }
+  if (sv.v === 7) { const at = (n) => (n >= 0 ? C0[Math.min(n, C0.length - 1)].i : n); sv.cp = at(sv.cp); sv.best = at(sv.best); sv.v = 8; } }
 sv.cp = okCp(sv.cp); sv.best = Math.max(sv.cp, okCp(sv.best));
-let evT = 0, vexT = 0, titleT = 0, stT = 0, hideFade = 0, hold1 = 0, sim, mode = 'title', acc = 0, last = 0, T = 0, epi = null, visit = 0, slow = 0, frames = 0, epiGec = null;
+let evT = 0, vexT = 0, titleT = 0, stT = 0, hideFade = 0, hold1 = 0, sim, mode = 'title', acc = 0, last = 0, T = 0, epi = null, visit = 0, agir = 0, epiGec = null;
+const kare = []; // son karelerin süreleri: ortancaya bakılır, tek takılma çözünürlüğü düşürmez
 const newSim = (cp) => { sim = new Sim(buildLevel(), { cp, memories: sv.mem.filter((m) => m >= 0 && m < 5), longBreath: sv.long, cared: sv.cared, called: sv.called }); return sim; };
 newSim(sv.cp);
 const R = new Renderer($('#c'), sim), au = new Audio(), inp = new Input($('#ui'));
+R.q = sv.q ? Math.min(1, sv.q * 1.08) : matchMedia('(pointer: coarse)').matches ? 0.88 : 1; R.resize();
 au.vol = sv.vol; au.mute = !sv.ses; inp.toggle = sv.toggle; R.calm = sv.calm ? 0 : 1; R.updateT = 0; R.onBreath = (inn, e) => au.breath(inn, e * 0.8); R.freed = !!sv.freed; R.onHit = (k) => au.strike(k); R.girl.onReach = (k) => au.reach(k); R.yuvaSes = (q) => { if (Math.random() < 0.5) au.smp(q.tur === 'tugla' ? 'tas' : 'tahta', 0.35, { rate: 0.55 + Math.random() * 0.3, pan: (q.x - sim.p.x) / 300 }); }; R.onBird = (b) => au.flutter((b.x - sim.p.x) / 300);
 
 // ── Yardımcılar
@@ -55,7 +58,7 @@ const hush = () => (sim.dead ? (sim.dead < 0.3 ? 0.42 : 0.92) : 1);
 const seen = new Set(), once = (k, m, ms) => { if (!seen.has(k)) { seen.add(k); think(m, ms); } };
 setTimeout(() => fetch('snd/soz.mp3?v=25').catch(() => {}), 600); // ilk cümle hazır olsun
 // Nefes tutulunca su çekilir, bırakılınca geri dolar; içinde yüzülen sularda tersi olur
-const suSesi = (tut) => { const w = L.waters.find((q) => sim.p.x > q.x0 - 260 && sim.p.x < q.x1 + 260 && Math.abs((q.top ?? 0) - sim.p.y) < 420); if (w) au.can(tut !== !!w.inv ? 'cekil' : 'dolar', 0.55, { at: 0.1, bus: au.air }); };
+const suSesi = (tut) => { const w = L.waters.find((q) => !q.her && sim.p.x > q.x0 - 260 && sim.p.x < q.x1 + 260 && Math.abs((q.top ?? 0) - sim.p.y) < 420); if (w) au.can(tut !== !!w.inv ? 'cekil' : 'dolar', 0.55, { at: 0.1, bus: au.air }); };
 const buzz = (p) => { if (inp.isTouch && !sv.calm) navigator.vibrate?.(p); };
 addEventListener('pointerdown', () => { if (epi) epi.press = true; }); addEventListener('pointerup', () => { if (epi) epi.press = false; });
 const setTouch = () => { if (inp.isTouch) return; inp.isTouch = true; if (mode === 'play') pads(); hints(); };
@@ -247,6 +250,17 @@ function onEvent(e) {
     case 'indi': au.thud(0.7); R.shake = 4; R.burst('dust', e.x, sim.hunter.y, 14, { v: 80, w: 60, r: 3, spread: 3 }); break;
     case 'kaydi': au.smp('cakil', 0.45, { rate: 0.6 }); break;
     case 'damla': think(['Güneş bir damlaya sığmış.', 'Kırılan damlaydı.', 'Işık damlanın değilmiş.', 'Hepsi aynı güneşi gösteriyor.', 'Bendeki ışık da onunmuş.'][e.n], 0, e.n !== 1); break;
+    case 'yukal': au.smp('kumas', 0.5); au.smp('tahta', 0.3 + 0.12 * Math.max(0, e.n), { rate: 0.6 }); R.burst('dust', p.x, p.y, 6, { v: 34, w: 20, r: 2 }); buzz(12); if (e.n >= 0) think(['Bunu bırakamam.', 'Bunu da.', 'Evimi sırtımda götürürüm.'][e.n], 0, true); break;
+    case 'yukzor': au.creak(); think('Taşıyamıyorum.', 0, true); break;
+    case 'yukin': au.thud(0.7); au.smp('tahta', 0.6, { rate: 0.5 }); au.breath(false, 0.9); R.shake = 3; buzz(24); R.burst('dust', e.x, p.y, 10, { v: 40, w: 30, r: 2.2 }); if (e.on) au.bowl(7, 0.1, { at: 0.5 }); break;
+    case 'yuksor': think('Gitmiyor. Arkamda bir şey kaldı.', 0, true); break;
+    case 'yukhafif': think('Sal ikimizi de taşıyormuş.', 0, true); think('Baştan beri.'); au.bowl(12, 0.12); break;
+    case 'yukcok': sv.yukol = (sv.yukol || 0) + 1; keep(); au.can('evcok', 0.8) || au.can('yikim', 0.5); au.smp('kalas', 0.7, { rate: 0.6 }); au.splash(0.9); R.shake = 7; buzz([60, 30, 80]); R.burst('chip', e.x, e.y, 16, { v: 130, w: 40, r: 1.4, life: 1.2 }); R.burst('drop', e.x, e.y + 8, 24, { v: 150, w: 50 }); break;
+    case 'salvar': au.thud(0.5); au.smp('tahta', 0.4, { rate: 0.7 }); R.shake = 2.4; break;
+    case 'salgit': think('İpi çeken kimdi?', 0, true); break;
+    case 'yuz': think(['Annemin yüzü.', 'Baktıkça gidiyor.', 'Bakmayınca geliyor.', 'Gözleri ne renkti?', 'Yüzünü unuttum.', 'Kaybolmamış. Saklanmış.', 'Benim unuttuğumu unutmayan biri var.'][e.n], 0, e.n !== 2); if (e.n === 4) { au.sus(); mute(); think('Yüzünü unuttum.'); } if (e.n === 5) { au.can('nur', 0.8); [0, 7, 12, 19].forEach((q, i) => au.bowl(q, 0.12, { at: 0.2 + i * 0.4 })); buzz([20, 60, 20]); } break;
+    case 'yuzgel': au.bowl(12, 0.07); break;
+    case 'yuzson': au.bowl(1, 0.1); buzz(16); break;
     case 'damlaKop': au.smp('kabar', 0.2, { rate: 1.5 }); break;
     case 'damlaKir': au.can('damla', 0.8) || (au.bowl(24, 0.12), au.splash(0.3)); R.burst('drop', e.x, e.y, 16, { v: 95, r: 1.4, spread: 4, w: 5 }); R.burst('spark', e.x, e.y, 7, { v: 50, r: 0.9, life: 0.9, spread: 5 }); if (e.bas) { R.girl.wet = Math.max(R.girl.wet || 0, 0.4); buzz(14); } break;
     case 'damlaAc': au.can('nur', 0.9); [0, 7, 12, 16, 19, 24].forEach((q, i) => au.bowl(q, 0.13, { at: 0.2 + i * 0.35 })); R.flash = 0.12; buzz([20, 60, 20]); break;
@@ -369,7 +383,7 @@ function drop(kind) {
   if (kind === shown) return; shown = kind; const d = $('#drop'); d.classList.toggle('show', !!kind); $('#b-hold').classList.toggle('call', kind === 'hold' || kind === 'swim' || kind === 'finale');
   if (!kind) return; d.classList.add('small');
   const key = inp.isTouch ? (sv.btn ? 'Nefes düğmesini' : 'Ekranın sağ yarısını') : 'Shift tuşunu', how =
-    kind === 'hold' ? `${key} basılı tut` : kind === 'swim' ? 'Nefesini tut, su gelsin. Yüz.' : kind === 'finale' ? 'Nefesini tut' : kind === 'grab' ? (inp.isTouch ? (sv.btn ? 'El düğmesiyle al, bırak ya da tutup çek.' : 'Sağa dokun: al, bırak. Kulba yakınken basılı tutup sürükle: çek.') : 'E ile al, bırak ya da basılı tutup çek.') : kind === 'climb' ? (inp.isTouch ? (sv.btn ? 'Zıpla ve tutun. Sol kolu yukarı it, tırman.' : 'Yukarı kaydırıp tutun. Solda yukarı sürükle, tırman.') : 'Zıpla ve tutun. Yukarı tuşuyla tırman, boşlukla atla.') : kind === 'bow' ? (inp.isTouch ? 'Dokun ve basılı tut, eğil.' : 'Aşağı tuşunu basılı tut, eğil.') : kind === 'egil' ? (inp.isTouch ? 'Solda aşağı sürükle, eğil.' : 'Aşağı tuşunu basılı tut, eğil.') : kind === 'hide' ? `${key} basılı tut` : kind === 'sonnefes' ? (inp.isTouch ? 'Dokun ve basılı tut.' : 'Shift tuşunu basılı tut.') : kind === 'sofra' ? 'Sofranın yanına git.' : kind === 'sofraegil' ? (inp.isTouch ? 'Solda aşağı sürükle, eğil ve öyle kal.' : 'Aşağı tuşunu basılı tut, eğil ve öyle kal.') : kind === 'bin' ? (inp.isTouch ? (sv.btn ? 'El düğmesiyle bin.' : 'Sağa dokun, bin.') : 'E ile bin.') : kind === 'walk' ? (inp.isTouch ? 'Solda sağa sürükle.' : 'Ok tuşlarıyla yürü.') : 'Yürü'; $('#drop-how').textContent = t(how);
+    kind === 'hold' ? `${key} basılı tut` : kind === 'swim' ? 'Nefesini tut, su gelsin. Yüz.' : kind === 'finale' ? 'Nefesini tut' : kind === 'grab' ? (inp.isTouch ? (sv.btn ? 'El düğmesiyle al, bırak ya da tutup çek.' : 'Sağa dokun: al, bırak. Kulba yakınken basılı tutup sürükle: çek.') : 'E ile al, bırak ya da basılı tutup çek.') : kind === 'climb' ? (inp.isTouch ? (sv.btn ? 'Zıpla ve tutun. Sol kolu yukarı it, tırman.' : 'Yukarı kaydırıp tutun. Solda yukarı sürükle, tırman.') : 'Zıpla ve tutun. Yukarı tuşuyla tırman, boşlukla atla.') : kind === 'bow' ? (inp.isTouch ? 'Dokun ve basılı tut, eğil.' : 'Aşağı tuşunu basılı tut, eğil.') : kind === 'egil' ? (inp.isTouch ? 'Solda aşağı sürükle, eğil.' : 'Aşağı tuşunu basılı tut, eğil.') : kind === 'hide' ? `${key} basılı tut` : kind === 'sonnefes' ? (inp.isTouch ? 'Dokun ve basılı tut.' : 'Shift tuşunu basılı tut.') : kind === 'sofra' ? 'Sofranın yanına git.' : kind === 'sofraegil' ? (inp.isTouch ? 'Solda aşağı sürükle, eğil ve öyle kal.' : 'Aşağı tuşunu basılı tut, eğil ve öyle kal.') : kind === 'bin' ? (inp.isTouch ? (sv.btn ? 'El düğmesiyle bin.' : 'Sağa dokun, bin.') : 'E ile bin.') : kind === 'indir' ? (inp.isTouch ? 'Solda aşağı sürükle ve tut. Yükü indir.' : 'Dur, aşağı tuşunu basılı tut. Yükü indir.') : kind === 'walk' ? (inp.isTouch ? 'Solda sağa sürükle.' : 'Ok tuşlarıyla yürü.') : 'Yürü'; $('#drop-how').textContent = t(how);
 }
 let cardT; function card(a, b) { const c = $('#card'); c.replaceChildren(el('b', { textContent: a }), el('span', { textContent: b })); c.classList.add('show'); clearTimeout(cardT); cardT = setTimeout(() => c.classList.remove('show'), 6000); }
 let slideT = 0, hold0 = 0, near = null;
@@ -386,6 +400,7 @@ function guide(dt) {
   L.thoughts.forEach((q, i) => { if (q.text && sim.p.x > q.x && sim.p.x < q.x + 260) once('t' + i, q.text); });
   if (sim.belly) { const b = sim.belly; drop(b.t > 4 && b.still < 1.6 ? 'hold' : null); if (b.t > 1.8) once('b1', 'Üç karanlık. Gece, deniz, balığın karnı.', 3600); if (b.strug > 7) once('b2', 'Dursan?', 3000); return; }
   if (sim.finale || sim.san) return drop(null);
+  if (sim.yk?.zor && sim.yk.st === 'sirt' && sim.yk.agir > 0.74 && sv.yukol > 0 && !sim.dead) { act(); return drop('indir'); } // ilk seferinde kendi bulsun, bir kez battıysa söyle
   if (sim.near === 'bin' && !sim.dead) { act(); return drop('bin'); }
   act(); const h = L.hints.find((q) => sim.p.x > q.x0 && sim.p.x < q.x1); drop(h && !sim.past && !sim.dead && sim.p.ground ? h.kind : null);
 }
@@ -408,7 +423,12 @@ function frame(now) {
   R.update(mode === 'pause' ? 0.0001 : dt * (mode === 'play' ? (sim.pro ? 0.92 : K.PACE * focus) * sv.flow * hush() : 1), T); R.draw();
   au.update(sim, dt, L.chapters[chIndex()].th, mode !== 'play' && !(mode === 'title' && (mh.on || mh.auto)));
   // yavaş cihazlarda çözünürlüğü kendiliğinden düşür
-  if (raw < 0.2) { slow += raw; if (++frames === 90) { if (slow / 90 > 0.0235 && R.q > 0.5) { R.q *= 0.84; R.resize(); } frames = 0; slow = 0; } }
+  if (raw < 0.2 && mode === 'play' && !document.hidden && !kare.kilit) {
+    kare.push(raw); if (kare.length >= 48) {
+      const o = kare.sort((a, b) => a - b)[30]; kare.length = 0; if (kare.once && o > kare.once.o * 0.95) { R.q = kare.once.q; R.resize(); kare.kilit = true; sv.q = +R.q.toFixed(3); keep(); return; } // küçültmek işe yaramadıysa sorun çözünürlük değildir (pil tasarrufu gibi): geri al, bir daha deneme
+      kare.once = null; if (o > 0.0205 && R.q > 0.5) { if (++agir > 1) { agir = 0; kare.once = { o, q: R.q }; R.q = Math.max(0.5, R.q * (o > 0.03 ? 0.76 : 0.87)); R.resize(); sv.q = +R.q.toFixed(3); keep(); } } else agir = 0;
+    }
+  }
 }
 net.onLive = (m) => { if (m.k === 'trace') { if (Math.abs(m.x - (R.mine?.x ?? 1e9)) < 3 && T - R.mine.t < 6) return; R.traces.push([m.x, m.y]); if (R.traces.length > 700) R.traces.shift(); } if (m.k === 'light') { net.world.lights = m.n; net.world.recent.push(m.w); if (epi) epi.add(m.w); else { count(); if (mode === 'play' && !sim.dead) toast(dil.ad === 'en' ? `Someone set a lantern on the water: ${t(WORDS[m.w])}` : `Biri suya bir fener bıraktı: ${WORDS[m.w]}`); } } };
 net.init().then(() => { R.traces = (net.world.traces).filter((q, i, a) => a.findIndex((o) => Math.abs(o[0] - q[0]) < 26) === i); count(); if (mode === 'title' && $('#sub').hidden && !$('#menu').hidden && !mh.on) menu(); });

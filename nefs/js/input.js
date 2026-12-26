@@ -19,12 +19,14 @@ export class Input {
     this.padReset = () => { L = null; R.clear(); this.tapJ = 0; this.drag = false; t.x = t.y = 0; hide(dot); hide(ring); syncR(); };
     pad.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && !this.isTouch) return; e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch { /* sentetik dokunuş */ } const q = yer(e);
-      if (q.x < VIEW.w * 0.46 && !L) { L = { id: e.pointerId, x: q.x, y: q.y, sx: q.x, sy: q.y, t0: performance.now() }; t.x = t.y = 0; show(dot, q.x, q.y); } else R.set(e.pointerId, { x: q.x, y: q.y, x0: q.x, y0: q.y, t0: performance.now(), near: this.near });
+      if (q.x < VIEW.w * 0.46 && !L) { L = { id: e.pointerId, x: q.x, y: q.y, sx: q.x, sy: q.y, uc: q.x, yon: 0, t0: performance.now() }; t.x = t.y = 0; show(dot, q.x, q.y); } else R.set(e.pointerId, { x: q.x, y: q.y, x0: q.x, y0: q.y, t0: performance.now(), near: this.near });
     });
     pad.addEventListener('pointermove', (e) => { const q = yer(e);
       if (L && e.pointerId === L.id) {
         const m = 40; let dx = q.x - L.x, dy = q.y - L.y; if (Math.abs(dx) > m) { L.x = q.x - Math.sign(dx) * m; dx = Math.sign(dx) * m; } if (Math.abs(dy) > m) { L.y = q.y - Math.sign(dy) * m; dy = Math.sign(dy) * m; }
-        const v = Math.max(-1, Math.min(1, dx / 24)), u = Math.max(-1, Math.min(1, dy / 28)); t.x = Math.abs(v) < 0.3 ? 0 : v; t.y = Math.abs(u) < 0.45 ? 0 : u; dot.style.transform = `translate(${dx * 0.5}px,${dy * 0.5}px)`; return;
+        // Parmak geri dönünce merkez de onunla gelir: durmak için biraz, dönmek için az daha geri çek
+        if (L.yon) { L.uc = L.yon > 0 ? Math.max(L.uc, q.x) : Math.min(L.uc, q.x); const g = (L.uc - q.x) * L.yon; if (g > 24) { L.x = q.x + L.yon * 16; L.uc = q.x; L.yon = -L.yon; dx = q.x - L.x; } else if (g > 13 && dx * L.yon > 0) dx = 0; } if (Math.abs(dx) > 8 && Math.sign(dx) !== L.yon) { L.yon = Math.sign(dx); L.uc = q.x; }
+        const v = Math.max(-1, Math.min(1, dx / 24)), u = Math.max(-1, Math.min(1, dy / 28)); t.x = Math.abs(v) < 0.3 ? 0 : v; t.y = Math.abs(u) < 0.45 || (Math.abs(dy) < Math.abs(dx) * 0.55 && !t.y) ? 0 : u; dot.style.transform = `translate(${dx * 0.5}px,${dy * 0.5}px)`; return;
       }
       const f = R.get(e.pointerId); if (!f) return; const dy = q.y - f.y0, dx = q.x - f.x0; f.x = q.x; f.y = q.y;
       if (f.act && f.near === 'tut') { this.drag = true; t.x = Math.abs(dx) < 10 ? 0 : Math.max(-1, Math.min(1, dx / 34)); return; } // tuttuğun şeyi aynı parmakla çek

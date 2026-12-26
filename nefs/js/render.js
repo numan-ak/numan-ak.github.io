@@ -3,6 +3,8 @@ import { groundY, kaziklar } from './level.js';
 import { Hayvan, hayvanCiz } from './hayvan.js';
 import { evArka, evOrtu, yerSofrasi, fener, fenerSalla } from './ev.js';
 import { yuvaCiz } from './yuva.js';
+import { yukCiz } from './yuk.js';
+import { yuzCiz, yuzBolge } from './yuz.js';
 import { sahneArka, sahneOn, devAdim } from './sahne.js';
 import { golgeBeden } from './golge.js';
 import { seyirciler } from './insan.js';
@@ -75,7 +77,6 @@ export class Renderer {
     this.portrait = h > w;
     const vis = this.portrait ? 400 : 345; // görünür yükseklik ya da dikeyde görünür genişlik
     this.baseS = this.portrait ? W / vis : Math.min(H / vis, W / 480);
-    this.cache.clear();
   }
 
   // ── Zemin: parçalara bölünmüş yol, üstünde ot ve taş
@@ -122,6 +123,11 @@ export class Renderer {
   }
 
   // ── Paralaks katmanları düşük çözünürlükte bir kez çizilir; büyütülünce doğal bulanıklık olur
+  // Boş karelerde bir parça hazırlar: yürürken önündeki, nefes tutunca görünecek olan. Böylece ilk nefeste takılmaz
+  isit(ms = 5) {
+    const v = this.view(), s = this.s, hor = this.vx + v.w / 2, { i, k: ck } = this.chapterF(hor), C = this.L.iklim, a = C[i].th, b = C[Math.min(C.length - 1, i + 1)].th, chs = ck < 0.02 ? [a] : ck > 0.98 ? [b] : [a, b], simdi = s.past || s.pro ? 'past' : 'now', t0 = performance.now(), yon = s.p.face > 0 ? 1 : -1;
+    for (const t of [simdi, simdi === 'now' ? 'past' : 'now']) for (const L of [...LAYERS, FRONT]) { const px = (this.vx + this.off) * L.p, k0 = Math.floor(px / L.w), k1 = Math.floor((px + v.w) / L.w); for (let k = k0 - (yon < 0 ? 1 : 0); k <= k1 + (yon > 0 ? 1 : 0); k++) for (const ch of chs) if (!this.cache.has(`${L.n}|${k}|${t}|${ch}`)) { this.layer(L, k, t, ch); if (performance.now() - t0 > ms) return; } }
+  }
   layer(L, k, t, ch) {
     const key = `${L.n}|${k}|${t}|${ch}`; let c = this.cache.get(key); if (c) { this.cache.delete(key); this.cache.set(key, c); return c; }
     c = document.createElement('canvas'); c.width = Math.ceil(L.w * L.res); c.height = Math.ceil(560 * L.res);
@@ -129,7 +135,7 @@ export class Renderer {
     const pal = P[t][ch], fog = pal[1], ink = pal[2], r = rng(k * 101 + L.n * 7 + ch * 31 + (t === 'past' ? 3 : 0));
     const g = x.createLinearGradient(0, -260, 0, 60); g.addColorStop(0, css(mix(fog, ink, L.d))); g.addColorStop(0.8, css(mix(fog, ink, L.d * 0.55))); g.addColorStop(1, css(mix(fog, ink, L.d * 0.35)));
     x.fillStyle = x.strokeStyle = g; L.draw(x, r, k, t, ch, pal);
-    this.cache.set(key, c); if (this.cache.size > 70) this.cache.delete(this.cache.keys().next().value);
+    this.cache.set(key, c); if (this.cache.size > 110) this.cache.delete(this.cache.keys().next().value);
     return c;
   }
 
@@ -185,7 +191,7 @@ export class Renderer {
     if (s.shade && Math.random() < dt * 26) this.burst('smoke', s.shade.x, s.shade.y - 16, 1, { v: 12, r: 3.4, life: 1.1, w: 12 });
     this.hayvanlar(dt, T); this.deathScene(dt, T); this.life(dt, T); this.updateCam(dt);
     const sk = this.L.sky, ph = s.skyPhase().i; this.skyOn = p.x > sk.x0 - 20 && p.x < sk.x1 + 60;
-    this.dk = lerp(this.dk, this.skyOn ? (ph === 3 ? 0.84 : ph < 0 ? (s.gok.st === 'gece' ? 0.9 : 0.74) : lerp([0.6, 0.46, 0.06][ph], 0.74, clamp((s.skyPhase().k - 0.62) / 0.38, 0, 1) ** 1.4)) : damlaBolge(s) ? 0.8 - 0.66 * s.dam.ac : 0, 1 - Math.exp(-dt * 2.2));
+    this.dk = lerp(this.dk, this.skyOn ? (ph === 3 ? 0.84 : ph < 0 ? (s.gok.st === 'gece' ? 0.9 : 0.74) : lerp([0.6, 0.46, 0.06][ph], 0.74, clamp((s.skyPhase().k - 0.62) / 0.38, 0, 1) ** 1.4)) : damlaBolge(s) ? 0.8 - 0.66 * s.dam.ac : yuzBolge(s) ? (s.past && s.yz.st === 'yitik' ? 0.5 : 0.84 - 0.12 * s.yz.k) : 0, 1 - Math.exp(-dt * 2.2));
     if (s.loopOpen) this.sh2 = Math.min(1, this.sh2 + dt * 0.7);
     this.trans.t += dt; this.flash = Math.max(0, this.flash - dt * 1.5);
     this.fade += (this.fadeT - this.fade) * (1 - Math.exp(-dt * (this.fadeT > this.fade ? 2.6 : 5)));
@@ -333,7 +339,7 @@ export class Renderer {
     c.fillStyle = c.strokeStyle = back;
     for (const d of this.L.decor) if (d.x > x0 - 260 && d.x < x1 + 160 && (!d.t || (d.t === 'past') === past)) this.decor(c, d, t, T, back, pal);
     // suyun arkası
-    for (const w of this.L.waters) if (w.x1 > x0 && w.x0 < x1 && w.cur < w.floor - 1 && !!w.inv === past && !w.inv) {
+    for (const w of this.L.waters) if (w.x1 > x0 && w.x0 < x1 && w.cur < w.floor - 1 && (w.her || !past) && !w.inv) {
       const a = Math.max(x0, w.x0 - 1), e = Math.min(x1, w.x1 + 1); g = c.createLinearGradient(0, w.cur, 0, w.cur + 230); g.addColorStop(0, css(mix(wat, fog, 0.3), 0.5)); g.addColorStop(1, css(mix(wat, ink, 0.55), 0.95)); c.fillStyle = g; c.fillRect(a, w.cur, e - a, w.floor - w.cur + 4);
     }
     // çalışan balık ve pusudaki balık
@@ -356,7 +362,7 @@ export class Renderer {
     for (const d of this.L.sofralar) if (d.x > x0 - 60 && d.x < x1 + 60) { yerSofrasi(c, d.x, d.y, T, past, Math.abs(d.x - s.p.x)); if (d.x > this.L.marks.ladderR) { c.fillStyle = 'rgb(74,40,70)'; for (const k of [0, 1, 2]) { c.beginPath(); c.arc(d.x - 13 + k * 3.6, d.y - 7.4 - (k % 2) * 1.6, 2, 0, 7); c.fill(); c.fillRect(d.x - 13.4 + k * 3.6, d.y - 11 - (k % 2) * 1.6, 0.8, 2); } c.fillStyle = 'rgb(92,104,52)'; for (let k = 0; k < 6; k++) { c.beginPath(); c.ellipse(d.x + 9 + (k % 3) * 2.6, d.y - 7 - (k > 2 ? 1.7 : 0), 1.3, 1, 0.5, 0, 7); c.fill(); } } }
     if (!past && ch === 4) this.cracks(c, x0, x1, css(sun, 0.2));
     c.fillStyle = c.strokeStyle = inkS;
-    this.machines(c, x0, x1, t, inkS, pal, T); if (!past) damlaCiz(this, c, inkS, T); c.fillStyle = c.strokeStyle = inkS;
+    this.machines(c, x0, x1, t, inkS, pal, T); if (!past) damlaCiz(this, c, inkS, T); yuzCiz(this, c, x0, x1, T, past); yukCiz(this, c, x0, x1, inkS, sun, T, past); c.fillStyle = c.strokeStyle = inkS;
     this.ropes(c, x0, x1, t, inkS, pal, T);
     for (const q of s.lifts) if (q.x > x0 - 120 && q.x < x1) { c.fillStyle = c.strokeStyle = inkS; c.fillRect(q.x - 2, q.y, q.w + 4, 9); line(c, 2, q.x + 3, q.y, q.x + q.w / 2, q.y - 118, q.x + q.w - 3, q.y); line(c, 2.4, q.x + q.w / 2, q.y - 118, q.x + q.w / 2, q.y1 - 210); for (let i = 0; i < 6; i++) line(c, 1, q.x + 8 + i * 15, q.y + 9, q.x + 16 + i * 15, q.y + 2); c.save(); c.translate(q.x + q.w / 2, q.y1 - 200); c.rotate(q.y * 0.05); c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 13, 0, TAU); c.stroke(); for (let i = 0; i < 4; i++) line(c, 1.4, 0, 0, Math.cos(i * TAU / 4) * 13, Math.sin(i * TAU / 4) * 13); c.restore(); }
     if (this.freed && x1 > this.L.marks.tower - 520 && x0 < this.L.marks.tower - 200) { c.save(); c.translate(this.L.marks.tower - 330, groundY(this.L.pts, this.L.marks.tower - 330) + 21); c.beginPath(); c.rect(-200, -200, 400, 179); c.clip(); this.beast(c, 0, 0, T * 0.6, inkS, css(pal[3]), 0, 0.05, -0.1); c.restore(); } // çözdüğün, seni uzaktan izler
@@ -385,7 +391,7 @@ export class Renderer {
     }
     const bat = s.dead && s.cause === 'shade' && this.ks?.hav !== undefined; if (bat) { this.karanlik(c, 0); c.save(); c.beginPath(); c.rect(s.p.x - 400, this.ks.gy - 500, 800, 500.6); c.clip(); }
     const cok = !gc && this.cokme > 0.05 ? this.cokme : 0; if (cok) { c.save(); c.translate(0, cok); }
-    { const f = this.toLight(sx, sy, v), al = past ? 1 : pay((q) => (q === 4 ? 0.55 : 1)); const k = 0.24; this.footShade(c, s, f, ink); this.girl.draw(c, s, s.pro ? '#0b0705' : inkS, RED[t], { d: f, c: css(mix(sun, [255, 255, 255], 0.25), al), skin: s.pro ? '#5a3320' : css(mix(ink, sun, k)), cloth: s.pro ? '#23130d' : css(mix(ink, fog, 0.17)), far: s.pro ? '#2a1810' : css(mix(ink, fog, 0.2)), carry: s.load ? (k) => { const n = this.girl.toWorld(s.p, 8.2, -17.4 + (this.girl.q.h1[1] + 14)); if (s.stones.some((q) => q.held && q.ek)) this.ekmek(k, n[0], n[1] - 2, T); else this.rock(k, n[0], n[1], 0.2 * Math.sign(this.girl.face), T); } : null }); }
+    { const f = this.toLight(sx, sy, v), al = past ? 1 : pay((q) => (q === 4 ? 0.55 : 1)); const k = 0.24; this.footShade(c, s, f, ink); yukCiz(this, c, x0, x1, inkS, sun, T, past, true); this.girl.draw(c, s, s.pro ? '#0b0705' : inkS, RED[t], { d: f, c: css(mix(sun, [255, 255, 255], 0.25), al), skin: s.pro ? '#5a3320' : css(mix(ink, sun, k)), cloth: s.pro ? '#23130d' : css(mix(ink, fog, 0.17)), far: s.pro ? '#2a1810' : css(mix(ink, fog, 0.2)), carry: s.load ? (k) => { const n = this.girl.toWorld(s.p, 8.2, -17.4 + (this.girl.q.h1[1] + 14)); if (s.stones.some((q) => q.held && q.ek)) this.ekmek(k, n[0], n[1] - 2, T); else this.rock(k, n[0], n[1], 0.2 * Math.sign(this.girl.face), T); } : null }); }
     if (s.dead && s.cause === 'spike' && this.ks?.d !== undefined && this.girl.rd) this.sapli(c, inkS, sun); if (bat) { c.restore(); this.karanlik(c, 1); } if (cok) c.restore(); if (s.kum > 0.05) c.restore(); if (s.pro) evOrtu(this, c);
     sahneOn(this, c, x0, x1, T, past); damlaGogus(this, c, T); this.front(c, t, inkS, pal, T); if (gc) c.restore(); sinekCiz(this, c, inkS, pal, T); deveCiz(this, c, x0, x1, inkS, pal, T, true);
     // suyun önü
@@ -510,7 +516,7 @@ export class Renderer {
     c.fillStyle = c.strokeStyle = back;
   }
 
-  solid(c, o, t, inkS, pal) { if (o.nur || o.damla !== undefined) return;
+  solid(c, o, t, inkS, pal) { if (o.nur || o.damla !== undefined || o.yuz !== undefined) return;
     const past = t === 'past', r = rng((o.x | 0) + 7), { x, y, w, h } = o; c.fillStyle = c.strokeStyle = inkS;
     if (o.look === 'light') { // ışıktan köprü; güneşten sonra yalnız ince, sabit bir çizgi
       const { i, k } = this.s.skyPhase(), T = this.T, col = [[214, 230, 255], [226, 232, 240], [255, 214, 140], [255, 250, 236]][i] || [255, 255, 255], a = i === 3 ? 1 : clamp(k * 8, 0, 1) * (k > 0.72 ? 0.55 + 0.45 * Math.sin(T * 34) * (k - 0.6) : 1), hh = i === 3 ? 1.6 : 5 + i * 5;
@@ -837,7 +843,7 @@ export class Renderer {
   }
 
   waterFront(c, cv, w, x0, x1, t, pal, v, T) {
-    const past = t === 'past'; if (past !== !!w.inv) return;
+    const past = t === 'past'; if (past !== !!w.inv && !w.her) return;
     const [, fog, ink, sun, wat] = pal, a = Math.max(x0, w.x0), e = Math.min(x1, w.x1), y = w.cur; let g;
     if (w.inv) { // sel: bütün kadraj suyun içinde
       c.save(); if (!w.tower) c.clip(this.basin(w));
@@ -868,7 +874,7 @@ export class Renderer {
     const cx = (s.p.x - this.vx) / v.w, cy = (s.p.y - 24 - this.vy) / v.h, k = tr.t / R, low = 1 - s.breath / s.maxBreath;
     const beat = Math.max(0, Math.sin(this.T * lerp(5, 13, low))) ** 6;
     const iris = s.past && !s.finale ? clamp((low - 0.3) / 0.7, 0, 1) * (0.8 + beat * 0.12) : 0;
-    this.post.draw(A, B, { cx, cy, rad: (1 - (1 - k) ** 2) * (v.w / v.h + 1), T: this.T, iris, grain: 0.085, under: s.past ? 1 : 0.15, calm: this.calm, fade: this.fade, flash: this.flash });
+    this.post.draw(A, B, { cx, cy, rad: (1 - (1 - k) ** 2) * (v.w / v.h + 1), T: this.T, iris, grain: 0.085, under: s.past ? 1 : 0.15, calm: this.calm, fade: this.fade, flash: this.flash }); if (!busy && !s.dead) this.isit();
   }
 }
 

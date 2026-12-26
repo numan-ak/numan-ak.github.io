@@ -1,3 +1,4 @@
+import { yukPoz } from './yuk.js';
 import { an } from './hareket.js';
 // Kızın prosedürel animasyonu. İskelet üç boyutludur (x ileri, y aşağı, z yana), gövde gerçekten döner;
 // ışık, siluetin kendisinden çıkarılan kenar ve biçim gölgesiyle verilir.
@@ -224,7 +225,7 @@ export class Girl {
     const old = this.ph;
     const rn = clamp((Math.abs(p.vx) - 24) / 150, 0, 1); this.slope = lerp(this.slope || 0, p.ground ? clamp((p.sl || 0) * p.face, -1.6, 1.6) : 0, 1 - Math.exp(-dt * 14)); if (p.ground) this.ph += ((p.pull ? p.vx * p.face : Math.abs(p.vx)) * dt) / (p.pull && p.pull === s.gul ? 13 : p.push ? 25 : p.low ? 14 : lerp(26.5, 46, ease(clamp((Math.abs(p.vx) - 66) / 62, 0, 1))) * clamp(Math.abs(p.vx) / 58, 0.35, 1));
     if (Math.floor(old * 2) !== Math.floor(this.ph * 2) && p.ground && p.state === 'free') this.steps++;
-    const g = this.pose(s, t); if (s.pro && s.pro.fener && !s.pro.al && !s.pro.gec && s.pro.dene <= 0 && !p.low) { g.h2 = [5.4 + (p.ground && Math.abs(p.vx) > 10 ? Math.sin(this.ph * TAU) * 0.8 : 0), -16 + Math.sin(this.ph * 2 * TAU) * 0.35]; g.z2 = -2.6; } g.z1 ??= 3; g.z2 ??= -3; g.fz ??= 1.5; g.roll ??= 0; g.ox ??= 0; if (p.ground && p.state === 'free' && !g.flat && Math.abs(this.slope || 0) > 0.03) for (const f of ['f1', 'f2', 'h1', 'h2']) if (g[f][1] > -11) g[f] = [g[f][0], g[f][1] + g[f][0] * this.slope]; if (p.state !== 'climb') this.gr = null;
+    const g = yukPoz(s, this.pose(s, t), t); if (s.pro && s.pro.fener && !s.pro.al && !s.pro.gec && s.pro.dene <= 0 && !p.low) { g.h2 = [5.4 + (p.ground && Math.abs(p.vx) > 10 ? Math.sin(this.ph * TAU) * 0.8 : 0), -16 + Math.sin(this.ph * 2 * TAU) * 0.35]; g.z2 = -2.6; } g.z1 ??= 3; g.z2 ??= -3; g.fz ??= 1.5; g.roll ??= 0; g.ox ??= 0; if (p.ground && p.state === 'free' && !g.flat && Math.abs(this.slope || 0) > 0.03) for (const f of ['f1', 'f2', 'h1', 'h2']) if (g[f][1] > -11) g[f] = [g[f][0], g[f][1] + g[f][0] * this.slope]; if (p.state !== 'climb') this.gr = null;
     // gövde yarım turu omuzdan döner: önden geçerek
     const skid = p.ground && p.state === 'free' && !p.swim && !p.pull && p.vx * p.face < -25; const tw = p.ground && p.state === 'free' && !p.pull && !p.push && !p.low ? Math.sin(this.ph * TAU) * 0.2 * rn : 0; const ty = (g.yaw === undefined ? tw : 0) + (g.yaw ?? (skid ? (p.vx > 0 ? REST : Math.PI - REST) : p.face > 0 ? REST : Math.PI - REST)); this.yaw += (ty - this.yaw) * (1 - Math.exp(-dt * (g.yaw === undefined ? 11 : 9))); this.face = Math.cos(this.yaw);
     this.skv += ((-Math.abs(p.vx) * 0.026 - this.sk) * 90 - this.skv * 9 - (this.ac || 0) * 0.05) * dt; this.sk = clamp(this.sk + this.skv * dt, -6 + 4 * (this.wet || 0), 5 - 3 * (this.wet || 0));

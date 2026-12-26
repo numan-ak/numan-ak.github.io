@@ -4,6 +4,8 @@ import { canliBas, canliAdim, canliEl, agacVar, gulle, gulleEl } from './canli.j
 import { damlaBas, damlaAdim, damlaVar, damlaBolge } from './damla.js';
 import { yuvaBas, yuvaAdim } from './yuva.js';
 import { sahneBas, sahneAdim } from './sahne.js';
+import { yukBas, yukAdim, yukHiz, yukGirdi } from './yuk.js';
+import { yuzBas, yuzAdim, yuzVar } from './yuz.js';
 import { avcilar, tikirti } from './avci.js';
 
 export const K = {
@@ -68,7 +70,7 @@ export class Sim {
     this.scales = this.L.scales.map((q) => { const m = (s) => ({ x: s.x, w: s.w, y: q.y, h: 10, dy: 0, look: 'pan', plat: true }); return { ...q, d: 0, A: m(q.a), B: m(q.b) }; });
     this.slabs = this.L.slabs.map((s) => ({ ...s, look: 'slab', t: undefined, age: 0, gone: 0 })); this.dooms = this.L.dooms.map((d) => ({ ...d, on: 0, cy: d.y - 420 })); this.vex = 0; this.said = new Set(); this.lamp = 0; this.lampT = 0; this.well = { st: 0, t: 0, x: this.L.well.x - 640, on: false };
     this.rec = null; this.echo = null; this.driven = false; this.trail = null; this.shade = null; this.nefs = null; this.whole = this.L.stalks.some((q) => q.son && this.p.x > q.c);
-    canliBas(this); damlaBas(this); yuvaBas(this); sahneBas(this); this.ropes = this.L.ropes.map((r) => ({ ...r, th: 0, om: 0 }));
+    canliBas(this); damlaBas(this); yuvaBas(this); sahneBas(this); yukBas(this); yuzBas(this); this.ropes = this.L.ropes.map((r) => ({ ...r, th: 0, om: 0 }));
     this.finale = 0; this.finaleHeld = 0;
     this.san = null; this.sur = null; this.nur = 0; this.sabah = cp >= 0 && at.x > this.L.gece.son; this.gok = { st: 'bekle', t: 0, i: -1, k: 0 }; this.belly = null; this.loops = 0; this.loopOpen = cp >= 0 && at.x > this.L.loop.x0 + this.L.loop.len; this.far = -1e9;
   }
@@ -91,7 +93,7 @@ export class Sim {
       if (g.k >= 1) { const i = g.i; g.st = i === 2 ? 'gece' : 'bekle'; g.t = 0; this.emit('sky', { from: i, to: -1 }); }
     } else if (g.st === 'gece' && g.t > 6.5) { g.st = 'cizgi'; this.emit('sky', { from: -1, to: 3 }); }
   }
-  active(o) { if (o.damla !== undefined) return damlaVar(this, o); if (o.sira !== undefined) return this.past && this.kpr > o.sira; if (o.duvar) return !this.flags.duvar; if (o.agac !== undefined) return agacVar(this, o); if (o.nur) return this.nur > 0.3; if (o.light !== undefined) return this.skyPhase().i === o.light; return !o.t || (o.t === 'past') === this.past; }
+  active(o) { if (o.damla !== undefined) return damlaVar(this, o); if (o.yuz !== undefined) return yuzVar(this, o); if (o.sira !== undefined) return this.past && this.kpr > o.sira; if (o.duvar) return !this.flags.duvar; if (o.agac !== undefined) return agacVar(this, o); if (o.nur) return this.nur > 0.3; if (o.light !== undefined) return this.skyPhase().i === o.light; return !o.t || (o.t === 'past') === this.past; }
   waterAt(x, y) {
     for (const w of this.L.waters) if (x > w.x0 && x < w.x1 && w.cur < w.floor - 0.5 && y > w.cur && y <= w.floor + 2) return w;
     return null;
@@ -114,6 +116,7 @@ export class Sim {
     for (const g of this.gates) if (g.h > 1 && this.active(g) && g.x < x1 && g.x + g.w > x0) out.push(g);
     for (const s of this.lifts) if (s !== skip && s.x < x1 && s.x + s.w > x0) out.push(s);
     for (const q of this.scales) for (const s of [q.A, q.B]) if (s !== skip && s.x < x1 && s.x + s.w > x0) out.push(s);
+    const sl = this.sal; if (sl && !(this.dead && this.cause === 'drown') && sl.x < x1 && sl.x + sl.w > x0) out.push(sl);
     const ku = this.kur; if (ku && ku !== skip && ku.x < x1 && ku.x + ku.w > x0) out.push(ku);
     return out;
   }
@@ -153,7 +156,7 @@ export class Sim {
       p.bound += dt; inp = { x: 0, y: inp.y, hold: false }; if (p.kn > 0.3) { p.bound = 0; this.vex = 0; this.emit('sigin'); } else if (p.bound > 11) { this.die('vex'); return; }
     }
     if (this.L.damla && (inp.y || 0) < -0.4 && !inp.x && inp.jump && damlaBolge(this)) inp = { ...inp, jump: false }; // burada yukarı bakılır
-    this.holding(inp, dt);
+    inp = yukGirdi(this, inp); this.holding(inp, dt);
     if (this.dead) return;
     this.hands(inp, dt);
     this.waters(dt);
@@ -161,7 +164,7 @@ export class Sim {
     this.moveCrates(dt);
     this.moveStones(dt);
     this.shadows(); this.stalk(dt); if (this.dead) return; this.sanma(dt); if (this.dead || this.san) return;
-    canliAdim(this, inp, dt); if (this.dead) return; this.trials(dt); this.swingRopes(dt); p.offT = 0; p.regrab = Math.max(0, (p.regrab || 0) - dt); if (!this.load) p.full = false;
+    canliAdim(this, inp, dt); if (this.dead) return; yukAdim(this, inp, dt); if (this.dead) return; yuzAdim(this, dt); this.trials(dt); this.swingRopes(dt); p.offT = 0; p.regrab = Math.max(0, (p.regrab || 0) - dt); if (!this.load) p.full = false;
     if (p.state === 'mantle') this.mantle(dt);
     else if (p.state === 'hang') this.hang(dt);
     else if (p.state === 'cling') this.cling(inp, dt);
@@ -267,7 +270,7 @@ export class Sim {
 
   waters(dt) {
     for (const w of this.L.waters) {
-      const on = this.past === !!w.inv && !(w.tower && this.p.x < w.x0 - 200);
+      const on = (w.her || this.past === !!w.inv) && !(w.tower && this.p.x < w.x0 - 200);
       const top = w.key && this.flags[w.key] ? w.alt : w.top;
       const last = w.tower && this.finale; // finalde su yavaşça her şeyi örter
       const tgt = on ? top - (last ? 170 : 0) : w.floor;
@@ -586,7 +589,7 @@ export class Sim {
     // Önce yürür, yön basılı kaldıkça koşuya geçer
     if (p.ground) p.hr = ax && ax * (p.hd || ax) > 0 ? Math.min(2, (p.hr || 0) + dt) : 0; if (ax) p.hd = Math.sign(ax); const gait = clamp(((p.hr || 0) - 0.32) / 0.6, 0, 1), pace = (K.WALK + (K.RUN - K.WALK) * gait * gait * (3 - 2 * gait)) / K.RUN;
     // yatay hız
-    let max = p.swim ? K.SWIM : p.low ? K.CROUCH : K.RUN * (1 - 0.5 * this.drow) * (this.driven || this.shade || this.nefs ? 1 : pace) * (depth > 8 ? clamp(1 - depth / 60, 0.45, 1) : 1) * K.LOADV[this.load] * (p.stun > 0 ? 0.3 : 1) * (p.limp > 0 ? 0.84 : 1); p.limp = Math.max(0, (p.limp || 0) - dt); p.stun = Math.max(0, (p.stun || 0) - dt);
+    let max = p.swim ? K.SWIM : p.low ? K.CROUCH : K.RUN * (1 - 0.5 * this.drow) * (this.driven || this.shade || this.nefs ? 1 : pace) * (depth > 8 ? clamp(1 - depth / 60, 0.45, 1) : 1) * K.LOADV[this.load] * yukHiz(this) * (p.stun > 0 ? 0.3 : 1) * (p.limp > 0 ? 0.84 : 1); p.limp = Math.max(0, (p.limp || 0) - dt); p.stun = Math.max(0, (p.stun || 0) - dt);
     const acc = p.swim ? 520 : p.ground ? (ax * p.vx > 0 ? K.ACC * (this.load ? 0.8 : 1) : K.DEC) : K.AIR;
     // ipten kopan kız hızını havada korur
     if (!p.ground && !p.swim && ax * p.vx > max) p.vx = toward(p.vx, ax * max, 130 * dt); else if (p.slide) { const tgt = dn * (ax ? 92 : 66) * (1 + 0.42 * Math.min(1.4, Math.abs(sl))), a = K.G * (Math.sin(th) - (ax ? 0.34 : 0.5) * Math.cos(th)) * Math.cos(th); p.vx = a > 0 ? toward(p.vx, tgt, (Math.abs(p.vx) > Math.abs(tgt) ? 420 : a * 1.15) * dt) : toward(p.vx, 0, -a * dt); p.hr = 1; } else if (p.ground && Math.abs(p.vx) > max && ax * p.vx > 0) p.vx = toward(p.vx, ax * max, 330 * dt); else p.vx = toward(p.vx, ax * max, acc * dt);
@@ -692,7 +695,7 @@ export class Sim {
     // boğulma
     const w = this.waterAt(p.x, p.y);
     const deep = w ? p.y - w.cur : 0;
-    if (w && !w.inv && !this.past && deep > K.H - 4) {
+    if (w && !w.inv && (!this.past || w.her) && deep > K.H - 4) {
       if (!this.drown) this.emit('splash', { x: p.x });
       this.drown += dt;
       if (this.drown > 0.85) this.die('drown');
