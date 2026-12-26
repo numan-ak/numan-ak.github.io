@@ -4384,7 +4384,7 @@ function ngCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('nef
    +me
    +'<div class="pkc-acts"><a class="btn primary" href="'+L('/nefs/','/nefs/?lang=en')+'" data-ng="oyna"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+(cont?T('Devam et','Continue'):T('Oyna','Play'))+'</a></div>'
    +'<p class="mgc-note">'+T('Telefonda ve bilgisayarda yatay, tam ekran oynanır. Kulaklık önerilir. Sesler ve müzik ElevenLabs ile üretildi.','Plays full screen in landscape on phones and computers. Headphones recommended. Voices and music made with ElevenLabs.')+'</p></div></div>';}
-/* İluh: the 3D bat game set in Batman is served from /iluh/ on this site; the card only plays a short silent clip while on screen */
+/* İluh: the 3D bat game set in Batman lives in its own repo and is served at /iluh/; the card only plays a short silent clip while on screen */
 function openIluh(){try{gcEvent('oyun/iluh');}catch(e){}location.href='/iluh/';}
 window.openIluh=openIluh;
 /* İluh trailer: opens over the page with sound and loads only when asked for */
@@ -4403,7 +4403,8 @@ function igCard(T){var a=0,b=0,k=[],me='';try{a=JSON.parse(localStorage.getItem(
    +'<p class="pkc-desc">'+T('İluh, Batman\'ın eski adı ve oyundaki küçük yarasanın adı. Karanlıkta seslen: yankın taşlara çarpsın, baraj suyunun altında kalan eski Hasankeyf yeniden belirsin. Oynanan ilk bölüm Hasankeyf, sırada Malabadi var.','İluh is the old name of Batman, and of the small bat you play. Call out in the dark and your echo wakes old Hasankeyf, the ancient town now under a reservoir. Hasankeyf is the first playable chapter, Malabadi is next. Text and narration are in Turkish.')+'</p>'
    +'<ul class="pkc-chips mono"><li><b>8</b> '+T('anı','memories')+'</li><li>'+T('Kürtçe ezgiler','Kurdish melodies')+'</li><li>Three.js</li><li>Blender</li></ul>'
    +me
-   +'<div class="pkc-acts"><a class="btn primary" href="/iluh/" data-ig="oyna"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+(a?T('Devam et','Continue'):T('Oyna','Play'))+'</a></div>'
+   +'<div class="pkc-acts"><a class="btn primary" href="/iluh/" data-ig="oyna"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+(a?T('Devam et','Continue'):T('Oyna','Play'))+'</a>'
+   +'<a class="pkc-gh mono" href="https://github.com/numan-ak/iluh" target="_blank" rel="noopener" data-ig="github">'+T('kaynak kod','source')+' ↗</a></div>'
    +'<p class="mgc-note">'+T('Açılışta yaklaşık 14 MB iner. Bilgisayarda klavye ve fareyle, telefonda yatay ekranda oynanır. Kulaklık önerilir. Sesler ve müzik ElevenLabs ile üretildi.','Downloads about 14 MB on launch. Keyboard and mouse on a computer, landscape on a phone. Headphones recommended. Voices and music made with ElevenLabs.')+'</p></div></div>';}
 /* Nefes trailer: opens over the page with sound; the game itself starts from the button below */
 function ngVideo(from){var d=document.createElement('dialog'),src=L('/nefs/tanitim.mp4','/nefs/tanitim-en.mp4');d.className='ngv';d.setAttribute('aria-label',L('Nefes tanıtım videosu','Nefes trailer'));

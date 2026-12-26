@@ -61,7 +61,7 @@ A single-page portfolio collecting my projects, experience and contact details. 
 | [Ufuk](https://github.com/numan-ak/ufuk) | Namaz vakitlerini gökyüzünden okuyan uygulama · Prayer times you read from the sky | [demo](https://numan-ak.github.io/ufuk/) |
 | [DM Satış Asistanı](https://github.com/numan-ak/dm-satis-asistani) | Instagram DM satış asistanı · AI sales assistant for Instagram DMs |  |
 | [Meydan](https://github.com/numan-ak/meydan) | 10 oyun, 10 yapay zekâ tekniği · 10 games, 10 AI techniques | [demo](https://numan-ak.github.io/meydan/) |
-| İluh | Batman ve Hasankeyf'te geçen 3B yarasa oyunu · 3D bat game set in Batman and Hasankeyf, Türkiye | [oyna · play](https://numan-ak.github.io/iluh/) |
+| [İluh](https://github.com/numan-ak/iluh) | Batman ve Hasankeyf'te geçen 3B yarasa oyunu · 3D bat game set in Batman and Hasankeyf, Türkiye | [oyna · play](https://numan-ak.github.io/iluh/) |
 | Nefes | Nefes tutunca geçmişin göründüğü siluet bulmaca oyunu · Silhouette puzzle game where holding your breath shows the past | [oyna · play](https://numan-ak.github.io/nefs/) |
 | [Kod Adı Martı](https://github.com/numan-ak/kod-adi-marti) | İstanbul'da geçen 3B ajan oyunu · 3D spy game set in Istanbul | [oyna · play](https://numan-ak.github.io/kod-adi-marti/) |
 | [OpenGL Collision Sandbox](https://github.com/numan-ak/opengl-collision-sandbox) | Gerçek zamanlı 3B çarpışma sahnesi · Real-time 3D collision scene |  |
