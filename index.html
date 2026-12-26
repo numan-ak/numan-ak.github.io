@@ -1124,6 +1124,22 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   html[data-theme="light"] .ngame{border-color:rgba(140,88,20,.32);background:linear-gradient(120deg,rgba(255,200,110,.2),transparent 55%),var(--card)}
   html[data-theme="light"] .ngame .pkc-h>span{color:#8a5512}
   @media (max-width:860px){.ngame{grid-template-columns:1fr}}
+  /* İluh card: the moon, the lamps of the city and the pumpjack red of Batman */
+  .igame{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:1px solid rgba(243,216,166,.28);border-radius:var(--radius);overflow:hidden;background:linear-gradient(120deg,rgba(74,100,146,.22),transparent 58%),var(--card)}
+  .igame .mgc-stage{background-color:#070b16}
+  .igame .mgc-stage .pkc-play{color:#101a30;background:#f4deb6;box-shadow:0 0 0 8px rgba(244,222,182,.2),0 0 60px rgba(244,222,182,.45)}
+  .igame .mgc-stage:focus-visible{outline-color:#f4deb6}
+  .igame .pkc-new{background:#a32a1c;color:#fff}
+  .igame .pkc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.igame .pkc-h img{border-radius:10px;width:42px;height:42px}
+  .igame .pkc-h>span{color:#f0b469}
+  .igame .btn.primary{background:#f4deb6;border-color:#f4deb6;color:#101a30}
+  .igame .btn.primary:hover{background:#fff0d2;border-color:#fff0d2;color:#101a30}
+  .igame .pkc-me{background:rgba(244,222,182,.08);border-color:rgba(244,222,182,.3)}
+  html[data-theme="light"] .igame{border-color:rgba(52,74,118,.32);background:linear-gradient(120deg,rgba(74,100,146,.16),transparent 58%),var(--card)}
+  html[data-theme="light"] .igame .pkc-h>span{color:#8a4b12}
+  html[data-theme="light"] .igame .btn.primary{background:#1c2c4c;border-color:#1c2c4c;color:#f8ecd2}
+  html[data-theme="light"] .igame .btn.primary:hover{background:#2a3f69;border-color:#2a3f69;color:#f8ecd2}
+  @media (max-width:860px){.igame{grid-template-columns:1fr}}
   /* Paket card */
   .pgame2{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;border:1px solid rgba(255,198,92,.32);border-radius:var(--radius);overflow:hidden;background:linear-gradient(120deg,rgba(255,198,92,.07),transparent 55%),var(--card)}
   .pkc-stage{position:relative;display:block;min-height:260px;background:#03100a;overflow:hidden;isolation:isolate}
@@ -2480,6 +2496,7 @@ $$('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);
 function routeHash(initial){
   var h=(location.hash||'').slice(1);
   if(h==='paket'){if(initial)openTab('projeler',false,true);if(!(window.Paket&&document.querySelector('.pk.on')))setTimeout(function(){window.openPaket&&window.openPaket();},initial?300:0);return;}
+  if(h==='iluh'){if(initial)openTab('projeler',false,true);setTimeout(openIluh,initial?300:0);return;}
   if(h==='nefs'){if(initial)openTab('projeler',false,true);setTimeout(openNefs,initial?300:0);return;}
   if(h==='marti'){if(initial)openTab('projeler',false,true);setTimeout(openMarti,initial?300:0);return;}
   if(/^p\//.test(h)){openTab('projeler',false,true);setTimeout(function(){openProject(h.slice(2),true);},initial?400:0);return;}
@@ -3546,6 +3563,7 @@ window.sfx=(function(){
   S.demo=function(){var L1=[['key',0],['key',.12],['key',.2],['scan',.5],['deny',1.2],['warn',2.1],['ok',3.1],['blip',4],['beep',5.2],['alarm',6],['thud',7.9],['zap',8.6],['whoosh',9.3],['powerdown',10.4],['powerup',12],['boom',13.6]];
     L1.forEach(function(x){setTimeout(function(){x[0]==='blip'?[0,1,2,3,4,5].forEach(function(k){setTimeout(function(){S.blip(k);},k*110);}):S[x[0]]();},x[1]*1000);});};
   return S;})();
+CMDS.iluh=CMDS.yarasa=function(){setTimeout(function(){if(window.termClose)termClose();openIluh();},250);return '<span class="g">▶ '+L('İluh seni duydu…','İluh heard you…')+'</span>';};
 CMDS.nefs=CMDS.nefes=function(){setTimeout(function(){if(window.termClose)termClose();openNefs();},250);return '<span class="g">▶ '+L('Nefesini tut…','hold your breath…')+'</span>';};
 CMDS.marti=CMDS.gull=function(){setTimeout(function(){if(window.termClose)termClose();openMarti();},250);return '<span class="g">▶ '+L('Kod Adı Martı yükleniyor…','loading Code Name Gull…')+'</span>';};
 CMDS.oyun=CMDS.game=CMDS.paket=function(){setTimeout(function(){if(window.termClose)termClose();openPaket();},250);return '<span class="g">▶ '+L('Paket yükleniyor…','loading Paket…')+'</span>';};
@@ -4205,6 +4223,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
     I.push({g:L('Öne çıkan','Featured'),i:'act',t:L('⚡ Hızlı bakış: 30 saniyelik özet','⚡ Quick view: 30-second summary'),k:'hizli bakis quick view ozet summary recruiter ik ise alim cv',hot:1,run:function(){window.__quick&&__quick('palet');}});
     I.push({g:L('Öne çıkan','Featured'),i:'act',t:L('Keşif defteri: gizli komutlar','Discovery notebook: secret commands'),k:'defter notebook gizli secret komut easter egg',run:function(){window.__notebook&&__notebook();}});
     I.push({g:L('Eylemler','Actions'),i:'act',t:L('Terminali aç','Open terminal'),d:'`',k:'terminal shell konsol cli',run:function(){termOpen();}});
+    I.push({g:L('Eylemler','Actions'),i:'act',t:L('Oyun: İluh','Game: İluh'),d:L('Hasankeyf','Hasankeyf'),k:'oyun game iluh yarasa bat batman hasankeyf malabadi 3d play oyna',run:function(){openIluh();}});
     I.push({g:L('Eylemler','Actions'),i:'act',t:L('Oyun: Nefes','Game: Nefes'),d:L('10 bölüm','10 chapters'),k:'oyun game nefs nefes limbo siluet silhouette bulmaca puzzle play oyna',run:function(){openNefs();}});
     I.push({g:L('Eylemler','Actions'),i:'act',t:L('Oyun: Kod Adı Martı','Game: Code Name Gull'),d:'10 '+L('görev','missions'),k:'oyun game marti martı gull kod adi istanbul 3d play oyna',run:function(){openMarti();}});
     I.push({g:L('Eylemler','Actions'),i:'act',t:L('Oyun: Paket','Game: Paket'),d:'40 '+L('bölüm','levels'),k:'oyun game paket play oyna',run:function(){openPaket();}});
@@ -4337,8 +4356,22 @@ function ngCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('nef
    +me
    +'<div class="pkc-acts"><a class="btn primary" href="'+L('/nefs/','/nefs/?lang=en')+'" data-ng="oyna"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+(cont?T('Devam et','Continue'):T('Oyna','Play'))+'</a></div>'
    +'<p class="mgc-note">'+T('Telefonda ve bilgisayarda yatay, tam ekran oynanır. Kulaklık önerilir. Sesler ve müzik ElevenLabs ile üretildi.','Plays full screen in landscape on phones and computers. Headphones recommended. Voices and music made with ElevenLabs.')+'</p></div></div>';}
-function ngInit(root){var a=$('.ngame',root);if(!a)return;
-  a.addEventListener('click',function(e){var l=e.target.closest('[data-ng]');if(l&&typeof gcEvent==='function')gcEvent('oyun/nefs/'+l.dataset.ng,'nefs '+l.dataset.ng);},true);
+/* İluh: the 3D bat game set in Batman is served from /iluh/ on this site; the card only plays a short silent clip while on screen */
+function openIluh(){try{gcEvent('oyun/iluh');}catch(e){}location.href='/iluh/';}
+window.openIluh=openIluh;
+function igCard(T){var a=0,b=0,k=[],me='';try{a=JSON.parse(localStorage.getItem('iluh.adim'))||0;b=JSON.parse(localStorage.getItem('iluh.bitti'))||0;k=JSON.parse(localStorage.getItem('iluh.kart'))||[];}catch(e){}
+  if(a||b)me='<p class="pkc-me"><span>'+(b?T('Hasankeyf uyandı','Hasankeyf is awake'):T('Yolculuğun sürüyor','Your journey continues'))+'</span><b>'+k.length+' '+T('keşif','discoveries')+'</b></p>';
+  return '<div class="igame">'
+   +'<a class="mgc-stage" href="/iluh/" data-ig="sahne" aria-label="'+L('İluh\'u oyna','Play İluh')+'"><img src="'+L('/assets/iluh-demo.jpg','/assets/iluh-demo-en.jpg')+'" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/iluh-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/iluh</span></a>'
+   +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('3B keşif oyunu · kurulum yok','3D exploration game · nothing to install')+'</p>'
+   +'<h4 class="pkc-h"><img src="/iluh/simge/192.png" alt="" width="42" height="42" loading="lazy"><b class="mgc-t">İluh</b> <span>'+T('Batman\'ın gecesinde bir yarasa','a bat in the night of Batman, Türkiye')+'</span></h4>'
+   +'<p class="pkc-desc">'+T('İluh, Batman\'ın eski adı ve oyundaki küçük yarasanın adı. Karanlıkta seslen: yankın taşlara çarpsın, baraj suyunun altında kalan eski Hasankeyf yeniden belirsin. Oynanan ilk bölüm Hasankeyf, sırada Malabadi var.','İluh is the old name of Batman, and of the small bat you play. Call out in the dark and your echo wakes old Hasankeyf, the ancient town now under a reservoir. Hasankeyf is the first playable chapter, Malabadi is next. Text and narration are in Turkish.')+'</p>'
+   +'<ul class="pkc-chips mono"><li><b>8</b> '+T('anı','memories')+'</li><li>'+T('Kürtçe ezgiler','Kurdish melodies')+'</li><li>Three.js</li><li>Blender</li></ul>'
+   +me
+   +'<div class="pkc-acts"><a class="btn primary" href="/iluh/" data-ig="oyna"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+(a?T('Devam et','Continue'):T('Oyna','Play'))+'</a></div>'
+   +'<p class="mgc-note">'+T('Açılışta yaklaşık 14 MB iner. Bilgisayarda klavye ve fareyle, telefonda yatay ekranda oynanır. Kulaklık önerilir. Sesler ve müzik ElevenLabs ile üretildi.','Downloads about 14 MB on launch. Keyboard and mouse on a computer, landscape on a phone. Headphones recommended. Voices and music made with ElevenLabs.')+'</p></div></div>';}
+function ngInit(root,s){var a=$(s||'.ngame',root);if(!a)return;
+  a.addEventListener('click',function(e){var l=e.target.closest('[data-ng],[data-ig]'),n=l&&(l.dataset.ig?'iluh':'nefs'),d=l&&(l.dataset.ig||l.dataset.ng);if(l&&typeof gcEvent==='function')gcEvent('oyun/'+n+'/'+d,n+' '+d);},true);
   var v=$('video',a),net=navigator.connection||{};
   if(reduce||net.saveData||!('IntersectionObserver' in window))return;
   /* the cover with the title stays for a while, then the clip runs once and the cover returns */
@@ -4447,6 +4480,7 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
     +'<div class="plab-band"><div class="plb-t"><b>⚡ '+T('Kalkan\'ı kandırabilir misin?','Can you fool Kalkan?')+'</b><span>'+T('Bir e-postaya gizli talimat yaz; Gözcü taraması ve Kalkan politikası canlı karar versin.','Hide an instruction in an email; the Gözcü scan and the Kalkan policy decide live.')+'</span></div>'
     +'<button type="button" class="btn primary plb-btn" aria-expanded="false" aria-controls="plabWrap">'+T('Laboratuvarı aç','Open the lab')+' <span aria-hidden="true">↓</span></button></div>'
     +'<div class="plab-wrap" id="plabWrap" hidden></div>'
+    +igCard(T)
     +ngCard(T)
     +mgCard(T)
     +pgCard(T)
@@ -4457,7 +4491,7 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
       return '<section class="pg"><h4 class="pg-h">'+head+'</h4><div class="pg-rows">'+ids.map(rowHTML).join('')+'</div></section>';}).join('')+'</div>';
   grid.parentNode.insertBefore(pv,grid);
 
-  ngInit(pv);mgInit(pv);
+  ngInit(pv,'.igame');ngInit(pv);mgInit(pv);
   pgInit(pv);
   /* featured carousel dots on phones */
   var fe=$('#pfeat',pv),dots=$$('.pdots i',pv);
