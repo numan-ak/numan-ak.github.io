@@ -1098,6 +1098,15 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .mgc-stage .pkc-play{color:#f2e7cf;background:#b3261e;box-shadow:0 0 0 8px rgba(179,38,30,.25),0 10px 30px rgba(0,0,0,.45)}
   .mgc-stage:hover .pkc-play,.mgc-stage:focus-visible .pkc-play{opacity:1;transform:none}
   .mgc-stage:focus-visible{outline:2px solid #e0922f;outline-offset:-2px}
+  .mgame .mgc-stage .pkc-play{opacity:1;transform:none;transition:transform .25s,box-shadow .25s}
+  .mgame .mgc-stage:hover .pkc-play{transform:scale(1.08);box-shadow:0 0 0 14px rgba(179,38,30,.22),0 10px 30px rgba(0,0,0,.45)}
+  /* the trailer: opens over the page, sound on */
+  .mgv{width:min(1100px,94vw);max-width:none;max-height:none;padding:0;border:0;border-radius:14px;overflow:hidden;background:#070d11;color:#f2e7cf;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+  .mgv::backdrop{background:rgba(3,7,10,.86)}
+  .mgv video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 90px);background:#000}
+  .mgv-b{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:3px solid #e0922f}
+  .mgv-b b{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mgv-b .btn{min-height:40px}.mgv-b .btn.primary{background:#b3261e;border-color:#b3261e;color:#fff}.mgv-b button.btn{background:transparent;border-color:rgba(242,231,207,.35);color:#f2e7cf}
   .mgc-stage .pkc-tag{color:rgba(242,231,207,.85)}
   .mgame .pkc-new{background:#b3261e;color:#fff}
   .mgame .pkc-h>span{color:#e0922f}
@@ -2367,6 +2376,14 @@ window.openPaket=openPaket;
 /* Kod Adı Martı: the 3D game lives in its own repo and is served at /kod-adi-marti/. It is ~15 MB, so nothing of it loads here:
    the card only plays a short silent clip, and only while it is on screen */
 function mgUrl(){return '/kod-adi-marti/?lang='+(lang()==='tr'?'tr':'en');}
+function mgFilm(){return '/kod-adi-marti/tanitim'+(lang()==='tr'?'':'-en')+'.mp4?v=2';}
+function openFilm(){var d=document.createElement('dialog');d.className='mgv';d.setAttribute('aria-label',L('Kod Adı Martı tanıtımı','Code Name Gull trailer'));
+  d.innerHTML='<video src="'+mgFilm()+'" controls autoplay playsinline poster="/assets/marti-demo.jpg"></video><div class="mgv-b"><b>'+L('Kod Adı Martı','Code Name Gull')+'</b><button type="button" class="btn">'+L('Kapat','Close')+'</button><a class="btn primary" href="'+mgUrl()+'">'+L('Oyna','Play')+'</a></div>';
+  document.body.appendChild(d);var v=d.querySelector('video'),bg=document.querySelector('.mgame .mgc-stage video');if(bg)bg.pause();
+  function shut(){if(d.open&&d.close)d.close();else d.dispatchEvent(new Event('close'));}
+  d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load();d.remove();if(bg&&bg.src&&!reduce){var q=bg.play();q&&q.catch(function(){});}});
+  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('button'))shut();});
+  if(d.showModal)d.showModal();else d.setAttribute('open','');v.volume=.9;var p=v.play();p&&p.catch(function(){});v.focus();}
 function openMarti(){try{gcEvent('oyun/marti');}catch(e){}location.href=mgUrl();}
 window.openMarti=openMarti;
 function NDEMO(){return P.filter(function(p){return p.demo||p.site;}).length;}
@@ -4408,9 +4425,9 @@ function ngInit(root,s){var a=$(s||'.ngame',root);if(!a)return;
   new IntersectionObserver(function(es){es.forEach(function(e){on=e.isIntersecting;if(on){if(v.hidden)later();else{var p=v.play();p&&p.catch(function(){});}}else{clearTimeout(tm);v.pause();}});},{threshold:.25}).observe($('.mgc-stage',a));}
 function mgCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('marti.v1'));}catch(e){}
   var cont=sv&&sv.m>0;
-  if(cont)me='<p class="pkc-me"><span>'+T('Kaldığın yer','Where you left off')+'</span><b>'+T('Görev ','Mission ')+Math.min(8,sv.m+1)+'/8</b><i>'+((sv.own||[]).length)+'/7 '+T('silah','weapons')+'</i></p>';
+  if(cont)me='<p class="pkc-me"><span>'+T('Kaldığın yer','Where you left off')+'</span><b>'+T('Görev ','Mission ')+Math.min(10,sv.m+1)+'/10</b><i>'+((sv.own||[]).length)+'/7 '+T('silah','weapons')+'</i></p>';
   return '<div class="mgame">'
-   +'<a class="mgc-stage" href="/kod-adi-marti/" data-mg="sahne" aria-label="'+L('Kod Adı Martı\'yı oyna','Play Code Name Gull')+'"><img src="/assets/marti-demo.jpg" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/marti-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">numan-ak.github.io/kod-adi-marti</span></a>'
+   +'<a class="mgc-stage" href="'+mgFilm()+'" data-mg="tanitim" aria-haspopup="dialog" aria-label="'+L('Kod Adı Martı tanıtım videosunu izle, 43 saniye','Watch the Code Name Gull trailer, 43 seconds')+'"><img src="/assets/marti-demo.jpg" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/marti-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">'+T('Tanıtım videosu · 0:43','Trailer · 0:43')+'</span></a>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('3B tarayıcı oyunu · kurulum yok','3D browser game · nothing to install')+'</p>'
    +'<h4 class="pkc-h"><img src="/kod-adi-marti/simge-192.png?v=2" alt="" width="42" height="42" loading="lazy"><b class="mgc-t"><span class="mgc-k">'+T('Kod Adı','Code Name')+'</span> '+T('Martı','Gull')+'</b> <span>'+T('teşkilatın son ajanı, bir martı','the last agent of the Agency is a gull')+'</span></h4>'
    +'<p class="pkc-desc">'+T('İstanbul semalarında geçen bir ajan hikâyesi. Eminönü\'nde uçuyor, siper alıp çatışıyor, sana uçmayı öğretip sonra seni satan Jonathan\'ın peşine düşüyorsun.','A spy story set in the skies of Istanbul. Fly over Eminönü, take cover, shoot back, and hunt down Jonathan, the mentor who taught you to fly and then sold you out.')+'</p>'
@@ -4420,7 +4437,7 @@ function mgCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('mar
    +'<a class="pkc-gh mono" href="https://github.com/numan-ak/kod-adi-marti" target="_blank" rel="noopener" data-mg="github">'+T('kaynak kod','source')+' ↗</a></div>'
    +'<p class="mgc-note">'+T('Açılışta yaklaşık 15 MB iner. Bilgisayarda klavye ve fareyle, telefonda yatay ekranda oynanır.','Downloads about 15 MB on launch. Keyboard and mouse on a computer, landscape on a phone.')+'</p></div></div>';}
 function mgInit(root){var a=$('.mgame',root);if(!a)return;
-  a.addEventListener('click',function(e){var l=e.target.closest('[data-mg]');if(!l)return;if(l.dataset.mg!=='github')l.href=mgUrl();if(typeof gcEvent==='function')gcEvent('oyun/marti/'+l.dataset.mg,'marti '+l.dataset.mg);},true);
+  a.addEventListener('click',function(e){var l=e.target.closest('[data-mg]');if(!l)return;if(l.dataset.mg==='tanitim'){if(!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();openFilm();}}else if(l.dataset.mg!=='github')l.href=mgUrl();if(typeof gcEvent==='function')gcEvent('oyun/marti/'+l.dataset.mg,'marti '+l.dataset.mg);},true);
   var v=$('video',a),net=navigator.connection||{};
   if(reduce||net.saveData||!('IntersectionObserver' in window))return;
   v.addEventListener('playing',function(){v.hidden=false;});
