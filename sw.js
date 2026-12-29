@@ -1,7 +1,7 @@
 /* Offline shell for numanak.com
    pages: network first, cache as fallback · same-origin files: cache, then refresh in the background */
-const CACHE = 'numanak-v62';
-const SHELL = ['./', './index.html', './404.html', './assets/portrait.webp', './assets/icon-192.png', './manifest.webmanifest'];
+const CACHE = 'numanak-v63';
+const SHELL = ['./', './index.html', './en/', './404.html', './assets/portrait.webp', './assets/icon-192.png', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -27,9 +27,10 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(req)
       .then(res => {
         if (res.ok && /^\/(index\.html)?$/.test(url.pathname)) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); }
+        if (res.ok && /^\/en\/(index\.html)?$/.test(url.pathname)) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./en/', copy)); }
         return res;
       })
-      .catch(() => caches.match('./index.html')));
+      .catch(() => caches.match(/^\/en\//.test(url.pathname) ? './en/' : './index.html').then(hit => hit || caches.match('./index.html'))));
     return;
   }
   e.respondWith(caches.match(req).then(hit => {

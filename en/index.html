@@ -1485,6 +1485,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   @media (max-width:880px){.proj.feature .shotwrap{border-right:0}}
   .scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s;z-index:2;border-bottom:1px solid var(--line)}
   .scene.on{opacity:1}
+  @media (max-width:880px){.shotwrap:has(.scene-chip) .shot .badge{max-width:calc(100% - 156px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
   .shotwrap.playing .shot .badge,.shotwrap.playing .shot .open{opacity:0}
   .scene-chip{position:absolute;right:12px;top:12px;z-index:3;font:600 11.5px var(--mono);color:#eafff3;background:rgba(4,9,10,.78);border:1px solid rgba(62,232,154,.35);padding:5px 10px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);display:none}
   .shotwrap.playing .scene-chip{display:inline-block}
@@ -1748,9 +1749,12 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  .skiplink{position:fixed;left:12px;top:-60px;z-index:10000;background:var(--accent);color:#04120b;font:600 14px var(--mono);padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .15s}
+  .skiplink:focus{top:12px}
 </style>
 </head>
 <body>
+<a class="skiplink" href="#projeler" data-skip><span lang="tr">İçeriğe atla</span><span lang="en">Skip to content</span></a>
 
 <div id="boot" aria-hidden="true" hidden>
   <div class="box"><div class="lines"></div></div>
@@ -1761,13 +1765,13 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   <div class="wrap">
     <a class="logo" href="#top" data-nav="top">numan<span>_</span>ak<i class="cur"></i></a>
     <div class="right">
-      <button class="icon-btn" type="button" id="palBtn" title="Ctrl K" aria-label="Komut paleti / Command palette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn" type="button" id="palBtn" title="Ctrl K" aria-label="Command palette" data-al="Komut paleti|Command palette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <button class="icon-btn" type="button" id="termBtn" title="Terminal ( ` )" aria-label="Terminal">&gt;_</button>
-      <button class="icon-btn" type="button" id="themeBtn" title="Tema / Theme (T)" aria-label="Tema / Theme">
+      <button class="icon-btn" type="button" id="themeBtn" title="Tema / Theme (T)" aria-label="Theme" data-al="Tema|Theme">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <div class="langsw" role="group" aria-label="Dil / Language">
+      <div class="langsw" role="group" aria-label="Language" data-al="Dil|Language">
         <button type="button" data-set="tr" aria-pressed="true" aria-label="Türkçeye geç" title="Türkçe">TR</button>
         <button type="button" data-set="en" aria-pressed="false" aria-label="Switch to English" title="English">EN</button>
       </div>
@@ -1776,9 +1780,9 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
 </header>
 
 <noscript><div style="max-width:760px;margin:120px auto 40px;padding:0 24px;font:16px/1.6 system-ui,sans-serif;color:#cfe">
-<h2>Numan AK — Bilgisayar Mühendisi / Computer Engineer</h2>
-<p>Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. Mezun, tam zamanlı işe açık. · Security for AI agents, LLM tools and web apps. Graduate, open to full-time roles.</p>
-<p>Projeler / Projects: <a href="https://numanak.com/kalkan/">Kalkan</a> · <a href="https://numanak.com/gozcu/">Gözcü</a> · <a href="https://numanak.com/izsurer/">İzsürer</a> · <a href="https://numanak.com/dayanak/">Dayanak</a> · <a href="https://numanak.com/kasif/">Kâşif</a> · <a href="https://numanak.com/mizan/">Mizan</a> · <a href="https://numanak.com/katip/">Kâtip</a> · <a href="https://numanak.com/tellal/">Tellal</a> · <a href="https://numanak.com/ufuk/">Ufuk</a> · <a href="https://numanak.com/meydan/">Meydan</a> · <a href="https://vizyonpelle.com">Vizyon Pelle</a></p>
+<h2>Numan AK — Computer Engineer</h2>
+<p>Security for AI agents, LLM tools and web apps. Graduate, open to full-time roles. · <a href="https://numanak.com/">Türkçe</a></p>
+<p>Projects: <a href="https://numanak.com/kalkan/">Kalkan</a> · <a href="https://numanak.com/gozcu/">Gözcü</a> · <a href="https://numanak.com/izsurer/">İzsürer</a> · <a href="https://numanak.com/dayanak/">Dayanak</a> · <a href="https://numanak.com/kasif/">Kâşif</a> · <a href="https://numanak.com/mizan/">Mizan</a> · <a href="https://numanak.com/katip/">Kâtip</a> · <a href="https://numanak.com/tellal/">Tellal</a> · <a href="https://numanak.com/ufuk/">Ufuk</a> · <a href="https://numanak.com/meydan/">Meydan</a> · <a href="https://vizyonpelle.com">Vizyon Pelle</a></p>
 <p><a href="mailto:hello@numanak.com">hello@numanak.com</a> · <a href="https://www.linkedin.com/in/numan-ak">LinkedIn</a> · <a href="https://github.com/numan-ak">GitHub</a> · <a href="https://www.instagram.com/numanak._/">Instagram</a> · <a href="/cv/Numan_AK_CV_TR.pdf">CV (TR)</a> · <a href="/cv/Numan_AK_CV_EN.pdf">CV (EN)</a></p>
 </div></noscript>
 <main id="top">
@@ -1798,7 +1802,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
         </p>
         <div class="cta">
           <a class="btn primary" href="#projeler"><span lang="tr">Projeleri incele</span><span lang="en">View projects</span> →</a>
-          <a class="btn cv-link" href="/cv/Numan_AK_CV_TR.pdf" download>
+          <a class="btn cv-link" href="/cv/Numan_AK_CV_EN.pdf" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
             <span lang="tr">CV indir</span><span lang="en">Download CV</span></a>
           <a class="btn" href="https://github.com/numan-ak" target="_blank" rel="noopener me" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>GitHub</a>
@@ -1812,27 +1816,27 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
         </div>
       </div>
       <figure class="portrait" id="portrait">
-        <img alt="Numan AK" src="/assets/portrait.webp" decoding="async">
+        <img alt="Numan AK" src="/assets/portrait.webp" width="420" height="635" fetchpriority="high" decoding="async">
         <canvas aria-hidden="true"></canvas>
         <figcaption><span class="hv"><span lang="tr">// sürükle: çevir · üzerine gel: fotoğraf</span><span lang="en">// drag to spin · hover for photo</span></span><span class="tp"><span lang="tr">// kaydır: çevir · dokun: fotoğraf</span><span lang="en">// swipe to spin · tap for photo</span></span></figcaption>
       </figure>
     </div>
-    <a class="scue" href="#bolumler" aria-label="Aşağı kaydır / Scroll down"><span lang="tr">kaydır</span><span lang="en">scroll</span><i></i></a>
+    <a class="scue" href="#bolumler" aria-label="Scroll down" data-al="Aşağı kaydır|Scroll down"><span lang="tr">kaydır</span><span lang="en">scroll</span><i></i></a>
   </div>
 
-  <nav class="tabs" id="bolumler" role="tablist" aria-label="Bölümler">
+  <nav class="tabs" id="bolumler" role="tablist" aria-label="Sections" data-al="Bölümler|Sections">
     <div class="wrap">
       <span class="ind" aria-hidden="true"></span>
-      <button role="tab" data-tab="projeler"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span class="n">01</span><span lang="tr">Projeler</span><span lang="en">Projects</span></button>
-      <button role="tab" data-tab="deneyim"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg><span class="n">02</span><span lang="tr">Deneyim</span><span lang="en">Experience</span></button>
-      <button role="tab" data-tab="beceriler"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span class="n">03</span><span lang="tr">Beceriler</span><span lang="en">Skills</span></button>
-      <button role="tab" data-tab="hakkimda"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="n">04</span><span lang="tr">Hakkımda</span><span lang="en">About</span></button>
-      <button role="tab" data-tab="iletisim"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="n">05</span><span lang="tr">İletişim</span><span lang="en">Contact</span></button>
+      <button role="tab" id="tab-projeler" aria-controls="projeler" tabindex="0" data-tab="projeler"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span class="n">01</span><span lang="tr">Projeler</span><span lang="en">Projects</span></button>
+      <button role="tab" id="tab-deneyim" aria-controls="deneyim" tabindex="-1" data-tab="deneyim"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg><span class="n">02</span><span lang="tr">Deneyim</span><span lang="en">Experience</span></button>
+      <button role="tab" id="tab-beceriler" aria-controls="beceriler" tabindex="-1" data-tab="beceriler"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span class="n">03</span><span lang="tr">Beceriler</span><span lang="en">Skills</span></button>
+      <button role="tab" id="tab-hakkimda" aria-controls="hakkimda" tabindex="-1" data-tab="hakkimda"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="n">04</span><span lang="tr">Hakkımda</span><span lang="en">About</span></button>
+      <button role="tab" id="tab-iletisim" aria-controls="iletisim" tabindex="-1" data-tab="iletisim"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="n">05</span><span lang="tr">İletişim</span><span lang="en">Contact</span></button>
     </div>
   </nav>
 
   <!-- ================= PROJECTS ================= -->
-  <section id="projeler" class="panel" role="tabpanel">
+  <section id="projeler" class="panel" role="tabpanel" aria-labelledby="tab-projeler" tabindex="-1">
     <div class="wrap">
       <div class="head reveal">
         <div>
@@ -1846,7 +1850,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   </section>
 
   <!-- ================= EXPERIENCE ================= -->
-  <section id="deneyim" class="panel" role="tabpanel">
+  <section id="deneyim" class="panel" role="tabpanel" aria-labelledby="tab-deneyim" tabindex="-1">
     <div class="wrap">
       <div class="head reveal">
         <div>
@@ -1919,7 +1923,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   </section>
 
   <!-- ================= SKILLS ================= -->
-  <section id="beceriler" class="panel" role="tabpanel">
+  <section id="beceriler" class="panel" role="tabpanel" aria-labelledby="tab-beceriler" tabindex="-1">
     <div class="wrap">
       <div class="head reveal">
         <div>
@@ -1964,7 +1968,7 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
   </section>
 
   <!-- ================= ABOUT ================= -->
-  <section id="hakkimda" class="panel" role="tabpanel">
+  <section id="hakkimda" class="panel" role="tabpanel" aria-labelledby="tab-hakkimda" tabindex="-1">
     <div class="wrap two">
       <div class="about reveal">
         <p class="eyebrow">~/<span lang="tr">hakkimda</span><span lang="en">about</span> $ whoami</p>
@@ -1992,7 +1996,7 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
   </section>
 
   <!-- ================= CONTACT ================= -->
-  <section id="iletisim" class="panel contact" role="tabpanel">
+  <section id="iletisim" class="panel contact" role="tabpanel" aria-labelledby="tab-iletisim" tabindex="-1">
     <div class="wrap reveal">
       <canvas id="hello" aria-hidden="true"></canvas>
       <p class="eyebrow">~/<span lang="tr">iletisim</span><span lang="en">contact</span> $ ./connect.sh</p>
@@ -2004,7 +2008,7 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
       <div class="cta">
         <a class="btn primary" href="mailto:hello@numanak.com" data-copy="hello@numanak.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hello@numanak.com</a>
         <a class="btn ph" href="#" data-p="NDMyNjI3NjI1NTA5Kw=="><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span class="ph-t"></span></a>
-        <a class="btn cv-link" href="/cv/Numan_AK_CV_TR.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>CV</a>
+        <a class="btn cv-link" href="/cv/Numan_AK_CV_EN.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>CV</a>
         <a class="btn" href="https://www.linkedin.com/in/numan-ak" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#li"/></svg>LinkedIn</a>
         <a class="btn" href="https://github.com/numan-ak" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>GitHub</a>
         <a class="btn" href="https://www.instagram.com/numanak._/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
@@ -2041,13 +2045,13 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
         <a href="https://github.com/numan-ak" target="_blank" rel="noopener me">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/numan-ak" target="_blank" rel="noopener me">LinkedIn ↗</a>
         <a href="https://www.instagram.com/numanak._/" target="_blank" rel="noopener me">Instagram ↗</a>
-        <a class="cv-link" href="/cv/Numan_AK_CV_TR.pdf" download><span lang="tr">CV indir</span><span lang="en">Download CV</span></a>
+        <a class="cv-link" href="/cv/Numan_AK_CV_EN.pdf" download><span lang="tr">CV indir</span><span lang="en">Download CV</span></a>
         <button type="button" class="openTerm flink">&gt;_ terminal</button></div>
     </nav>
     <div class="fbottom">
       <span>© <span id="yr">2026</span> Numan AK</span>
       <span class="fmeta"><span id="fclock"></span><span id="fupd"></span><a href="https://github.com/numan-ak/numan-ak.github.io" target="_blank" rel="noopener"><span lang="tr">framework yok · kaynak kod</span><span lang="en">no framework · source</span> ↗</a></span>
-      <a href="#top" class="totop" aria-label="Başa dön / Back to top">↑</a>
+      <a href="#top" class="totop" aria-label="Back to top" data-al="Başa dön|Back to top">↑</a>
     </div>
   </div>
   <div class="fband" aria-hidden="true"></div>
@@ -2055,7 +2059,7 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
 
 <button class="term-fab" type="button" id="termFab" aria-label="Terminal">&gt;_ <span>terminal</span></button>
 
-<div id="term" role="dialog" aria-label="Terminal" aria-hidden="true">
+<div id="term" role="dialog" aria-modal="true" aria-label="Terminal" aria-hidden="true">
   <div class="bar"><i title="close"></i><i></i><i></i><span>guest@numan-ak: ~</span><button class="tclose" type="button" aria-label="close">esc ✕</button></div>
   <div class="out" id="tout"></div>
   <div class="row"><span class="ps">guest@numan-ak:~$</span><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command"></div>
@@ -2063,8 +2067,8 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
 
 <div id="takeover" aria-hidden="true"><canvas></canvas><div class="msg"></div></div>
 
-<dialog class="modal" id="modal" aria-labelledby="mTitle">
-  <button class="m-close" type="button" aria-label="Kapat / Close">✕</button>
+<dialog class="modal" id="modal" aria-modal="true" aria-labelledby="mTitle">
+  <button class="m-close" type="button" aria-label="Close" data-al="Kapat|Close">✕</button>
   <div class="m-scroll" id="mContent"></div>
 </dialog>
 
@@ -2419,7 +2423,7 @@ function card(p){
   return cardHTML(p,shot);
 }
 function cardMedia(p){
-  if(p.card)return '<img class="pcard" loading="lazy" src="'+cardL(p.card)+'" alt="'+esc(p.name)+'">';
+  if(p.card)return '<img class="pcard" loading="lazy" width="1280" height="800" src="'+cardL(p.card)+'" alt="'+esc(p.name)+'">';
   return p.video
     ? '<video class="cvid" muted loop playsinline preload="none" poster="'+p.cover+'" data-src="'+p.video+'" aria-label="'+esc(p.name)+'"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'></video>'
     : p.noimg&&p.code ? '<div class="codebox" aria-hidden="true">'+p.code.map(function(l){return '<div>'+l+'</div>';}).join('')+'</div>'
@@ -2463,7 +2467,7 @@ function openProject(id,fromHash){
   if(window.__pagerShow)try{__pagerShow(id);}catch(e){}
   var p=P.filter(function(x){return x.id===id;})[0]; if(!p) return false;
   function th(u){return /\.mp4$/.test(u)?u.replace(/\.mp4$/,'.jpg'):u;}
-  function heroEl(u){return /\.mp4$/.test(u)?'<video id="mHeroImg" src="'+u+'" poster="'+th(u)+'" autoplay muted loop playsinline controls></video>':'<img id="mHeroImg" src="'+u+'" alt="'+esc(p.name)+'">';}
+  function heroEl(u){return /\.mp4$/.test(u)?'<video id="mHeroImg" src="'+u+'" poster="'+th(u)+'" autoplay muted loop playsinline controls></video>':'<img id="mHeroImg" decoding="async" src="'+u+'" alt="'+esc(p.name)+'">';}
   var gal=(p.gallery||[]).length>1?(p.gallery||[]).map(function(g,i){var u=MEDIA(p,g);return '<button type="button" data-src="'+u+'"'+(i===0?' class="on"':'')+'><img loading="lazy" src="'+th(u)+'" alt="">'+(/\.mp4$/.test(u)?'<span class="play">▶</span>':'')+'</button>';}).join(''):'';
   var heroImg=p.noimg?'<div style="position:relative;height:240px">'+card(p).match(/<div class="codebox"[\s\S]*?<\/div><\/div>/)[0]+'</div>':heroEl(p.gallery?MEDIA(p,p.gallery[0]):p.cover);
   var links=(p.demo?'<a class="btn primary" href="'+p.demo+'" target="_blank" rel="noopener">'+t2(['Canlı demoyu aç','Open live demo'])+' ↗</a>':'')
@@ -2513,6 +2517,7 @@ function setLang(l,animate){
   root.setAttribute('data-lang',l);root.setAttribute('lang',l);store('lang',l);
   document.title=l==='tr'?'Numan AK · Bilgisayar Mühendisi':'Numan AK · Computer Engineer';
   $$('.langsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false');});
+  $$('[data-al]').forEach(function(e){var p=e.getAttribute('data-al').split('|');e.setAttribute('aria-label',l==='tr'?p[0]:p[1]);});
   $$('.cv-link').forEach(function(a){a.href='/cv/Numan_AK_CV_'+(l==='tr'?'TR':'EN')+'.pdf';});
   if(animate) typeRole(l); else tw.textContent=tw.dataset[l];
   swapCards(); moveInd(); renderGH(); if(window.__fclock)window.__fclock(); if(window.__labLang)window.__labLang(); if(window.__pager)setTimeout(window.__pager.size,60);
@@ -2533,7 +2538,7 @@ addEventListener('resize',moveInd);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
 function openTab(id,scroll,noHash){
   if(!tabs.some(function(b){return b.dataset.tab===id;})) return false;
-  tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===id);});
+  tabs.forEach(function(b){var on=b.dataset.tab===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
   $$('.panel').forEach(function(p){p.classList.toggle('active',p.id===id);});
   moveInd();
   if(scroll){var tgt=(window.matchMedia&&matchMedia('(max-width: 760px)').matches)?$('#'+id).getBoundingClientRect().top+scrollY-70:tabBar.getBoundingClientRect().top+scrollY-66;window.scrollTo({top:tgt,behavior:reduce?'auto':'smooth'});}
@@ -2541,7 +2546,9 @@ function openTab(id,scroll,noHash){
   observeReveal(); if(id==='beceriler'&&window.__globeSize)setTimeout(window.__globeSize,30); return true;
 }
 tabs.forEach(function(b){b.addEventListener('click',function(){openTab(b.dataset.tab,true);});
-  b.addEventListener('keydown',function(e){var i=tabs.indexOf(b);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();openTab(n.dataset.tab,false);}});});
+  b.addEventListener('keydown',function(e){var i=tabs.indexOf(b),n=null;if(e.key==='ArrowRight'||e.key==='ArrowLeft')n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];else if(e.key==='Home')n=tabs[0];else if(e.key==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();n.focus();openTab(n.dataset.tab,false);}});});
+/* skip link: open the projects tab and move focus into it */
+(function(){var sk=$('[data-skip]');if(sk)sk.addEventListener('click',function(){setTimeout(function(){var p=$('#projeler');if(p)p.focus({preventScroll:true});},0);});})();
 $$('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);
   if(tabs.some(function(b){return b.dataset.tab===id;})) a.addEventListener('click',function(e){e.preventDefault();openTab(id,true);});
   if(id==='top') a.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});});});
@@ -4216,7 +4223,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
     if(MODEL){var n=MODEL.data?MODEL.data.samples:MODEL.test.n;b.className='lab-model ok';m.innerHTML=esc(MODEL.version||MODEL.model_version)+' · F1 '+MODEL.test.f1.toFixed(3)+' · '+n.toLocaleString(lang()==='tr'?'tr-TR':'en-US')+' '+L(MODEL.data?'örnek':'test örneği',MODEL.data?'samples':'test samples');}
     else if(el.dataset.fb){b.className='lab-model fb';m.textContent=L('kural tabanlı yedek dedektör','rule-based fallback detector');}
     else{b.className='lab-model';m.textContent=L('hızlı kural taraması · model yükleniyor…','quick rule scan · loading model…');}}
-  /* the model (~260 KB gzipped) is fetched early in idle time, so it is usually ready before the visitor scrolls here;
+  /* the model (~260 KB gzipped) is fetched only when the lab comes into view, or when the visitor points at or focuses the button that opens it;
      until it arrives the rule baseline answers instantly and the result upgrades in place */
   var asked=false,shown=false;
   function load(){if(asked)return;asked=true;
@@ -4234,8 +4241,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
     if(pr){clearInterval(typing);ta.value=pr[lang()];lastTxt=ta.value;run();}else if(last)render(last);};
   ta.value=PRE[1][lang()];cur='direct';chipsRender();badge();
   var sd=navigator.connection&&navigator.connection.saveData;
-  function prefetch(){if(sd)return;(window.requestIdleCallback||function(f){setTimeout(f,1200);})(load,{timeout:3500});}
-  if(document.readyState==='complete')setTimeout(prefetch,800);else addEventListener('load',function(){setTimeout(prefetch,800);});
+  function warm(e){if(e.target&&e.target.closest&&e.target.closest('.plb-btn')){document.removeEventListener('pointerover',warm);document.removeEventListener('focusin',warm);if(!sd)load();}}
+  document.addEventListener('pointerover',warm);document.addEventListener('focusin',warm);
   function reveal(){if(shown)return;shown=true;load();run();}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();reveal();}},{rootMargin:'600px'});io.observe(el);}else reveal();
   /* filters: the lab belongs to "all" and "ai" */
@@ -4347,7 +4354,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
 (function(){var tl=$('.tl');if(!tl)return;
   var shas=['e41b7a9','c09d3f2','7a2e5b1'];$$('.job',tl).forEach(function(j,i){var w=$('.when',j);if(w&&shas[i]){var s=document.createElement('span');s.className='sha';s.textContent=shas[i];w.insertBefore(s,w.firstChild);}});
   var h=document.createElement('div');h.className='headcommit mono';
-  h.innerHTML='<span class="ast">*</span><span class="sha">9f2c1e7</span><span class="refs">(<b>HEAD → main</b>, tag: <i>v1.0-mezun</i>)</span>'
+  h.innerHTML='<span class="ast">*</span><span class="sha">9f2c1e7</span><span class="refs">(<b>HEAD → main</b>, tag: <i>v1.0-<span lang="tr">mezun</span><span lang="en">graduate</span></i>)</span>'
     +'<span class="msg"><span lang="tr">merge: Sakarya Üniversitesi · B.Sc. Bilgisayar Mühendisliği, mezun oldum. Tam zamanlı role hazır.</span><span lang="en">merge: Sakarya University · B.Sc. Computer Engineering, graduated. Ready for a full-time role.</span></span>';
   tl.parentNode.insertBefore(h,tl);})();
 
@@ -4712,7 +4719,7 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
       else if(k==='theme')$('#themeBtn').click();
       else if(k==='lang')setLang(lang()==='tr'?'en':'tr',true);
       else if(k==='nb'&&window.__notebook)__notebook();
-      else if(k==='cv'){var a=document.createElement('a');a.href=lang()==='tr'?'/cv/Numan_AK_CV_TR.pdf':'/cv/Numan_AK_CV_EN.pdf';a.download='';document.body.appendChild(a);a.click();a.remove();if(typeof gcEvent==='function')gcEvent('/cv/menu','CV (menu)');}
+      else if(k==='cv'){var a=document.createElement('a');a.href=lang()==='tr'?'/cv/Numan_AK_CV_TR.pdf':'/cv/Numan_AK_CV_EN.pdf';a.download='';document.body.appendChild(a);a.click();a.remove();if(typeof gcEvent==='function')gcEvent('cv/menu','CV (menu)');}
     },170);});
 })();
 
