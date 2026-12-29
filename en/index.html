@@ -47,11 +47,12 @@
 {
   "@context":"https://schema.org",
   "@type":"Person",
+  "@id":"https://numanak.com/#person",
   "name":"Numan AK",
   "jobTitle":"Computer Engineer",
   "url":"https://numanak.com/",
   "email":"mailto:hello@numanak.com",
-  "image":"https://numanak.com/og-image.png",
+  "image":["https://numanak.com/assets/portrait.webp","https://numanak.com/og-image.png"],
   "address":{"@type":"PostalAddress","addressLocality":"Istanbul","addressCountry":"TR"},
   "alumniOf":{"@type":"CollegeOrUniversity","name":"Sakarya Üniversitesi"},
   "knowsAbout":["AI security","Model Context Protocol","Prompt injection detection","LLM agents","FastAPI","TypeScript","Node.js","E-commerce"],
@@ -59,17 +60,31 @@
   "givenName":"Numan",
   "familyName":"AK",
   "alternateName":["Numan Ak","numan-ak"],
-  "sameAs":["https://github.com/numan-ak","https://www.linkedin.com/in/numan-ak-b93555210","https://www.instagram.com/numanak._/"]
+  "sameAs":["https://numanak.com/","https://github.com/numan-ak","https://www.linkedin.com/in/numan-ak-b93555210","https://www.instagram.com/numanak._/"]
 }
 </script>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"WebSite",
+  "@id":"https://numanak.com/#website",
   "name":"Numan AK",
-  "alternateName":["numan-ak.github.io","Numan AK Portfolio"],
+  "alternateName":["numanak.com","Numan Ak","Numan AK Portfolio"],
   "url":"https://numanak.com/",
+  "publisher":{"@id":"https://numanak.com/#person"},
   "inLanguage":["tr","en"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfilePage",
+  "@id":"https://numanak.com/#profile",
+  "url":"https://numanak.com/",
+  "name":"Numan AK",
+  "dateModified":"2026-12-29",
+  "isPartOf":{"@id":"https://numanak.com/#website"},
+  "mainEntity":{"@id":"https://numanak.com/#person"}
 }
 </script>
 <script>
