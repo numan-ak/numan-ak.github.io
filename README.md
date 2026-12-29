@@ -2,7 +2,7 @@
 
 <img src="og-image.png" alt="Numan AK — portfolio" width="100%">
 
-# numan-ak.github.io
+# numanak.com
 
 **Kişisel portföy sitem · My personal portfolio**
 
