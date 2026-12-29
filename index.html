@@ -2092,7 +2092,11 @@ var USER='numan-ak', CDN='https://cdn.jsdelivr.net/gh/'+USER+'/';
 function lang(){return root.getAttribute('data-lang');}
 function L(tr,en){return lang()==='tr'?tr:en;}
 function cardL(s){if(!s)return s;var e=lang()==='en';s=s.replace(e?'/cards/tr/':'/cards/en/',e?'/cards/en/':'/cards/tr/');var P=[['vizyonpelle-og.jpg','vizyonpelle-og-en.jpg'],['arkemesters-og.jpg','arkemesters-og-en.jpg']];P.forEach(function(p){s=e?s.replace(p[0],p[1]):s.replace(p[1],p[0]);});return s;}
-function swapCards(){document.querySelectorAll('img').forEach(function(i){var a=i.getAttribute('src');if(!a)return;var b=cardL(a);if(b!==a)i.setAttribute('src',b);});}
+function swapCards(){document.querySelectorAll('img').forEach(function(i){var a=i.getAttribute('src');if(!a)return;var b=cardL(a);if(b!==a)i.setAttribute('src',b);var c=i.getAttribute('srcset');if(c&&c.indexOf('/cards/')>=0){var d=c.split(', ').map(cardL).join(', ');if(d!==c)i.setAttribute('srcset',d);}});}
+/* project cards: WebP when the browser can show it (JPG stays as the fallback), 640px copies for small screens */
+var WEBP=(function(){try{return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp')===0;}catch(e){return false;}})();
+function cardImg(s,sz){var m=/^(.*\/cards\/(?:tr|en)\/[^\/?]+)\.jpg(\?.*)?$/.exec(s||'');if(!m)return ' src="'+s+'"';var b=m[1],q=m[2]||'',x=WEBP?'.webp':'.jpg';return ' src="'+b+x+q+'" srcset="'+b+'-640'+x+q+' 640w, '+b+x+q+' 1280w" sizes="'+sz+'"';}
+if(!WEBP){(function(){var t=new Image();t.onload=function(){if(!t.width)return;WEBP=true;document.querySelectorAll('img.pcard').forEach(function(i){['src','srcset'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.indexOf('/cards/')>=0)i.setAttribute(a,v.replace(/(\/cards\/(?:tr|en)\/[^\/?\s]+)\.jpg/g,'$1.webp'));});});};t.src='data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==';})();}
 
 function $(s,c){return (c||document).querySelector(s);}
 function $$(s,c){return [].slice.call((c||document).querySelectorAll(s));}
@@ -2423,7 +2427,7 @@ function card(p){
   return cardHTML(p,shot);
 }
 function cardMedia(p){
-  if(p.card)return '<img class="pcard" loading="lazy" width="1280" height="800" src="'+cardL(p.card)+'" alt="'+esc(p.name)+'">';
+  if(p.card)return '<img class="pcard" loading="lazy" width="1280" height="800"'+cardImg(cardL(p.card),'(max-width: 767px) calc(100vw - 88px), (max-width: 1279px) 46vw, 531px')+' alt="'+esc(p.name)+'">';
   return p.video
     ? '<video class="cvid" muted loop playsinline preload="none" poster="'+p.cover+'" data-src="'+p.video+'" aria-label="'+esc(p.name)+'"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'></video>'
     : p.noimg&&p.code ? '<div class="codebox" aria-hidden="true">'+p.code.map(function(l){return '<div>'+l+'</div>';}).join('')+'</div>'
@@ -4607,7 +4611,7 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
       :p.main?'<a class="ql-live" href="'+p.site+'" target="_blank" rel="noopener">▶ '+t2(p.siteNote)+'</a><a href="'+p.main+'" target="_blank" rel="noopener">'+p.main.replace(/^https:\/\/(www\.)?/,'')+' <small class="lnote">'+t2(p.mainNote)+'</small></a>'
       :p.site?'<a class="ql-live" href="'+p.site+'" target="_blank" rel="noopener">▶ '+p.site.replace(/^https:\/\/(www\.)?/,'')+'</a>':'';
     var src=p.repo?'<a href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener">'+T('Kaynak kod','Source')+'</a>':'';
-    return '<article class="qp">'+(cover?'<button type="button" class="qp-img" data-qopen="'+p.id+'" aria-label="'+esc(p.name)+'"><img'+(p.card?' class="pcard"':'')+' src="'+cover+'" alt="" loading="lazy"></button>':'')
+    return '<article class="qp">'+(cover?'<button type="button" class="qp-img" data-qopen="'+p.id+'" aria-label="'+esc(p.name)+'"><img'+(p.card?' class="pcard"':'')+cardImg(cover,'(max-width: 767px) calc(100vw - 34px), 219px')+' alt="" loading="lazy"></button>':'')
       +'<div class="qp-b"><div class="qp-h">'+(p.logo?'<img src="'+p.logo+'" alt="" width="26" height="26">':'')+'<h3>'+esc(p.name)+'</h3><span class="qt">'+t2(p.tag)+'</span></div>'
       +'<p>'+t2(p.desc)+'</p>'
       +'<div class="qm">'+(p.metrics||[]).slice(0,3).map(function(m){return '<span><b>'+t2(m[0])+'</b> '+t2(m[1])+'</span>';}).join('')+'</div>'
