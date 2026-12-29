@@ -76,7 +76,9 @@ A single-page portfolio collecting my projects, experience and contact details. 
 ## Yapı · Structure
 
 ```
-├── index.html     site (HTML + CSS + JS, tek dosya · single file)
+├── index.html     site, Türkçe · Turkish (HTML)
+├── en/index.html  site, İngilizce · English (HTML)
+├── assets/site.<hash>.js   iki sayfanın ortak kodu · shared JS of both pages
 ├── 404.html       özel 404 sayfası · custom 404 page
 ├── og-image.png   paylaşım görseli · social preview
 ├── manifest.webmanifest, sw.js   PWA: kurulabilir, çevrimdışı çalışır · installable, works offline
@@ -84,7 +86,7 @@ A single-page portfolio collecting my projects, experience and contact details. 
 └── cv/            Numan_AK_CV_TR.pdf · Numan_AK_CV_EN.pdf
 ```
 
-Yerelde çalıştırmak için `index.html`'i tarayıcıda açman yeterli. To run locally, just open `index.html` in a browser.
+Yerelde çalıştırmak için klasörde bir sunucu aç: `python3 -m http.server`, sonra `http://localhost:8000`. To run locally, serve the folder (`python3 -m http.server`) and open `http://localhost:8000`.
 
 ## İletişim · Contact
 
