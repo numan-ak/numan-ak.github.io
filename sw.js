@@ -1,6 +1,6 @@
 /* Offline shell for numanak.com
    pages: network first, cache as fallback · same-origin files: cache, then refresh in the background */
-const CACHE = 'numanak-v61';
+const CACHE = 'numanak-v62';
 const SHELL = ['./', './index.html', './404.html', './assets/portrait.webp', './assets/icon-192.png', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   const model = url.pathname === '/gozcu/model.json'; // the lab's detector: cache it, refresh in the background
-  if (!model && (url.pathname.startsWith('/gozcu/') || url.pathname.startsWith('/kalkan/') || url.pathname.startsWith('/paket/') || url.pathname.startsWith('/iluh/') || url.pathname.startsWith('/nefs/') || url.pathname.startsWith('/kod-adi-marti/') || url.pathname.startsWith('/ufuk/'))) return; // other project sites (each has its own worker)
+  const own = /^\/(index\.html|en\/.*|404\.html|assets\/.*|cv\/.*|p\/.*|game\.js|manifest\.webmanifest|favicon\.ico|og-image\.png|robots\.txt|sitemap\.xml)?$/.test(url.pathname);
+  if (!model && !own) return; // project sites under /<repo>/ have their own workers
 
   if (/\.(mp4|webm)$/.test(url.pathname)) return; // video: let the browser stream it (range requests)
 
