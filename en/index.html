@@ -1751,6 +1751,8 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   .skiplink{position:fixed;left:12px;top:-60px;z-index:10000;background:var(--accent);color:#04120b;font:600 14px var(--mono);padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .15s}
   .skiplink:focus{top:12px}
+  /* touch screens: small standalone links get at least a 24px tall target (WCAG 2.5.8) */
+  @media (max-width:760px),(pointer:coarse){.pkc-gh,#quick .ql a,#quick .ql button,#quick .nw a,#quick .qj-o a,footer .fbrand .logo{display:inline-block;line-height:24px}}
 </style>
 </head>
 <body>
