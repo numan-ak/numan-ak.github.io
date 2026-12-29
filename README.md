@@ -19,7 +19,7 @@ Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar ve web uygulamalar�
 **Öne çıkanlar**
 
 - Fotoğrafımdan üretilen, akan kod yağmuruyla oluşan **canvas portre**
-- **Terminal modu**: `` ` `` veya `Ctrl+K` ile açılır; `whoami`, `projects`, `open kalkan`, `cv`, `neofetch`, `snake`…
+- **Terminal modu**: `` ` `` ile açılır (`Ctrl+K` komut paletini açar); `whoami`, `projects`, `open kalkan`, `cv`, `neofetch`, `snake`…
 - Her projede **canlı mini sahne** ve README'lerden derlenmiş **detay sayfası** (problem, çözüm, rakamlar, galeri)
 - Deneyim bölümünde animasyonlu **git graph**, becerilerde dönen **kelime küresi**, `donut.c`, ASCII okyanus footer
 - **Açık / koyu tema** (Matrix yağmuru perdesiyle geçiş), **TR / EN** dil desteği
@@ -36,7 +36,7 @@ A single-page portfolio collecting my projects, experience and contact details. 
 **Highlights**
 
 - A **canvas portrait** drawn from my photo by falling code rain
-- **Terminal mode**: open with `` ` `` or `Ctrl+K`; try `whoami`, `projects`, `open kalkan`, `cv`, `neofetch`, `snake`…
+- **Terminal mode**: open with `` ` `` (`Ctrl+K` opens the command palette); try `whoami`, `projects`, `open kalkan`, `cv`, `neofetch`, `snake`…
 - A **live mini scene** for every project and a **detail page** built from each README (problem, solution, numbers, gallery)
 - Animated **git graph** for experience, a rotating **word globe** for skills, `donut.c`, an ASCII-ocean footer
 - **Light / dark themes** (switched with a Matrix-rain curtain) and **TR / EN**
@@ -51,7 +51,7 @@ A single-page portfolio collecting my projects, experience and contact details. 
 | Proje | Ne yapar · What it does | |
 |---|---|---|
 | [Kalkan](https://github.com/numan-ak/kalkan) | LLM ajanları için MCP güvenlik geçidi · MCP security gateway for LLM agents | [demo](https://numanak.com/kalkan/) |
-| [Gözcü](https://github.com/numan-ak/gozcu) | TR + EN prompt injection dedektörü, F1 %91,6 · TR + EN prompt injection detector | [demo](https://numanak.com/gozcu/) |
+| [Gözcü](https://github.com/numan-ak/gozcu) | TR + EN prompt injection dedektörü, F1 %96,3 · TR + EN prompt injection detector, F1 96.3% | [demo](https://numanak.com/gozcu/) |
 | [Dayanak](https://github.com/numan-ak/dayanak) | Her cümleyi kaynağıyla doğrulayan belge asistanı · Document Q&A that checks every sentence | [demo](https://numanak.com/dayanak/) |
 | [Kâşif](https://github.com/numan-ak/kasif) | Türkçe soruyu güvenli SQL'e çeviren analiz asistanı · Ask your database in Turkish | [demo](https://numanak.com/kasif/) |
 | [İzsürer](https://github.com/numan-ak/izsurer) | Ormanda kaybolan kişiler için CBS tabanlı arama planlama · GIS search planning for people lost in forests | [demo](https://numanak.com/izsurer/) |
