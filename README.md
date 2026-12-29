@@ -6,7 +6,7 @@
 
 **Kişisel portföy sitem · My personal portfolio**
 
-[**▶ Siteyi aç / Open the site**](https://numan-ak.github.io)
+[**▶ Siteyi aç / Open the site**](https://numanak.com)
 
 </div>
 
@@ -50,20 +50,20 @@ A single-page portfolio collecting my projects, experience and contact details. 
 
 | Proje | Ne yapar · What it does | |
 |---|---|---|
-| [Kalkan](https://github.com/numan-ak/kalkan) | LLM ajanları için MCP güvenlik geçidi · MCP security gateway for LLM agents | [demo](https://numan-ak.github.io/kalkan/) |
-| [Gözcü](https://github.com/numan-ak/gozcu) | TR + EN prompt injection dedektörü, F1 %91,6 · TR + EN prompt injection detector | [demo](https://numan-ak.github.io/gozcu/) |
-| [Dayanak](https://github.com/numan-ak/dayanak) | Her cümleyi kaynağıyla doğrulayan belge asistanı · Document Q&A that checks every sentence | [demo](https://numan-ak.github.io/dayanak/) |
-| [Kâşif](https://github.com/numan-ak/kasif) | Türkçe soruyu güvenli SQL'e çeviren analiz asistanı · Ask your database in Turkish | [demo](https://numan-ak.github.io/kasif/) |
-| [İzsürer](https://github.com/numan-ak/izsurer) | Ormanda kaybolan kişiler için CBS tabanlı arama planlama · GIS search planning for people lost in forests | [demo](https://numan-ak.github.io/izsurer/) |
-| [Mizan](https://github.com/numan-ak/mizan) | Hesabı kontrol eden fatura okuyucu · Invoice extraction that checks the math | [demo](https://numan-ak.github.io/mizan/) |
-| [Kâtip](https://github.com/numan-ak/katip) | Cihazda çalışan sesten yazıya not defteri · On-device speech-to-text | [demo](https://numan-ak.github.io/katip/) |
-| [Tellal](https://github.com/numan-ak/tellal) | Küçük işletmeler için Instagram asistanı · Instagram assistant for small businesses | [demo](https://numan-ak.github.io/tellal/) |
-| [Ufuk](https://github.com/numan-ak/ufuk) | Namaz vakitlerini gökyüzünden okuyan uygulama · Prayer times you read from the sky | [demo](https://numan-ak.github.io/ufuk/) |
+| [Kalkan](https://github.com/numan-ak/kalkan) | LLM ajanları için MCP güvenlik geçidi · MCP security gateway for LLM agents | [demo](https://numanak.com/kalkan/) |
+| [Gözcü](https://github.com/numan-ak/gozcu) | TR + EN prompt injection dedektörü, F1 %91,6 · TR + EN prompt injection detector | [demo](https://numanak.com/gozcu/) |
+| [Dayanak](https://github.com/numan-ak/dayanak) | Her cümleyi kaynağıyla doğrulayan belge asistanı · Document Q&A that checks every sentence | [demo](https://numanak.com/dayanak/) |
+| [Kâşif](https://github.com/numan-ak/kasif) | Türkçe soruyu güvenli SQL'e çeviren analiz asistanı · Ask your database in Turkish | [demo](https://numanak.com/kasif/) |
+| [İzsürer](https://github.com/numan-ak/izsurer) | Ormanda kaybolan kişiler için CBS tabanlı arama planlama · GIS search planning for people lost in forests | [demo](https://numanak.com/izsurer/) |
+| [Mizan](https://github.com/numan-ak/mizan) | Hesabı kontrol eden fatura okuyucu · Invoice extraction that checks the math | [demo](https://numanak.com/mizan/) |
+| [Kâtip](https://github.com/numan-ak/katip) | Cihazda çalışan sesten yazıya not defteri · On-device speech-to-text | [demo](https://numanak.com/katip/) |
+| [Tellal](https://github.com/numan-ak/tellal) | Küçük işletmeler için Instagram asistanı · Instagram assistant for small businesses | [demo](https://numanak.com/tellal/) |
+| [Ufuk](https://github.com/numan-ak/ufuk) | Namaz vakitlerini gökyüzünden okuyan uygulama · Prayer times you read from the sky | [demo](https://numanak.com/ufuk/) |
 | [DM Satış Asistanı](https://github.com/numan-ak/dm-satis-asistani) | Instagram DM satış asistanı · AI sales assistant for Instagram DMs |  |
-| [Meydan](https://github.com/numan-ak/meydan) | 10 oyun, 10 yapay zekâ tekniği · 10 games, 10 AI techniques | [demo](https://numan-ak.github.io/meydan/) |
-| [İluh](https://github.com/numan-ak/iluh) | Batman ve Hasankeyf'te geçen 3B yarasa oyunu · 3D bat game set in Batman and Hasankeyf, Türkiye | [oyna · play](https://numan-ak.github.io/iluh/) |
-| Nefes | Nefes tutunca geçmişin göründüğü siluet bulmaca oyunu · Silhouette puzzle game where holding your breath shows the past | [oyna · play](https://numan-ak.github.io/nefs/) |
-| [Kod Adı Martı](https://github.com/numan-ak/kod-adi-marti) | İstanbul'da geçen 3B ajan oyunu · 3D spy game set in Istanbul | [oyna · play](https://numan-ak.github.io/kod-adi-marti/) |
+| [Meydan](https://github.com/numan-ak/meydan) | 10 oyun, 10 yapay zekâ tekniği · 10 games, 10 AI techniques | [demo](https://numanak.com/meydan/) |
+| [İluh](https://github.com/numan-ak/iluh) | Batman ve Hasankeyf'te geçen 3B yarasa oyunu · 3D bat game set in Batman and Hasankeyf, Türkiye | [oyna · play](https://numanak.com/iluh/) |
+| Nefes | Nefes tutunca geçmişin göründüğü siluet bulmaca oyunu · Silhouette puzzle game where holding your breath shows the past | [oyna · play](https://numanak.com/nefs/) |
+| [Kod Adı Martı](https://github.com/numan-ak/kod-adi-marti) | İstanbul'da geçen 3B ajan oyunu · 3D spy game set in Istanbul | [oyna · play](https://numanak.com/kod-adi-marti/) |
 | [OpenGL Collision Sandbox](https://github.com/numan-ak/opengl-collision-sandbox) | Gerçek zamanlı 3B çarpışma sahnesi · Real-time 3D collision scene |  |
 | [Vizyon Pelle](https://github.com/numan-ak/vizyon-pelle) | Kürk ve deri atölyesinin e-ticaret sitesi · E-commerce for a fur & leather atelier | [site](https://vizyonpelle.com) |
 | [Türkiye Kartografik Harita](https://github.com/numan-ak/qgis-turkiye-kartografik-harita) | Ölçeğe bağlı QGIS haritası · Scale-dependent QGIS map |  |
@@ -88,6 +88,6 @@ Yerelde çalıştırmak için `index.html`'i tarayıcıda açman yeterli. To run
 
 ## İletişim · Contact
 
-**Numan AK** · numanak42@gmail.com · [LinkedIn](https://www.linkedin.com/in/numan-ak) · [GitHub](https://github.com/numan-ak)
+**Numan AK** · hello@numanak.com · [LinkedIn](https://www.linkedin.com/in/numan-ak) · [GitHub](https://github.com/numan-ak)
 
 © 2026 Numan AK. Tüm hakları saklıdır · All rights reserved.

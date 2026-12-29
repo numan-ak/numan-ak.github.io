@@ -785,7 +785,7 @@ var PK_DAILY=[2,7,4,10,9,16,20,5,16,7,14,3,33,41,17,30,42,11,24,1,1,48,16,11,21,
 var PK_PAR=[6.25,8.91,12.58,5.47,6.25,9.22,8.52,7.34,6.56,10.08,8.36,10.08,5.39,10.78,8.91,15.55,7.73,14.84,14.38,15.47,18.98,10.94,10.47,16.02,21.8];
 /* Paket: overlay, rendering, input, menus. Opened with window.Paket.open() */
 (function(){
-var SFXBASE=(/github\.io$/.test(location.hostname)||/^localhost|^127\./.test(location.hostname)?'/':'https://numan-ak.github.io/')+'assets/',LV=PK_LEVELS,PAR=PK_PAR,CELL=40,GW=PK.W*CELL,GH=PK.H*CELL,STEP=1/120;
+var SFXBASE=(/(github\.io|numanak\.com)$/.test(location.hostname)||/^localhost|^127\./.test(location.hostname)?'/':'https://numanak.com/')+'assets/',LV=PK_LEVELS,PAR=PK_PAR,CELL=40,GW=PK.W*CELL,GH=PK.H*CELL,STEP=1/120;
 var tr=function(){return (window.lang?window.lang():(document.documentElement.lang||'tr'))!=='en';};
 function L2(a,b){return tr()?a:b;}
 var DLY=99,DAILY=null;
