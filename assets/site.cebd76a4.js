@@ -329,9 +329,9 @@ P.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
 /* project filter (Projects tab): a project may sit in more than one group; "mobil" is filled from STORES */
 var FCATS=[
   {id:'yapay-zeka',l:['Yapay zekâ güvenliği','AI security'],ids:['kalkan','gozcu']},
-  {id:'web',l:['Web uygulamaları ve araçlar','Web apps & tools'],ids:['izsurer','dayanak','kasif','mizan','katip','tellal','dm-satis-asistani','ufuk','sakaryafitness','tarsau']},
+  {id:'web',l:['Web uygulamaları ve araçlar','Web apps & tools'],ids:['izsurer','dayanak','kasif','mizan','katip','tellal','dm-satis-asistani','ufuk','sakaryafitness','tarsau','vizyon-pelle','antiko']},
   {id:'mobil',l:['Mobil uygulamalar','Mobile apps'],ids:[]},
-  {id:'oyunlar',l:['Oyunlar','Games'],ids:['kod-adi-marti','nefs','iluh','paket','meydan','opengl']},
+  {id:'oyunlar',l:['Oyunlar','Games'],ids:['kod-adi-marti','nefs','iluh','paket','meydan']},
   {id:'musteri',l:['Müşteri işleri','Client work'],ids:['vizyon-pelle','arkem','antiko']}];
 for(var sk in STORES)FCATS[2].ids.push(sk);
 P.forEach(function(p){p.cats=FCATS.filter(function(c){return c.ids.indexOf(p.id)>-1;}).map(function(c){return c.id;});
