@@ -320,9 +320,9 @@ window.openPaket=openPaket;
 /* Kod Adı Martı: the 3D game lives in its own repo and is served at /kod-adi-marti/. It is ~15 MB, so nothing of it loads here:
    the card only plays a short silent clip, and only while it is on screen */
 function mgUrl(){return '/kod-adi-marti/?lang='+(lang()==='tr'?'tr':'en');}
-function mgFilm(){return '/kod-adi-marti/tanitim'+(lang()==='tr'?'':'-en')+'.mp4?v=2';}
+function mgFilm(){return '/kod-adi-marti/tanitim'+(lang()==='tr'?'':'-en')+'.mp4?v=3';}
 function openFilm(){var d=document.createElement('dialog');d.className='mgv';d.setAttribute('aria-label',L('Kod Adı Martı tanıtımı','Code Name Gull trailer'));
-  d.innerHTML='<video src="'+mgFilm()+'" controls autoplay playsinline poster="/assets/marti-demo.jpg"></video><div class="mgv-b"><b>'+L('Kod Adı Martı','Code Name Gull')+'</b><button type="button" class="btn">'+L('Kapat','Close')+'</button><a class="btn primary" href="'+mgUrl()+'">'+L('Oyna','Play')+'</a></div>';
+  d.innerHTML='<video src="'+mgFilm()+'" controls autoplay playsinline poster="/assets/marti-demo.jpg?v=2"></video><div class="mgv-b"><b>'+L('Kod Adı Martı','Code Name Gull')+'</b><button type="button" class="btn">'+L('Kapat','Close')+'</button><a class="btn primary" href="'+mgUrl()+'">'+L('Oyna','Play')+'</a></div>';
   document.body.appendChild(d);var v=d.querySelector('video'),bg=document.querySelector('.mgame .mgc-stage video');if(bg)bg.pause();
   function shut(){if(d.open&&d.close)d.close();else d.dispatchEvent(new Event('close'));}
   d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load();d.remove();if(bg&&bg.src&&!reduce){var q=bg.play();q&&q.catch(function(){});}});
@@ -682,7 +682,7 @@ var CMDS={
    termClose();if(window.__ideShow)__ideShow(hit.id);else{openTab('projeler',false);openProject(hit.id);}return L('açılıyor: ','opening: ')+hit.name;},
  experience:function(){openTab('deneyim',true);return L('2026  Arkem Kimya — Stajyer Bilgisayar Mühendisi\nşimdi Vizyon Pelle — Dijital Marka ve E-Ticaret\nşimdi Antiko — Kurucu','2026  Arkem Kimya — Computer Engineering Intern\nnow  Vizyon Pelle — Digital Brand & E-commerce\nnow  Antiko — Founder');},
  skills:function(){openTab('beceriler',true);return '<span class="g">langs</span>     Python · TypeScript · JavaScript · C# · C/C++ · PHP · SQL\n<span class="g">web</span>       FastAPI · Node.js · ASP.NET Core · WordPress\n<span class="g">ai</span>        LLM APIs · MCP · RAG · scikit-learn · sentence-transformers\n<span class="g">infra</span>     PostgreSQL · SQLite · Docker · GitHub Actions · Linux';},
- contact:function(){var n=atob($('.ph').dataset.p).split('').reverse().join('');return 'email     <a href="mailto:hello@numanak.com">hello@numanak.com</a>\n'+L('telefon','phone  ')+'   <a href="tel:'+n+'">'+$('.ph .ph-t').textContent+'</a>\nlinkedin  <a href="https://www.linkedin.com/in/numan-ak" target="_blank" rel="noopener me">in/numan-ak</a>\ngithub    <a href="https://github.com/'+USER+'" target="_blank" rel="noopener">'+USER+'</a>\ninstagram <a href="https://www.instagram.com/numanak._/" target="_blank" rel="noopener">@numanak._</a>';},
+ contact:function(){var n=atob($('.ph').dataset.p).split('').reverse().join('');return 'email     <a href="mailto:hello@numanak.com">hello@numanak.com</a>\n'+L('telefon','phone  ')+'   <a href="tel:'+n+'">'+$('.ph .ph-t').textContent+'</a>\nlinkedin  <a href="https://www.linkedin.com/in/numan-ak" target="_blank" rel="noopener me">in/numan-ak</a>\ngithub    <a href="https://github.com/'+USER+'" target="_blank" rel="noopener">'+USER+'</a>\ninstagram <a href="https://www.instagram.com/numanakdev/" target="_blank" rel="noopener me">@numanakdev</a>\ntiktok    <a href="https://www.tiktok.com/@numanakdev" target="_blank" rel="noopener me">@numanakdev</a>\nx         <a href="https://x.com/numanakdev" target="_blank" rel="noopener me">@numanakdev</a>\nwhatsapp  <a href="https://wa.me/'+n.replace('+','')+'" target="_blank" rel="noopener">@numanakdev</a>';},
  email:function(){location.href='mailto:hello@numanak.com';return 'mailto:hello@numanak.com';},
  cv:function(){var a=document.createElement('a');a.href='/cv/Numan_AK_CV_'+(lang()==='tr'?'TR':'EN')+'.pdf';a.download='';document.body.appendChild(a);a.click();a.remove();return L('CV indiriliyor… ✓','Downloading CV… ✓');},
  github:function(){open('https://github.com/'+USER,'_blank','noopener');return 'github.com/'+USER;},
@@ -2209,7 +2209,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
     I.push({g:L('Eylemler','Actions'),i:'act',t:L('Oyun: Paket','Game: Paket'),d:'40 '+L('bölüm','levels'),k:'oyun game paket play oyna',run:function(){openPaket();}});
     I.push({g:L('Bağlantılar','Links'),i:'link',t:'GitHub',d:'github.com/numan-ak',k:'github kod source',run:function(){open('https://github.com/'+USER,'_blank','noopener');}});
     I.push({g:L('Bağlantılar','Links'),i:'link',t:'LinkedIn',d:'in/numan-ak',k:'linkedin',run:function(){open('https://www.linkedin.com/in/numan-ak','_blank','noopener');}});
-    I.push({g:L('Bağlantılar','Links'),i:'link',t:'Instagram',d:'@numanak._',k:'instagram ig',run:function(){open('https://www.instagram.com/numanak._/','_blank','noopener');}});
+    I.push({g:L('Bağlantılar','Links'),i:'link',t:'Instagram',d:'@numanakdev',k:'instagram ig',run:function(){open('https://www.instagram.com/numanakdev/','_blank','noopener');}});
+    I.push({g:L('Bağlantılar','Links'),i:'link',t:'TikTok',d:'@numanakdev',k:'tiktok video',run:function(){open('https://www.tiktok.com/@numanakdev','_blank','noopener');}});
+    I.push({g:L('Bağlantılar','Links'),i:'link',t:'X',d:'@numanakdev',k:'x twitter',run:function(){open('https://x.com/numanakdev','_blank','noopener');}});
+    I.push({g:L('Bağlantılar','Links'),i:'link',t:'WhatsApp',d:'@numanakdev',k:'whatsapp wp mesaj message',run:function(){var n=atob($('.ph').dataset.p).split('').reverse().join('').replace('+','');open('https://wa.me/'+n,'_blank','noopener');}});
     I.push({g:L('Bağlantılar','Links'),i:'link',t:L('Sitenin kaynak kodu','Source of this site'),k:'source kaynak repo site',run:function(){open('https://github.com/'+USER+'/'+USER+'.github.io','_blank','noopener');}});
     I.push({g:L('Gizli','Secret'),i:'sec',t:'sudo rm -rf /',d:L('yapma.','don\'t.'),k:'sudo rm rf',secret:1,run:function(){gravityCollapse();}});
     I.push({g:L('Gizli','Secret'),i:'sec',t:':(){ :|:& };:',d:'fork bomb',k:'fork bomb :(){',secret:1,run:function(){window.__eggs&&__eggs.fork();}});
@@ -2378,7 +2381,7 @@ function mgCard(T){var sv=null,me='';try{sv=JSON.parse(localStorage.getItem('mar
   var cont=sv&&sv.m>0;
   if(cont)me='<p class="pkc-me"><span>'+T('Kaldığın yer','Where you left off')+'</span><b>'+T('Görev ','Mission ')+Math.min(10,sv.m+1)+'/10</b><i>'+((sv.own||[]).length)+'/7 '+T('silah','weapons')+'</i></p>';
   return '<div class="mgame">'
-   +'<a class="mgc-stage" href="'+mgFilm()+'" data-mg="tanitim" aria-haspopup="dialog" aria-label="'+L('Kod Adı Martı tanıtım videosunu izle, 43 saniye','Watch the Code Name Gull trailer, 43 seconds')+'"><img src="/assets/marti-demo.jpg" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/marti-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">'+T('Tanıtım videosu · 0:43','Trailer · 0:43')+'</span></a>'
+   +'<a class="mgc-stage" href="'+mgFilm()+'" data-mg="tanitim" aria-haspopup="dialog" aria-label="'+L('Kod Adı Martı tanıtım videosunu izle, 54 saniye','Watch the Code Name Gull trailer, 54 seconds')+'"><img src="/assets/marti-demo.jpg?v=2" alt="" width="960" height="600" loading="lazy"><video data-src="/assets/marti-demo.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true" hidden></video><span class="pkc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pkc-tag mono">'+T('Tanıtım videosu · 0:54','Trailer · 0:54')+'</span></a>'
    +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+T('YENİ','NEW')+'</span>'+T('3B tarayıcı oyunu · kurulum yok','3D browser game · nothing to install')+'</p>'
    +'<h4 class="pkc-h"><img src="/kod-adi-marti/simge-192.png?v=2" alt="" width="42" height="42" loading="lazy"><b class="mgc-t"><span class="mgc-k">'+T('Kod Adı','Code Name')+'</span> '+T('Martı','Gull')+'</b> <span>'+T('teşkilatın son ajanı, bir martı','the last agent of the Agency is a gull')+'</span></h4>'
    +'<p class="pkc-desc">'+T('İstanbul semalarında geçen bir ajan hikâyesi. Eminönü\'nde uçuyor, siper alıp çatışıyor, sana uçmayı öğretip sonra seni satan Jonathan\'ın peşine düşüyorsun.','A spy story set in the skies of Istanbul. Fly over Eminönü, take cover, shoot back, and hunt down Jonathan, the mentor who taught you to fly and then sold you out.')+'</p>'
@@ -2679,7 +2682,7 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
 /* analytics events (GoatCounter, cookieless) */
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
   if(/cv\/Numan_AK_CV_(TR|EN)\.pdf/.test(h))gcEvent('cv-indir/'+(h.indexOf('_EN')>-1?'en':'tr'),'CV indirildi');
-  else if(/instagram\.com|linkedin\.com|github\.com\/numan-ak$/.test(h))gcEvent('cikis/'+a.hostname.replace('www.',''),'Profil linki');
+  else if(/instagram\.com|tiktok\.com|x\.com|wa\.me|linkedin\.com|github\.com\/numan-ak$/.test(h))gcEvent('cikis/'+a.hostname.replace('www.',''),'Profil linki');
   else if(/^mailto:/.test(h))gcEvent('iletisim/eposta','E-posta tıklandı');},true);
 (function(){var done=false;var ta=document.getElementById('labTxt');if(ta)ta.addEventListener('input',function(){if(!done){done=true;gcEvent('lab/deneme','Laboratuvar kullanıldı');}});})();
 /* ---------------- boot sequence ---------------- */
