@@ -60,7 +60,7 @@ A single-page portfolio collecting my projects, experience and contact details. 
 | [Tellal](https://github.com/numan-ak/tellal) | Küçük işletmeler için Instagram asistanı · Instagram assistant for small businesses | [demo](https://numanak.com/tellal/) |
 | [Ufuk](https://github.com/numan-ak/ufuk) | Namaz vakitlerini gökyüzünden okuyan uygulama · Prayer times you read from the sky | [demo](https://numanak.com/ufuk/) |
 | [DM Satış Asistanı](https://github.com/numan-ak/dm-satis-asistani) | Instagram DM satış asistanı · AI sales assistant for Instagram DMs |  |
-| [Meydan](https://github.com/numan-ak/meydan) | 10 oyun, 10 yapay zekâ tekniği · 10 games, 10 AI techniques | [demo](https://numanak.com/meydan/) |
+| [Meydan](https://github.com/numan-ak/meydan) | 20 oyun, 20 yapay zekâ tekniği · 20 games, 20 AI techniques | [demo](https://numanak.com/meydan/) |
 | [İluh](https://github.com/numan-ak/iluh) | Batman ve Hasankeyf'te geçen 3B yarasa oyunu · 3D bat game set in Batman and Hasankeyf, Türkiye | [oyna · play](https://numanak.com/iluh/) |
 | Nefes | Nefes tutunca geçmişin göründüğü siluet bulmaca oyunu · Silhouette puzzle game where holding your breath shows the past | [oyna · play](https://numanak.com/nefs/) |
 | [Kod Adı Martı](https://github.com/numan-ak/kod-adi-marti) | İstanbul'da geçen 3B ajan oyunu · 3D spy game set in Istanbul | [oyna · play](https://numanak.com/kod-adi-marti/) |
