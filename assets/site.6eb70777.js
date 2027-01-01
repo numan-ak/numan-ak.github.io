@@ -1,5 +1,11 @@
 /* =====================================================================
    Numan AK — portfolio. Hand-written, no framework.
+
+   MOBILE STORES: see STORES a few lines below. When an app is published,
+   paste its link into play:'…' (Google Play) or appstore:'…' (App Store);
+   the "yakında / soon" badge turns into a download button by itself.
+   web:false hides the Play / Live demo buttons and drops the project from
+   the live-demo row once the browser version is retired.
    ===================================================================== */
 (function(){
 'use strict';
@@ -7,6 +13,20 @@ var root=document.documentElement;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var GLYPHS='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789ÇĞİÖŞÜ<>{}=+*';
 var USER='numan-ak', CDN='https://cdn.jsdelivr.net/gh/'+USER+'/';
+/* STORES: one line per project that is going to the stores.
+   play     Google Play link, e.g. 'https://play.google.com/store/apps/details?id=com.numanak.paket'
+   appstore App Store link,  e.g. 'https://apps.apple.com/app/id0000000000'
+   web      false = no longer playable in the browser (Play / Live demo buttons go away)
+   soon     true  = show "App Store · yakında" / "Google Play · yakında" while a link is empty */
+var STORES={
+  meydan:          {play:'',appstore:'',web:true,soon:true},
+  ufuk:            {play:'',appstore:'',web:true,soon:true},
+  'kod-adi-marti': {play:'',appstore:'',web:true,soon:true},
+  nefs:            {play:'',appstore:'',web:true,soon:true},
+  iluh:            {play:'',appstore:'',web:true,soon:true},
+  paket:           {play:'',appstore:'',web:true,soon:true}
+};
+function webOK(id){var s=STORES[id];return !s||s.web!==false;}
 function lang(){return root.getAttribute('data-lang');}
 function L(tr,en){return lang()==='tr'?tr:en;}
 function cardL(s){if(!s)return s;var e=lang()==='en';s=s.replace(e?'/cards/tr/':'/cards/en/',e?'/cards/en/':'/cards/tr/');var P=[['vizyonpelle-og.jpg','vizyonpelle-og-en.jpg'],['arkemesters-og.jpg','arkemesters-og-en.jpg']];P.forEach(function(p){s=e?s.replace(p[0],p[1]):s.replace(p[1],p[0]);});return s;}
@@ -306,8 +326,25 @@ var P=[
 ];
 var ORDER=['kalkan','gozcu','izsurer','dayanak','kasif','mizan','katip','tellal','ufuk','dm-satis-asistani','meydan','opengl','vizyon-pelle','arkem','antiko','qgis','sau-kampus','sakaryafitness','tarsau'];
 P.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
-var CATS={izsurer:['data'],kalkan:['ai'],gozcu:['ai'],dayanak:['ai'],kasif:['ai','data'],mizan:['ai'],katip:['ai'],tellal:['ai','web'],ufuk:['web'],'dm-satis-asistani':['ai'],meydan:['gfx','ai'],opengl:['gfx'],'vizyon-pelle':['web'],arkem:['web'],antiko:['web'],qgis:['data'],'sau-kampus':['data'],sakaryafitness:['web'],tarsau:['sys']};
-P.forEach(function(p){p.cats=CATS[p.id]||[];});
+/* project filter (Projects tab): a project may sit in more than one group; "mobil" is filled from STORES */
+var FCATS=[
+  {id:'yapay-zeka',l:['Yapay zekâ güvenliği','AI security'],ids:['kalkan','gozcu']},
+  {id:'web',l:['Web uygulamaları ve araçlar','Web apps & tools'],ids:['izsurer','dayanak','kasif','mizan','katip','tellal','dm-satis-asistani','ufuk','sakaryafitness','tarsau']},
+  {id:'mobil',l:['Mobil uygulamalar','Mobile apps'],ids:[]},
+  {id:'oyunlar',l:['Oyunlar','Games'],ids:['kod-adi-marti','nefs','iluh','paket','meydan','opengl']},
+  {id:'musteri',l:['Müşteri işleri','Client work'],ids:['vizyon-pelle','arkem','antiko']}];
+for(var sk in STORES)FCATS[2].ids.push(sk);
+P.forEach(function(p){p.cats=FCATS.filter(function(c){return c.ids.indexOf(p.id)>-1;}).map(function(c){return c.id;});
+  if(!webOK(p.id)&&p.demo){p.webDemo=p.demo;delete p.demo;}});
+/* store badges / buttons. kind: 'row' (compact, in the project list), 'card' (game cards), 'modal' */
+var PHONE_I='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
+var DL_I='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>';
+var STORE_N=[['appstore','App Store',['App Store\'da indir','Download on the App Store']],['play','Google Play',['Google Play\'de indir','Get it on Google Play']]];
+function storeLive(id,primary){var s=STORES[id];if(!s)return '';
+  return STORE_N.filter(function(n){return s[n[0]];}).map(function(n){return '<a class="btn st-go'+(primary?' primary':'')+'" href="'+esc(s[n[0]])+'" target="_blank" rel="noopener" data-store="'+id+'/'+n[0]+'">'+DL_I+t2(n[2])+'</a>';}).join('');}
+function storeSoon(id){var s=STORES[id];if(!s||!s.soon)return '';
+  var b=STORE_N.filter(function(n){return !s[n[0]];}).map(function(n){return '<span class="st-soon">'+PHONE_I+n[1]+' <b>· '+t2(['yakında','soon'])+'</b></span>';}).join('');
+  return b?'<div class="st-row" role="note">'+b+'</div>':'';}
 var SCENE_IDS=['kalkan','gozcu','izsurer','kasif','tellal','meydan','dayanak','mizan','katip','dm-satis-asistani','qgis','sau-kampus','sakaryafitness','tarsau','antiko','arkem','vizyon-pelle'];
 function MEDIA(p,g){return /^(https?:|assets\/)/.test(g)?g:IMG(p.repo,g);}
 var LANGCOL={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',PHP:'#4F5D95',HTML:'#e34c26'};
@@ -334,7 +371,7 @@ window.openMarti=openMarti;
 var GAMES=['paket','iluh','nefs','kod-adi-marti'];
 function NPROJ(){return P.length+GAMES.length;}
 function NREPO(){return P.filter(function(p){return p.repo;}).length+GAMES.length;}
-function NDEMO(){return P.filter(function(p){return p.demo;}).length+GAMES.length;}
+function NDEMO(){return P.filter(function(p){return p.demo;}).length+GAMES.filter(webOK).length;}
 (function(){var e=document.getElementById('statDemos');if(e)e.textContent=NDEMO();e=document.getElementById('statRepos');if(e)e.textContent=NREPO();})();
 function t2(a){return Array.isArray(a)?'<span lang="tr">'+a[0]+'</span><span lang="en">'+a[1]+'</span>':a;}
 var ARROW='<svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>';
@@ -374,10 +411,6 @@ addEventListener('beforeprint',printGrid);
 (function(){var vids=$$('.cvid');var sd=navigator.connection&&navigator.connection.saveData;if(reduce||sd||!('IntersectionObserver' in window))return;
   var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else if(!v.paused)v.pause();});},{threshold:.35});
   vids.forEach(function(v){vo.observe(v);});})();
-$$('.pfilter button').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.cat;
-  $$('.pfilter button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-  $$('.proj').forEach(function(el){var on=c==='all'||(' '+el.dataset.cats+' ').indexOf(' '+c+' ')>-1;el.classList.toggle('hide',!on);if(on)el.classList.add('in');});});});
-$$('.pfilter button[data-cat]').forEach(function(b){var c=b.dataset.cat,n=c==='all'?P.length:P.filter(function(p){return p.cats.indexOf(c)>-1;}).length;var s=b.querySelector('.cnt');if(s)s.textContent=n;});
 $$('.shot img').forEach(function(img){img.addEventListener('error',function(){img.style.display='none';var d=document.createElement('div');d.className='fallback';d.textContent=img.alt;img.parentNode.appendChild(d);});});
 $$('.proj').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});});
 
@@ -401,9 +434,11 @@ function openProject(id,fromHash){
   mContent.innerHTML='<div class="m-hero">'+heroImg+'</div><div class="m-body">'
     +'<span class="badge mono" style="font-size:11.5px;color:var(--accent)">'+t2(p.badge)+'</span>'
     +'<h3 id="mTitle">'+(p.logo?'<img class="plogo" src="'+p.logo+'" alt="" width="40" height="40">':'')+esc(p.name)+'</h3><p class="tagline">'+t2(p.tag)+'</p>'
-    +((p.demo||p.site||p.repo)?'<div class="m-top-cta">'+((p.demo||p.site)?'<a class="btn primary m-demo" href="'+(p.demo||p.site)+'" target="_blank" rel="noopener" data-demo="'+p.id+'">▶ '+(p.demo?t2(['Canlı demoyu aç','Open live demo']):p.main?t2(p.siteNote):(p.site||'').replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+' ↗</a>':'')
+    +((p.demo||p.site||p.repo||storeLive(p.id))?'<div class="m-top-cta">'+((p.demo||p.site)?'<a class="btn primary m-demo" href="'+(p.demo||p.site)+'" target="_blank" rel="noopener" data-demo="'+p.id+'">▶ '+(p.demo?t2(['Canlı demoyu aç','Open live demo']):p.main?t2(p.siteNote):(p.site||'').replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+' ↗</a>':'')
       +(p.demo2?'<a class="btn" href="'+p.demo2.u+'" target="_blank" rel="noopener" data-demo="'+p.id+'-2">'+t2(p.demo2.l)+' ↗</a>':'')
+      +storeLive(p.id,!p.demo)
       +(p.repo?'<a class="btn" href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg>'+t2(['Kaynak kod','Source'])+'</a>':'')+'</div>':'')
+    +(storeSoon(p.id)?'<div class="m-store">'+storeSoon(p.id)+'</div>':'')
     +(gal?'<div class="gallery">'+gal+'</div>':'')
     +'<div class="m-grid"><div>'
     +'<h4>'+t2(['Problem','Problem'])+'</h4><p>'+t2(p.problem)+'</p>'
@@ -464,7 +499,7 @@ function openTab(id,scroll,noHash){
   $$('.panel').forEach(function(p){p.classList.toggle('active',p.id===id);});
   moveInd();
   if(scroll){var tgt=(window.matchMedia&&matchMedia('(max-width: 760px)').matches)?$('#'+id).getBoundingClientRect().top+scrollY-70:tabBar.getBoundingClientRect().top+scrollY-66;window.scrollTo({top:tgt,behavior:reduce?'auto':'smooth'});}
-  if(!noHash){try{history.replaceState(null,'','#'+id);}catch(e){}}
+  if(!noHash){try{history.replaceState(null,'','#'+id+(id==='projeler'&&window.__pf&&window.__pf!=='tumu'?'?f='+window.__pf:''));}catch(e){}}
   observeReveal(); if(id==='beceriler'&&window.__globeSize)setTimeout(window.__globeSize,30); return true;
 }
 tabs.forEach(function(b){b.addEventListener('click',function(){openTab(b.dataset.tab,true);});
@@ -475,7 +510,8 @@ $$('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);
   if(tabs.some(function(b){return b.dataset.tab===id;})) a.addEventListener('click',function(e){e.preventDefault();openTab(id,true);});
   if(id==='top') a.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});});});
 function routeHash(initial){
-  var h=(location.hash||'').slice(1);
+  var h=(location.hash||'').slice(1),qs=h.indexOf('?')>-1;h=h.split('?')[0];
+  if(qs&&h==='projeler'&&!initial&&$('#projeler').classList.contains('active'))return; /* only the filter changed: the filter code handles it */
   if(h==='paket'){if(initial)openTab('projeler',false,true);if(!(window.Paket&&document.querySelector('.pk.on')))setTimeout(function(){window.openPaket&&window.openPaket();},initial?300:0);return;}
   if(h==='iluh'){if(initial)openTab('projeler',false,true);setTimeout(openIluh,initial?300:0);return;}
   if(h==='nefs'){if(initial)openTab('projeler',false,true);setTimeout(openNefs,initial?300:0);return;}
@@ -494,6 +530,11 @@ var toastEl=$('#toast'), toastT;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('on');},1900);}
 $$('[data-copy]').forEach(function(a){a.addEventListener('click',function(){try{navigator.clipboard.writeText(a.dataset.copy);toast(L('E-posta adresi kopyalandı ✓','Email address copied ✓'));}catch(e){}});});
 $('#yr').textContent=new Date().getFullYear();
+/* contact card: "all channels" opens in place; Escape closes and returns focus to the button */
+(function(){var c=$('#ccard'),b=c&&$('.cc-more',c);if(!b)return;
+  function set(on,focus){c.classList.toggle('open',on);b.setAttribute('aria-expanded',on?'true':'false');if(!on&&focus)b.focus();}
+  b.addEventListener('click',function(){var on=b.getAttribute('aria-expanded')!=='true';set(on);if(on)try{gcEvent('iletisim/kanallar');}catch(e){}});
+  c.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){e.stopPropagation();set(false,true);}});})();
 (function(){var el=$('#fclock');if(!el)return;function tick(){try{var t=new Intl.DateTimeFormat(lang()==='tr'?'tr-TR':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(new Date());el.textContent=L('İstanbul\'da saat ','Istanbul time ')+t;}catch(e){}}tick();setInterval(tick,20000);window.__fclock=tick;})();
 
 /* ---------------- reveal on scroll ---------------- */
@@ -1566,7 +1607,7 @@ function gravityCollapse(){
   if(gravityOn)return;gravityOn=true;termClose();if(modal.open)closeModal();
   if(reduce){toast(L('rm -rf / … şaka 🙂','rm -rf / … just kidding 🙂'));gravityOn=false;return;}
   var sel=['.hero-text .status','.hero-text h1','.hero-text .role','.hero-text .lead','.hero-text .cta .btn','.stats > div','.portrait','header .logo','header .right > *','.tabs button',
-    '.panel.active .head','.panel.active .pfilter button','.panel.active .proj','.panel.active .job','.panel.active .skill','.panel.active .codecard','.panel.active .globe-card','.panel.active .about','.panel.active .facts li','.panel.active .cta .btn','.panel.active h2','.panel.active .eyebrow'];
+    '.panel.active .head','.panel.active .pfbar button','.panel.active .proj','.panel.active .job','.panel.active .skill','.panel.active .codecard','.panel.active .globe-card','.panel.active .about','.panel.active .facts li','.panel.active .cta .btn','.panel.active h2','.panel.active .eyebrow'];
   var els=[];sel.forEach(function(s){$$(s).forEach(function(e){var r=e.getBoundingClientRect();if(r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight&&els.indexOf(e)<0&&!els.some(function(o){return o.contains(e)||e.contains(o);}))els.push(e);});});
   els=els.slice(0,48);
   var W=innerWidth,H=innerHeight,B=els.map(function(e){var r=e.getBoundingClientRect();return {e:e,x:r.left,y:r.top,w:r.width,h:r.height,ox:r.left,oy:r.top,vx:(Math.random()-.5)*2,vy:-Math.random()*3,a:0,va:(Math.random()-.5)*.02,st:e.getAttribute('style')};});
@@ -2167,8 +2208,6 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hack
   document.addEventListener('pointerover',warm);document.addEventListener('focusin',warm);
   function reveal(){if(shown)return;shown=true;load();run();}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();reveal();}},{rootMargin:'600px'});io.observe(el);}else reveal();
-  /* filters: the lab belongs to "all" and "ai" */
-  $$('.pfilter button').forEach(function(b){b.addEventListener('click',function(){el.classList.toggle('hide',['all','ai'].indexOf(b.dataset.cat)<0);});});
   CMDS.lab=function(){termClose();openTab('projeler',false);setTimeout(function(){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});ta.focus({preventScroll:true});},350);return L('laboratuvar açılıyor…','opening the lab…');};
   window.__lab=el;
 })();
@@ -2321,9 +2360,10 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
   function rowHTML(id){var p=byId[id];if(!p)return '';var live=!!(p.demo||p.site),du=demoUrl(p);
     var lg=(p.tags||[]).filter(function(t){return typeof t==='string';}).slice(0,3).join(' · ');
     return '<button type="button" class="prow" data-open="'+id+'">'+(p.logo?'<img src="'+p.logo+'" alt="" width="34" height="34" loading="lazy">':'<span class="pr-dot" style="--c:'+(LANGCOL[(p.tags||[])[0]]||'var(--accent)')+'"></span>')
-      +'<span class="pr-n">'+esc(p.name)+'</span><span class="pr-t">'+t2(p.tag)+'</span><span class="pr-l mono">'+esc(lg)+'</span>'
+      +'<span class="pr-n">'+esc(p.name)+(STORES[id]?'<span class="pr-st" title="App Store · Google Play">'+PHONE_I+'<span class="sr">App Store · Google Play · </span>'+t2(STORES[id].play||STORES[id].appstore?['mağazada','in stores']:['yakında','soon'])+'</span>':'')+'</span><span class="pr-t">'+t2(p.tag)+'</span><span class="pr-l mono">'+esc(lg)+'</span>'
       +'<span class="pr-go" aria-hidden="true">›</span></button>'
-      +(du?'<a class="pr-demo" href="'+du+'" target="_blank" rel="noopener" data-demo="'+id+'" aria-label="'+esc(p.name)+' · '+L('canlı demoyu aç','open live demo')+'"><i></i>'+demoLbl(p)+' <span class="ar" aria-hidden="true">↗</span></a>':'<span class="pr-demo off"></span>');}
+      +(!du&&STORES[id]&&(STORES[id].play||STORES[id].appstore)?'<a class="pr-demo" href="'+esc(STORES[id].play||STORES[id].appstore)+'" target="_blank" rel="noopener" data-store="'+id+'"><i></i>'+(STORES[id].play?'Play':'App Store')+' <span class="ar" aria-hidden="true">↗</span></a>':'')
+      +(du?'<a class="pr-demo" href="'+du+'" target="_blank" rel="noopener" data-demo="'+id+'" aria-label="'+esc(p.name)+' · '+L('canlı demoyu aç','open live demo')+'"><i></i>'+demoLbl(p)+' <span class="ar" aria-hidden="true">↗</span></a>':(STORES[id]&&(STORES[id].play||STORES[id].appstore)?'':'<span class="pr-demo off"></span>'));}
 /* Nefs: the silhouette puzzle game is served from /nefs/ on this site; the card only plays a short silent clip while on screen */
 function openNefs(){try{gcEvent('oyun/nefs');}catch(e){}location.href=L('/nefs/','/nefs/?lang=en');}
 window.openNefs=openNefs;
@@ -2468,7 +2508,11 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
   var pv=document.createElement('div');pv.className='pv';pv.id='pv';
   var DEMOS=['kalkan','gozcu','izsurer','dayanak','kasif','mizan','katip','tellal','ufuk','dm-satis-asistani','meydan','vizyon-pelle','arkem','antiko'].filter(function(id){return byId[id]&&(byId[id].demo||byId[id].site);});
   P.forEach(function(p){if((p.demo||p.site)&&DEMOS.indexOf(p.id)<0&&!/qgis|sau-kampus|sakaryafitness|tarsau/.test(p.id))DEMOS.push(p.id);});
-  pv.innerHTML='<div class="pdemos" role="navigation" aria-label="'+L('Canlı demolar','Live demos')+'"><span class="pd-l mono"><i></i>'+T('Canlı demolar','Live demos')+'<em>'+T('tek dokunuşla aç','one tap away')+'</em></span><div class="pd-s">'
+  var FILT=[{id:'tumu',l:['Tümü','All'],n:NPROJ()}].concat(FCATS.map(function(c){return {id:c.id,l:c.l,n:c.ids.length};}));
+  pv.innerHTML='<div class="pfbar" role="group" aria-label="'+L('Projeleri filtrele','Filter projects')+'" data-al="Projeleri filtrele|Filter projects"><span class="pf-l mono" aria-hidden="true">--filter</span><div class="pf-s">'
+    +FILT.map(function(f){return '<button type="button" data-f="'+f.id+'" aria-pressed="'+(f.id==='tumu')+'">'+t2(f.l)+'<span class="cnt">'+f.n+'</span></button>';}).join('')+'</div></div>'
+    +'<p class="sr" id="pfLive" aria-live="polite"></p>'
+    +'<div class="pdemos" role="navigation" aria-label="'+L('Canlı demolar','Live demos')+'"><span class="pd-l mono"><i></i>'+T('Canlı demolar','Live demos')+'<em>'+T('tek dokunuşla aç','one tap away')+'</em></span><div class="pd-s">'
     +DEMOS.map(function(id){var p=byId[id];return '<a href="'+demoUrl(p)+'" target="_blank" rel="noopener" data-demo="'+id+'">'+(p.logo?'<img src="'+p.logo+'" alt="" width="18" height="18" loading="lazy">':'')+esc(p.name)+' <span aria-hidden="true">↗</span></a>';}).join('')+'</div></div>'
     +'<div class="pfeat" id="pfeat">'+FEAT.map(featHTML).join('')+'</div>'
     +'<div class="pdots" aria-hidden="true">'+FEAT.map(function(f,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</div>'
@@ -2488,9 +2532,47 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
 
   ngInit(pv,'.igame');ngInit(pv);mgInit(pv);
   pgInit(pv);
+  /* game cards: ids for the filter, store badges, and no Play buttons once the web version is retired */
+  [['.igame','iluh'],['.ngame','nefs'],['.mgame','kod-adi-marti'],['.pgame2','paket']].forEach(function(g){var el=$(g[0],pv);if(!el)return;el.dataset.id=g[1];
+    var acts=$('.pkc-acts',el),web=webOK(g[1]);if(!acts)return;
+    if(!web)$$('.btn',acts).forEach(function(b){b.remove();});
+    acts.insertAdjacentHTML('afterbegin',storeLive(g[1],!web));
+    acts.insertAdjacentHTML('afterend',storeSoon(g[1]));});
+  /* ---- filter: Tümü · Yapay zekâ güvenliği · Web · Mobil · Oyunlar · Müşteri işleri; state lives in the hash (#projeler?f=oyunlar) ---- */
+  var FALIAS={all:'tumu',ai:'yapay-zeka','ai-security':'yapay-zeka',apps:'web',mobile:'mobil',games:'oyunlar',oyun:'oyunlar',client:'musteri',clients:'musteri'};
+  function fFromHash(){var m=/[?&]f=([\w-]+)/.exec(location.hash||'');var f=m?m[1].toLowerCase():'tumu';f=FALIAS[f]||f;return FILT.some(function(x){return x.id===f;})?f:'tumu';}
+  function inF(id,f){if(f==='tumu')return true;var c=FCATS.filter(function(x){return x.id===f;})[0];return !!c&&c.ids.indexOf(id)>-1;}
+  var fbtn=$$('.pfbar button',pv),school=$('.pg.school',pv),schoolOpen=school?school.open:false;
+  function show(el,on,anim){if(!el)return;var was=!el.hidden;el.hidden=!on;if(on&&!was&&anim&&!reduce){el.classList.remove('pf-in');void el.offsetWidth;el.classList.add('pf-in');}}
+  function centerF(b){var sc=b.parentNode,br=b.getBoundingClientRect(),sr=sc.getBoundingClientRect();if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft+=(br.left-sr.left)-(sr.width-br.width)/2;}
+  function applyF(f,anim){window.__pf=f;
+    fbtn.forEach(function(b){var on=b.dataset.f===f;b.setAttribute('aria-pressed',on?'true':'false');if(on)centerF(b);});
+    var nd=0;$$('.pd-s a[data-demo]',pv).forEach(function(a){var on=inF(a.dataset.demo,f);a.hidden=!on;if(on)nd++;});show($('.pdemos',pv),nd>0,anim);
+    var nf=0;$$('.fp',pv).forEach(function(el,i){var on=inF(el.dataset.id,f);show(el,on,anim);if(on)nf++;var d=dots[i];if(d)d.hidden=!on;});
+    show(fe,nf>0,anim);show($('.pdots',pv),nf>1,false);if(fe)fe.scrollLeft=0;fe&&fe.dispatchEvent(new Event('scroll'));
+    var lab=f==='tumu'||f==='yapay-zeka';show($('.plab-band',pv),lab,anim);if(!lab)wrap.hidden=true;else if(lb.getAttribute('aria-expanded')==='true')wrap.hidden=false;
+    $$('[data-id]',pv).forEach(function(el){if(/^(igame|ngame|mgame|pgame2)$/.test(el.className.split(' ')[0]))show(el,inF(el.dataset.id,f),anim);});
+    var nl=0;$$('.pg',pv).forEach(function(g){var k=0;$$('.prow',g).forEach(function(r){var on=inF(r.dataset.open,f),n=r.nextElementSibling;show(r,on,anim);if(n&&!n.classList.contains('prow'))n.hidden=!on;if(on)k++;});
+      show(g,k>0,false);var c=$('.pg-h i',g);if(c)c.textContent=k;nl+=k;});
+    if(school)school.open=f==='tumu'?schoolOpen:true;
+    var pl=$('.plist',pv);show(pl,nl>0,false);var plc=$('.pl-head>span',pl);if(plc)plc.innerHTML=nl+' '+T('proje','projects');
+    var tot=f==='tumu'?NPROJ():FCATS.filter(function(x){return x.id===f;})[0].ids.length,lv=$('#pfLive',pv);
+    if(lv&&anim)lv.textContent=L(tot+' proje gösteriliyor',tot+' projects shown');}
+  if(school)school.addEventListener('toggle',function(){if(window.__pf==='tumu')schoolOpen=school.open;});
+  fbtn.forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;if(f===window.__pf)return;applyF(f,true);
+    try{history.pushState(null,'','#projeler'+(f==='tumu'?'':'?f='+f));}catch(e){}
+    try{gcEvent('filtre/'+f);}catch(e){}
+    var bar=$('.pfbar',pv),r=bar.getBoundingClientRect(),top=parseFloat(getComputedStyle(bar).top)||0;
+    if(r.top<=top+1){var pr=pv.getBoundingClientRect();scrollTo({top:scrollY+pr.top-top-8,behavior:'auto'});}
+    centerF(b);});});
+  $('.pf-s',pv).addEventListener('keydown',function(e){var i=fbtn.indexOf(document.activeElement),n=null;if(i<0)return;
+    if(e.key==='ArrowRight')n=fbtn[(i+1)%fbtn.length];else if(e.key==='ArrowLeft')n=fbtn[(i+fbtn.length-1)%fbtn.length];else if(e.key==='Home')n=fbtn[0];else if(e.key==='End')n=fbtn[fbtn.length-1];
+    if(n){e.preventDefault();n.focus();}});
+  function syncF(){var h=(location.hash||'').slice(1).split('?')[0];if(h!=='projeler'&&h!=='')return;var f=fFromHash();if(f!==window.__pf)applyF(f,true);}
+  addEventListener('popstate',syncF);addEventListener('hashchange',syncF);
   /* featured carousel dots on phones */
   var fe=$('#pfeat',pv),dots=$$('.pdots i',pv);
-  fe.addEventListener('scroll',function(){var w=fe.firstElementChild?fe.firstElementChild.offsetWidth+12:1,k=Math.round(fe.scrollLeft/w);dots.forEach(function(d,i){d.classList.toggle('on',i===k);});},{passive:true});
+  fe.addEventListener('scroll',function(){var vis=$$('.fp',fe).filter(function(x){return !x.hidden;}),w=vis[0]?vis[0].offsetWidth+12:1,k=Math.round(fe.scrollLeft/w),j=0;dots.forEach(function(d){if(d.hidden)return;d.classList.toggle('on',j===k);j++;});},{passive:true});
 
   /* attack lab band */
   var wrap=$('#plabWrap',pv),lb=$('.plb-btn',pv);
@@ -2501,6 +2583,7 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
   function closeLab(){wrap.hidden=true;lb.setAttribute('aria-expanded','false');lb.innerHTML=T('Laboratuvarı aç','Open the lab')+' <span aria-hidden="true">↓</span>';}
   lb.addEventListener('click',function(){wrap.hidden?openLab(true):closeLab();});
   if(window.__lab&&window.__lab.parentNode===grid)window.__lab.remove();
+  applyF(fFromHash(),false);
 
   /* other entry points: palette, terminal, quick view, hash links */
   /* count demo opens */
