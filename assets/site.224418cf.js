@@ -29,7 +29,7 @@ var STORES={
 function webOK(id){var s=STORES[id];return !s||s.web!==false;}
 function lang(){return root.getAttribute('data-lang');}
 function L(tr,en){return lang()==='tr'?tr:en;}
-function cardL(s){if(!s)return s;var e=lang()==='en';s=s.replace(e?'/cards/tr/':'/cards/en/',e?'/cards/en/':'/cards/tr/');var P=[['vizyonpelle-og.jpg','vizyonpelle-og-en.jpg'],['arkemesters-og.jpg','arkemesters-og-en.jpg']];P.forEach(function(p){s=e?s.replace(p[0],p[1]):s.replace(p[1],p[0]);});return s;}
+function cardL(s){if(!s)return s;var e=lang()==='en';s=s.replace(e?'/cards/tr/':'/cards/en/',e?'/cards/en/':'/cards/tr/');var P=[['vizyonpelle-og.jpg','vizyonpelle-og-en.jpg'],['arkemesters-og.jpg','arkemesters-og-en.jpg'],['antiko-og.jpg','antiko-og-en.jpg']];P.forEach(function(p){s=e?s.replace(p[0],p[1]):s.replace(p[1],p[0]);});return s;}
 function swapCards(){document.querySelectorAll('img').forEach(function(i){var a=i.getAttribute('src');if(!a)return;var b=cardL(a);if(b!==a)i.setAttribute('src',b);var c=i.getAttribute('srcset');if(c&&c.indexOf('/cards/')>=0){var d=c.split(', ').map(cardL).join(', ');if(d!==c)i.setAttribute('srcset',d);}});}
 /* project cards: WebP when the browser can show it (JPG stays as the fallback), 640px copies for small screens */
 var WEBP=(function(){try{return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp')===0;}catch(e){return false;}})();
@@ -255,7 +255,7 @@ var P=[
   points:[['Videolu hero alanı, site içi arama, WPForms iletişim formu ve çerez onayı','Video hero, on-site search, WPForms contact form and cookie consent'],['schema.org ve hreflang ile SEO','SEO with schema.org and hreflang'],['REST API kısıtlamasıyla güvenlik sertleştirmesi, önbellekleme, mobil uyumluluk','Security hardening via REST API restrictions, caching, mobile responsiveness'],['cPanel ve Plesk üzerinden hosting, alan adı ve sunucu yönetimi','Hosting, domain and server management through cPanel and Plesk']],
   metrics:[['33',['sayfa','pages']],['8',['blog yazısı','blog posts']],['2',['dil','languages']],['0',['sayfa oluşturucu','page builders']]],
   gallery:['/assets/arkem-hero.mp4','/assets/arkem-1.jpg','/assets/arkem-2.jpg','/assets/arkem-3.jpg','/assets/arkem-4.jpg','/assets/arkem-5.jpg']},
- {id:'antiko',logo:'/assets/plogo/antiko.webp',name:'Antiko',site:'https://antikostore.com',ig:'antikotr',
+ {id:'antiko',card:'/assets/antiko-og-en.jpg',logo:'/assets/plogo/antiko.webp',name:'Antiko',site:'https://antikostore.com',ig:'antikotr',
   cover:'/assets/antiko-2.jpg',
   badge:['E-TİCARET · GİRİŞİM','E-COMMERCE · VENTURE'],
   tag:['Kurucusu olduğum antika e-ticaret mağazası','The antiques e-commerce store I founded'],
@@ -528,7 +528,7 @@ $$('.ph').forEach(function(a){var n=atob(a.dataset.p).split('').reverse().join('
   $('.ph-t',a).textContent=n.replace(/^\+90(\d{3})(\d{3})(\d{2})(\d{2})$/,'+90 $1 $2 $3 $4');});
 var toastEl=$('#toast'), toastT;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('on');},1900);}
-$$('[data-copy]').forEach(function(a){a.addEventListener('click',function(){try{navigator.clipboard.writeText(a.dataset.copy);toast(L('E-posta adresi kopyalandı ✓','Email address copied ✓'));}catch(e){}});});
+$$('[data-copy]').forEach(function(a){a.addEventListener('click',function(){try{navigator.clipboard.writeText(a.dataset.copy);a.classList.add('ok');clearTimeout(a._ok);a._ok=setTimeout(function(){a.classList.remove('ok');},1800);toast(L('E-posta adresi kopyalandı ✓','Email address copied ✓'));}catch(e){}});});
 $('#yr').textContent=new Date().getFullYear();
 /* contact card: "all channels" opens in place; Escape closes and returns focus to the button */
 (function(){var c=$('#ccard'),b=c&&$('.cc-more',c);if(!b)return;
@@ -715,7 +715,7 @@ var CMDS={
   ['hizli',L('30 saniyelik özet (işe alımcılar için)','30-second summary (for recruiters)')],['demo',L('canlı demolar · demo &lt;ad&gt;','live demos · demo &lt;name&gt;')],['lab',L('canlı saldırı laboratuvarı','live attack lab')],['defter',L('gizli komutların keşif defteri','notebook of secret commands')],['palette',L('komut paleti (Ctrl K)','command palette (Ctrl K)')],['github / linkedin',L('profilleri aç','open profiles')],['neofetch',L('sistem bilgisi','system info')],['lang tr|en',L('dil değiştir','switch language')],['theme dark|light',L('tema değiştir','switch theme')],['oyun',L('Paket oyununu aç','play Paket')],['marti',L('Kod Adı Martı oyununu aç','play Code Name Gull')],['ses on|off|test',L('efekt sesleri','effect sounds')],
   ['clear / exit',L('temizle / kapat','clear / close')]].map(function(r){return '<span class="hrow"><span class="w">'+esc(r[0])+'</span><span class="d">'+r[1]+'</span></span>';}).join('')
   +'\n\n<span class="d">'+L('ipucu: Tab ile tamamla, ↑/↓ ile geçmiş. Bazı komutlar gizli… (cat .secrets)','tip: Tab completes, ↑/↓ for history. Some commands are hidden… (cat .secrets)')+'</span>';},
- whoami:function(){return L('<span class="w">Numan AK</span> — Bilgisayar Mühendisi, İstanbul.\nYapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları.\n<span class="g">Mezun · tam zamanlı işe açık.</span>','<span class="w">Numan AK</span> — Computer Engineer, Istanbul.\nSecurity for AI agents, LLM tools and web apps.\n<span class="g">Graduate · open to full-time roles.</span>');},
+ whoami:function(){return L('<span class="w">Numan AK</span> — Bilgisayar Mühendisi, İstanbul.\nYapay zekâ ajanları için güvenlik, LLM tabanlı araçlar, web ve mobil uygulamalar.\n<span class="g">Mezun · tam zamanlı işe açık.</span>','<span class="w">Numan AK</span> — Computer Engineer, Istanbul.\nSecurity for AI agents, LLM-based tools, and web and mobile apps.\n<span class="g">Graduate · open to full-time roles.</span>');},
  about:function(){openTab('hakkimda',true);return L('Sakarya Üniversitesi, Bilgisayar Mühendisliği. Kod + ticaret.\n<span class="d">→ Hakkımda sekmesi açıldı.</span>','Sakarya University, Computer Engineering. Code + commerce.\n<span class="d">→ opened the About tab.</span>');},
  projects:function(){return P.map(function(p){return '  <span class="g">'+p.id.padEnd(14,' ')+'</span>'+esc(p.tag[lang()==='tr'?0:1]);}).join('\n')+'\n\n<span class="d">'+L('ayrıntılar için: ','details: ')+'</span><span class="w">open kalkan</span>';},
  open:function(a){var id=(a[0]||'').toLowerCase().replace('ö','o').replace('â','a');var hit=P.filter(function(p){return p.id.indexOf(id)===0||p.name.toLowerCase().indexOf(id)===0;})[0];
@@ -2330,16 +2330,16 @@ if('serviceWorker' in navigator&&/^https:$/.test(location.protocol))addEventList
   var grid=$('#projGrid');if(!grid)return;
   var T=function(a,b){return t2([a,b]);};
   var byId={};P.forEach(function(p){byId[p.id]=p;});
-  var FEAT=['kalkan','gozcu','vizyon-pelle','arkem'];
+  var FEAT=['kalkan','gozcu','vizyon-pelle','arkem','antiko'];
+  var XCARDS=['meydan','ufuk'];
   var GROUPS=[
     [['Web ve e-ticaret','Web & e-commerce'],['arkem','vizyon-pelle','antiko']],
     [['Yapay zekâ güvenliği','AI security'],['kalkan','gozcu']],
     [['Coğrafi bilgi · arama kurtarma','GIS · search & rescue'],['izsurer']],
     [['LLM araçları','LLM tools'],['dayanak','kasif','mizan','katip','tellal','dm-satis-asistani']],
-    [['Günlük hayat','Everyday life'],['ufuk']],
-    [['Oyun ve grafik','Games & graphics'],['meydan','opengl']],
+    [['Grafik','Graphics'],['opengl']],
     [['Okul projeleri','School projects'],['qgis','sau-kampus','sakaryafitness','tarsau'],'school']];
-  var listed={};GROUPS.forEach(function(g){g[1].forEach(function(id){listed[id]=1;});});
+  var listed={};GROUPS.forEach(function(g){g[1].forEach(function(id){listed[id]=1;});});XCARDS.forEach(function(id){listed[id]=1;});
   P.forEach(function(p){if(!listed[p.id])GROUPS[GROUPS.length-2][1].push(p.id);});
   function host(u){return u.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,'');}
   function liveLink(p){
@@ -2505,11 +2505,40 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
   if('ResizeObserver' in window)new ResizeObserver(function(){size();draw(performance.now());}).observe(cv);
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting&&!document.hidden?start():stop();});},{threshold:.15}).observe(cv);else start();
   document.addEventListener('visibilitychange',function(){if(document.hidden)stop();});}
+
+  /* Meydan and Ufuk: the same rich card as the games, built from their project data */
+  var PLAY_I='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+      OPEN_I='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  var XOPT={
+    meydan:{cls:'mdgame',pill:['YAPAY ZEKÂ','AI'],eye:['10 klasik oyun · kurulum yok','10 classic games · nothing to install'],video:'/assets/meydan-demo.mp4',
+      play:['Oyna','Play'],icon:PLAY_I,m:[0,1,3],tags:['TypeScript','Web Workers','Canvas']},
+    ufuk:{cls:'ufapp',pill:['PWA','PWA'],eye:['günlük hayat · kurulum yok','everyday life · nothing to install'],
+      play:['Uygulamayı aç','Open the app'],icon:OPEN_I,m:[1,2,3],tags:['Canvas','Web Push','PWA'],note:4}};
+  function xCard(id){var p=byId[id],o=XOPT[id];if(!p||!o)return '';var n=(p.gallery||[]).length;
+    return '<div class="xgame '+o.cls+'" data-id="'+id+'">'
+      +'<button type="button" class="mgc-stage" data-open="'+id+'" aria-label="'+esc(p.name)+' · '+L('ayrıntılar ve ekran görüntüleri','details and screenshots')+'">'
+      +'<img class="pcard" width="1280" height="800" loading="lazy" alt=""'+cardImg(cardL(p.card),'(max-width: 860px) calc(100vw - 34px), 600px')+'>'
+      +(o.video?'<video data-src="'+o.video+'" muted playsinline preload="none" aria-hidden="true" hidden></video>':'')
+      +'<span class="pkc-tag mono">'+n+' '+T('ekran görüntüsü','screenshots')+' →</span></button>'
+      +'<div class="pkc-body"><p class="pkc-eye mono"><span class="pkc-new">'+t2(o.pill)+'</span>'+t2(o.eye)+'</p>'
+      +'<h4 class="pkc-h"><img src="'+p.logo+'" alt="" width="42" height="42" loading="lazy"><b>'+esc(p.name)+'</b> <span>'+t2(p.tag)+'</span></h4>'
+      +'<p class="pkc-desc">'+t2(p.desc)+'</p>'
+      +'<ul class="pkc-chips mono">'+o.m.map(function(i){var m=p.metrics[i];return '<li><b>'+t2(m[0])+'</b> '+t2(m[1])+'</li>';}).join('')+o.tags.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>'
+      +'<div class="pkc-acts">'+(p.demo?'<a class="btn primary" href="'+p.demo+'" data-demo="'+id+'">'+o.icon+t2(o.play)+'</a>':'')
+      +'<button type="button" class="btn pkc-more" data-open="'+id+'">'+T('Ayrıntılar','Details')+'</button>'
+      +(p.repo?'<a class="pkc-gh mono" href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener">'+T('kaynak kod','source')+' ↗</a>':'')+'</div>'
+      +(o.note!=null&&p.points&&p.points[o.note]?'<p class="mgc-note">'+t2(p.points[o.note])+'</p>':'')+'</div></div>';}
+  /* the cover stays for a few seconds, then a short silent clip of the real demo runs once, and the cover returns */
+  function xInit(el){var v=$('video',el),st=$('.mgc-stage',el),net=navigator.connection||{};
+    if(!v||reduce||net.saveData||!('IntersectionObserver' in window))return;
+    var on=false,tm=0;function later(){clearTimeout(tm);tm=setTimeout(function(){if(!on)return;if(!v.src)v.src=v.dataset.src;try{v.currentTime=0;}catch(e){}var q=v.play();q&&q.catch(function(){});},3500);}
+    v.addEventListener('playing',function(){v.hidden=false;});v.addEventListener('ended',function(){v.hidden=true;later();});
+    new IntersectionObserver(function(es){es.forEach(function(e){on=e.isIntersecting;if(on){if(v.hidden)later();else{var q=v.play();q&&q.catch(function(){});}}else{clearTimeout(tm);v.pause();}});},{threshold:.3}).observe(st);}
   var pv=document.createElement('div');pv.className='pv';pv.id='pv';
   var DEMOS=['kalkan','gozcu','izsurer','dayanak','kasif','mizan','katip','tellal','ufuk','dm-satis-asistani','meydan','vizyon-pelle','arkem','antiko'].filter(function(id){return byId[id]&&(byId[id].demo||byId[id].site);});
   P.forEach(function(p){if((p.demo||p.site)&&DEMOS.indexOf(p.id)<0&&!/qgis|sau-kampus|sakaryafitness|tarsau/.test(p.id))DEMOS.push(p.id);});
   var FILT=[{id:'tumu',l:['Tümü','All'],n:NPROJ()}].concat(FCATS.map(function(c){return {id:c.id,l:c.l,n:c.ids.length};}));
-  pv.innerHTML='<div class="pfbar" role="group" aria-label="'+L('Projeleri filtrele','Filter projects')+'" data-al="Projeleri filtrele|Filter projects"><span class="pf-l mono" aria-hidden="true">--filter</span><div class="pf-s">'
+  pv.innerHTML='<div class="pfbar" role="group" aria-label="'+L('Projeleri filtrele','Filter projects')+'" data-al="Projeleri filtrele|Filter projects"><span class="pf-l mono" aria-hidden="true"><b>--</b>filter</span><div class="pf-s">'
     +FILT.map(function(f){return '<button type="button" data-f="'+f.id+'" aria-pressed="'+(f.id==='tumu')+'">'+t2(f.l)+'<span class="cnt">'+f.n+'</span></button>';}).join('')+'</div></div>'
     +'<p class="sr" id="pfLive" aria-live="polite"></p>'
     +'<div class="pdemos" role="navigation" aria-label="'+L('Canlı demolar','Live demos')+'"><span class="pd-l mono"><i></i>'+T('Canlı demolar','Live demos')+'<em>'+T('tek dokunuşla aç','one tap away')+'</em></span><div class="pd-s">'
@@ -2523,8 +2552,10 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
     +ngCard(T)
     +mgCard(T)
     +pgCard(T)
-    +'<div class="plist"><div class="pl-head"><h3>'+T('Diğer projeler','More projects')+'</h3><span class="mono">'+(P.length-FEAT.length)+' '+T('proje','projects')+'</span></div>'
-    +GROUPS.map(function(g){var ids=g[1].filter(function(id){return byId[id]&&FEAT.indexOf(id)<0;});if(!ids.length)return '';
+    +xCard('meydan')
+    +xCard('ufuk')
+    +'<div class="plist"><div class="pl-head"><h3>'+T('Diğer projeler','More projects')+'</h3><span class="mono">'+(P.length-FEAT.length-XCARDS.length)+' '+T('proje','projects')+'</span></div>'
+    +GROUPS.map(function(g){var ids=g[1].filter(function(id){return byId[id]&&FEAT.indexOf(id)<0&&XCARDS.indexOf(id)<0;});if(!ids.length)return '';
       var head='<span>'+t2(g[0])+'</span><i class="mono">'+ids.length+'</i>';
       if(g[2]==='school')return '<details class="pg school"><summary class="pg-h">'+head+'<em class="car" aria-hidden="true">▾</em></summary><div class="pg-rows">'+ids.map(rowHTML).join('')+'</div></details>';
       return '<section class="pg"><h4 class="pg-h">'+head+'</h4><div class="pg-rows">'+ids.map(rowHTML).join('')+'</div></section>';}).join('')+'</div>';
@@ -2533,9 +2564,10 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
   ngInit(pv,'.igame');ngInit(pv);mgInit(pv);
   pgInit(pv);
   /* game cards: ids for the filter, store badges, and no Play buttons once the web version is retired */
-  [['.igame','iluh'],['.ngame','nefs'],['.mgame','kod-adi-marti'],['.pgame2','paket']].forEach(function(g){var el=$(g[0],pv);if(!el)return;el.dataset.id=g[1];
+  $$('.xgame',pv).forEach(xInit);
+  [['.igame','iluh'],['.ngame','nefs'],['.mgame','kod-adi-marti'],['.pgame2','paket'],['.mdgame','meydan'],['.ufapp','ufuk']].forEach(function(g){var el=$(g[0],pv);if(!el)return;el.dataset.id=g[1];
     var acts=$('.pkc-acts',el),web=webOK(g[1]);if(!acts)return;
-    if(!web)$$('.btn',acts).forEach(function(b){b.remove();});
+    if(!web)$$('.btn:not(.pkc-more)',acts).forEach(function(b){b.remove();});
     acts.insertAdjacentHTML('afterbegin',storeLive(g[1],!web));
     acts.insertAdjacentHTML('afterend',storeSoon(g[1]));});
   /* ---- filter: Tümü · Yapay zekâ güvenliği · Web · Mobil · Oyunlar · Müşteri işleri; state lives in the hash (#projeler?f=oyunlar) ---- */
@@ -2548,10 +2580,12 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
   function applyF(f,anim){window.__pf=f;
     fbtn.forEach(function(b){var on=b.dataset.f===f;b.setAttribute('aria-pressed',on?'true':'false');if(on)centerF(b);});
     var nd=0;$$('.pd-s a[data-demo]',pv).forEach(function(a){var on=inF(a.dataset.demo,f);a.hidden=!on;if(on)nd++;});show($('.pdemos',pv),nd>0,anim);
-    var nf=0;$$('.fp',pv).forEach(function(el,i){var on=inF(el.dataset.id,f);show(el,on,anim);if(on)nf++;var d=dots[i];if(d)d.hidden=!on;});
+    var nf=0,lastF=null;$$('.fp',pv).forEach(function(el,i){var on=inF(el.dataset.id,f);show(el,on,anim);el.classList.remove('wide');if(on){nf++;lastF=el;}var d=dots[i];if(d)d.hidden=!on;});
+    if(lastF&&nf%2===1)lastF.classList.add('wide');
+    var bar0=$('.pfbar',pv);if(bar0)bar0.classList.toggle('solo',nd===0);
     show(fe,nf>0,anim);show($('.pdots',pv),nf>1,false);if(fe)fe.scrollLeft=0;fe&&fe.dispatchEvent(new Event('scroll'));
     var lab=f==='tumu'||f==='yapay-zeka';show($('.plab-band',pv),lab,anim);if(!lab)wrap.hidden=true;else if(lb.getAttribute('aria-expanded')==='true')wrap.hidden=false;
-    $$('[data-id]',pv).forEach(function(el){if(/^(igame|ngame|mgame|pgame2)$/.test(el.className.split(' ')[0]))show(el,inF(el.dataset.id,f),anim);});
+    $$('[data-id]',pv).forEach(function(el){if(/^(igame|ngame|mgame|pgame2|xgame)$/.test(el.className.split(' ')[0]))show(el,inF(el.dataset.id,f),anim);});
     var nl=0;$$('.pg',pv).forEach(function(g){var k=0;$$('.prow',g).forEach(function(r){var on=inF(r.dataset.open,f),n=r.nextElementSibling;show(r,on,anim);if(n&&!n.classList.contains('prow'))n.hidden=!on;if(on)k++;});
       show(g,k>0,false);var c=$('.pg-h i',g);if(c)c.textContent=k;nl+=k;});
     if(school)school.open=f==='tumu'?schoolOpen:true;
@@ -2570,6 +2604,16 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
     if(n){e.preventDefault();n.focus();}});
   function syncF(){var h=(location.hash||'').slice(1).split('?')[0];if(h!=='projeler'&&h!=='')return;var f=fFromHash();if(f!==window.__pf)applyF(f,true);}
   addEventListener('popstate',syncF);addEventListener('hashchange',syncF);
+
+  /* toolbar: a shadow and full corners only while the filter is stuck under the header */
+  (function(){var bar=$('.pfbar',pv),tk=0;function chk(){tk=0;var top=parseFloat(getComputedStyle(bar).top)||0,r=bar.getBoundingClientRect(),pr=pv.getBoundingClientRect();bar.classList.toggle('stuck',r.top<=top+.5&&pr.top<top-2&&bar.offsetParent!==null);}
+    addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(chk);},{passive:true});addEventListener('resize',chk);chk();})();
+  /* footer and other links to a card that has no project window (the games): open the tab, pick a filter that shows it, scroll to it */
+  window.__showCard=function(id){openTab('projeler',false);var f=inF(id,window.__pf)&&window.__pf!=='tumu'?window.__pf:'oyunlar';if(!inF(id,f))f='tumu';
+    if(f!==window.__pf){applyF(f,false);try{history.replaceState(null,'','#projeler'+(f==='tumu'?'':'?f='+f));}catch(e){}}
+    setTimeout(function(){var el=$('[data-id="'+id+'"]:not(.fp)',pv)||$('[data-id="'+id+'"]',pv);if(!el)return;var hb=$('.pfbar',pv),off=(hb?hb.getBoundingClientRect().height:0)+(innerWidth<761?76:138);
+      scrollTo({top:scrollY+el.getBoundingClientRect().top-off,behavior:reduce?'auto':'smooth'});var a=$('.btn.primary',el)||$('a,button',el);if(a)try{a.focus({preventScroll:true});}catch(e){}},260);};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-card]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();window.__showCard(a.dataset.card);});
   /* featured carousel dots on phones */
   var fe=$('#pfeat',pv),dots=$$('.pdots i',pv);
   fe.addEventListener('scroll',function(){var vis=$$('.fp',fe).filter(function(x){return !x.hidden;}),w=vis[0]?vis[0].offsetWidth+12:1,k=Math.round(fe.scrollLeft/w),j=0;dots.forEach(function(d){if(d.hidden)return;d.classList.toggle('on',j===k);j++;});},{passive:true});
@@ -2625,7 +2669,7 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
       var tr=$$('ul[lang="tr"] li',j).slice(0,2).map(function(li){return '<li lang="tr">'+li.innerHTML+'</li>';}).join(''),
           en=$$('ul[lang="en"] li',j).slice(0,2).map(function(li){return '<li lang="en">'+li.innerHTML+'</li>';}).join('');
       return '<div class="qj"><div class="qj-w mono">'+(wt?wt.innerHTML.trim():'')+'</div><div><h4>'+(h?h.innerHTML:'')+'</h4><div class="qj-o">'+(o?o.innerHTML:'')+'</div><ul>'+tr+en+'</ul></div></div>';}).join('');}
-  function skillsHTML(){return $$('#beceriler .skills .skill').map(function(s){var h=$('h4',s),c=$('.chips',s);
+  function skillsHTML(){return $$('#beceriler .skills .skill').filter(function(s,i,a){return i<a.length-1;}).map(function(s){var h=$('h4',s),c=$('.chips',s);
       return '<div class="qk"><b>'+(h?h.innerHTML:'')+'</b><span>'+(c?[].map.call(c.children,function(x){return x.outerHTML;}).join(''):'')+'</span></div>';}).join('');}
   var ICO={
     back:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
@@ -2633,35 +2677,44 @@ function pgInit(root){var a=$('.pgame2',root);if(!a)return;
     pdf:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 14h8v7H8z"/></svg>',
     mail:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
     dl:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>'};
+  function rowHTML(id){var p=byId[id];if(!p)return '';var u=p.demo||p.site||'';
+    return '<li>'+(p.logo?'<img src="'+p.logo+'" alt="" width="26" height="26">':'<span></span>')+'<b>'+esc(p.name)+'</b><span class="qt">'+t2(p.tag)+(u?'<span class="q-url">'+esc(u.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+'</span>':'')+'</span>'
+      +(u?'<a href="'+u+'" target="_blank" rel="noopener">'+(p.demo?T('Canlı demo','Live demo'):T('Site','Site'))+' ↗</a>':'<span></span>')+'</li>';}
   function build(){
-    var ph=phone(),tr=lang()==='tr';
+    var ph=phone(),tr=lang()==='tr',G=[['kod-adi-marti',T('Kod Adı Martı','Code Name Gull'),'/kod-adi-marti/','/kod-adi-marti/simge-192.png?v=2'],['iluh','İluh','/iluh/','/iluh/simge/192.png'],['nefs','Nefes','/nefs/','/nefs/icons/192.png'],['paket','Paket','/paket/','/paket/icon-192.png?v=2'],['meydan','Meydan','/meydan/','/assets/plogo/meydan.svg'],['ufuk','Ufuk','/ufuk/','/assets/plogo/ufuk.svg']];
     q.innerHTML='<div class="q-bar"><div class="q-in">'
       +'<button type="button" class="q-close q-back">'+ICO.back+'<span>'+T('Tam site','Full site')+'</span></button>'
       +'<span class="q-tag mono">⚡ '+T('Hızlı bakış · 30 saniye','Quick view · 30 seconds')+'</span>'
       +'<span class="q-act"><button type="button" class="q-lang" aria-label="'+(tr?'Switch to English':'Türkçeye geç')+'">'+(tr?'EN':'TR')+'</button>'
       +'<button type="button" class="q-copy" aria-label="'+L('Paylaş','Share')+'">'+ICO.share+'<span>'+T('Paylaş','Share')+'</span></button>'
-      +'<button type="button" class="q-print" aria-label="PDF">'+ICO.pdf+'<span>PDF</span></button></span></div></div>'
+      +'<button type="button" class="q-print" aria-label="'+L('Yazdır ya da PDF olarak kaydet','Print or save as PDF')+'">'+ICO.pdf+'<span>'+T('Yazdır','Print')+'</span></button></span></div></div>'
       +'<div class="q-page">'
       +'<header class="q-hero"><img class="q-ph" src="/assets/portrait.webp" alt="Numan AK" width="92" height="92"><div class="q-id">'
       +'<p class="q-status"><i></i>'+T('Mezun · tam zamanlı işe açık','Graduate · open to full-time roles')+'</p>'
-      +'<h2 id="qName">Numan AK</h2><p class="q-role">'+T('Bilgisayar Mühendisi','Computer Engineer')+' · '+T('İstanbul','Istanbul')+'</p></div></header>'
-      +'<div class="q-roles"><span class="q-lbl mono">'+T('Aradığım roller','Roles I\'m after')+'</span><span class="q-chips"><b>'+T('Yapay zekâ güvenliği','AI security')+'</b><b>Backend · Python</b><b>Full-stack</b></span></div>'
+      +'<h2 id="qName">Numan AK</h2><p class="q-role">'+T('Bilgisayar Mühendisi','Computer Engineer')+' · '+T('İstanbul','Istanbul')+'</p>'
+      +'<p class="q-lead">'+T('<strong>Yapay zekâ ajanları için güvenlik</strong>, LLM tabanlı araçlar, web ve mobil uygulamalar geliştiriyorum.','I build <strong>security for AI agents</strong>, LLM-based tools, and web and mobile apps.')+'</p></div></header>'
+      +'<ul class="q-pc"><li><b>'+T('E-posta','Email')+'</b>hello@numanak.com</li>'+(ph?'<li><b>'+T('Telefon','Phone')+'</b>'+esc(ph.t)+'</li>':'')+'<li><b>Web</b>numanak.com</li><li><b>LinkedIn</b>linkedin.com/in/numan-ak</li><li><b>GitHub</b>github.com/'+USER+'</li></ul>'
       +'<div class="q-contact"><a class="primary" href="mailto:hello@numanak.com">'+ICO.mail+'hello@numanak.com</a>'
       +'<a href="'+(tr?'/cv/Numan_AK_CV_TR.pdf':'/cv/Numan_AK_CV_EN.pdf')+'" download>'+ICO.dl+T('CV indir','Download CV')+'</a>'
       +(ph?'<a href="tel:'+ph.n+'">'+esc(ph.t)+'</a>':'')
       +'<a href="https://www.linkedin.com/in/numan-ak" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/'+USER+'" target="_blank" rel="noopener">GitHub</a></div>'
+      +'<div class="q-roles"><span class="q-lbl mono">'+T('Aradığım roller','Roles I\'m after')+'</span><span class="q-chips"><b>'+T('Yapay zekâ güvenliği','AI security')+'</b><b>Backend · Python</b><b>Full-stack</b></span></div>'
       +'<section><h3 class="q-h">'+T('Özet','Summary')+'</h3><ul class="q-sum">'
-      +'<li>'+T('Sakarya Üniversitesi Bilgisayar Mühendisliği mezunuyum; yapay zekâ güvenliği, backend ve full-stack rollerine hazırım.','Computer Engineering graduate of Sakarya University, ready for AI security, backend and full-stack roles.')+'</li>'
+      +'<li>'+T('Sakarya Üniversitesi Bilgisayar Mühendisliği mezunuyum; yapay zekâ güvenliği, backend ve full-stack rollerinde tam zamanlı çalışmaya hazırım.','Computer Engineering graduate of Sakarya University, ready for a full-time role in AI security, backend or full-stack.')+'</li>'
       +'<li>'+T('Odağım yapay zekâ ajanlarının güvenliği: MCP için bir güvenlik geçidi (Kalkan) ve Türkçe/İngilizce prompt injection dedektörü (Gözcü, F1 %96,3).','My focus is security for AI agents: a security gateway for MCP (Kalkan) and a Turkish/English prompt injection detector (Gözcü, F1 96.3%).')+'</li>'
-      +'<li>'+T('Gerçek kullanıcıya giden işler: staj kapsamında Arkem Esters kurumsal sitesi, sıfırdan kurup işlettiğim Vizyon Pelle e-ticaret sitesi.','Work that ships to real users: the Arkem Esters corporate site during an internship, and the Vizyon Pelle store, which I built from scratch and run.')+'</li>'
-      +'<li>'+T(NPROJ()+' proje, '+NDEMO()+' canlı demo; testler ve CI ile.',NPROJ()+' projects, '+NDEMO()+' live demos, with tests and CI.')+'</li></ul></section>'
-      +'<section><h3 class="q-h">'+T('Öne çıkan projeler','Top projects')+'</h3><div class="q-projs">'+['kalkan','gozcu','izsurer','vizyon-pelle','arkem'].map(projHTML).join('')+'</div>'
+      +'<li>'+T('Gerçek kullanıcıya giden işler: staj kapsamında Arkem Esters kurumsal sitesi, sıfırdan kurup işlettiğim Vizyon Pelle e-ticaret sitesi ve kurucusu olduğum Antiko.','Work that ships to real users: the Arkem Esters corporate site during an internship, the Vizyon Pelle store, which I built from scratch and run, and Antiko, the store I founded.')+'</li>'
+      +'<li>'+T(NPROJ()+' proje ve '+NDEMO()+' canlı demo, testler ve CI ile. Oyunlarım ve Ufuk yakında App Store ve Google Play\'de.',NPROJ()+' projects and '+NDEMO()+' live demos, with tests and CI. My games and Ufuk are coming to the App Store and Google Play.')+'</li></ul></section>'
+      +'<section><h3 class="q-h">'+T('Öne çıkan projeler','Top projects')+'</h3><div class="q-projs q-feat">'+['kalkan','gozcu'].map(projHTML).join('')+'</div>'
+      +'<ul class="q-list">'+['vizyon-pelle','arkem','izsurer'].map(rowHTML).join('')+'</ul>'
+      +'<p class="q-games"><span class="q-lbl mono">'+T('Oyunlar ve mobil','Games & mobile')+'</span>'+G.map(function(g){return '<a href="'+g[2]+'"><img src="'+g[3]+'" alt="" width="20" height="20" loading="lazy">'+g[1]+'</a>';}).join('')+'<em>· '+T('tarayıcıda oynanır, mağaza sürümleri yolda','play in the browser, store versions on the way')+'</em></p>'
       +'<button type="button" class="q-more" data-qopen="__list">'+T('Tüm '+NPROJ()+' projeyi sitede gör','See all '+NPROJ()+' projects on the site')+' →</button></section>'
       +'<section><h3 class="q-h">'+T('Deneyim','Experience')+'</h3>'+jobsHTML()+'</section>'
-      +'<section><h3 class="q-h">'+T('Eğitim','Education')+'</h3><div class="q-edu"><b>'+T('Sakarya Üniversitesi','Sakarya University')+'</b><span>'+T('Bilgisayar Mühendisliği (Lisans) · Mezun','B.Sc. Computer Engineering · Graduate')+'</span></div></section>'
-      +'<section><h3 class="q-h">'+T('Beceriler','Skills')+'</h3><div class="q-skills">'+skillsHTML()+'</div></section>'
+      +'<div class="q-two"><section><h3 class="q-h">'+T('Eğitim','Education')+'</h3><div class="q-edu"><b>'+T('Sakarya Üniversitesi','Sakarya University')+'</b><span>'+T('Bilgisayar Mühendisliği (Lisans) · Mezun','B.Sc. Computer Engineering · Graduate')+'</span><span>'+T('Türkçe (anadil) · İngilizce (B2)','Turkish (native) · English (B2)')+'</span></div></section>'
+      +'<section><h3 class="q-h">'+T('Beceriler','Skills')+'</h3><div class="q-skills">'+skillsHTML()+'</div></section></div>'
       +'<div class="q-end"><p>'+T('Bir rol için uygun olduğumu düşünüyorsan yazman yeterli.','If you think I fit a role, just write.')+'</p><a class="primary" href="mailto:hello@numanak.com">'+ICO.mail+T('E-posta gönder','Send an email')+'</a></div>'
       +'<footer class="q-foot mono">numanak.com/?'+(tr?'hizli':'quick')+' · '+T('bu özet sitedeki bilgilerden oluşur','this summary is built from the site itself')+'</footer></div>';
+    /* projHTML lists a readable address for the printed page */
+    $$('.q-feat .qp',q).forEach(function(c,i){var p=byId[['kalkan','gozcu'][i]],u=p&&(p.demo||p.site);if(u)$('.qp-h',c).insertAdjacentHTML('afterend','<span class="q-url">'+esc(u.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+'</span>');});
   }
   var lastFocus=null,isOpen=false;
   function open(src){if(isOpen)return;isOpen=true;lastFocus=document.activeElement;build();q.hidden=false;document.documentElement.classList.add('quick-on');

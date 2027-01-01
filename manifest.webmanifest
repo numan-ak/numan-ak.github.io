@@ -1,7 +1,7 @@
 {
   "name": "Numan AK · Bilgisayar Mühendisi",
   "short_name": "Numan AK",
-  "description": "Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. Security for AI agents, LLM tools and web apps.",
+  "description": "Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar, web ve mobil uygulamalar. Security for AI agents, LLM-based tools, and web and mobile apps.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Numan AK · Bilgisayar Mühendisi</title>
-<meta name="description" content="Numan AK, İstanbul'da bilgisayar mühendisi. Yapay zekâ ajanları için güvenlik (prompt injection tespiti, MCP güvenlik geçidi), LLM araçları ve web uygulamaları. 23 proje, 14 canlı demo.">
+<meta name="description" content="Numan AK, İstanbul'da bilgisayar mühendisi. Yapay zekâ ajanları için güvenlik (prompt injection tespiti, MCP güvenlik geçidi), LLM tabanlı araçlar, web ve mobil uygulamalar. 23 proje, 14 canlı demo.">
 <meta name="author" content="Numan AK">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://numanak.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.jsdelivr.net https://numan-ak.goatcounter.com; media-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://numanak.com https://api.github.com https://numan-ak.goatcounter.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -27,18 +27,18 @@
 <meta property="og:site_name" content="Numan AK">
 <meta property="og:url" content="https://numanak.com/">
 <meta property="og:title" content="Numan AK · Bilgisayar Mühendisi / Computer Engineer">
-<meta property="og:description" content="Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. 23 proje, 14 canlı demo.">
+<meta property="og:description" content="Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar, web ve mobil uygulamalar. 23 proje, 14 canlı demo.">
 <meta property="og:image" content="https://numanak.com/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Numan AK, bilgisayar mühendisi: yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları">
+<meta property="og:image:alt" content="Numan AK, bilgisayar mühendisi: yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar, web ve mobil uygulamalar">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Numan AK · Bilgisayar Mühendisi">
-<meta name="twitter:description" content="Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları.">
+<meta name="twitter:description" content="Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar, web ve mobil uygulamalar.">
 <meta name="twitter:image" content="https://numanak.com/og-image.png?v=2">
-<meta name="twitter:image:alt" content="Numan AK, bilgisayar mühendisi: yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları">
+<meta name="twitter:image:alt" content="Numan AK, bilgisayar mühendisi: yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar, web ve mobil uygulamalar">
 <meta name="theme-color" content="#05090a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,7 @@
   "@id":"https://numanak.com/#person",
   "name":"Numan AK",
   "jobTitle":"Bilgisayar Mühendisi",
-  "description":"İstanbul'da bilgisayar mühendisi. Yapay zekâ ajanları için güvenlik (MCP güvenlik geçidi, Türkçe/İngilizce prompt injection dedektörü), LLM araçları ve web uygulamaları geliştiriyor.",
+  "description":"İstanbul'da bilgisayar mühendisi. Yapay zekâ ajanları için güvenlik (MCP güvenlik geçidi, Türkçe/İngilizce prompt injection dedektörü), LLM tabanlı araçlar, web ve mobil uygulamalar geliştiriyor.",
   "url":"https://numanak.com/",
   "email":"mailto:hello@numanak.com",
   "image":["https://numanak.com/assets/portrait.webp","https://numanak.com/og-image.png?v=2"],
@@ -1819,6 +1819,247 @@ html[data-theme="light"] .ccard{box-shadow:0 24px 60px -36px rgba(10,40,25,.25)}
 }
 @media (max-width:560px){.st-soon{padding:0 9px;font-size:11px}.st-soon svg{display:none}}
 @media print{.ccard,.pfbar,.st-row,.pr-st{display:none!important}}
+/* ===== polish round: projects toolbar, rich cards for Meydan / Ufuk / Antiko, contact card, footer, quick view and its print page ===== */
+/* --- projects toolbar: the filter (sticky) and the live demos read as one box with two rows --- */
+.pfbar{top:122px;gap:0;padding:6px 8px 6px 0;border-radius:14px;border:1px solid var(--line2);background:color-mix(in srgb,var(--card) 90%,transparent);transition:box-shadow .25s var(--ease),border-radius .2s var(--ease)}
+.pfbar:not(.solo){border-bottom-left-radius:0;border-bottom-right-radius:0}
+.pfbar.stuck{border-radius:14px;box-shadow:0 16px 36px -20px rgba(0,0,0,.7)}
+html[data-theme="light"] .pfbar.stuck{box-shadow:0 14px 32px -18px rgba(10,40,25,.3)}
+.pf-l,.pd-l{flex:none;box-sizing:border-box;width:150px;align-self:stretch;display:flex;align-items:center;gap:8px;margin:0 8px 0 0;padding:0 14px 0 16px;border-right:1px solid var(--line);font:600 11.5px var(--mono);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.pf-l{gap:0}.pf-l b{color:var(--accent);font-weight:600}
+.pf-s{gap:2px;padding:2px}
+.pfbar button{height:34px;padding:0 8px 0 12px;gap:8px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--text);font:600 13px var(--sans);transition:background .15s,border-color .15s,color .15s}
+.pfbar button .cnt{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:6px;border:1px solid var(--line);background:var(--bg2);font:600 11px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--muted);opacity:1}
+.pfbar button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:transparent;color:var(--ink)}
+.pfbar button[aria-pressed="true"]{background:var(--accent-dim);border-color:var(--accent-line);color:var(--ink)}
+.pfbar button[aria-pressed="true"] .cnt{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);opacity:1}
+.pfbar button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pdemos{margin-top:-23px;gap:0;padding:6px 8px 6px 0;border:1px solid var(--line2);border-top:1px dashed var(--line2);border-radius:0 0 14px 14px;background:color-mix(in srgb,var(--card) 90%,transparent)}
+.pd-l{padding-top:0!important;color:var(--muted)}
+.pd-l i{width:6px;height:6px}
+.pd-l em{display:none}
+.pd-s{gap:4px;padding:2px}
+.pd-s a{height:32px;padding:0 10px 0 7px;gap:7px;border-radius:9px;border:1px solid var(--line);background:transparent;font:600 12.5px var(--sans);color:var(--ink)}
+.pd-s a img{width:18px;height:18px}
+.pd-s a:hover{border-color:var(--accent-line);background:var(--accent-dim);color:var(--ink)}
+.pd-s a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (min-width:761px){.pdemos{align-items:stretch}.pd-s{align-content:center}}
+@media (max-width:760px){
+  .pfbar{top:60px;margin:0 -16px;padding:7px 0;border-radius:0!important;border-left:0;border-right:0;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+  .pfbar.stuck{box-shadow:0 12px 24px -16px rgba(0,0,0,.75)}
+  .pf-l{display:none}
+  .pf-s{gap:6px;padding:2px 16px;scroll-padding:0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent)}
+  .pfbar button{height:36px;padding:0 8px 0 13px;font-size:13.5px;border-color:var(--line)}
+  .pfbar button[aria-pressed="true"]{border-color:var(--accent-line)}
+  .pdemos{flex-direction:row;align-items:center;margin:-17px -16px 0!important;padding:7px 0;border-radius:0;border-left:0;border-right:0;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+  .pd-l{width:auto;margin:0;padding:0 12px 0 16px;font-size:11px;white-space:nowrap}
+  .pd-s{flex-wrap:nowrap;overflow-x:auto;padding:2px 16px 2px 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 28px),transparent)}
+  .pd-s a{height:34px;font-size:13px}
+}
+/* --- featured: an odd last card runs across both columns, picture left --- */
+@media (min-width:768px){
+  .fp.wide{grid-column:1/-1;flex-direction:row}
+  .fp.wide .shotwrap{flex:0 0 calc(50% - 9px);aspect-ratio:16/9;border-bottom:0;border-right:1px solid var(--line)}
+  .fp.wide .fp-body{padding:20px 22px;justify-content:center}
+  .fp.wide .fp-desc{-webkit-line-clamp:3}
+}
+/* --- Meydan and Ufuk: the same rich card as the games --- */
+.xgame{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.xgame .mgc-stage{border:0;padding:0;margin:0;width:100%;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.xgame .mgc-stage img{transition:transform .6s var(--ease)}
+.xgame .mgc-stage:hover img{transform:scale(1.02)}
+.xgame .mgc-stage .pkc-tag{padding:5px 9px;border-radius:5px;background:rgba(4,6,14,.72);color:#e9ecff}
+.xgame .pkc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.xgame .pkc-h img{border-radius:10px;width:42px;height:42px}
+.xgame .pkc-acts .btn svg{flex:none}
+.mdgame{border-color:rgba(34,211,238,.34);background:linear-gradient(120deg,rgba(255,79,216,.08),transparent 55%),var(--card)}
+.mdgame .mgc-stage{background-color:#0a0618}
+.mdgame .mgc-stage:focus-visible{outline:2px solid #22d3ee;outline-offset:-2px}
+.mdgame .pkc-new{background:#22d3ee;color:#041018}
+.mdgame .pkc-h>span{color:#ff7ae0}
+.mdgame .btn.primary{background:#22d3ee;border-color:#22d3ee;color:#041018}
+.mdgame .btn.primary:hover{background:#67e8f9;border-color:#67e8f9;color:#041018}
+html[data-theme="light"] .mdgame{border-color:rgba(8,145,178,.35);background:linear-gradient(120deg,rgba(236,72,153,.08),transparent 55%),var(--card)}
+html[data-theme="light"] .mdgame .pkc-h>span{color:#a3146f}
+html[data-theme="light"] .mdgame .pkc-new{background:#0e7490;color:#fff}
+html[data-theme="light"] .mdgame .btn.primary{background:#0e7490;border-color:#0e7490;color:#fff}
+html[data-theme="light"] .mdgame .btn.primary:hover{background:#0b5f76;border-color:#0b5f76;color:#fff}
+.ufapp{border-color:rgba(246,194,122,.32);background:linear-gradient(120deg,rgba(88,104,200,.18),transparent 58%),var(--card)}
+.ufapp .mgc-stage{background-color:#1d2350}
+.ufapp .mgc-stage:focus-visible{outline:2px solid #f6c27a;outline-offset:-2px}
+.ufapp .pkc-new{background:#f6c27a;color:#1d1a33}
+.ufapp .pkc-h>span{color:#f6c27a}
+.ufapp .btn.primary{background:#f6c27a;border-color:#f6c27a;color:#1d1a33}
+.ufapp .btn.primary:hover{background:#ffd89e;border-color:#ffd89e;color:#1d1a33}
+html[data-theme="light"] .ufapp{border-color:rgba(43,53,118,.3);background:linear-gradient(120deg,rgba(88,104,200,.12),transparent 58%),var(--card)}
+html[data-theme="light"] .ufapp .pkc-h>span{color:#8a5a12}
+html[data-theme="light"] .ufapp .pkc-new{background:#2b3576;color:#fff}
+html[data-theme="light"] .ufapp .btn.primary{background:#2b3576;border-color:#2b3576;color:#fff}
+html[data-theme="light"] .ufapp .btn.primary:hover{background:#3a4696;border-color:#3a4696;color:#fff}
+@media (max-width:860px){.xgame{grid-template-columns:1fr}.xgame .mgc-stage{min-height:0;aspect-ratio:16/10}}
+/* --- contact card --- */
+.cc-main{padding:24px 24px 20px}
+.cc-name{font-size:22px}
+.cc-role{margin:4px 0 10px;color:var(--muted)}
+.cc-role span{color:inherit}
+.cc-mail{margin-top:22px}
+.cc-mail .btn.primary{font-size:15px;min-height:48px}
+.cc-copy{position:relative;width:48px;min-height:48px;padding:0;justify-content:center}
+.cc-copy svg{width:18px;height:18px;transition:transform .2s var(--ease),opacity .2s}
+.cc-copy .ck{position:absolute;opacity:0;transform:scale(.6);color:var(--accent)}
+.cc-copy.ok{border-color:var(--accent-line)}
+.cc-copy.ok svg:not(.ck){opacity:0;transform:scale(.6)}
+.cc-copy.ok .ck{opacity:1;transform:none}
+.cc-copy::after{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);padding:5px 9px;border-radius:7px;background:var(--ink);color:var(--bg);font:600 12px var(--sans);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s var(--ease)}
+html[data-lang="tr"] .cc-copy::after{content:"Kopyalandı"}
+html[data-lang="en"] .cc-copy::after{content:"Copied"}
+.cc-copy.ok::after{opacity:1;transform:translate(-50%,0)}
+.cc-more{margin-top:10px;min-height:48px;padding:0 14px 0 16px;border-radius:12px;font-size:14px}
+.cc-more .cc-n{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:6px;border:1px solid var(--line);background:var(--card);font:600 11px/1 var(--mono);color:var(--muted)}
+.cc-list{display:block;margin:0 24px 24px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.cc-list li+li{border-top:1px solid var(--line)}
+.cc-i{display:grid;grid-template-columns:34px minmax(0,auto) minmax(0,1fr) 16px;align-items:center;column-gap:14px;min-height:56px;padding:8px 14px 8px 12px;border:0;border-radius:0;background:transparent;transition:background .15s}
+.cc-i:hover{transform:none;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.cc-i:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cc-t{display:contents}
+.cc-t b{font-size:14px;font-weight:600;color:var(--ink)}
+.cc-t small{justify-self:end;text-align:right;font:12.5px var(--mono);color:var(--muted)}
+.cc-ic{width:34px;height:34px;border-radius:9px;border:1px solid var(--accent-line);background:var(--accent-dim)}
+.cc-go{display:grid;place-items:center;color:var(--muted);transition:color .15s,transform .2s var(--ease)}
+.cc-i:hover .cc-go{color:var(--accent);transform:translate(2px,-2px)}
+.cc-i:hover small{color:var(--text)}
+html[data-theme="light"] .cc-list{background:var(--card2)}
+@media (max-width:560px){
+  .cc-main{padding:18px 16px 16px}
+  .cc-list{margin:0 16px 16px}
+  .cc-i{column-gap:12px;padding:8px 12px 8px 10px;min-height:54px}
+  .cc-t small{font-size:11.5px}
+  .cc-id .status{white-space:nowrap;font-size:11.5px;padding:4px 10px}
+}
+/* --- footer: brand and call to action, then three columns --- */
+.flinks{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;padding:22px 0 24px}
+.frow{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.frow h5{min-width:0;margin:0 0 10px;font:600 11px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.frow a,.frow .flink{display:inline-flex;align-items:baseline;gap:8px;padding:4px 0;font-size:14px;color:var(--text);white-space:nowrap}
+.frow a small{font:11px var(--mono);color:var(--muted);opacity:.85}
+.frow a:hover small{color:inherit}
+.frow a:focus-visible,.frow .flink:focus-visible,.fcta:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (max-width:760px){
+  .flinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding:18px 0 20px}
+  .frow:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .frow:last-child h5{grid-column:1/-1}
+  .frow h5{margin:0 0 6px;font-size:10.5px}
+  .frow a small{display:none}
+  .frow a,.frow .flink{padding:7px 0;font-size:14px}
+  .fcard .fbottom{text-align:left;justify-items:start}
+  .fcard .fbottom .fmeta{justify-content:flex-start}
+}
+/* --- quick view (Özet) --- */
+#quick .q-hero{align-items:center}
+#quick .q-lead{margin:8px 0 0;max-width:620px;font-size:16px;line-height:1.55;color:var(--text)}
+#quick .q-lead strong{color:var(--ink)}
+#quick .q-pc{display:none}
+#quick .q-feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#quick .q-feat .qp{display:flex;flex-direction:column;grid-template-columns:none;border-radius:14px}
+#quick .q-feat .qp-img{height:auto;min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}
+#quick .q-feat .qp-b{padding:14px 16px 16px}
+#quick .q-feat .qp-h{align-items:flex-start;flex-wrap:nowrap}
+#quick .q-feat .qp-h .qt{display:block;margin-top:2px}
+#quick .q-feat .qp-b>p{-webkit-line-clamp:3}
+#quick .q-list{margin:12px 0 0;padding:0;list-style:none;border:1px solid var(--line2);border-radius:14px;background:var(--card);overflow:hidden}
+#quick .q-list li{display:grid;grid-template-columns:26px minmax(0,150px) minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 14px}
+#quick .q-list li+li{border-top:1px solid var(--line)}
+#quick .q-list img{width:26px;height:26px;border-radius:7px}
+#quick .q-list b{font:700 15px var(--sans);color:var(--ink)}
+#quick .q-list .qt{font-size:13.5px;color:var(--text);min-width:0}
+#quick .q-list a{font:600 13px var(--sans);color:var(--accent);text-decoration:none;white-space:nowrap}
+#quick .q-list a:hover{text-decoration:underline}
+#quick .q-games{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13.5px}
+#quick .q-games .q-lbl{margin-right:4px}
+#quick .q-games a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+#quick .q-games a img{width:20px;height:20px;border-radius:5px}
+#quick .q-games a:hover{border-color:var(--accent-line);color:var(--accent)}
+#quick .q-games em{font-style:normal;color:var(--muted);font-size:12.5px}
+#quick .q-url{display:none}
+#quick .q-two{grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);gap:32px}
+#quick .q-two .qk{grid-template-columns:120px minmax(0,1fr)}
+@media (max-width:760px){
+  #quick .q-lead{font-size:15px}
+  #quick .q-feat{grid-template-columns:minmax(0,1fr)}
+  #quick .q-list li{grid-template-columns:26px minmax(0,1fr) auto;row-gap:2px}
+  #quick .q-list .qt{grid-column:2/-1;grid-row:2;font-size:13px}
+  #quick .q-two{grid-template-columns:minmax(0,1fr);gap:0}
+  #quick .q-two .qk{grid-template-columns:minmax(0,1fr)}
+}
+/* --- quick view on paper: A4, white, one column like a CV --- */
+@media print{
+  @page{size:A4;margin:11mm 13mm 11mm}
+  html,html[data-theme]{color-scheme:only light!important}
+  html.quick-on body::before{content:none!important;display:none!important}
+  html.quick-on body>*:not(#quick){display:none!important}
+  html.quick-on,html.quick-on body{background:#fff!important;overflow:visible!important;height:auto!important}
+  html.quick-on #quick{position:static!important;inset:auto;overflow:visible!important;opacity:1!important;background:#fff!important;color:#1a1a1a!important;font:9pt/1.4 var(--sans)}
+  html.quick-on #quick *{color:inherit;background:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  #quick .q-bar,#quick .q-contact,#quick .q-more,#quick .q-end,#quick .q-foot,#quick .qp-img,#quick .ql,#quick .q-list a,#quick .q-games img,#quick .q-status i{display:none!important}
+  #quick .q-page{max-width:none;padding:0!important;margin:0}
+  #quick .q-hero{display:flex;gap:12px;align-items:center;padding-bottom:7px;border-bottom:1.5pt solid #0a6b40}
+  #quick .q-ph{width:54px;height:54px;border:1px solid #bbb}
+  #quick .q-status{order:0;margin:0 0 2px;padding:0;border:0;font-size:8.5pt;color:#0a6b40!important;font-weight:600}
+  #quick .q-hero h2{font-size:19pt;line-height:1.05;margin:0;color:#000!important}
+  #quick .q-role{font:600 10pt var(--sans);color:#0a6b40!important;margin:0}
+  #quick .q-lead{margin:4px 0 0;font-size:9.5pt;color:#333!important;max-width:none}
+  #quick .q-pc{display:flex!important;flex-wrap:wrap;gap:1px 14px;margin:6px 0 0;padding:0;list-style:none;font:9pt var(--mono);color:#222!important}
+  #quick .q-pc li{white-space:nowrap}
+  #quick .q-pc b{font-weight:600;color:#0a6b40!important;margin-right:4px;font-family:var(--sans)}
+  #quick .q-roles{margin:5px 0 0;gap:4px 8px}
+  #quick .q-lbl{font-size:7.5pt;color:#666!important}
+  #quick .q-chips b{font-size:8.5pt;padding:1px 7px;border:1px solid #bbb;color:#222!important}
+  #quick section{margin-top:9px;break-inside:auto}
+  #quick .q-h{font:700 7.5pt var(--mono);letter-spacing:.14em;color:#0a6b40!important;margin:0 0 5px;padding-bottom:3px;border-bottom:.75pt solid #ccc;break-after:avoid}
+  #quick .q-sum{font-size:9pt;line-height:1.38;gap:1px;padding-left:14px;color:#1a1a1a!important}
+  #quick .q-sum li::marker{color:#0a6b40}
+  #quick .q-feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #quick .qp{border:.75pt solid #ccc!important;border-radius:6px;break-inside:avoid}
+  #quick .q-feat .qp-b{padding:6px 9px;gap:3px}
+  #quick .qp-h img{width:18px;height:18px}
+  #quick .qp-h h3{font-size:11.5pt;color:#000!important}
+  #quick .qp-h .qt{font-size:8pt;color:#0a6b40!important}
+  #quick .qp-b>p{font-size:8.5pt;line-height:1.35}
+  #quick .qm{gap:3px}
+  #quick .qm>span{font-size:7.5pt;padding:1px 5px;border:.5pt solid #ccc}
+  #quick .qm b{color:#0a6b40!important}
+  #quick .q-url{display:block;font:8pt var(--mono);color:#0a6b40!important}
+  #quick .q-list{border:.75pt solid #ccc;border-radius:6px;margin-top:8px;break-inside:avoid}
+  #quick .q-list{margin-top:6px}
+  #quick .q-list li{grid-template-columns:16px 96px minmax(0,1fr);padding:3px 9px;gap:8px}
+  #quick .q-list .qt{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+  #quick .q-list li+li{border-top:.5pt solid #ddd}
+  #quick .q-list img{width:16px;height:16px}
+  #quick .q-list b{font-size:9.5pt;color:#000!important}
+  #quick .q-list .qt{font-size:8.8pt;color:#333!important}
+  #quick .q-list .q-url{font-size:8pt}
+  #quick .q-games{margin-top:6px;font-size:8.8pt;gap:2px 6px;break-inside:avoid}
+  #quick .q-games a{border:0;padding:0;font-weight:600;color:#000!important}
+  #quick .q-games a:not(:last-of-type)::after{content:" ·";color:#999}
+  #quick .q-games em{font-size:8.5pt;color:#555!important}
+  #quick .qj{grid-template-columns:86px minmax(0,1fr);gap:10px;padding:3px 0;break-inside:avoid;border-bottom:.5pt dashed #ddd}
+  #quick .qj-w{font-size:8pt;color:#555!important}
+  #quick .qj h4{font-size:10pt;color:#000!important}
+  #quick .qj-o{font-size:8.8pt;color:#0a6b40!important}
+  #quick .qj ul{font-size:8.5pt;line-height:1.35;gap:0}
+  #quick .qj-o{margin:0 0 1px}
+  #quick .qj a,#quick .qj-o a{color:#0a6b40!important;text-decoration:none}
+  #quick .qj .lnote{border:0;padding:0;color:#8a5a00!important}
+  #quick .q-two{grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:18px}
+  #quick .q-edu{font-size:9.5pt}
+  #quick .q-skills{gap:2px}
+  #quick .qk,#quick .q-two .qk{grid-template-columns:92px minmax(0,1fr);gap:6px;font-size:8.5pt;line-height:1.35}
+  #quick .qk b,#quick .qk b *{font-size:7.5pt;color:#555!important}
+  #quick .qk>span{gap:0 10px}
+  #quick .qk>span>*{font-size:8.5pt!important;padding:0!important;border:0!important}
+  #quick .q-foot{margin-top:8px;padding-top:4px;border-top:.5pt solid #ddd!important;font-size:7pt;color:#777!important;text-align:left}
+  #quick .q-foot *{color:#777!important}
+}
 </style>
 </head>
 <body>
@@ -1849,7 +2090,7 @@ html[data-theme="light"] .ccard{box-shadow:0 24px 60px -36px rgba(10,40,25,.25)}
 
 <noscript><div style="max-width:760px;margin:120px auto 40px;padding:0 24px;font:16px/1.6 system-ui,sans-serif;color:#cfe">
 <h2>Numan AK — Bilgisayar Mühendisi</h2>
-<p>Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları. Mezun, tam zamanlı işe açık. · <a href="https://numanak.com/en/">English</a></p>
+<p>Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar, web ve mobil uygulamalar. Mezun, tam zamanlı işe açık. · <a href="https://numanak.com/en/">English</a></p>
 <p>Projeler: <a href="https://numanak.com/kalkan/">Kalkan</a> · <a href="https://numanak.com/gozcu/">Gözcü</a> · <a href="https://numanak.com/izsurer/">İzsürer</a> · <a href="https://numanak.com/dayanak/">Dayanak</a> · <a href="https://numanak.com/kasif/">Kâşif</a> · <a href="https://numanak.com/mizan/">Mizan</a> · <a href="https://numanak.com/katip/">Kâtip</a> · <a href="https://numanak.com/tellal/">Tellal</a> · <a href="https://numanak.com/ufuk/">Ufuk</a> · <a href="https://numanak.com/meydan/">Meydan</a> · <a href="https://vizyonpelle.com">Vizyon Pelle</a></p>
 <p><a href="mailto:hello@numanak.com">hello@numanak.com</a> · <a href="https://www.linkedin.com/in/numan-ak">LinkedIn</a> · <a href="https://github.com/numan-ak">GitHub</a> · <a href="https://www.instagram.com/numanakdev/">Instagram</a> · <a href="cv/Numan_AK_CV_TR.pdf">CV (TR)</a> · <a href="cv/Numan_AK_CV_EN.pdf">CV (EN)</a></p>
 </div></noscript>
@@ -1865,8 +2106,8 @@ html[data-theme="light"] .ccard{box-shadow:0 24px 60px -36px rgba(10,40,25,.25)}
         <h1 class="decode" data-text="Numan AK">Numan AK</h1>
         <p class="role">&gt; <span class="tw" data-tr="Bilgisayar Mühendisi · İstanbul" data-en="Computer Engineer · Istanbul">Bilgisayar Mühendisi · İstanbul</span></p>
         <p class="lead">
-          <span lang="tr"><strong>Yapay zekâ ajanları için güvenlik</strong>, LLM tabanlı araçlar ve web uygulamaları geliştiriyorum.<span class="l2"> Projelerimi testler, CI ve canlı demolarla yayınlıyor; teknik ve iş tarafını birlikte düşünüyorum.</span></span>
-          <span lang="en">I build <strong>security for AI agents</strong>, LLM-powered tools and web applications.<span class="l2"> I ship my projects with tests, CI and live demos, and I think about the technical and business side together.</span></span>
+          <span lang="tr"><strong>Yapay zekâ ajanları için güvenlik</strong>, LLM tabanlı araçlar, web ve mobil uygulamalar geliştiriyorum.<span class="l2"> Projelerimi testler, CI ve canlı demolarla yayınlıyor; teknik ve iş tarafını birlikte düşünüyorum.</span></span>
+          <span lang="en">I build <strong>security for AI agents</strong>, LLM-based tools, and web and mobile apps.<span class="l2"> I ship my projects with tests, CI and live demos, and I think about the technical and business side together.</span></span>
         </p>
         <div class="cta">
           <a class="btn primary" href="#projeler"><span lang="tr">Projeleri incele</span><span lang="en">View projects</span> →</a>
@@ -2078,10 +2319,10 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
         <div class="cc-main">
           <div class="cc-top"><img class="cc-av" src="/assets/portrait.webp" alt="" width="68" height="68" loading="lazy" decoding="async">
             <div class="cc-id"><p class="cc-name">Numan AK</p><p class="cc-role"><span lang="tr">Bilgisayar mühendisi · yapay zekâ güvenliği, backend, full-stack</span><span lang="en">Computer engineer · AI security, backend, full-stack</span></p><span class="status"><i></i><span lang="tr">Mezun · tam zamanlı işe açığım</span><span lang="en">Graduate · open to full-time roles</span></span></div></div>
-          <div class="cc-mail"><a class="btn primary" href="mailto:hello@numanak.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hello@numanak.com</a><button type="button" class="btn cc-copy" data-copy="hello@numanak.com" aria-label="E-posta adresini kopyala" data-al="E-posta adresini kopyala|Copy the email address" title="Kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
-          <button type="button" class="cc-more" aria-expanded="false" aria-controls="ccAll"><span lang="tr">Tüm iletişim kanalları</span><span lang="en">All contact channels</span><span class="cc-n">8</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="cc-mail"><a class="btn primary" href="mailto:hello@numanak.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hello@numanak.com</a><button type="button" class="btn cc-copy" data-copy="hello@numanak.com" aria-label="E-posta adresini kopyala" data-al="E-posta adresini kopyala|Copy the email address" title="Kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+          <button type="button" class="cc-more" aria-expanded="false" aria-controls="ccAll"><span lang="tr">Tüm iletişim kanalları</span><span lang="en">All contact channels</span><span class="cc-n">7</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
-        <div class="cc-all" id="ccAll"><div><ul class="cc-list" aria-label="İletişim kanalları" data-al="İletişim kanalları|Contact channels"><li><a class="cc-i ph" href="#" data-p="NDMyNjI3NjI1NTA5Kw=="><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span><span class="cc-t"><b><span lang="tr">Telefon</span><span lang="en">Phone</span></b><small><span class="ph-t"></span></small></span></a></li><li><a class="cc-i wa" href="#" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 20.4l1.3-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9 8.8c0 3.3 2.9 6.2 6.2 6.2l.9-1.6-2-1.1-.9.8a4.4 4.4 0 0 1-2.2-2.2l.8-.9-1.1-2z"/></svg></span><span class="cc-t"><b>WhatsApp</b><small>@numanakdev</small></span></a></li><li><a class="cc-i" href="https://www.linkedin.com/in/numan-ak" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#li"/></svg></span><span class="cc-t"><b>LinkedIn</b><small>in/numan-ak</small></span></a></li><li><a class="cc-i" href="https://github.com/numan-ak" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg></span><span class="cc-t"><b>GitHub</b><small>numan-ak</small></span></a></li><li><a class="cc-i" href="https://www.instagram.com/numanakdev/" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span class="cc-t"><b>Instagram</b><small>@numanakdev</small></span></a></li><li><a class="cc-i" href="https://www.tiktok.com/@numanakdev" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.6 4.4 5.5 4.6"/></svg></span><span class="cc-t"><b>TikTok</b><small>@numanakdev</small></span></a></li><li><a class="cc-i" href="https://x.com/numanakdev" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4h4.2L19.5 20h-4.2z"/><path d="M19 4l-5.6 6.4M10.6 13.6 5 20"/></svg></span><span class="cc-t"><b>X</b><small>@numanakdev</small></span></a></li><li><a class="cc-i cv-link" href="cv/Numan_AK_CV_TR.pdf" download><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></span><span class="cc-t"><b><span lang="tr">CV indir</span><span lang="en">Download CV</span></b><small>PDF · <span lang="tr">Türkçe</span><span lang="en">English</span></small></span></a></li></ul></div></div>
+        <div class="cc-all" id="ccAll"><div><ul class="cc-list" aria-label="İletişim kanalları" data-al="İletişim kanalları|Contact channels"><li><a class="cc-i ph" href="#" data-p="NDMyNjI3NjI1NTA5Kw=="><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span><span class="cc-t"><b><span lang="tr">Telefon</span><span lang="en">Phone</span></b><small><span class="ph-t"></span></small></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li><li><a class="cc-i wa" href="#" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 20.4l1.3-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9 8.8c0 3.3 2.9 6.2 6.2 6.2l.9-1.6-2-1.1-.9.8a4.4 4.4 0 0 1-2.2-2.2l.8-.9-1.1-2z"/></svg></span><span class="cc-t"><b>WhatsApp</b><small>@numanakdev</small></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li><li><a class="cc-i" href="https://www.linkedin.com/in/numan-ak" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#li"/></svg></span><span class="cc-t"><b>LinkedIn</b><small>in/numan-ak</small></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li><li><a class="cc-i" href="https://github.com/numan-ak" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#gh"/></svg></span><span class="cc-t"><b>GitHub</b><small>numan-ak</small></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li><li><a class="cc-i" href="https://www.instagram.com/numanakdev/" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span class="cc-t"><b>Instagram</b><small>@numanakdev</small></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li><li><a class="cc-i" href="https://www.tiktok.com/@numanakdev" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.6 4.4 5.5 4.6"/></svg></span><span class="cc-t"><b>TikTok</b><small>@numanakdev</small></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li><li><a class="cc-i" href="https://x.com/numanakdev" target="_blank" rel="noopener me"><span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4h4.2L19.5 20h-4.2z"/><path d="M19 4l-5.6 6.4M10.6 13.6 5 20"/></svg></span><span class="cc-t"><b>X</b><small>@numanakdev</small></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li></ul></div></div>
       </div>
       <script>(function(){var p=document.querySelector('.ph');if(!p)return;var n=atob(p.dataset.p).split('').reverse().join('').replace('+','');document.querySelectorAll('a.wa').forEach(function(a){a.href='https://wa.me/'+n;});})();</script>
     </div>
@@ -2093,7 +2334,7 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
     <div class="ftop">
       <div class="fbrand">
         <a class="logo" href="#top">numan<span>_</span>ak<i class="cur"></i></a>
-        <p><span lang="tr">Yapay zekâ ajanları için güvenlik, LLM araçları ve web uygulamaları geliştiren bilgisayar mühendisi.</span><span lang="en">Computer engineer building security for AI agents, LLM tools and web apps.</span></p>
+        <p><span lang="tr">Yapay zekâ ajanları için güvenlik, LLM tabanlı araçlar, web ve mobil uygulamalar geliştiren bilgisayar mühendisi.</span><span lang="en">Computer engineer building security for AI agents, LLM-based tools, and web and mobile apps.</span></p>
         <span class="status"><i></i><span lang="tr">Mezun · tam zamanlı işe açığım</span><span lang="en">Graduate · open to full-time roles</span></span>
       </div>
       <a class="fcta" href="mailto:hello@numanak.com"><span lang="tr">Birlikte çalışalım</span><span lang="en">Let's work together</span> <b>→</b></a>
@@ -2106,12 +2347,12 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
         <a href="#hakkimda"><span lang="tr">Hakkımda</span><span lang="en">About</span></a>
         <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></div>
       <div class="frow"><h5><span lang="tr">Öne çıkanlar</span><span lang="en">Highlights</span></h5>
-        <a href="#" data-open="kalkan">Kalkan</a>
-        <a href="#" data-open="gozcu">Gözcü</a>
-        <a href="#" data-open="izsurer">İzsürer</a>
-        <a href="#" data-open="vizyon-pelle">Vizyon Pelle</a>
-        <a href="#" data-open="arkem">Arkem Esters</a>
-        <a href="#" data-open="meydan">Meydan</a></div>
+        <a href="#" data-open="kalkan">Kalkan<small><span lang="tr">yapay zekâ güvenliği</span><span lang="en">AI security</span></small></a>
+        <a href="#" data-open="gozcu">Gözcü<small><span lang="tr">yapay zekâ güvenliği</span><span lang="en">AI security</span></small></a>
+        <a href="#" data-open="vizyon-pelle">Vizyon Pelle<small><span lang="tr">e-ticaret</span><span lang="en">e-commerce</span></small></a>
+        <a href="#projeler?f=oyunlar" data-card="iluh">İluh<small><span lang="tr">oyun</span><span lang="en">game</span></small></a>
+        <a href="#projeler?f=oyunlar" data-card="kod-adi-marti"><span lang="tr">Kod Adı Martı</span><span lang="en">Code Name Gull</span><small><span lang="tr">oyun</span><span lang="en">game</span></small></a>
+        <a href="#" data-open="ufuk">Ufuk<small><span lang="tr">mobil</span><span lang="en">mobile</span></small></a></div>
       <div class="frow"><h5><span lang="tr">Bağlantılar</span><span lang="en">Links</span></h5>
         <a href="https://github.com/numan-ak" target="_blank" rel="noopener me">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/numan-ak" target="_blank" rel="noopener me">LinkedIn ↗</a>
@@ -2152,6 +2393,6 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
   <symbol id="li" viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></symbol>
 </svg>
 
-<script src="/assets/site.cebd76a4.js"></script>
+<script src="/assets/site.224418cf.js"></script>
 </body>
 </html>
