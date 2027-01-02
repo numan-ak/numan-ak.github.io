@@ -1314,9 +1314,6 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .bmedia{display:block;aspect-ratio:1536/695;overflow:hidden}
   .shot.cap .bmedia img,.shot.cap .bmedia video{width:100%;height:100%;object-fit:cover;object-position:center top!important;transform:none!important}
   @media (max-width:560px){.shot.cap{padding:12px 10px 10px}.bbar{height:18px}.bbar i{width:6px;height:6px}}
-  .gallery{display:flex!important;flex-wrap:wrap;justify-content:center}
-  .gallery button{flex:0 1 calc(20% - 8px);min-width:120px}
-  @media (max-width:760px){.gallery button{flex-basis:calc(33.33% - 7px);min-width:0}}
   .shotwrap:has(.shot.cap) .vid-badge{display:none}
   .shot.cap{padding-top:48px}
   .bbar .rec{position:absolute;right:10px;font:600 9.5px var(--mono);color:#ff6b6b;letter-spacing:.3px;white-space:nowrap}
@@ -1420,8 +1417,10 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .m-scroll{max-height:calc(100vh - 50px);overflow-y:auto;overscroll-behavior:contain}
   .m-close{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--header);cursor:pointer;font-size:18px;backdrop-filter:blur(8px)}
   .m-close:hover{color:var(--accent);border-color:var(--accent)}
-  .m-hero{position:relative;background:var(--bg2);border-bottom:1px solid var(--line)}
-  .m-hero img{width:100%;max-height:440px;object-fit:contain;background:var(--bg2)}
+  .m-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .m-hero::before{content:"";position:absolute;inset:-48px;z-index:-1;background:var(--hbg,none) center/cover no-repeat;filter:blur(32px) saturate(1.15) brightness(.5);pointer-events:none}
+  .m-hero picture{display:block}
+  .m-hero img{display:block;width:100%;height:auto;max-height:min(560px,62vh);object-fit:contain;background:transparent}
   .m-body{padding:30px 36px 36px}
   .m-body h3{font:700 36px var(--sans);letter-spacing:-.03em;margin:0}
   .m-body .tagline{margin:4px 0 18px}
@@ -1435,11 +1434,14 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .metric{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
   .metric b{display:block;font:700 22px var(--sans);letter-spacing:-.02em;color:var(--ink)}
   .metric>span{font-size:12.5px;color:var(--muted)}
-  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+  .gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row;justify-content:start;gap:10px;margin-top:8px}
   .gallery button{padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg2);cursor:zoom-in;aspect-ratio:16/10;transition:.2s}
   .gallery button:hover,.gallery button.on{border-color:var(--accent)}
-  .gallery img{width:100%;height:100%;object-fit:cover;object-position:top}
-  @media (max-width:600px){.gallery{grid-template-columns:repeat(3,1fr);gap:7px}}
+  .gallery picture{display:block;width:100%;height:100%}
+  .gallery img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+  .gallery button.tall{background:#07090c}
+  .gallery button.tall img{object-fit:contain;object-position:center}
+  @media (max-width:760px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}}
   .m-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 
   /* ---------- terminal ---------- */
@@ -1472,7 +1474,7 @@ html.glitchy main,html.glitchy header.top{animation:glt .18s steps(2) infinite}
   .vid-badge{position:absolute;right:12px;top:12px;z-index:3;font:600 11px var(--mono);color:#fff;background:rgba(220,38,38,.85);padding:4px 9px;border-radius:999px;pointer-events:none}
   .proj.hide{display:none!important}
   .gallery button{position:relative} .gallery .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(0,0,0,.2)}
-  .m-hero video{display:block;width:100%;max-height:440px;object-fit:contain;background:#05090a}
+  .m-hero video{display:block;width:100%;max-height:min(560px,62vh);object-fit:contain;background:transparent}
   .proj.feature .shotwrap{min-height:100%;border-right:1px solid var(--line)} .proj.feature .shotwrap .shot{height:100%;border-right:0}
   @media (max-width:880px){.proj.feature .shotwrap{border-right:0}}
   .scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s;z-index:2;border-bottom:1px solid var(--line)}
@@ -2402,6 +2404,6 @@ status    = <span class="s">"graduated"</span>  <span class="c"># open_to: <span
   <symbol id="li" viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></symbol>
 </svg>
 
-<script src="/assets/site.49e4551d.js"></script>
+<script src="/assets/site.af3ca80d.js"></script>
 </body>
 </html>
