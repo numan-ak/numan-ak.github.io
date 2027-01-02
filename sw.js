@@ -1,7 +1,7 @@
 /* Offline shell for numanak.com
    pages: network first, cache as fallback · same-origin files: cache, then refresh in the background */
-const CACHE = 'numanak-v72';
-const SHELL = ['./', './index.html', './en/', './404.html', './assets/portrait.webp', './assets/icon-192.png', './manifest.webmanifest', './assets/site.682e540f.js'];
+const CACHE = 'numanak-v73';
+const SHELL = ['./', './index.html', './en/', './404.html', './assets/portrait.webp', './assets/icon-192.png', './manifest.webmanifest', './assets/site.24d6b63f.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

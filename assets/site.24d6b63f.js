@@ -213,8 +213,8 @@ var P=[
           ['Sunucusuz GitHub Pages demosu: gerçek Sakarya verisiyle iki vaka tarayıcıda çalışır','Serverless GitHub Pages demo: two cases on real Sakarya data run in the browser']],
   metrics:[['4',['kayıp kişi profili','lost person profiles']],['2',['gerçek Sakarya vakası','real Sakarya cases']],[['0,1','0.1'],['puan QGIS farkı','pt gap vs QGIS']],['15',['test','tests']]],
   gallery:['/assets/izsurer-koordinator.webp','/assets/izsurer-dron.webp','/assets/izsurer-gece-ve-geri-oynatma.webp','/assets/izsurer-gorev-karti.webp','/assets/izsurer-saha.webp','/assets/izsurer-qgis_03_olasilik_sapanca.webp','/assets/izsurer-qgis_04_olasilik_geyve.webp']},
- {id:'meydan',card:'/assets/cards/en/meydan.jpg?v=3',logo:'/assets/plogo/meydan.svg?v=2',name:'Meydan',repo:'meydan',ref:'8250fa7be05f4b85304ce20b9cb26f5d3683b494',demo:'https://numanak.com/meydan/',
-  cover:IMG('meydan','docs/hub.jpg','8250fa7be05f4b85304ce20b9cb26f5d3683b494'),
+ {id:'meydan',card:'/assets/cards/en/meydan.jpg?v=3',logo:'/assets/plogo/meydan.svg?v=2',name:'Meydan',repo:'meydan',demo:'https://numanak.com/meydan/',
+  cover:'/assets/meydan/tr/all20.jpg',pic:1,
   badge:['OYUN + YAPAY ZEKÂ','GAMES + AI'],
   tag:['20 oyun, 20 farklı yapay zekâ tekniği','20 games, 20 different AI techniques'],
   desc:['Yirmi klasik oyun, her birinde farklı bir yapay zekâ rakibi: alfa-beta, expectiminimax, MCTS, A*, oyun sonu veritabanı, bilgi teorisi, pekiştirmeli öğrenme, genetik algoritma, nöroevrim. Yanındaki konsol yapay zekânın o an ne düşündüğünü gösterir; her oyun arkadaşlarla da oynanır.',
@@ -226,7 +226,7 @@ var P=[
             'Twenty classic games, each with a different idea from the textbook: alpha-beta for chess and Turkish draughts, expectiminimax for backgammon, MCTS for Connect Four, MCTS over hidden cards for Batak, a 646,646-position endgame database built in the browser for Mangala, information theory for the word game, probability density for Battleship, opponent modelling for Okey, reinforcement learning for Air Hockey, A* for Snake, a genetic algorithm for Tetris, neuroevolution for Flap. Long searches run in a Web Worker and stream intermediate results to a live console. There is no game server: with friends, moves travel between the browsers through a public MQTT relay.'],
   points:[['Satranç hamle üreticisi beş referans pozisyonda standart perft sayılarıyla eşleşiyor','Chess move generator matches standard perft counts on five reference positions'],['Mayın tarlası çözücüsü simülasyonda başlangıçta %95, orta seviyede %88, uzmanda %60 kazanıyor','Minesweeper solver wins about 95% of beginner, 88% of intermediate and 60% of expert games in simulation'],['Arkadaşlarla çevrimiçi ya da aynı cihazda: iki kişilik maçlar, dört kişiye kadar yarışlar ve masalar; hesap yok','With friends, online or on one device: two-player matches, races and tables for up to four; no accounts'],['Motorlar saf TypeScript: aynı modül sayfada, Worker\'da ve 380 testte çalışır','Engines are pure TypeScript: the same module runs in the page, the worker and 380 tests'],['Tüm ses efektleri ve müzik Web Audio ile çalışma anında üretilir','All sound effects and music are synthesized at runtime with Web Audio'],['CI: Windows, macOS ve Linux\'ta Node 20 ve 22','CI on Windows, macOS and Linux with Node 20 and 22']],
   metrics:[['20',['oyun','games']],[['%95','95%'],['mayın tarlası kazanma (başlangıç)','minesweeper win rate (beginner)']],['396',['satır / 1000 parça','lines per 1000 pieces']],['0',['çalışma zamanı bağımlılığı','runtime deps']]],
-  gallery:['docs/hub.jpg','docs/chess.jpg','docs/tavla.jpg','docs/dama.jpg','docs/connect4.jpg','docs/sudoku.jpg','docs/tetris.jpg','docs/flappy.jpg','docs/bomber.jpg','docs/mines.jpg','docs/snake.jpg','docs/online.jpg','docs/mobile.jpg']},
+  gallery:['all20','hub','chess','tavla','dama','connect4','sudoku','tetris','flappy','bomber','mines','snake','okey','kelime','mobile'].map(function(n){return '/assets/meydan/{l}/'+n+'.webp';})},
  {id:'vizyon-pelle',card:'/assets/vizyonpelle-og-en.jpg',logo:'/assets/plogo/vizyon-pelle.svg',name:'Vizyon Pelle',repo:'vizyon-pelle',site:'https://vizyonpelle.com',ig:'vizyonpellefur',
   video:'/assets/vizyonpelle-hero.mp4',cover:'/assets/vizyonpelle-hero.jpg',pos:'62% top',
   badge:['E-TİCARET · YAYINDA','E-COMMERCE · LIVE'],
@@ -346,7 +346,7 @@ function storeSoon(id){var s=STORES[id];if(!s||!s.soon)return '';
   var b=STORE_N.filter(function(n){return !s[n[0]];}).map(function(n){return '<span class="st-soon">'+PHONE_I+n[1]+' <b>· '+t2(['yakında','soon'])+'</b></span>';}).join('');
   return b?'<div class="st-row" role="note">'+b+'</div>':'';}
 var SCENE_IDS=['kalkan','gozcu','izsurer','kasif','tellal','meydan','dayanak','mizan','katip','dm-satis-asistani','qgis','sau-kampus','sakaryafitness','tarsau','antiko','arkem','vizyon-pelle','ufuk'];
-function MEDIA(p,g){return /^(https?:|assets\/)/.test(g)?g:IMG(p.repo,g,p.ref);}
+function MEDIA(p,g){g=g.replace('{l}',lang()==='en'?'en':'tr');return /^(https?:|\/|assets\/)/.test(g)?g:IMG(p.repo,g,p.ref);}
 var LANGCOL={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',PHP:'#4F5D95',HTML:'#e34c26'};
 
 /* ---------------- render project cards ---------------- */
@@ -421,9 +421,13 @@ function openProject(id,fromHash){
   try{var pp=P.filter(function(x){return x.id===id;})[0];if(pp)gcEvent('proje/'+id,pp.name);}catch(e){}
   if(window.__pagerShow)try{__pagerShow(id);}catch(e){}
   var p=P.filter(function(x){return x.id===id;})[0]; if(!p) return false;
-  function th(u){return /\.mp4$/.test(u)?u.replace(/\.mp4$/,'.jpg'):u;}
-  function heroEl(u){return /\.mp4$/.test(u)?'<video id="mHeroImg" src="'+u+'" poster="'+th(u)+'" autoplay muted loop playsinline controls></video>':'<img id="mHeroImg" decoding="async" src="'+u+'" alt="'+esc(p.name)+'">';}
-  var gal=(p.gallery||[]).length>1?(p.gallery||[]).map(function(g,i){var u=MEDIA(p,g);return '<button type="button" data-src="'+u+'"'+(i===0?' class="on"':'')+'><img loading="lazy" src="'+th(u)+'" alt="">'+(/\.mp4$/.test(u)?'<span class="play">▶</span>':'')+'</button>';}).join(''):'';
+  function th(u){return /\.mp4$/.test(u)?u.replace(/\.mp4$/,'.jpg'):p.pic?u.replace(/\.webp$/,'.t.webp'):u;}
+  // pic: local WebP with a JPG of the same name as fallback
+  function pic(u,id,rest){return p.pic&&/\.webp$/.test(u)?'<picture'+(id?' id="'+id+'"':'')+'><source srcset="'+u+'" type="image/webp"><img'+rest+' src="'+u.replace(/\.webp$/,'.jpg')+'"></picture>':'<img'+(id?' id="'+id+'"':'')+rest+' src="'+u+'">';}
+  function heroEl(u){return /\.mp4$/.test(u)?'<video id="mHeroImg" src="'+u+'" poster="'+th(u)+'" autoplay muted loop playsinline controls></video>':pic(u,'mHeroImg',' decoding="async" alt="'+esc(p.name)+'"');}
+  // blurred copy of the current image behind the hero fills the sides instead of flat bars
+  function heroBg(u){var m=$('.m-hero',mContent);if(m)m.style.setProperty('--hbg','url("'+th(u)+'")');}
+  var gal=(p.gallery||[]).length>1?(p.gallery||[]).map(function(g,i){var u=MEDIA(p,g);return '<button type="button" data-src="'+u+'"'+(i===0?' class="on"':'')+'>'+pic(th(u),'',' loading="lazy" alt=""')+(/\.mp4$/.test(u)?'<span class="play">▶</span>':'')+'</button>';}).join(''):'';
   var heroImg=p.noimg?'<div style="position:relative;height:240px">'+card(p).match(/<div class="codebox"[\s\S]*?<\/div><\/div>/)[0]+'</div>':heroEl(p.gallery?MEDIA(p,p.gallery[0]):p.cover);
   var links=(p.demo?'<a class="btn primary" href="'+p.demo+'" target="_blank" rel="noopener">'+t2(['Canlı demoyu aç','Open live demo'])+' ↗</a>':'')
     +(p.main?'<a class="btn" href="'+p.main+'" target="_blank" rel="noopener">'+p.main.replace(/^https:\/\/(www\.)?/,'')+' ↗<small class="lnote">'+t2(p.mainNote)+'</small></a>':'')
@@ -452,9 +456,12 @@ function openProject(id,fromHash){
     +((p.demo||p.site)?'<div class="m-dock"><a class="btn primary" href="'+(p.demo||p.site)+'" target="_blank" rel="noopener" data-demo="'+p.id+'">▶ '+(p.demo?t2(['Canlı demoyu aç','Open live demo']):t2(['Siteyi aç','Open the site']))+' ↗</a></div>':'')+'</div>';
   $$('a[data-demo]',mContent).forEach(function(a){a.addEventListener('click',function(){if(typeof gcEvent==='function')gcEvent('demo/'+a.dataset.demo,'demo: '+a.dataset.demo);});});
   (function(){var top=$('.m-top-cta',mContent),dock=$('.m-dock',mContent);if(!top||!dock||!window.IntersectionObserver)return;new IntersectionObserver(function(es){dock.classList.toggle('show',!es[0].isIntersecting);},{root:$('.m-scroll'),threshold:0}).observe(top);})();
+  if(!p.noimg)heroBg(p.gallery?MEDIA(p,p.gallery[0]):p.cover);
+  // portrait shots (phone screens) are shown whole on a dark ground, not cropped to 16:10
+  $$('.gallery img',mContent).forEach(function(i){function f(){if(i.naturalHeight>i.naturalWidth*1.05)i.closest('button').classList.add('tall');}if(i.complete&&i.naturalWidth)f();else i.addEventListener('load',f);});
   $$('.gallery button',mContent).forEach(function(b){b.addEventListener('click',function(){
     $$('.gallery button',mContent).forEach(function(x){x.classList.remove('on');}); b.classList.add('on');
-    var h=$('#mHeroImg'); if(h){h.outerHTML=heroEl(b.dataset.src);} $('.m-scroll').scrollTo({top:0,behavior:'smooth'});
+    var h=$('#mHeroImg'); if(h){h.outerHTML=heroEl(b.dataset.src);heroBg(b.dataset.src);} $('.m-scroll').scrollTo({top:0,behavior:'smooth'});
   });});
   if(!modal.open){ if(modal.showModal) modal.showModal(); else modal.setAttribute('open',''); }
   $('.m-scroll').scrollTop=0;
